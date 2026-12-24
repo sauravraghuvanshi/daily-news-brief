@@ -83,6 +83,20 @@ The three it missed: a report on foreign companies' offices in India, a total fo
 Google tool that a newsletter found. The spec asks for 27 of 30. We can't claim that, because the week didn't have 30
 stories that passed the test. Sunday's check repeats this every week, and gives a reason and a fix for each miss.
 
+## Do votes change the brief?
+
+The app chose ten stories from one real day's news four times: twice with no votes, and twice after four likes on agent
+stories and four "Not for me" votes on market stories.
+
+| | Agent stories | Market stories | The first agent story |
+|---|---|---|---|
+| Before, both times | 1 | 1 | Fourth and fifth place |
+| After, both times | 2 | 0 | Fourth and fifth place |
+
+The two runs without votes chose the same ten stories, so the change came from the votes. The first version hardly moved.
+The score gives votes a weight of 0.15, and the Editor's own judgement hid it. Telling the Editor what the votes taught
+fixed that. The news test set now checks it on every change to a prompt.
+
 ## Can it catch mistakes?
 
 `python -m evals.run`, on 24 December:

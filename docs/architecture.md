@@ -50,8 +50,11 @@ score = 0.35 x relevance    how well it fits your topics and work
       + 0.15 x taste        from your votes
 ```
 
-Votes move a story up or down. They can't hide a major outage, a new flagship model, a change to prices, a security
-problem that affects AI apps, or a new law.
+After three votes on the same thing, the Editor is also told what they taught, in the same sentences **My taste** shows.
+It then takes one story more from a topic you like, and one fewer from a topic you want less of.
+
+Votes can't hide a major outage, a new flagship model, a change to prices, a security problem that affects AI apps, or a
+new law. One story always comes from outside your topics. If the Editor forgets it, code adds it.
 
 ## The three checks
 

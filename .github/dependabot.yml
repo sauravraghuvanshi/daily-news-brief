@@ -11,6 +11,10 @@ updates:
     schedule: { interval: weekly, day: saturday }
     groups:
       web: { update-types: [minor, patch] }
+    ignore:
+      # Remove this when typescript-eslint supports TypeScript 7. Until then the two can't install together.
+      - dependency-name: typescript
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: github-actions
     directory: /
     schedule: { interval: monthly }
