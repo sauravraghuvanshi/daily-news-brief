@@ -211,7 +211,10 @@ export function DeleteData() {
   return (
     <>
       <h3>Delete everything</h3>
-      <p>This removes your profile, votes, saved links, editions and audio. It can't be undone.</p>
+      <p>
+        This removes your profile, votes, saved links, editions and audio, and you can't undo it. Azure deletes its own
+        backup copies within 30 days.
+      </p>
       <Field label={`Type “${PHRASE}” to confirm`}>
         {(ids) => (
           <input

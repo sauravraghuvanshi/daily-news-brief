@@ -1,0 +1,24 @@
+{
+ "source": "et-gcc",
+ "url": "https://gcc.economictimes.indiatimes.com/rss/recentstories",
+ "type": "text/xml;charset=UTF-8",
+ "read_at": "2026-12-24T11:34:31Z",
+ "items": [
+  [
+   "2026-12-24T11:28:27Z",
+   "GCCs take charge of securing AI that acts on its own",
+   "https://gcc.economictimes.indiatimes.com/news/industry-trends/gccs-take-charge-of-securing-ai-that-acts-on-its-own/137011618"
+  ],
+  [
+   "2026-12-24T09:34:34Z",
+   "Beyond compliance: Why corporate governance will be a business imperative in 2027",
+   "https://gcc.economictimes.indiatimes.com/news/opinion/beyond-compliance-why-corporate-governance-will-be-a-business-imperative-in-2027/137010210"
+  ],
+  [
+   "2026-12-24T08:23:35Z",
+   "GCC 2026 Review: How AI is reshaping engineering and product development in India",
+   "https://gcc.economictimes.indiatimes.com/news/ai-automation/gcc-2026-review-how-ai-is-reshaping-engineering-and-product-development-in-india/137008307"
+  ]
+ ],
+ "body": "<rss xmlns:media=\"http://search.yahoo.com/mrss/\" version=\"2.0\">\n<channel>\n<link rel=\"hub\" href=\"http://pubsubhubbub.appspot.com\"/><link rel=\"self\" href=\"https://gcc.economictimes.indiatimes.com/rss/recentstories\"/>\n<title>Latest GCC News- Latest GCC News and Updates: Global Capability Centre News : ETGCCWorld.com</title>\n\n<item>\n<title>GCCs take charge of securing AI that acts on its own</title>\n<link>https://gcc.economictimes.indiatimes.com/news/industry-trends/gccs-take-charge-of-securing-ai-that-acts-on-its-own/137011618</link>\n<description>The only newsletter that tracks policy shocks, bold bets, and the risks reshaping India's global capability centres.</description>\n<guid>https://gcc.economictimes.indiatimes.com/news/industry-trends/gccs-take-charge-of-securing-ai-that-acts-on-its-own/137011618</guid>\n<media:content></media:content>\n<pubDate>Thu, 24 Dec 2026 16:58:27 +0530</pubDate>\n</item>\n<item>\n<title>Beyond compliance: Why corporate governance will be a business imperative in 2027</title>\n<link>https://gcc.economictimes.indiatimes.com/news/opinion/beyond-compliance-why-corporate-governance-will-be-a-business-imperative-in-2027/137010210</link>\n<description>By 2027, governance will be judged not by how many policies a company has written, but by how quickly and honestly its leaders act when those policies are teste</description>\n<guid>https://gcc.economictimes.indiatimes.com/news/opinion/beyond-compliance-why-corporate-governance-will-be-a-business-imperative-in-2027/137010210</guid>\n<media:content></media:content>\n<pubDate>Thu, 24 Dec 2026 15:04:34 +0530</pubDate>\n</item>\n<item>\n<title>GCC 2026 Review: How AI is reshaping engineering and product development in India</title>\n<link>https://gcc.economictimes.indiatimes.com/news/ai-automation/gcc-2026-review-how-ai-is-reshaping-engineering-and-product-development-in-india/137008307</link>\n<description>The adoption of AI is not limited to software engineering. In sectors such as life sciences, it is increasingly being integrated into specialised technology wor</description>\n<guid>https://gcc.economictimes.indiatimes.com/news/ai-automation/gcc-2026-review-how-ai-is-reshaping-engineering-and-product-development-in-india/137008307</guid>\n<media:content></media:content>\n<pubDate>Thu, 24 Dec 2026 13:53:35 +0530</pubDate>\n</item>\n</channel>\n</rss>"
+}

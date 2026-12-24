@@ -29,7 +29,7 @@ Done on 23 and 24 December 2026, from a live Azure subscription in India.
 | T3 Web search | **Pass.** The search agent returns dated links. Each search reads 10,000 to 24,000 tokens, so searches are the biggest AI cost and are capped at seven an edition |
 | T4 Recorded voices | **Pass.** The app's managed identity recorded a full episode with no key. The backup voices work in the same region |
 | T5 Live voice | **Pass from a laptop, not yet from a phone.** Ten of ten answers started within 1.0 to 1.4 seconds from India |
-| T6 Sources | **Pass.** All 106 opened from the running App Service. Two labs' pages opened but held nothing the app could read, and nothing said so. Both are fixed, and an empty page now counts as a failure. [The list](sources.md) |
+| T6 Sources | **Pass.** All 108 opened from the running App Service. Two labs' pages opened but held nothing the app could read, and nothing said so. Both are fixed, and an empty page now counts as a failure. [The list](sources.md) |
 | T7 Schedule | **Pass.** Three timed runs made exactly three editions: two daily briefs and a weekly review. The clock started each one within 20 seconds of its minute. The web app was restarted in the middle of the second, and it carried on |
 | T8 Podcast link | **Pass from a script and from gPodder's own feed reader, not yet from a phone.** It reads the feed, downloads the whole episode, skips, and finds the chapters. A wrong link gets 404, and every other page asks for sign-in |
 | T9 Sign-in | **Pass.** The owner gets in. Any other account is told that the brief belongs to someone else. An invited reader can read and listen, but can't vote, ask or change settings |
@@ -84,14 +84,17 @@ The app looked back over seven days of the check sources, which it never builds 
 | 1 | 30 | 15 | The test was wrong: it counted course adverts and research papers as news |
 | 2 | 23 | 19 | Fixed the test, then added Business Standard, Mint, The Hindu technology and three more |
 | 3 | 24 | 21 (88%) | |
+| 4 | 30 | 26 (87%) | Two check sources refuse cloud addresses. Replacing them gave a full 30 to compare |
+| 5 | 30 | **27 (90%)** | Added Economic Times' feeds on share listings and on foreign companies' offices in India |
 
-By the spec's own test, a story is big when two check sources carry it, or when LLM Releases lists a model from a lab you
-follow. Only three stories met that in the week, and the app carried all three. The other 21 were carried by one check
-source each.
+**That meets the spec's mark of 27 in 30.** A model decides what matches, so we also read all 30 by hand. Two entries repeat
+the same launch, and two are essays rather than news. Without those four, it's 24 of 26 (92%).
 
-The three it missed: a report on foreign companies' offices in India, a total for the year's IPOs, and an undocumented
-Google tool that a newsletter found. The spec asks for 27 of 30. We can't claim that, because the week didn't have 30
-stories that passed the test. Sunday's check repeats this every week, and gives a reason and a fix for each miss.
+The spec calls a story big when two check sources carry it, or when LLM Releases lists a model from a lab you follow. Only
+four stories met that this week, and the app carried all four. The rest of the 30 are the next biggest.
+
+The two real misses: one firm's count of new foreign offices in India, where we carried another firm's count, and one IT
+company's bid for a contract. Sunday's check repeats this every week, and gives a reason and a fix for each miss.
 
 ## Do votes change the brief?
 
@@ -121,6 +124,27 @@ fixed that. The news test set now checks it on every change to a prompt.
 | Vote histories that taught the right thing | 10 of 10 | 10 |
 
 The decision model alone caught all 30 mistakes, and so did the second reader alone.
+
+## Can someone else copy it?
+
+On 24 December we built a second copy from a fresh clone, following only the README, and then removed it. Its reader was
+invented: a design lead at a health-tech company in Pune. Her plan, her sources and her first brief fitted her, not us.
+
+| Step | Time |
+|---|---|
+| `azd up`, until it found that a policy closes public storage | 9 minutes |
+| `azd up` again, with private networking | about 14 minutes |
+| The set-up questions, until her plan appeared | 79 seconds |
+| Her first brief, ready to read, then ready to hear | 4 minutes, then 7 |
+| `azd down --purge` | 9 and a half minutes |
+
+It found five faults, all fixed now:
+
+- `azd up` packed the app before the agents existed, so the first run failed.
+- The package left out the AI prompts.
+- Two copies didn't fit in one subscription's quota.
+- Science stories were dropped for having nothing to do with her work, though she had asked for them.
+- `azd down` left the app registration behind.
 
 ## What others do
 

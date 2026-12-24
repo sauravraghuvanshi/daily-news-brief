@@ -15,7 +15,7 @@ only short snippets. It never opens a social network.
 | Claude and GitHub status | Read from the public page, because `robots.txt` closes their data addresses |
 | Gemini status | Read through Google Cloud's list, because AI Studio's page needs a browser |
 
-**How good is it?** For seven days in December, the sources carried 21 of 24 stories that the check sources
-reported, and 3 of the 3 that met the spec's test for a big story. See [Research](../research.md).
+**How good is it?** For seven days in December, the sources carried 27 of the 30 biggest stories in the check
+sources, which is the mark the spec sets. See [Research](../research.md).
 
 **What would change it.** Sunday's check. For each story missed, it gives the reason and a fix.

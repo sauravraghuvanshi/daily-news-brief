@@ -85,7 +85,7 @@ good version is put back.
 - **Go back:** on GitHub, open **Actions**, then **deploy**, pick an earlier run and choose
   **Re-run all jobs**.
 - **Remove:** run `azd down --purge`. It deletes everything in the resource group, frees the names,
-  and deletes the app registration.
+  and deletes the app registration. It takes about ten minutes.
 
 ## On your own computer
 

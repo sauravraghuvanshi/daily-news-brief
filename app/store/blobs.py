@@ -68,7 +68,14 @@ class LocalBlobs:
         path.parent.mkdir(parents=True, exist_ok=True)
         part = path.with_name(f"{path.name}.{uuid.uuid4().hex[:8]}.part")
         part.write_bytes(data)
-        os.replace(part, path)
+        for wait in (0.05, 0.2, 0.5, 1.0, 2.0, 0.0):
+            try:
+                os.replace(part, path)
+                return
+            except PermissionError:  # on Windows, while something else is reading the old file
+                if not wait:
+                    raise
+                time.sleep(wait)
 
     def stat(self, name: str) -> Stat | None:
         path = self._path(name)

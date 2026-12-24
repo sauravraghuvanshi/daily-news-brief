@@ -18,6 +18,9 @@ hooks:
   postprovision:
     windows: { shell: pwsh, run: python scripts/after_provision.py }
     posix: { shell: sh, run: python scripts/after_provision.py }
+  predown:
+    windows: { shell: pwsh, run: python scripts/remove_app_registration.py --remember }
+    posix: { shell: sh, run: python scripts/remove_app_registration.py --remember }
   postdown:
     windows: { shell: pwsh, run: python scripts/remove_app_registration.py }
     posix: { shell: sh, run: python scripts/remove_app_registration.py }

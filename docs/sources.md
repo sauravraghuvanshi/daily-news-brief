@@ -1,6 +1,6 @@
 # News sources, tested
 
-Tested on 24 December 2026. **106 of 106 sources opened from the running App Service** and gave articles the app could read.
+Tested on 24 December 2026. **108 of 108 sources opened from the running App Service** and gave articles the app could read.
 
 - **Newest** is the newest item the app saw.
 - **A week** is how many items carried a date in the last seven days. A feed that shows only its latest items can count
@@ -126,6 +126,8 @@ To test them all from your computer, run `python scripts/test_sources.py`. To ch
 | [Economic Times](https://economictimes.indiatimes.com/tech/rssfeeds/13357270.cms) | Feed | Opened | 24 Dec | 50 |
 | [Economic Times](https://economictimes.indiatimes.com/tech/startups/rssfeeds/78570540.cms) | Feed | Opened | 24 Dec | 31 |
 | [Economic Times](https://economictimes.indiatimes.com/tech/information-tech/rssfeeds/78570530.cms) | Feed | Opened | 24 Dec | 9 |
+| [Economic Times](https://gcc.economictimes.indiatimes.com/rss/recentstories) | Feed | Opened | 24 Dec | 15 |
+| [Economic Times](https://economictimes.indiatimes.com/markets/ipos/fpos/rssfeeds/14655708.cms) | Feed | Opened | 24 Dec | 49 |
 | [Economic Times](https://economictimes.indiatimes.com/markets/rssfeeds/1977021501.cms) | Feed | Opened | 24 Dec | 50 |
 | [Moneycontrol](https://www.moneycontrol.com/news/technology/) | Page | Opened | 24 Dec | not counted |
 | [Moneycontrol](https://www.moneycontrol.com/news/business/markets/) | Page | Opened | 4 Jan | 6 |
