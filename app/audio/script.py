@@ -12,7 +12,7 @@ from datetime import date
 from typing import Any
 
 from ..agents.client import Foundry, ModelFailed
-from ..news import facts
+from ..news import facts, markets
 from ..news.check import sentences
 from ..news.dates import parse_stamp
 from ..settings import config
@@ -23,6 +23,10 @@ TRIES = 3
 # Greetings and goodbyes state no fact, so there is nothing to check.
 MANNERS = re.compile(
     r"\b(?:good morning|goodbye|parked|drive safely|you're done|let's start|that's (?:all|it))\b", re.I
+)
+# How the markets part must end when it gives anyone's view on a share.
+OWN_VIEW = re.compile(
+    r"\bnot (?:our |ours|the brief's )?advice\b|\b(?:their|analysts['’]) own views?\b", re.I
 )
 Line = dict[str, Any]
 SUPPORTED = "Every fact in the line is in the approved text, or follows directly from its numbers."
@@ -56,13 +60,24 @@ def frame_text(edition: dict[str, Any], first_name: str) -> str:
         f"Is anything down? {edition['status']['text']} Checked at {edition['status']['spoken_time']}.",
         "One to remember:",
         *(approved_text(s) for s in edition["stories"] if s["id"] == edition["remember"]["story"]),
-        *(f"Market close: {edition['market'][k]}" for k in ("text", "as_of") if edition.get("market")),
         *(f"Correction: {c['sentence']}" for c in edition["corrections"]),
     ]
     if edition.get("missed"):
         parts.append(f"Last week we missed: {edition['missed']['text']}")
     parts += [s["one_line"] for s in edition["stories"]]
     return "\n".join(parts)
+
+
+def order_of(edition: dict[str, Any]) -> list[str]:
+    """The parts of an episode, in the order they're heard."""
+    about_markets = ["markets"] if edition.get("markets") or edition.get("calls") else []
+    return ["open", *(s["id"] for s in edition["stories"]), *about_markets, "close"]
+
+
+def markets_text(edition: dict[str, Any]) -> str:
+    """What the markets part may rely on. The podcast has time for the first few shares."""
+    most = config("markets")["calls"]["spoken"]
+    return markets.as_text({**edition, "calls": (edition.get("calls") or [])[:most]})
 
 
 def target_words(profile: dict[str, Any], pace: int, weekly: bool, stories: int) -> tuple[int, int]:
@@ -96,6 +111,7 @@ async def write_script(
             f"Aim for about {aim} words in all, and never more than {most}.",
             frame_text(edition, name),
             f"Approved stories, in order:\n{json.dumps(stories, ensure_ascii=False)}",
+            *([f"Approved markets:\n{markets_text(edition)}"] if "markets" in order_of(edition) else []),
         ]
     )
     lines: list[Line] = []
@@ -135,7 +151,7 @@ def keep_good(old: list[Line], fresh: list[Line], problems: dict[int, str]) -> l
 
 def tidy(lines: list[Line], edition: dict[str, Any]) -> list[Line]:
     """Put lines in story order, and join two short turns by the same speaker."""
-    order = ["open", *(s["id"] for s in edition["stories"]), "close"]
+    order = order_of(edition)
     kept = [line for line in lines if line["story"] in order and line["text"].strip()]
     kept.sort(key=lambda line: order.index(line["story"]))
     joined: list[Line] = []
@@ -158,12 +174,18 @@ async def check_script(
     problems: dict[int, str] = {}
     texts = {s["id"]: approved_text(s) for s in edition["stories"]}
     texts["open"] = texts["close"] = frame_text(edition, name)
+    if "markets" in order_of(edition):
+        texts["markets"] = markets_text(edition)
     missing = [story for story in texts if not any(line["story"] == story for line in lines)]
     if missing:
         problems[-1] = f"These parts are missing: {', '.join(missing)}."
     total = sum(len(line["text"].split()) for line in lines)
     if total > most:
         problems[-2] = f"The script has {total} words. Keep it under {most}."
+    if edition.get("calls") and "markets" not in missing:
+        last = max(n for n, line in enumerate(lines) if line["story"] == "markets")
+        if not OWN_VIEW.search(lines[last]["text"]):
+            problems[last] = "the markets must end by saying these are the analysts' own views, not advice"
     questions: dict[str, dict[str, str]] = {}
     for number, line in enumerate(lines):
         text, approved = line["text"], texts[line["story"]]
@@ -175,7 +197,7 @@ async def check_script(
             problems[number] = found
         elif facts.made_up_quotes(text, approved):
             problems[number] = "quotes something the approved story doesn't"
-        elif MANNERS.search(text) or not states_something(text, line["speaker"]):
+        elif MANNERS.search(text) or OWN_VIEW.search(text) or not states_something(text, line["speaker"]):
             continue
         else:
             questions.setdefault(line["story"], {})[str(number)] = (
@@ -216,11 +238,13 @@ def repair(lines: list[Line], problems: dict[int, str], edition: dict[str, Any],
     bad = {lines[n]["story"] for n in problems if n >= 0}
     have = {line["story"] for line in lines}
     result: list[Line] = []
-    for story in ["open", *(s["id"] for s in edition["stories"]), "close"]:
+    for story in order_of(edition):
         if story in have and story not in bad:
             result += [line for line in lines if line["story"] == story]
         elif story in ("open", "close"):
             result += plain_frame(story, edition, name)
+        elif story == "markets":
+            result += plain_markets(edition)
         else:
             result += plain_story(next(s for s in edition["stories"] if s["id"] == story))
     if bad:
@@ -233,14 +257,35 @@ def _line(story: str, speaker: str, text: str) -> Line:
 
 
 def plain_story(story: dict[str, Any]) -> list[Line]:
-    lines = [_line(story["id"], "host", f"Next: {story['headline'].rstrip('.')}.")]
+    first = _line(story["id"], "host", f"Next: {story['headline'].rstrip('.')}.")
+    return [first, *_turns(story["id"], [*sentences(story["summary"]), story["why_it_matters"]])]
+
+
+def _turns(part: str, said: list[str]) -> list[Line]:
+    """The guest reads these sentences, in turns that aren't too long."""
+    lines: list[Line] = []
     turn = ""
-    for sentence in [*sentences(story["summary"]), story["why_it_matters"]]:
+    for sentence in said:
         if turn and len((turn + " " + sentence).split()) > MOST_WORDS:
-            lines.append(_line(story["id"], "guest", turn))
+            lines.append(_line(part, "guest", turn))
             turn = ""
         turn = f"{turn} {sentence}".strip()
-    return [*lines, _line(story["id"], "guest", turn)]
+    return [*lines, _line(part, "guest", turn)] if turn else lines
+
+
+def plain_markets(edition: dict[str, Any]) -> list[Line]:
+    lines = [_line("markets", "host", "Now the markets.")]
+    for market in edition.get("markets") or []:
+        figures = [f"{i['name']} closed at {i['level']}, {i['change']}." for i in market["indices"]]
+        lines += _turns("markets", [*figures, market["why"]])
+    calls = (edition.get("calls") or [])[: config("markets")["calls"]["spoken"]]
+    if calls:
+        lines.append(_line("markets", "host", "And the stocks to watch?"))
+        lines += [line for c in calls for line in _turns("markets", [c["said"], c["why"]])]
+        lines.append(
+            _line("markets", "host", "Those are the analysts' own views, not advice from this brief.")
+        )
+    return lines
 
 
 def plain_frame(part: str, edition: dict[str, Any], name: str) -> list[Line]:
@@ -258,14 +303,11 @@ def plain_frame(part: str, edition: dict[str, Any], name: str) -> list[Line]:
                 f"{edition['status']['text']} That was at {edition['status']['spoken_time']}.",
             ),
         ]
-    lines = []
-    if edition.get("market"):
-        lines.append(_line("close", "guest", edition["market"]["text"]))
-    lines.append(
-        _line("close", "host", f"That's all. If you remember one thing: {edition['remember']['text']}")
-    )
-    lines.append(_line("close", "guest", "Once you've parked, like or dislike the stories in the app."))
-    return [*lines, _line("close", "host", f"Drive safely, {name}.")]
+    return [
+        _line("close", "host", f"That's all. If you remember one thing: {edition['remember']['text']}"),
+        _line("close", "guest", "Once you've parked, like or dislike the stories in the app."),
+        _line("close", "host", f"Drive safely, {name}."),
+    ]
 
 
 def say(text: str) -> str:

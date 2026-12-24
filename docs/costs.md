@@ -38,7 +38,8 @@ would be about 25 cents an edition, but it hasn't appeared on that bill.
 | Write the script | gpt-6.2-sol | $0.13 |
 | Listen back | gpt-transcribe, $0.27 an hour | $0.05 |
 | Second reader | gpt-6.1-terra | $0.04 |
-| Sort about 500 items | gpt-6-luna | $0.01 |
+| Sort about 700 items | gpt-6-luna | $0.02 |
+| Markets and stocks to watch | gpt-6.1-terra, gpt-6-luna | $0.02 |
 | Check about 150 claims and lines | Microsoft-Decision-1.1 | under $0.01 |
 | **Total** | | **about $1.10** |
 

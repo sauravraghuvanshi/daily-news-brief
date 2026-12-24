@@ -1,0 +1,24 @@
+{
+ "source": "techcrunch-venture",
+ "url": "https://techcrunch.com/category/venture/feed/",
+ "type": "application/rss+xml; charset=UTF-8",
+ "read_at": "2026-12-24T15:46:07Z",
+ "items": [
+  [
+   "2026-12-21T21:41:00Z",
+   "Less diligence, smaller stakes — how VC has changed in the last decade",
+   "https://techcrunch.com/2026/12/21/less-diligence-smaller-stakes-how-vc-has-changed-in-the-last-decade/"
+  ],
+  [
+   "2026-12-20T16:10:00Z",
+   "a16z’s Martin Casado has been so successful in AI, he’s building his own Westworld",
+   "https://techcrunch.com/2026/12/20/a16zs-martin-casado-has-been-so-successful-in-ai-hes-building-his-own-westworld/"
+  ],
+  [
+   "2026-12-18T23:43:27Z",
+   "a16z star Martin Casado on why we shouldn’t fear an AI security apocalypse",
+   "https://techcrunch.com/2026/12/18/a16z-star-martin-casado-on-why-we-shouldnt-fear-an-ai-security-apocalypse/"
+  ]
+ ],
+ "body": "<rss xmlns:content=\"http://purl.org/rss/1.0/modules/content/\" xmlns:wfw=\"http://wellformedweb.org/CommentAPI/\" xmlns:dc=\"http://purl.org/dc/elements/1.1/\" xmlns:atom=\"http://www.w3.org/2005/Atom\" xmlns:sy=\"http://purl.org/rss/1.0/modules/syndication/\" xmlns:slash=\"http://purl.org/rss/1.0/modules/slash/\" version=\"2.0\">\n\n<channel>\n\t<title>Venture Capital News | TechCrunch</title>\n\t<atom:link href=\"https://techcrunch.com/category/venture/feed/\" rel=\"self\" type=\"application/rss+xml\"/>\n\t<link>https://techcrunch.com/category/venture/</link>\n\t<item>\n\t\t<title>Less diligence, smaller stakes — how VC has changed in the last decade</title>\n\t\t<link>https://techcrunch.com/2026/12/21/less-diligence-smaller-stakes-how-vc-has-changed-in-the-last-decade/</link>\n\t\t\n\t\t<pubDate>Mon, 21 Dec 2026 21:41:00 +0000</pubDate>\n\t\t\t\t<guid isPermaLink=\"false\">https://techcrunch.com/?p=3202115</guid>\n\n\t\t\t\t\t<description>VCs are moving faster and doing less homework than they did a decade ago, and they're settling for much smaller slices of startups, though even a sliver can now</description>\n\t\t\n\t\t\n\t\t\n\t\t\t</item>\n\t\t<item>\n\t\t<title>a16z’s Martin Casado has been so successful in AI, he’s building his own Westworld</title>\n\t\t<link>https://techcrunch.com/2026/12/20/a16zs-martin-casado-has-been-so-successful-in-ai-hes-building-his-own-westworld/</link>\n\t\t\n\t\t<pubDate>Sun, 20 Dec 2026 16:10:00 +0000</pubDate>\n\t\t\t\t<guid isPermaLink=\"false\">https://techcrunch.com/?p=3201327</guid>\n\n\t\t\t\t\t<description>Martin Casado has gone so all-in on AI that he's building a persistent world inspired by Westworld, and he's turned his house over to Grokbot and letting it bui</description>\n\t\t\n\t\t\n\t\t\n\t\t\t</item>\n\t\t<item>\n\t\t<title>a16z star Martin Casado on why we shouldn’t fear an AI security apocalypse</title>\n\t\t<link>https://techcrunch.com/2026/12/18/a16z-star-martin-casado-on-why-we-shouldnt-fear-an-ai-security-apocalypse/</link>\n\t\t\n\t\t<pubDate>Fri, 18 Dec 2026 23:43:27 +0000</pubDate>\n\t\t\t\t<guid isPermaLink=\"false\">https://techcrunch.com/?p=3201166</guid>\n\n\t\t\t\t\t<description>Andreessen Horowitz's star AI investor Martin Casado says of all the things that bother him about AI (and he has his list), cybersecurity doesn't scare him.</description>\n\t\t\n\t\t\n\t\t\n\t\t\t</item>\n\t\t</channel>\n</rss>"
+}

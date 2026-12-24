@@ -1,0 +1,24 @@
+{
+ "source": "ndtv-profit",
+ "url": "https://feeds.feedburner.com/ndtvprofit-latest",
+ "type": "text/xml; charset=utf-8",
+ "read_at": "2026-12-24T15:46:07Z",
+ "items": [
+  [
+   "2026-12-24T15:01:33Z",
+   "US Stock Market Today: Nasdaq Up 0.6%, Dow Jumps 160 Points At Open As Investors Bet On Santa Rally",
+   "https://www.ndtvprofit.com/markets/us-stock-market-today-nasdaq-up-0-6-dow-jumps-160-points-at-open-as-investors-bet-on-santa-rally-12509476#publisher=newsstand"
+  ],
+  [
+   "2026-12-24T15:00:29Z",
+   "AI That Improves Itself? Why India's Consultation Paper Flags 'Emergent' AI Risks",
+   "https://www.ndtvprofit.com/technology/ai-that-improves-itself-why-indias-consultation-paper-flags-emergent-ai-risks-12509452#publisher=newsstand"
+  ],
+  [
+   "2026-12-24T14:55:41Z",
+   "Should India’s AI Safety Institute Get Powers To Test AI Models Before Launch? Govt Seeks Views",
+   "https://www.ndtvprofit.com/technology/should-india-s-ai-safety-institute-get-powers-to-test-ai-models-before-launch-govt-seeks-views-12509441#publisher=newsstand"
+  ]
+ ],
+ "body": "<rss xmlns:dc=\"http://purl.org/dc/elements/1.1/\" xmlns:content=\"http://purl.org/rss/1.0/modules/content/\" xmlns:atom=\"http://www.w3.org/2005/Atom\" xmlns:media=\"http://search.yahoo.com/mrss/\" version=\"2.0\">\n<script id=\"datalayer-checker-script\"/>\n    <channel>       \n                        \n            <title>NDTV Profit - Latest</title>\n            <link>www.ndtvprofit.com</link>\n            <item>\n            <guid isPermaLink=\"true\">https://www.ndtvprofit.com/markets/us-stock-market-today-nasdaq-up-0-6-dow-jumps-160-points-at-open-as-investors-bet-on-santa-rally-12509476#publisher=newsstand</guid>\n<title>US Stock Market Today: Nasdaq Up 0.6%, Dow Jumps 160 Points At Open As Investors Bet On Santa Rally</title>\n<link>https://www.ndtvprofit.com/markets/us-stock-market-today-nasdaq-up-0-6-dow-jumps-160-points-at-open-as-investors-bet-on-santa-rally-12509476#publisher=newsstand</link>\n<pubDate>Thu, 24 Dec 2026 20:31:33 +0530</pubDate>\n<media:content>Wall Street opens higher on Christmas Eve as investors look for a traditional Santa Claus rally. (Photo: Unsplash)</media:content>\n<description>Wall Street extended its year-end recovery on Christmas Eve, with all three major indices trading higher as investors weighed an extended US-China trade truce a</description>\n<content:encoded>Wall Street extended its year-end recovery on Christmas Eve, with all three major indices trading higher as investors weighed an extended US-China trade truce a</content:encoded>\n   \n        </item>\n        <item>\n            <guid isPermaLink=\"true\">https://www.ndtvprofit.com/technology/ai-that-improves-itself-why-indias-consultation-paper-flags-emergent-ai-risks-12509452#publisher=newsstand</guid>\n<title>AI That Improves Itself? Why India's Consultation Paper Flags 'Emergent' AI Risks</title>\n<link>https://www.ndtvprofit.com/technology/ai-that-improves-itself-why-indias-consultation-paper-flags-emergent-ai-risks-12509452#publisher=newsstand</link>\n<pubDate>Thu, 24 Dec 2026 20:30:29 +0530</pubDate>\n<media:content>India's proposed AI regulatory framework highlights the risk of systems developing unforeseen capabilities. (Photo: Unsplash)</media:content>\n<description>India weighs dedicated AI legislation as MeitY flags risks from self-improving systems, autonomous agents and unpredictable AI behaviour.</description>\n<content:encoded>India weighs dedicated AI legislation as MeitY flags risks from self-improving systems, autonomous agents and unpredictable AI behaviour.</content:encoded>\n   \n        </item>\n        <item>\n            <guid isPermaLink=\"true\">https://www.ndtvprofit.com/technology/should-india-s-ai-safety-institute-get-powers-to-test-ai-models-before-launch-govt-seeks-views-12509441#publisher=newsstand</guid>\n<title>Should India’s AI Safety Institute Get Powers To Test AI Models Before Launch? Govt Seeks Views</title>\n<link>https://www.ndtvprofit.com/technology/should-india-s-ai-safety-institute-get-powers-to-test-ai-models-before-launch-govt-seeks-views-12509441#publisher=newsstand</link>\n<pubDate>Thu, 24 Dec 2026 20:25:41 +0530</pubDate>\n<media:content>India is examining whether AI developers should obtain safety evaluations before releasing advanced models. Unsplash</media:content>\n<description>The government is considering giving India's AI Safety Institute statutory powers to test high-risk AI models before release. MeitY has invited public feedback </description>\n<content:encoded>The government is considering giving India's AI Safety Institute statutory powers to test high-risk AI models before release. MeitY has invited public feedback </content:encoded>\n   \n        </item>\n        </channel>\n</rss>"
+}

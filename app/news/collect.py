@@ -81,6 +81,7 @@ class Collector:
                 items = [Item(**i) for i in cache["items"]]
             else:
                 items = await asyncio.to_thread(read, source, page, now)
+                items += await self._older_pages(source, items, since, now)
                 await self._date(source, items, cache, now)
                 items.sort(key=lambda i: i.published, reverse=True)
                 # A few busy feeds carry more than a day in 100 items, so keep plenty.
@@ -106,6 +107,20 @@ class Collector:
         health |= {"topic": source["topic"], "layer": source["layer"]}
         await asyncio.to_thread(self.tables.put, "sources", "source", source["id"], health)
         return items
+
+    async def _older_pages(
+        self, source: dict[str, Any], items: list[Item], since: datetime, now: datetime
+    ) -> list[Item]:
+        """A busy list fills a page in a few hours, so read on until the last edition."""
+        found = items
+        older: list[Item] = []
+        for number in range(2, source.get("pages", 1) + 1):
+            if not found or min(i.published for i in found) < iso(since):
+                break
+            page = await open_source(self.fetcher, {**source, "url": f"{source['url']}/{number}"}, since)
+            found = await asyncio.to_thread(read, source, page, now)
+            older += found
+        return older
 
     async def _date(self, source: dict[str, Any], items: list[Item], cache: dict, now: datetime) -> None:
         """Work out dates the page didn't give: open the article, or use the day we first saw it."""

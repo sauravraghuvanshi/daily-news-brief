@@ -1,0 +1,24 @@
+{
+ "source": "storage-newsletter",
+ "url": "https://www.storagenewsletter.com/feed/",
+ "type": "application/rss+xml; charset=UTF-8",
+ "read_at": "2026-12-24T15:46:07Z",
+ "items": [
+  [
+   "2026-12-24T13:02:25Z",
+   "Micron and Apple Expand Partnership with American-made Memory",
+   "https://www.storagenewsletter.com/2026/12/24/micron-and-apple-expand-partnership-with-american-made-memory/"
+  ],
+  [
+   "2026-12-24T13:02:15Z",
+   "TSMC Announces Plan to Build and Operate an Advanced Semiconductor Fab in Texas",
+   "https://www.storagenewsletter.com/2026/12/24/tsmc-announces-plan-to-build-and-operate-an-advanced-semiconductor-fab-in-texas/"
+  ],
+  [
+   "2026-12-24T13:02:05Z",
+   "Nscale and Anyscale End Acquisition Agreement and Announce New Strategic Partnership",
+   "https://www.storagenewsletter.com/2026/12/24/nscale-and-anyscale-end-acquisition-agreement-and-announce-new-strategic-partnership/"
+  ]
+ ],
+ "body": "<rss xmlns:content=\"http://purl.org/rss/1.0/modules/content/\" xmlns:wfw=\"http://wellformedweb.org/CommentAPI/\" xmlns:dc=\"http://purl.org/dc/elements/1.1/\" xmlns:atom=\"http://www.w3.org/2005/Atom\" xmlns:sy=\"http://purl.org/rss/1.0/modules/syndication/\" xmlns:slash=\"http://purl.org/rss/1.0/modules/slash/\" version=\"2.0\">\n\n<channel>\n\t<title>StorageNewsletter</title>\n\t<atom:link href=\"https://www.storagenewsletter.com/feed/\" rel=\"self\" type=\"application/rss+xml\"/>\n\t<link>https://www.storagenewsletter.com/</link>\n\t<item>\n\t\t<title>Micron and Apple Expand Partnership with American-made Memory</title>\n\t\t<link>https://www.storagenewsletter.com/2026/12/24/micron-and-apple-expand-partnership-with-american-made-memory/</link>\n\t\t\n\t\t<pubDate>Thu, 24 Dec 2026 13:02:25 +0000</pubDate>\n\t\t\t\t<guid isPermaLink=\"false\">https://www.storagenewsletter.com/?p=307858</guid>\n\n\t\t\t\t\t<description>Micron Technology, Inc. and Apple announced a set of strategic agreements that expand their long-standing partnership. At the center of the collaboration is the</description>\n\t\t\n\t\t\n\t\t\n\t\t\t</item>\n\t\t<item>\n\t\t<title>TSMC Announces Plan to Build and Operate an Advanced Semiconductor Fab in Texas</title>\n\t\t<link>https://www.storagenewsletter.com/2026/12/24/tsmc-announces-plan-to-build-and-operate-an-advanced-semiconductor-fab-in-texas/</link>\n\t\t\n\t\t<pubDate>Thu, 24 Dec 2026 13:02:15 +0000</pubDate>\n\t\t\t\t<guid isPermaLink=\"false\">https://www.storagenewsletter.com/?p=308002</guid>\n\n\t\t\t\t\t<description>TSMC announced its investment plan to build and operate an advanced semiconductor fab in Brazos County, Texas, with the mutual understanding and commitment to s</description>\n\t\t\n\t\t\n\t\t\n\t\t\t</item>\n\t\t<item>\n\t\t<title>Nscale and Anyscale End Acquisition Agreement and Announce New Strategic Partnership</title>\n\t\t<link>https://www.storagenewsletter.com/2026/12/24/nscale-and-anyscale-end-acquisition-agreement-and-announce-new-strategic-partnership/</link>\n\t\t\n\t\t<pubDate>Thu, 24 Dec 2026 13:02:05 +0000</pubDate>\n\t\t\t\t<guid isPermaLink=\"false\">https://www.storagenewsletter.com/?p=307753</guid>\n\n\t\t\t\t\t<description>Nscale, a full-stack AI cloud company, and Anyscale, a AI compute platform built by the creators of Ray, announced that they have mutually agreed to end the acq</description>\n\t\t\n\t\t\n\t\t\n\t\t\t</item>\n\t\t</channel>\n</rss>"
+}

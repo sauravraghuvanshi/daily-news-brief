@@ -20,6 +20,7 @@ from typing import Any
 from .. import telemetry
 from ..agents.client import Foundry, ModelFailed
 from ..audio import mix, script, voice
+from ..news import markets
 from ..news.check import in_sources
 from ..news.collect import Collector
 from ..news.dates import iso, parse_stamp
@@ -157,7 +158,9 @@ class Run:
         else:
             count = len(active_sources(self.profile))
             found = await self.step("collect", f"Reading {count} sources", self._collect)
-            items = room.seen = [Item(**i) for i in found["items"]]
+            room.seen = [Item(**i) for i in found["items"]]
+            # What a broker thinks of a share is a view, not a story.
+            items = [i for i in room.seen if i.source not in self.calls_only]
 
             async def sort_items() -> list[dict[str, Any]]:
                 tagged = await room.tag(items)
@@ -192,12 +195,8 @@ class Run:
             "Checking earlier stories",
             lambda: self._corrections(room, chosen["doubts"], carried),
         )
-        market = await self.step(
-            "market",
-            "Finding the market close",
-            lambda: self._market(room, [Item(**i) for i in found["items"]]),
-        )
-        return await self._publish_text(written, found["failed"], corrections, market)
+        shares = await self.step("markets", "Checking the markets", lambda: self._markets(room))
+        return await self._publish_text(written, found["failed"], corrections, shares)
 
     async def _collect(self) -> dict[str, Any]:
         collector = Collector(self.fetcher, self.blobs, self.tables)
@@ -271,11 +270,28 @@ class Run:
             found.append(correction)
         return found
 
-    async def _market(self, room: Newsroom, items: list[Item]) -> dict[str, str] | None:
-        return await room.market_line(items) if self.kind == "daily" else None
+    @property
+    def calls_only(self) -> set[str]:
+        return {s["id"] for s in active_sources(self.profile) if s.get("calls")}
+
+    async def _markets(self, room: Newsroom) -> dict[str, list[Any]]:
+        """How the markets closed, and what analysts said. The brief goes out without them if this fails."""
+        if self.kind != "daily":
+            return {"markets": [], "calls": []}
+        since = (self.day - timedelta(days=config("markets")["calls"]["days"])).isoformat()
+        past = [e["id"] for e in library.index(self.blobs) if since <= e["date"] < self.day.isoformat()]
+        earlier = [c for i in past for c in (library.edition(self.blobs, i) or {}).get("calls", [])]
+        try:
+            closes, calls = await asyncio.gather(
+                markets.closes(room, room.seen), markets.calls(room, room.seen, self.calls_only, earlier)
+            )
+        except (ModelFailed, KeyError, ValueError) as problem:
+            log.warning("MARKETS_FAILED %s: %s", type(problem).__name__, problem)
+            return {"markets": [], "calls": []}
+        return {"markets": closes, "calls": calls}
 
     async def _publish_text(
-        self, written: dict[str, Any], failed: list[str], corrections: list[Any], market: Any
+        self, written: dict[str, Any], failed: list[str], corrections: list[Any], shares: dict[str, list[Any]]
     ) -> dict[str, Any]:
         ready = written["stories"]
         kept = which_to_keep([(s["topic"], s.get("always", "")) for s in ready], self.most)
@@ -310,7 +326,7 @@ class Run:
             "one_minute": [{"story": s["id"], "text": s["one_line"]} for s in stories[:3]],
             "stories": stories,
             "remember": {"story": best["id"], "text": best["one_line"]},
-            "market": market,
+            **shares,
             "notes": self._notes(failed, written["dropped"]),
             "corrections": corrections,
             "missed": self._missed(),
@@ -382,6 +398,7 @@ class Run:
         self._say("Mixing the episode")
         titles = {s["id"]: s["headline"] for s in edition["stories"]} | {
             "open": "Is anything down?",
+            "markets": "The markets and stocks to watch" if edition.get("calls") else "The markets",
             "close": "One thing to remember",
         }
         for part in parts:

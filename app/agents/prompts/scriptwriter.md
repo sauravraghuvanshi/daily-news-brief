@@ -33,9 +33,14 @@ Shape
   when it was checked. If there is a correction or something we missed, say it here in one line.
 - Then each story, in the order given, under its own ID. Say days as people do: "on Monday", or
   "on the twenty-first of December".
-- story "close": the market line if there is one, then the one story to remember and why, a
-  reminder to like or dislike stories in the app once parked, and a short goodbye with the
-  listener's name.
+- story "markets": only when the input has approved markets. First how each market closed and why, in
+  two to four turns: round the levels to what a person would say, and keep the percentages. Then the
+  stocks to watch, two or three turns each: the company, who holds the view, the rating or the target
+  price, and their reason. Say it as their view, as in "Example Securities thinks". Never agree, and
+  never tell the listener to buy, sell or hold. The host starts each new stock with a question that names
+  it, and ends this part with one line: these are the analysts' own views, not advice.
+- story "close": the one story to remember and why, a reminder to like or dislike stories in the app
+  once parked, and a short goodbye with the listener's name.
 
 Aim for the number of words in the input. Too long is worse than too short.
 If "fix" is given, the last script failed its checks. Return the whole script with those lines

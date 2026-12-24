@@ -10,6 +10,7 @@ from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, Field
 
 from ..agents.client import Foundry, ModelFailed, Refused
+from ..news import markets
 from ..news.collect import is_social
 from ..profile import Profile, zone
 from ..security.signin import Pace, Person, owner
@@ -44,6 +45,9 @@ async def answer(
         }
         for s in stories
     ]  # fmt: skip
+    recent = (library.edition(blobs(), e["id"]) or {} for e in library.index(blobs())[:4])
+    if shares := markets.for_question(question, recent):
+        texts.append(shares)
     today = datetime.now(UTC).astimezone(zone(profile))
     facts = [
         f"Question: {question}",

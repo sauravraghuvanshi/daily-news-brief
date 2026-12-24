@@ -1,0 +1,24 @@
+{
+ "source": "cnbc-investing",
+ "url": "https://www.cnbc.com/id/15839069/device/rss/rss.html",
+ "type": "application/xml",
+ "read_at": "2026-12-24T15:46:07Z",
+ "items": [
+  [
+   "2026-12-23T16:22:33Z",
+   "This consumer stock just went through a dramatic momentum shift. How to trade it from here",
+   "https://www.cnbc.com/2026/12/23/this-consumer-stocks-just-went-through-a-dramatic-momentum-shift-how-to-trade-it-from-here.html"
+  ],
+  [
+   "2026-12-22T23:24:32Z",
+   "This Nvidia ETF is up about 40% in the quarter. Think twice before you hop in",
+   "https://www.cnbc.com/2026/12/22/nvidia-inverse-etf-performance-and-risks.html"
+  ],
+  [
+   "2026-12-21T18:27:13Z",
+   "Goldman and two other banks see a solar rebound in 2027. Here are their stock picks",
+   "https://www.cnbc.com/2026/12/21/solar-rebound-2027-favorite-stocks.html"
+  ]
+ ],
+ "body": "<rss xmlns:metadata=\"http://search.cnbc.com/rss/2.0/modules/siteContentMetadata\" xmlns:atom=\"http://www.w3.org/2005/Atom\" xmlns:content=\"http://purl.org/rss/1.0/modules/content/\" version=\"2.0\">\n  <channel>\n    <atom:link rel=\"self\" type=\"application/rss+xml\" href=\"https://www.cnbc.com/id/15839069/device/rss/rss.html\"/>\n    <title>Investing</title>\n    <link>https://www.cnbc.com/investing/</link>\n    <item>\n      <link>https://www.cnbc.com/2026/12/23/this-consumer-stocks-just-went-through-a-dramatic-momentum-shift-how-to-trade-it-from-here.html</link>\n      <guid isPermaLink=\"false\">108576838</guid>\n      <metadata:id>108576838</metadata:id>\n      <title>This consumer stock just went through a dramatic momentum shift. How to trade it from here</title>\n      <description>Mike Khouw breaks down an options trade in Chewy.</description>\n      <pubDate>Wed, 23 Dec 2026 16:22:33 GMT</pubDate>\n    </item>\n    <item>\n      <link>https://www.cnbc.com/2026/12/22/nvidia-inverse-etf-performance-and-risks.html</link>\n      <guid isPermaLink=\"false\">108576438</guid>\n      <metadata:id>108576438</metadata:id>\n      <title>This Nvidia ETF is up about 40% in the quarter. Think twice before you hop in</title>\n      <description>Inverse ETFs that bet against the chip giant are surging in the fourth quarter, but they aren't the best funds for long-term investors.</description>\n      <pubDate>Tue, 22 Dec 2026 23:24:32 GMT</pubDate>\n    </item>\n    <item>\n      <link>https://www.cnbc.com/2026/12/21/solar-rebound-2027-favorite-stocks.html</link>\n      <guid isPermaLink=\"false\">108575628</guid>\n      <metadata:id>108575628</metadata:id>\n      <title>Goldman and two other banks see a solar rebound in 2027. Here are their stock picks</title>\n      <description>Goldman, JPMorgan and Deutsche Bank see a solar comeback as the political landscape shifts. We review their favorite stocks.</description>\n      <pubDate>Mon, 21 Dec 2026 18:27:13 GMT</pubDate>\n    </item>\n    </channel>\n</rss>"
+}

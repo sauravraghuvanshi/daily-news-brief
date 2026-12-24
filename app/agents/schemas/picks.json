@@ -1,0 +1,15 @@
+{
+  "type": "object",
+  "properties": {
+    "picks": {
+      "type": "array",
+      "items": {
+        "type": "integer"
+      }
+    }
+  },
+  "required": [
+    "picks"
+  ],
+  "additionalProperties": false
+}

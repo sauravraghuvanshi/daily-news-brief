@@ -171,7 +171,7 @@ def an_edition(day: str = "2027-01-04", stories: int = 3, **changes: Any) -> dic
         "window": {"since": "2027-01-01T01:00:00Z", "until": f"{day[:10]}T01:00:00Z"},
         "status": {"text": "Nothing is down.", "checked_at": f"{day[:10]}T01:28:00Z", "spoken_time": "6:58 am"},
         "one_minute": [{"story": s["id"], "text": s["one_line"]} for s in listed[:3]], "stories": listed,
-        "remember": {"story": listed[0]["id"], "text": listed[0]["one_line"]}, "market": None, "notes": [],
+        "remember": {"story": listed[0]["id"], "text": listed[0]["one_line"]}, "markets": [], "calls": [], "notes": [],
         "corrections": [], "missed": None, "audio": None, "audio_note": "", **changes,
     }  # fmt: skip
 

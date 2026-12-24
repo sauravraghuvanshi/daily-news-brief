@@ -11,6 +11,9 @@
 # owner   who owns it, when that isn't the name. Two brands of one owner count as one outlet.
 # page    the address to show people, when "url" is a version made for machines.
 # covers  the names in a profile's "follow" lists that this source reports on directly.
+# pages   how many pages of a list to read, when one page holds only a few hours.
+# calls   true when it carries only what brokers say about shares. Its items go to "Stocks to watch"
+#         and never become stories.
 #
 # After a change, run: python scripts/test_sources.py
 
@@ -95,6 +98,29 @@ sources:
   - { id: cnbc-tech, name: CNBC, owner: Versant, kind: feed, layer: reporting, topic: markets, url: "https://www.cnbc.com/id/19854910/device/rss/rss.html", covers: [global technology earnings] }
   - { id: bleeping, name: BleepingComputer, kind: feed, layer: reporting, topic: security, url: "https://www.bleepingcomputer.com/feed/", covers: [cloud accounts, open-source packages] }
   - { id: hacker-news-security, name: The Hacker News, kind: feed, layer: reporting, topic: security, url: "https://feeds.feedburner.com/TheHackersNews", covers: [AI apps, coding agents, cloud accounts] }
+
+  # --- Markets: US and Indian shares, chips and storage, US startups, and what analysts say
+  - { id: cnbc-markets, name: CNBC, owner: Versant, kind: feed, layer: reporting, topic: markets, url: "https://www.cnbc.com/id/20910258/device/rss/rss.html", covers: [US market, S&P 500, US technology shares] }
+  - { id: cnbc-investing, name: CNBC, owner: Versant, kind: feed, layer: reporting, topic: markets, url: "https://www.cnbc.com/id/15839069/device/rss/rss.html", covers: [US market, US technology shares] }
+  - { id: cnbc-earnings, name: CNBC, owner: Versant, kind: feed, layer: reporting, topic: markets, url: "https://www.cnbc.com/id/15839135/device/rss/rss.html", covers: [global technology earnings] }
+  - { id: marketwatch, name: MarketWatch, owner: News Corp, kind: feed, layer: reporting, topic: markets, url: "https://feeds.content.dowjones.io/public/rss/mw_topstories", covers: [US market, S&P 500] }
+  - { id: wsj-markets, name: The Wall Street Journal, owner: News Corp, kind: feed, layer: reporting, topic: markets, url: "https://feeds.content.dowjones.io/public/rss/RSSMarketsMain", covers: [US market, S&P 500] }
+  - { id: investing-ratings, name: Investing.com, kind: links, match: "^/news/analyst-ratings/.+-\\d+$", pages: 6, layer: reporting, topic: markets, calls: true, url: "https://www.investing.com/news/analyst-ratings", covers: [US technology shares] }
+  - { id: digitimes, name: DIGITIMES, kind: feed, layer: reporting, topic: markets, url: "https://www.digitimes.com/rss/daily.xml", covers: [semiconductors] }
+  - { id: trendforce, name: TrendForce, kind: links, match: "^/news/20\\d\\d/.+", layer: reporting, topic: markets, url: "https://www.trendforce.com/news/", covers: [semiconductors, storage] }
+  - { id: trendforce-research, name: TrendForce, kind: links, match: "^/presscenter/news/20\\d+-\\d+\\.html", layer: reporting, topic: markets, url: "https://www.trendforce.com/presscenter/news", covers: [semiconductors, storage] }
+  - { id: storage-newsletter, name: StorageNewsletter, kind: feed, layer: reporting, topic: markets, url: "https://www.storagenewsletter.com/feed/", covers: [storage] }
+  - { id: crunchbase-news, name: Crunchbase News, owner: Crunchbase, kind: feed, layer: reporting, topic: markets, url: "https://news.crunchbase.com/feed/", covers: [US startup market] }
+  - { id: techcrunch-venture, name: TechCrunch, kind: feed, layer: reporting, topic: markets, url: "https://techcrunch.com/category/venture/feed/", covers: [US startup market] }
+  - { id: et-stocks, name: Economic Times, owner: Times Group, kind: feed, layer: reporting, topic: markets, url: "https://economictimes.indiatimes.com/markets/stocks/news/rssfeeds/2146843.cms", covers: [Nifty, Indian technology shares] }
+  - { id: et-us-stocks, name: Economic Times, owner: Times Group, kind: links, match: "^/markets/us-stocks/.+/articleshow/", layer: reporting, topic: markets, url: "https://economictimes.indiatimes.com/markets/us-stocks/news", covers: [US market, US technology shares] }
+  - { id: et-experts, name: Economic Times, owner: Times Group, kind: feed, layer: reporting, topic: markets, calls: true, url: "https://economictimes.indiatimes.com/markets/expert-view/rssfeeds/50649960.cms", covers: [Nifty] }
+  - { id: mint-markets, name: Mint, owner: HT Media, kind: feed, layer: reporting, topic: markets, url: "https://www.livemint.com/rss/markets", covers: [Sensex, Nifty, US market] }
+  - { id: moneycontrol-stocks, name: Moneycontrol, owner: Network18, kind: links, match: "^/news/business/(markets|stocks)/.+-\\d+\\.html", layer: reporting, topic: markets, calls: true, url: "https://www.moneycontrol.com/news/business/stocks/", covers: [Nifty, Indian technology shares] }
+  - { id: bs-stocks, name: Business Standard, kind: links, match: "^/markets/.+_1\\.html", layer: reporting, topic: markets, url: "https://www.business-standard.com/markets/news", covers: [Sensex, Nifty] }
+  - { id: businessline-stocks, name: BusinessLine, owner: THG Publishing, kind: feed, layer: reporting, topic: markets, url: "https://www.thehindubusinessline.com/markets/stock-markets/feeder/default.rss", covers: [Sensex, Nifty] }
+  - { id: businessline-portfolio, name: BusinessLine, owner: THG Publishing, kind: feed, layer: reporting, topic: markets, calls: true, url: "https://www.thehindubusinessline.com/portfolio/feeder/default.rss", covers: [Nifty] }
+  - { id: ndtv-profit, name: NDTV Profit, owner: AMG Media Networks, kind: feed, layer: reporting, topic: markets, url: "https://feeds.feedburner.com/ndtvprofit-latest", covers: [Sensex, Nifty] }
 
   # --- Discussion
   - { id: ainews, name: AINews, owner: Latent Space, kind: feed, layer: discussion, topic: discussion, url: "https://latent.space/feeds/news.xml" }

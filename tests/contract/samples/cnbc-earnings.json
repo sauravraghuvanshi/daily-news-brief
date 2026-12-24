@@ -1,0 +1,24 @@
+{
+ "source": "cnbc-earnings",
+ "url": "https://www.cnbc.com/id/15839135/device/rss/rss.html",
+ "type": "application/xml",
+ "read_at": "2026-12-24T15:46:07Z",
+ "items": [
+  [
+   "2026-12-19T18:19:58Z",
+   "From market rout to rally: How we navigated Wall Street's wild week in stocks",
+   "https://www.cnbc.com/investingclub/2026/12/19/from-market-rout-to-rally-how-we-navigated-wall-streets-wild-week-in-stocks.html"
+  ],
+  [
+   "2026-12-18T15:57:44Z",
+   "Darden Restaurants stock rises on Uber Eats partnership, Olive Garden rebound",
+   "https://www.cnbc.com/2026/12/18/darden-restaurants-dri-q2-2027-earnings.html"
+  ],
+  [
+   "2026-12-18T12:41:17Z",
+   "Micron's beat-and-raise wasn't enough. What's hitting the stock and where we stand",
+   "https://www.cnbc.com/investingclub/2026/12/17/micron-earnings-q1-2027-stock-reaction.html"
+  ]
+ ],
+ "body": "<rss xmlns:metadata=\"http://search.cnbc.com/rss/2.0/modules/siteContentMetadata\" xmlns:atom=\"http://www.w3.org/2005/Atom\" xmlns:content=\"http://purl.org/rss/1.0/modules/content/\" version=\"2.0\">\n  <channel>\n    <atom:link rel=\"self\" type=\"application/rss+xml\" href=\"https://www.cnbc.com/id/15839135/device/rss/rss.html\"/>\n    <title>Earnings</title>\n    <link>https://www.cnbc.com/earnings/</link>\n    <item>\n      <link>https://www.cnbc.com/investingclub/2026/12/19/from-market-rout-to-rally-how-we-navigated-wall-streets-wild-week-in-stocks.html</link>\n      <guid isPermaLink=\"false\">108574608</guid>\n      <metadata:id>108574608</metadata:id>\n      <title>From market rout to rally: How we navigated Wall Street's wild week in stocks</title>\n      <description>Last week's volatility reinforced the value of maintaining ample cash and having the discipline to deploy it when others are selling.</description>\n      <pubDate>Sat, 19 Dec 2026 18:19:58 GMT</pubDate>\n    </item>\n    <item>\n      <link>https://www.cnbc.com/2026/12/18/darden-restaurants-dri-q2-2027-earnings.html</link>\n      <guid isPermaLink=\"false\">108573766</guid>\n      <metadata:id>108573766</metadata:id>\n      <title>Darden Restaurants stock rises on Uber Eats partnership, Olive Garden rebound</title>\n      <description>Darden Restaurants reported same-store sales growth of 3% for its fiscal second quarter.</description>\n      <pubDate>Fri, 18 Dec 2026 15:57:44 GMT</pubDate>\n    </item>\n    <item>\n      <link>https://www.cnbc.com/investingclub/2026/12/17/micron-earnings-q1-2027-stock-reaction.html</link>\n      <guid isPermaLink=\"false\">108574053</guid>\n      <metadata:id>108574053</metadata:id>\n      <title>Micron's beat-and-raise wasn't enough. What's hitting the stock and where we stand</title>\n      <description>Despite the strong numbers, Micron shares lost more than 6% in after-hours trading.</description>\n      <pubDate>Fri, 18 Dec 2026 12:41:17 GMT</pubDate>\n    </item>\n    </channel>\n</rss>"
+}

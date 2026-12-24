@@ -133,7 +133,7 @@ def scriptwriter(facts, _):
 def desk_ai(ai):
     ai.replies = {
         "tag": tags, "scout": {"links": []}, "editor": editor, "checker": {"problems": [], "correction": None}, "scriptwriter": scriptwriter,
-        "market": {"found": False, "day": "", "indices": [], "source": ""},
+        "market": {"indices": [], "why": "", "why_source": ""}, "picks": {"picks": []}, "calls": {"calls": []},
     }  # fmt: skip
     return ai
 
@@ -675,7 +675,7 @@ def test_a_crashed_model_uses_the_backup(profile, monkeypatch):
         asked.append(body.get("model", "agent"))
         if body.get("model") != "gpt-6.1-sol":
             return httpx.Response(500, text="down")
-        answer = {"found": False, "day": "", "indices": [], "source": ""}
+        answer = {"indices": [], "why": "", "why_source": ""}
         return httpx.Response(
             200,
             json={
@@ -696,7 +696,7 @@ def test_a_crashed_model_uses_the_backup(profile, monkeypatch):
             return type("T", (), {"token": "t", "expires_on": 9e12})
 
     foundry = Foundry(Usage(store.tables(), profile), Key(), httpx.MockTransport(reply), waits=())
-    assert asyncio.run(foundry.ask("market", "x"))["found"] is False
+    assert asyncio.run(foundry.ask("market", "x"))["indices"] == []
     assert asked == ["gpt-6.2-sol", "gpt-6.1-sol"]
 
 

@@ -1,6 +1,6 @@
 # Daily News Brief
 
-A private morning news brief that ends. Each weekday it reads about 100 sources, picks up to ten
+A private morning news brief that ends. Each weekday it reads about 130 sources, picks up to ten
 stories, checks every claim against its source, and records a two-host podcast of 6 to 8 minutes.
 Then you're done for the day.
 
@@ -13,6 +13,8 @@ Then you're done for the day.
 - **One edition a day**, ready before you leave home. No feed, no streaks, no unread counts.
 - **A podcast** in your usual podcast app, through a private link.
 - **"Is anything down?"** answered every morning, and an alert when a service you follow breaks.
+- **The markets**, if you follow one: how India and the US closed, and what named analysts said about
+  shares. It's always their view, with a link, and never advice.
 - **It learns** from likes and dislikes. Every Sunday it tells you what it missed.
 - **It's yours.** Each copy serves one reader and runs in their own Azure subscription. All AI goes
   through Microsoft Foundry.

@@ -11,6 +11,7 @@ on:
       - "app/news/check.py"
       - "app/news/clean.py"
       - "app/news/facts.py"
+      - "app/news/markets.py"
       - "config/models.yaml"
       - "config/scoring.yaml"
       - "evals/**"

@@ -1,12 +1,6 @@
 {
   "type": "object",
   "properties": {
-    "found": {
-      "type": "boolean"
-    },
-    "day": {
-      "type": "string"
-    },
     "indices": {
       "type": "array",
       "items": {
@@ -20,25 +14,31 @@
           },
           "change": {
             "type": "string"
+          },
+          "source": {
+            "type": "string"
           }
         },
         "required": [
           "name",
           "level",
-          "change"
+          "change",
+          "source"
         ],
         "additionalProperties": false
       }
     },
-    "source": {
+    "why": {
+      "type": "string"
+    },
+    "why_source": {
       "type": "string"
     }
   },
   "required": [
-    "found",
-    "day",
     "indices",
-    "source"
+    "why",
+    "why_source"
   ],
   "additionalProperties": false
 }

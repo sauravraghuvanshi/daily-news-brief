@@ -1,0 +1,63 @@
+{
+  "type": "object",
+  "properties": {
+    "calls": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "stock": {
+            "type": "string"
+          },
+          "place": {
+            "type": "string",
+            "enum": [
+              "India",
+              "US",
+              "other"
+            ]
+          },
+          "large": {
+            "type": "boolean"
+          },
+          "side": {
+            "type": "string",
+            "enum": [
+              "buy",
+              "sell",
+              "hold",
+              "watch"
+            ]
+          },
+          "by": {
+            "type": "string"
+          },
+          "said": {
+            "type": "string"
+          },
+          "why": {
+            "type": "string"
+          },
+          "said_on": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "stock",
+          "place",
+          "large",
+          "side",
+          "by",
+          "said",
+          "why",
+          "said_on"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "calls"
+  ],
+  "additionalProperties": false
+}

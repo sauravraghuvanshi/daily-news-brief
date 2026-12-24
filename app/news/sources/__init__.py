@@ -97,7 +97,8 @@ def _nearest_date(boxes: list[Any], title: str, now: datetime) -> datetime | Non
 
 def article_links(source: Source, page: Page) -> list[tuple[Any, list[Any]]]:
     """Every link to an article, with the boxes around it that belong to that article alone."""
-    tree = lxml_html.fromstring(page.body)
+    # Some pages name their letters' encoding only in the reply's header, so decode by that first.
+    tree = lxml_html.fromstring(page.text.encode(), parser=lxml_html.HTMLParser(encoding="utf-8"))
     tree.make_links_absolute(page.url)
     pattern = re.compile(source["match"])
     here = page.url.rstrip("/")

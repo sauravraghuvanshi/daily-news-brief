@@ -1,0 +1,24 @@
+{
+ "source": "mint-markets",
+ "url": "https://www.livemint.com/rss/markets",
+ "type": "application/xml;charset=UTF-8",
+ "read_at": "2026-12-24T15:46:07Z",
+ "items": [
+  [
+   "2026-12-24T15:38:39Z",
+   "US Markets: Xerox shares pop 172% in 6 sessions! What's behind this explosive rally in Nasdaq-listed stock? Explained",
+   "https://www.livemint.com/market/stock-market-news/us-markets-xerox-shares-pop-172-in-6-sessions-whats-behind-this-explosive-rally-in-nasdaq-listed-stock-explained-11798125384343.html"
+  ],
+  [
+   "2026-12-24T14:15:50Z",
+   "Cyient DLM shares up 124% in 2026; firm cuts FY27 growth outlook, lowers margin guidance: What’s behind cautious stance?",
+   "https://www.livemint.com/market/stock-market-news/cyient-dlm-shares-up-124-in-2026-firm-cuts-fy27-growth-outlook-lowers-margin-guidance-what-s-behind-cautious-stance-11798118419706.html"
+  ],
+  [
+   "2026-12-24T14:05:45Z",
+   "500% return in 5 years: BEL bags ₹1034 crore order in less than 2 weeks- Buy Navratna defence PSU stock? Target price",
+   "https://www.livemint.com/market/stock-market-news/500-return-in-5-years-bel-bags-rs-1034-crore-order-in-less-than-2-weeks-buy-navratna-defence-psu-stock-target-price-11798118834522.html"
+  ]
+ ],
+ "body": "<rss xmlns:atom=\"http://www.w3.org/2005/Atom\" xmlns:media=\"http://search.yahoo.com/mrss/\" version=\"2.0\">\n\t\t<channel>\n\t\t\t\t<atom:link type=\"application/rss+xml\" rel=\"self\" href=\"https://www.livemint.com/rss/markets\"/>\n\t        \t\n\t        \t<title>mint - markets</title>\n\t        \t<link>https://www.livemint.com/rss/markets</link>\n\t        \t\n<item>\n\t<title>US Markets: Xerox shares pop 172% in 6 sessions! What's behind this explosive rally in Nasdaq-listed stock? Explained</title>\n\t\n\t<link>https://www.livemint.com/market/stock-market-news/us-markets-xerox-shares-pop-172-in-6-sessions-whats-behind-this-explosive-rally-in-nasdaq-listed-stock-explained-11798125384343.html</link>\n\t\n\t<description>Xerox shares surged 172% in six trading sessions. The rally followed reports that global executives were asking staff to print critical information in preparati</description>\n\t\n\t<pubDate>Thu, 24 Dec 2026 21:08:39 +0530</pubDate>\n\t\n\t<guid>https://www.livemint.com/market/stock-market-news/us-markets-xerox-shares-pop-172-in-6-sessions-whats-behind-this-explosive-rally-in-nasdaq-listed-stock-explained-11798125384343.html</guid>\n\t\n\t\t<media:content></media:content>\n</item>\n<item>\n\t<title>Cyient DLM shares up 124% in 2026; firm cuts FY27 growth outlook, lowers margin guidance: What’s behind cautious stance?</title>\n\t\n\t<link>https://www.livemint.com/market/stock-market-news/cyient-dlm-shares-up-124-in-2026-firm-cuts-fy27-growth-outlook-lowers-margin-guidance-what-s-behind-cautious-stance-11798118419706.html</link>\n\t\n\t<description>Cyient DLM lowered its FY27 revenue growth forecast to 20–25% from 25–30% and EBITDA margin guidance to 7.5–8% from 9–10%, citing raw material shortages and sup</description>\n\t\n\t<pubDate>Thu, 24 Dec 2026 19:45:50 +0530</pubDate>\n\t\n\t<guid>https://www.livemint.com/market/stock-market-news/cyient-dlm-shares-up-124-in-2026-firm-cuts-fy27-growth-outlook-lowers-margin-guidance-what-s-behind-cautious-stance-11798118419706.html</guid>\n\t\n\t\t<media:content></media:content>\n</item>\n<item>\n\t<title>500% return in 5 years: BEL bags  ₹1034 crore order in less than 2 weeks- Buy Navratna defence PSU stock? Target price</title>\n\t\n\t<link>https://www.livemint.com/market/stock-market-news/500-return-in-5-years-bel-bags-rs-1034-crore-order-in-less-than-2-weeks-buy-navratna-defence-psu-stock-target-price-11798118834522.html</link>\n\t\n\t<description>Bharat Electronics Limited secured orders worth ₹1,035 crore in under two weeks, supporting its FY27 order-inflow target of ₹25,000 crore. Geojit Financial Serv</description>\n\t\n\t<pubDate>Thu, 24 Dec 2026 19:35:45 +0530</pubDate>\n\t\n\t<guid>https://www.livemint.com/market/stock-market-news/500-return-in-5-years-bel-bags-rs-1034-crore-order-in-less-than-2-weeks-buy-navratna-defence-psu-stock-target-price-11798118834522.html</guid>\n\t\n\t\t<media:content></media:content>\n</item>\n</channel>\n</rss>"
+}

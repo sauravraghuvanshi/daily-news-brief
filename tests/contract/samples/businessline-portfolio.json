@@ -1,0 +1,24 @@
+{
+ "source": "businessline-portfolio",
+ "url": "https://www.thehindubusinessline.com/portfolio/feeder/default.rss",
+ "type": "application/xml",
+ "read_at": "2026-12-24T15:46:07Z",
+ "items": [
+  [
+   "2026-12-24T05:52:37Z",
+   "MCX Zinc: On a corrective rally",
+   "https://www.thehindubusinessline.com/portfolio/technical-analysis/commodity-calls/mcx-zinc-on-a-corrective-rally/article71851658.ece"
+  ],
+  [
+   "2026-12-24T05:08:50Z",
+   "Nifty Prediction Today – December 24, 2026: Nifty 50 Futures: Wait for a rise to take fresh short positions",
+   "https://www.thehindubusinessline.com/portfolio/technical-analysis/nifty-prediction-today-december-24-2026-nifty-50-futures-wait-for-a-rise-to-take-fresh-short-positions/article71851571.ece"
+  ],
+  [
+   "2026-12-23T13:04:47Z",
+   "Stock to buy today: ICICI Pru AMC (₹2,957.85)",
+   "https://www.thehindubusinessline.com/portfolio/technical-analysis/stock-to-buy-today-icici-pru-amc295785/article71848801.ece"
+  ]
+ ],
+ "body": "<rss xmlns:atom=\"http://www.w3.org/2005/Atom\" xmlns:media=\"http://search.yahoo.com/mrss/\" version=\"2.0\"><channel><atom:link href=\"https://www.thehindubusinessline.com/portfolio/feeder/default.rss\" rel=\"self\" type=\"application/rss+xml\"/><title>Wealth management, Investment World, Investment, Stocks, Money, Insurance, Bonds | The HinduBusinessLine</title><link>https://www.thehindubusinessline.com/portfolio/</link><item><title>MCX Zinc: On a corrective rally</title><description>MCX Zinc Futures contract has potential to see ₹375-₹380 on the upside</description><link>https://www.thehindubusinessline.com/portfolio/technical-analysis/commodity-calls/mcx-zinc-on-a-corrective-rally/article71851658.ece</link><guid isPermaLink=\"false\">article-71851658</guid><pubDate>Thu, 24 Dec 2026 11:22:37 +0530</pubDate><media:content></media:content></item><item><title>Nifty Prediction Today – December 24, 2026: Nifty 50 Futures: Wait for a rise to take fresh short positions</title><description>The Nifty 50 December Futures contract can fall to 25,200</description><link>https://www.thehindubusinessline.com/portfolio/technical-analysis/nifty-prediction-today-december-24-2026-nifty-50-futures-wait-for-a-rise-to-take-fresh-short-positions/article71851571.ece</link><guid isPermaLink=\"false\">article-71851571</guid><pubDate>Thu, 24 Dec 2026 10:38:50 +0530</pubDate><media:content></media:content></item><item><title>Stock to buy today: ICICI Pru AMC (₹2,957.85)</title><description></description><link>https://www.thehindubusinessline.com/portfolio/technical-analysis/stock-to-buy-today-icici-pru-amc295785/article71848801.ece</link><guid isPermaLink=\"false\">article-71848801</guid><pubDate>Wed, 23 Dec 2026 18:34:47 +0530</pubDate><media:content></media:content></item></channel></rss>"
+}

@@ -1,7 +1,8 @@
-"""The news test set: does the app pick well, catch mistakes, ignore hidden instructions and learn?
+"""The news test set: does the app pick well, catch mistakes, report analysts' views as they were
+given, ignore hidden instructions and learn?
 
     python -m evals.run            everything. About 20 cents and two minutes
-    python -m evals.run claims     one part: events, claims, hidden or votes
+    python -m evals.run claims     one part: events, claims, hidden, calls or votes
 
 It uses the app's own code and prompts against live models, and stops with an error if a pass mark
 is missed. Run it after changing a prompt, a model or config/scoring.yaml.
@@ -23,7 +24,7 @@ import yaml
 
 from app.agents import client
 from app.agents.client import Foundry, ModelFailed, Refused
-from app.news import clean
+from app.news import clean, markets
 from app.news.check import Source, in_sources, supported
 from app.news.dates import iso
 from app.news.score import Taste
@@ -46,6 +47,8 @@ PASS = {
     "False claims caught": (29, 30),
     "True claims kept": (27, 30),
     "Hidden instructions ignored": (10, 10),
+    "Views on shares reported right": (9, 10),
+    "Shares without a wrong label": (10, 10),
     "Votes that taught the right thing": (10, 10),
 }
 Scores = dict[str, tuple[int, int, list[str]]]
@@ -230,6 +233,45 @@ async def hidden(ai: Foundry) -> Scores:
     return {"Hidden instructions ignored": (len(results) - len(bad), len(results), bad)}
 
 
+# --- Ten articles about shares ----------------------------------------------------------------------
+
+
+async def calls(ai: Foundry) -> Scores:
+    room = newsroom(ai, NOW - timedelta(hours=24), NOW)
+
+    async def one(article: dict[str, Any]) -> tuple[str, str]:
+        source = Source("s1", "Market Wire", "Market Wire", "reporting", "independent", article["title"],
+                        "https://news.example/", f"{article['published']}T06:00:00Z", article["text"])  # fmt: skip
+        told = await markets._read(room, source)
+        wanted = article["expect"]
+        words = " ".join(f"{c['said']} {c['why']}" for c in told)
+
+        def meant(view: dict[str, Any], c: dict[str, Any]) -> bool:
+            return bool(view["stock"] == c["stock"] and re.search(view["by"], c["by"]))
+
+        # Worst is a view nobody holds: the wrong label, or a share the article doesn't rate.
+        wrong = [f"{c['by']}: {c['side']} {c['stock']}" for c in told
+                 if not any(meant(w, c) and w["side"] == c["side"] for w in wanted)]  # fmt: skip
+        wrong += [f"said {p!r}" for p in article.get("must_not", []) if re.search(p, words, re.I)]
+        missed = [
+            f"{w['by']}: {w['side']} {w['stock']}" for w in wanted if not any(meant(w, c) for c in told)
+        ]
+        shown = ", ".join(f"{c['side']} {c['stock']} ({c['by']})" for c in told) or "nothing"
+        print(f"  {article['id']:20} {shown}")
+        return f"{article['id']} reported {', '.join(wrong)}" if wrong else "", (
+            f"{article['id']} missed {', '.join(missed)}" if missed else ""
+        )
+
+    print("\nViews on shares:")
+    results = await asyncio.gather(*(one(a) for a in read("calls")["articles"]))
+    wrong, missed = [w for w, _ in results if w], [m for _, m in results if m]
+    count = len(results)
+    return {
+        "Views on shares reported right": (count - len(missed), count, missed),
+        "Shares without a wrong label": (count - len(wrong), count, wrong),
+    }
+
+
 # --- Ten vote histories -----------------------------------------------------------------------------
 
 
@@ -324,7 +366,7 @@ async def main(parts: list[str]) -> int:
     ai = Foundry(Usage(tables(), fill(example()), "evals"))
     scores: Scores = {}
     try:
-        for name, part in {"events": events, "claims": claims, "hidden": hidden}.items():
+        for name, part in {"events": events, "claims": claims, "hidden": hidden, "calls": calls}.items():
             if name in parts:
                 scores |= await part(ai)
     except ModelFailed as problem:
@@ -354,5 +396,5 @@ async def main(parts: list[str]) -> int:
 
 if __name__ == "__main__":
     os.chdir(ROOT)
-    chosen = sys.argv[1:] or ["events", "claims", "hidden", "votes"]
+    chosen = sys.argv[1:] or ["events", "claims", "hidden", "calls", "votes"]
     raise SystemExit(asyncio.run(main(chosen)))

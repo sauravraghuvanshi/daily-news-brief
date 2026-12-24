@@ -49,7 +49,9 @@ Write one story for each event, using only its sources.
 - why_it_matters: one sentence about this reader's work. Name a cost, a choice, a risk or a
   deadline that follows from the facts. Don't predict. If there isn't one, leave the story out.
   The exceptions are "different", and any topic the reader follows out of interest rather than for
-  work, such as science or sport. There, say in one sentence why it's worth knowing.
+  work, such as science or sport. There, say in one sentence why it's worth knowing. If the topic's
+  note says the reader owns shares, say what the fact changes for someone who holds them, such as
+  earnings, costs, rules or risk.
 - claims: every fact in the headline, the summary and one_line. Each is a short full sentence with
   the ID of the source that states it. Write names, numbers and dates as the source does. Claim
   only what the source says outright. Don't list your explanation of a term as a claim, and don't
@@ -74,7 +76,8 @@ Write one story for each event, using only its sources.
   "not checked" otherwise. A benchmark is "company's own" unless someone else ran it.
 - outage: only for an outage. Use the provider's latest words, shortened.
 - Politics: say who said or did what. Take no side and use no loaded words.
-- Markets: give the figure, the time and the source. Never suggest buying, selling or holding.
+- Markets: give the figure, the time and the source. What a named analyst or broker said about a
+  share is a fact, so you may report it with their reason. Never add advice or a forecast of your own.
 - Security: say who is affected and what to do. Leave out how the attack works.
 - what_changed and what_to_watch: only for a weekly review. What moved since the story first ran,
   and the next dated event the sources mention. Otherwise "".

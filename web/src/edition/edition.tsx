@@ -13,6 +13,7 @@ import { Away, Bars, Page } from '../ui/parts.tsx';
 import { Prose } from '../ui/prose.tsx';
 import { Sunrise } from '../ui/sunrise.tsx';
 import { takeMarks } from './marks.ts';
+import { Markets } from './markets.tsx';
 import { Story } from './story.tsx';
 import { useTopicNames } from './topics.ts';
 
@@ -96,6 +97,14 @@ export function EditionView({ edition, marks, fresh, title, label, status, befor
             </li>
           ))}
         </ol>
+        {(edition.markets?.length || edition.calls?.length) && (
+          <p className="to-markets">
+            <Link to="#markets">
+              The markets
+              {edition.calls?.length ? ` and ${edition.calls.length} ${edition.calls.length === 1 ? 'stock' : 'stocks'} to watch` : ''}
+            </Link>
+          </p>
+        )}
       </section>
       <section aria-labelledby="stories">
         <h2 id="stories" className="unseen">
@@ -105,6 +114,7 @@ export function EditionView({ edition, marks, fresh, title, label, status, befor
           <Story key={story.id} edition={edition} story={story} topic={topic(story.topic)} />
         ))}
       </section>
+      <Markets edition={edition} />
       {edition.remember && (
         <section className="remember" aria-labelledby="remember">
           <h2 id="remember">If you remember one thing</h2>

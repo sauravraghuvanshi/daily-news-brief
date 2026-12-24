@@ -1,0 +1,24 @@
+{
+ "source": "wsj-markets",
+ "url": "https://feeds.content.dowjones.io/public/rss/RSSMarketsMain",
+ "type": "application/xml; charset=utf-8",
+ "read_at": "2026-12-24T15:50:42Z",
+ "items": [
+  [
+   "2026-12-24T11:21:00Z",
+   "Four Charts That Defined Investing This Year",
+   "https://www.wsj.com/finance/investing/four-charts-that-defined-investing-this-year-9045eaa3?mod=rss_markets_main"
+  ],
+  [
+   "2026-12-24T10:30:00Z",
+   "Why This Year’s Blockbuster IPOs Weren’t a Win for Public Markets",
+   "https://www.wsj.com/finance/investing/why-this-years-blockbuster-ipos-werent-a-win-for-public-markets-5663b844?mod=rss_markets_main"
+  ],
+  [
+   "2026-12-24T10:30:00Z",
+   "Your $1,000-a-Night Hotel Bill Is the Stock Market’s New Winning Trade",
+   "https://www.wsj.com/real-estate/commercial/your-1-000-a-night-hotel-bill-is-the-stock-markets-new-winning-trade-ddb653b9?mod=rss_markets_main"
+  ]
+ ],
+ "body": "<rss xmlns:content=\"http://purl.org/rss/1.0/modules/content/\" xmlns:media=\"http://search.yahoo.com/mrss/\" xmlns:dc=\"http://purl.org/dc/elements/1.1/\" version=\"2.0\">\n<channel>\n<title>WSJ.com: Markets</title>\n<link>https://www.wsj.com/finance</link>\n<item>\n<guid isPermaLink=\"false\">WP-WSJ-0004167312</guid>\n<title>Four Charts That Defined Investing This Year</title>\n<description>Plus, trade truce with China gets extended</description>\n<link>https://www.wsj.com/finance/investing/four-charts-that-defined-investing-this-year-9045eaa3?mod=rss_markets_main</link>\n<pubDate>Thu, 24 Dec 2026 11:21:00 GMT</pubDate>\n<media:content>Jeenah Moon/Reuters</media:content>\n</item>\n<item>\n<guid isPermaLink=\"false\">WP-WSJ-0004162059</guid>\n<title>Why This Year’s Blockbuster IPOs Weren’t a Win for Public Markets</title>\n<description>The number of public companies continues to shrink as the biggest crowd out everyone else.</description>\n<link>https://www.wsj.com/finance/investing/why-this-years-blockbuster-ipos-werent-a-win-for-public-markets-5663b844?mod=rss_markets_main</link>\n<pubDate>Thu, 24 Dec 2026 10:30:00 GMT</pubDate>\n<media:content>Shuran Huang for WSJ</media:content>\n</item>\n<item>\n<guid isPermaLink=\"false\">WP-WSJ-0004165141</guid>\n<title>Your $1,000-a-Night Hotel Bill Is the Stock Market’s New Winning Trade</title>\n<description>Rich travelers have handed rare pricing power to the lesser-known owners of American hotels.</description>\n<link>https://www.wsj.com/real-estate/commercial/your-1-000-a-night-hotel-bill-is-the-stock-markets-new-winning-trade-ddb653b9?mod=rss_markets_main</link>\n<pubDate>Thu, 24 Dec 2026 10:30:00 GMT</pubDate>\n<media:content>Ricardo Ramirez Buxeda/Orlando Sentinel/TNS/Getty Images</media:content>\n</item>\n</channel>\n</rss>"
+}

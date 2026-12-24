@@ -16,8 +16,8 @@ test('today opens in order: the date, the player, what is down, one minute, the 
     'Is anything down?',
     'In one minute',
     'The stories',
+    'The markets',
     'If you remember one thing',
-    'The market close',
     "You're done for today.",
     "What we couldn't check",
     'Corrections',
@@ -28,6 +28,38 @@ test('today opens in order: the date, the player, what is down, one minute, the 
   await expect(page.getByText('Checked at 8:01 am.')).toBeVisible();
   await expect(page.getByText('Close on Tuesday, 5 January.')).toBeVisible();
   await expect(page.getByText("We left out 1 story we couldn't confirm.")).toBeVisible();
+});
+
+test('the markets show each close and whose view each share is, and say it is not advice', async ({ page, open }) => {
+  await open();
+  await page.getByRole('link', { name: 'The markets and 2 stocks to watch' }).click();
+  const markets = page.getByRole('region', { name: 'The markets' });
+  await expect(markets.getByRole('heading', { name: 'The markets' })).toBeFocused();
+
+  const india = markets.getByRole('table', { name: 'Close on Tuesday, 5 January' });
+  await expect(india.getByRole('row', { name: /^Example 50/ })).toContainText('24,610.35 up 122.10 points, or 0.50%');
+  await expect(markets.getByText('Example Bank rose 3%')).toBeVisible();
+  await expect(markets.getByRole('heading', { name: 'United States' })).toBeVisible();
+
+  await expect(markets.getByText("not advice from this brief")).toBeVisible();
+  const calls = markets.getByRole('list', { name: 'Stocks to watch' }).getByRole('listitem');
+  await expect(calls).toHaveCount(2);
+  await expect(calls.first().getByRole('heading')).toHaveText('Example Motors Buy');
+  await expect(calls.first()).toContainText('with a target of ₹2,050 against a price of ₹1,640. It expects');
+  await expect(calls.first()).toContainText('Example Securities, 5 January. Example Times');
+  await expect(calls.nth(1).getByRole('heading')).toHaveText('Example Chips Hold');
+});
+
+test('an older edition still shows its one-line market close', async ({ page, open }) => {
+  const market = {
+    text: 'The Example 50 closed at 24,610.35, up 122.10 points, or 0.50%.',
+    as_of: 'Close on Tuesday, 5 January',
+    publisher: 'Example Times',
+    url: 'https://example-times.example/market-close',
+  };
+  await open('/', { today: today({ edition: edition({ market, markets: undefined, calls: undefined }) }) });
+  await expect(page.getByRole('region', { name: 'The market close' })).toContainText('closed at 24,610.35');
+  await expect(page.getByRole('region', { name: 'The markets' })).toHaveCount(0);
 });
 
 test('a line in "In one minute" jumps to its story', async ({ page, open }) => {

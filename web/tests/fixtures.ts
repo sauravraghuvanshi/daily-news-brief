@@ -279,12 +279,49 @@ export function edition(change: Partial<Edition> = {}): Edition {
     one_minute: stories.slice(0, 3).map((s) => ({ story: s.id, text: s.one_line })),
     stories,
     remember: { story: first.id, text: first.one_line },
-    market: {
-      text: 'The Example 50 closed at 24,610.35, up 122.10 points, or 0.50%.',
-      as_of: 'Close on Tuesday, 5 January',
-      publisher: 'Example Times',
-      url: 'https://example-times.example/market-close',
-    },
+    markets: [
+      {
+        place: 'India',
+        as_of: 'Close on Tuesday, 5 January',
+        indices: [
+          { name: 'Example 50', level: '24,610.35', change: 'up 122.10 points, or 0.50%' },
+          { name: 'Example IT', level: '38,204.10', change: 'down 95.25 points, or 0.25%' },
+        ],
+        why: 'Example Bank rose 3% after it reported higher profit for the December quarter.',
+        sources: [{ publisher: 'Example Times', url: 'https://example-times.example/market-close' }],
+      },
+      {
+        place: 'US',
+        as_of: 'Close on Monday, 4 January',
+        indices: [{ name: 'Example 500', level: '6,921.46', change: 'up 0.4%' }],
+        why: '',
+        sources: [{ publisher: 'Example Wire', url: 'https://example-wire.example/us-close' }],
+      },
+    ],
+    calls: [
+      {
+        stock: 'Example Motors',
+        place: 'India',
+        side: 'buy',
+        by: 'Example Securities',
+        said: 'Example Securities rates Example Motors a buy, with a target of ₹2,050 against a price of ₹1,640.',
+        why: 'It expects the new electric model to lift sales next year.',
+        said_on: '2027-01-05',
+        publisher: 'Example Times',
+        url: 'https://example-times.example/example-motors',
+      },
+      {
+        stock: 'Example Chips',
+        place: 'US',
+        side: 'hold',
+        by: 'Asha Rao of Example Bank',
+        said: 'Asha Rao of Example Bank keeps a hold rating on Example Chips, with a target of $140.',
+        why: 'She says the share price already reflects the orders the company has won.',
+        said_on: '2027-01-04',
+        publisher: 'Example Wire',
+        url: 'https://example-wire.example/example-chips',
+      },
+    ],
     notes: ["2 sources didn't answer: Example Review and Example Gazette.", "We left out 1 story we couldn't confirm."],
     corrections: [
       {
@@ -362,7 +399,7 @@ export function weekly(): PastEdition {
     what_changed: 'Two more outlets have confirmed it since the story first ran on Tuesday.',
     what_to_watch: 'The company says it will answer questions at its open meeting on 14 January.',
   }));
-  const full = edition({ id, kind: 'weekly', stories, market: null, corrections: [], missed: null });
+  const full = edition({ id, kind: 'weekly', stories, markets: [], calls: [], corrections: [], missed: null });
   return { state: 'ready', edition: full, ...marks };
 }
 
@@ -658,7 +695,7 @@ export const about = (): About => ({
       choose: 14.2,
       stories: 105.4,
       corrections: 3.1,
-      market: 3.5,
+      markets: 3.5,
       text: 0.1,
       script: 59.5,
       audio: 1,

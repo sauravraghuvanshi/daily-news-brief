@@ -1,0 +1,35 @@
+# The stock markets in the brief, and which reports about shares it may use. Change this to follow
+# another market, or to show more or fewer views on shares.
+#
+# exchanges  a market is shown when the reader's "follow" names under Markets match its "follow" words.
+#   closes   the usual end of a session, in the market's own time zone
+#   indices  the ones to give, when a report has them
+#   titles   words in the title of a report on that market
+# calls      what named brokers, banks and analysts say about a share. The brief reports these. It
+#            never makes one of its own.
+
+exchanges:
+  - place: India
+    zone: Asia/Kolkata
+    closes: "15:30"
+    indices: [Sensex, Nifty 50, Nifty IT]
+    follow: "sensex|nifty|sebi|\\brbi\\b|indian"
+    titles: "sensex|nifty|d-street|dalal street|closing bell|taking stock|indian (shares|stocks|equit)"
+  - place: US
+    zone: America/New_York
+    closes: "16:00"
+    indices: [S&P 500, Nasdaq Composite, Dow Jones, PHLX Semiconductor]
+    follow: "\\bus\\b|s&p|nasdaq|dow jones|wall street|semiconductor"
+    titles: "s&p|nasdaq|\\bdow\\b|wall street|\\bu\\.?s\\.? (stocks?|markets?|equit)|stocks (close|end|finish)"
+
+calls:
+  most: 6            # in one edition
+  each_market: 3     # so that one market doesn't crowd out the other when both have enough
+  spoken: 4          # in the podcast
+  read: 14           # articles opened
+  days: 7            # the same view from the same analyst isn't repeated within this many days
+  old_after_days: 4  # a call older than this is left out
+  # A title needs one of these words, unless it comes from a source marked "calls" in sources.yaml.
+  words: "\\b(buy|sell|hold|accumulate|(over|under)weight|(out|under)perform|upgrades?d?|downgrades?d?|target|rating|ratings|top picks?|stocks? to|brokerages?|brokers?|analysts?|bullish|bearish|initiates?d?|reiterates?d?|upside|downside|price forecast)\\b"
+  # Day trades, options, very cheap shares, commodities and crypto are never used.
+  skip: "\\b(intraday|day trad|btst|f&o|futures|options|call option|put option|penny|multibagger|crypto|bitcoin|ether|gold|silver|zinc|copper|crude|commodit|mcx|gmp|grey market|horoscope|astrolog|muhurat|mutual funds?|sip)\\b|(under|below) (rs\\.?|₹) ?\\d+"

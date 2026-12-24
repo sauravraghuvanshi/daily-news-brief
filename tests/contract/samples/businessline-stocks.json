@@ -1,0 +1,24 @@
+{
+ "source": "businessline-stocks",
+ "url": "https://www.thehindubusinessline.com/markets/stock-markets/feeder/default.rss",
+ "type": "application/xml",
+ "read_at": "2026-12-24T15:46:07Z",
+ "items": [
+  [
+   "2026-12-24T15:34:14Z",
+   "Metal company stocks outperform Nifty on better prospects",
+   "https://www.thehindubusinessline.com/markets/metal-company-stocks-outperform-nifty-on-better-prospects/article71852433.ece"
+  ],
+  [
+   "2026-12-24T14:00:48Z",
+   "Fintech stocks end lower as UPI MDR remains deferred",
+   "https://www.thehindubusinessline.com/markets/stock-markets/fintech-shares-slide-as-upi-mdr-stays-on-hold/article71852225.ece"
+  ],
+  [
+   "2026-12-24T13:39:44Z",
+   "Broker’s Call: Coromandel International (Buy)",
+   "https://www.thehindubusinessline.com/markets/brokers-call-coromandel-international-buy/article71852369.ece"
+  ]
+ ],
+ "body": "<rss xmlns:atom=\"http://www.w3.org/2005/Atom\" xmlns:media=\"http://search.yahoo.com/mrss/\" version=\"2.0\"><channel><atom:link href=\"https://www.thehindubusinessline.com/markets/stock-markets/feeder/default.rss\" rel=\"self\" type=\"application/rss+xml\"/><title>Stock Market Today, Stock Market Live News Update | The HinduBusinessLine</title><link>https://www.thehindubusinessline.com/markets/stock-markets/</link><item><title>Metal company stocks outperform Nifty on better prospects</title><description>The metal index is up 1.38% year-to-date, while Nifty is down 3%. After a 10-year win streak, Nifty fell 867 points to 25,280 on Tuesday, from 26,147 on Jan 1, </description><link>https://www.thehindubusinessline.com/markets/metal-company-stocks-outperform-nifty-on-better-prospects/article71852433.ece</link><guid isPermaLink=\"false\">article-71852433</guid><pubDate>Thu, 24 Dec 2026 21:04:14 +0530</pubDate><media:content></media:content></item><item><title>Fintech stocks end lower as UPI MDR remains deferred</title><description>The proposed charges would apply to merchants and banks, affect about 4% of merchant transactions and remain barred from consumer pass-through</description><link>https://www.thehindubusinessline.com/markets/stock-markets/fintech-shares-slide-as-upi-mdr-stays-on-hold/article71852225.ece</link><guid isPermaLink=\"false\">article-71852225</guid><pubDate>Thu, 24 Dec 2026 19:30:48 +0530</pubDate><media:content></media:content></item><item><title>Broker’s Call: Coromandel International  (Buy)</title><description>PL Capital</description><link>https://www.thehindubusinessline.com/markets/brokers-call-coromandel-international-buy/article71852369.ece</link><guid isPermaLink=\"false\">article-71852369</guid><pubDate>Thu, 24 Dec 2026 19:09:44 +0530</pubDate><media:content></media:content></item></channel></rss>"
+}

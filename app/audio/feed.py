@@ -19,7 +19,16 @@ def _notes(edition: dict[str, Any]) -> str:
         source = story["sources"][0]
         link = f"<a href={quoteattr(source['url'])}>{escape(source['publisher'])}</a>"
         rows.append(f"<li>{escape(story['headline'])}. {link}</li>")
-    return f"<p>{escape(edition['status']['text'])}</p><ol>{''.join(rows)}</ol>"
+    notes = f"<p>{escape(edition['status']['text'])}</p><ol>{''.join(rows)}</ol>"
+    if calls := edition.get("calls"):
+        views = [
+            f"<li>{escape(c['said'])} <a href={quoteattr(c['url'])}>{escape(c['publisher'])}</a></li>"
+            for c in calls
+        ]
+        notes += (
+            f"<p>Stocks to watch. These are the analysts' own views, not advice.</p><ul>{''.join(views)}</ul>"
+        )
+    return notes
 
 
 def _clock(seconds: float) -> str:

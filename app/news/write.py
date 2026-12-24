@@ -18,7 +18,7 @@ from ..settings import config
 from ..store.models import Event, Item, clean_url
 from ..telemetry import log, step
 from . import clean, score
-from .check import Source, check_story, in_sources
+from .check import Source, check_story
 from .collect import is_social, publisher_of
 from .dates import iso, parse_stamp
 
@@ -292,10 +292,10 @@ class Newsroom:
         """Read the original and an independent report, searching for whichever is missing."""
         items = [i for i in event.items if not NOT_A_SOURCE.search(i.url) and not is_social(i.url)]
         items.sort(key=lambda i: ({"official": 0, "reporting": 1, "search": 2}.get(i.layer, 3), i.published))
-        opened = await self._open(items, [], 3)
+        opened = await self.open_reports(items, [], 3)
         if self._missing(event, opened) and self._may_search(event):
             self.searches_left -= 1
-            opened = await self._open(await self._search_sources(event), opened, 4)
+            opened = await self.open_reports(await self._search_sources(event), opened, 4)
         for number, source in enumerate(opened, 1):
             source.id = f"s{number}"
         return opened
@@ -318,7 +318,7 @@ class Newsroom:
         thin = sum(len(s.text) for s in opened) < 600
         return thin or not opened or (not owners and bool(event.always or event.importance >= 0.6))
 
-    async def _open(self, items: list[Item], opened: list[Source], most: int) -> list[Source]:
+    async def open_reports(self, items: list[Item], opened: list[Source], most: int) -> list[Source]:
         sources = list(opened)
         for item in items:
             if len(sources) >= most:
@@ -557,57 +557,3 @@ class Newsroom:
                         Source(f"c{len(extra) + 1}", item.publisher, item.owner, "official", "original", item.title, item.url, item.published, "")
                     )  # fmt: skip
         return extra
-
-    # --- The market line ---------------------------------------------------------------------
-
-    async def market_line(self, items: list[Item]) -> dict[str, str] | None:
-        """How the indices the reader follows closed, from an article that says so."""
-        followed = topic(self.profile, "markets").get("follow", [])
-        if not followed:
-            return None
-        local = zone(self.profile)
-        until = self.until.astimezone(local)
-        # Before the evening, the latest close is the day before's.
-        day = until.date() if until.hour >= 17 else until.date() - timedelta(days=1)
-        while day.weekday() > 4:
-            day -= timedelta(days=1)
-        names = re.compile("|".join(re.escape(n) for n in followed), re.I)
-        closing = re.compile(
-            r"clos|end|settl|finish|gain|fall|drop|slip|ris|surg|tumbl|rall|snap|shed|higher|lower", re.I
-        )
-        likely = [
-            i for i in items
-            if i.topic == "markets" and names.search(i.title) and closing.search(i.title)
-            and (when := parse_stamp(i.published)) and when.astimezone(local).date() >= day
-        ]  # fmt: skip
-        likely.sort(key=lambda i: i.published, reverse=True)
-        sources = await self._open(likely[:8], [], 3)
-        for number, source in enumerate(sources, 1):
-            source.id = f"s{number}"
-        if not sources:
-            return None
-        try:
-            answer = await self.ai.ask(
-                "market",
-                f"Day: {day:%A, %d %B %Y}\nIndices: {', '.join(followed)}\n{documents([s.brief('close index points', 4000) for s in sources])}",
-            )
-        except ModelFailed:
-            return None
-        chosen = next((s for s in sources if s.id == answer["source"]), None)
-        parts = [
-            f"{i['name']} closed at {i['level']}, {i['change']}."
-            for i in answer["indices"]
-            if i["level"] and i["change"]
-        ]
-        if not answer["found"] or not chosen or not parts:
-            return None
-        text = " ".join(parts)
-        if in_sources(text, [chosen], numbers_only=True):
-            log.info("MARKET_LINE dropped: its figures aren't in the source")
-            return None
-        return {
-            "text": text,
-            "as_of": f"Close on {day:%A}, {day.day} {day:%B}",
-            "publisher": chosen.publisher,
-            "url": chosen.url,
-        }

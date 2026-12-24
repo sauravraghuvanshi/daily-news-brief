@@ -32,6 +32,7 @@ step. A run is named after its date, so running it twice gives one edition.
 | Choose | Score each event, then pick up to ten, most useful first | Code, Editor |
 | Write | Open the original and an independent source, and write the story from those pages only | Editor |
 | Check | Run three checks on every claim. A story that fails twice is dropped | Code, Decision, Checker |
+| Markets | Find how each market closed and why, and what named analysts said about shares. Check every figure, name and view against its article | gpt-6-luna, gpt-6.1-terra, Code, Decision |
 | Publish | Switch the text edition live in one go | Code |
 | Script | Turn the approved stories into a conversation, and check every line against its story | Scriptwriter, code |
 | Record | Record each story, turn it back into text, and compare. Record again if a word or number differs | Voices, code |
@@ -67,7 +68,7 @@ new law. One story always comes from outside your topics. If the Editor forgets 
 
 ## When something goes wrong
 
-Each row has a test that breaks it on purpose, in `tests/unit/test_runs_and_api.py`.
+Each row has a test that breaks it on purpose, in `tests/unit/test_runs_and_api.py` or `test_markets.py`.
 
 | Problem | What the app does |
 |---|---|
@@ -75,6 +76,7 @@ Each row has a test that breaks it on purpose, in `tests/unit/test_runs_and_api.
 | Web search fails | Uses the feeds alone |
 | The main model fails | Uses the backup model for that job |
 | A story fails its checks | Writes it once more, then drops it and says so |
+| The markets can't be read | Publishes without them |
 | The chosen voices fail | Records with the backup voices |
 | All voices fail | Publishes the text and says there's no audio |
 | Nothing passes | Publishes nothing. Today keeps the last edition, clearly marked |

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import asyncio
 from collections import Counter
+from collections.abc import Awaitable
 from typing import TYPE_CHECKING, Any
 from xml.sax.saxutils import escape
 
@@ -11,7 +12,7 @@ from ..agents.client import Foundry, ModelFailed
 from ..news import facts
 from ..settings import config
 from ..telemetry import log, step
-from .script import Line, say
+from .script import OWN_VIEW, Line, say
 
 if TYPE_CHECKING:
     from . import mix
@@ -77,6 +78,9 @@ async def record_story(ai: Foundry, story: str, lines: list[Line], voices: dict[
 
     turns = [(voices[line["speaker"]], escape(say(line["text"]))) for line in lines]
     script = " ".join(say(line["text"]) for line in lines)
+    # In a few short lines, one name heard differently is already a large share.
+    count = len(script.split())
+    good, fair = max(MOST_DIFFERENT, 3 / count), max(0.12, 5 / count)
     for attempt in range(1, TRIES + 1):
         audio = mix.tighten(mix.read_wav(await ai.speak(turns, voices["family"])))
         seconds = len(audio) / mix.RATE
@@ -86,7 +90,7 @@ async def record_story(ai: Foundry, story: str, lines: list[Line], voices: dict[
             log.warning("LISTEN_FAILED %s: keeping the recording unchecked", problem)
             return mix.Part(story, "", audio, lines)
         different, missing = compare(script, heard)
-        if different < MOST_DIFFERENT and not missing:
+        if different < good and not missing:
             return mix.Part(story, "", audio, lines)
         log.info(
             "RECORDING_CHECK story=%s attempt=%d different=%.3f missing=%s first=%s",
@@ -98,8 +102,40 @@ async def record_story(ai: Foundry, story: str, lines: list[Line], voices: dict[
         )
         if attempt == TRIES or not ai.usage.allows("re_recording"):
             # Names can be misheard. Without a wrong number, a small gap isn't a wrong recording.
-            return mix.Part(story, "", audio, lines) if different < 0.12 and not missing else None
+            return mix.Part(story, "", audio, lines) if different < fair and not missing else None
     return None
+
+
+async def record_markets(ai: Foundry, lines: list[Line], voices: dict[str, str]) -> mix.Part | None:
+    """Record the markets a subject at a time, because figures are easily misread.
+
+    A subject that never comes out right is left out and the rest still play. If the line that says
+    whose views they are is lost, nothing plays.
+    """
+    from . import mix
+
+    subjects: list[list[Line]] = []
+    for line in lines:
+        if line["speaker"] == "host" or not subjects:
+            subjects.append([])
+        subjects[-1].append(line)
+    takes = [
+        t for t in await asyncio.gather(*(record_story(ai, "markets", s, voices) for s in subjects)) if t
+    ]
+    told = [line for take in takes for line in take.lines]
+    if not told or (any(map(own_view, lines)) and (len(takes) < 2 or not any(map(own_view, told)))):
+        return None
+    return mix.join(takes)
+
+
+def own_view(line: Line) -> bool:
+    return bool(OWN_VIEW.search(line["text"]))
+
+
+def _record_part(
+    ai: Foundry, part: str, lines: list[Line], voices: dict[str, str]
+) -> Awaitable[mix.Part | None]:
+    return record_markets(ai, lines, voices) if part == "markets" else record_story(ai, part, lines, voices)
 
 
 async def record(
@@ -112,10 +148,7 @@ async def record(
     for voices in (pair(voice_pair), backup_for(voice_pair)):
         with step("record", stories=len(stories), voices=voices["id"]):
             results = await asyncio.gather(
-                *(
-                    record_story(ai, s, [line for line in script if line["story"] == s], voices)
-                    for s in stories
-                ),
+                *(_record_part(ai, s, [x for x in script if x["story"] == s], voices) for s in stories),
                 return_exceptions=True,
             )
         failed = [r for r in results if isinstance(r, BaseException)]

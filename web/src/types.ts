@@ -106,6 +106,27 @@ export interface MissedStory {
   url: string;
 }
 
+export interface MarketClose {
+  place: string;
+  as_of: string;
+  indices: { name: string; level: string; change: string }[];
+  why: string;
+  sources: { publisher: string; url: string }[];
+}
+
+/** What a named analyst, broker or outlet said about a share. */
+export interface Call {
+  stock: string;
+  place: string;
+  side: 'buy' | 'sell' | 'hold' | 'watch';
+  by: string;
+  said: string;
+  why: string;
+  said_on: string;
+  publisher: string;
+  url: string;
+}
+
 export interface Edition {
   id: string;
   date: string;
@@ -115,7 +136,10 @@ export interface Edition {
   one_minute: { story: string; text: string }[];
   stories: Story[];
   remember: { story: string; text: string } | null;
-  market: { text: string; as_of: string; publisher: string; url: string } | null;
+  markets?: MarketClose[];
+  calls?: Call[];
+  /** Editions from before 25 December 2026 have one line instead. */
+  market?: { text: string; as_of: string; publisher: string; url: string } | null;
   notes: string[];
   corrections: Correction[];
   missed: { text: string; items: MissedStory[] } | null;

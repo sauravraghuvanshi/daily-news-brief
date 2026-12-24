@@ -44,6 +44,22 @@ def _published(tree: lxml_html.HtmlElement) -> str:
     return iso(when) if when else ""
 
 
+def _for_subscribers(tree: lxml_html.HtmlElement) -> list[lxml_html.HtmlElement]:
+    """The parts a page marks as closed to people without a subscription.
+
+    Publishers name them for search engines. The app isn't a subscriber, so it doesn't read them.
+    """
+    closed = []
+    for block in tree.xpath("//script[@type='application/ld+json']/text()"):
+        for part in re.findall(r'\{[^{}]*"cssSelector"[^{}]*\}', block):
+            if re.search(r'"isAccessibleForFree"\s*:\s*"?false', part, re.I):
+                for name in re.findall(r"\.([\w-]+)", part[part.index('"cssSelector"') :]):
+                    closed += tree.xpath(
+                        "//*[contains(concat(' ', normalize-space(@class), ' '), $c)]", c=f" {name} "
+                    )
+    return closed
+
+
 def article(page: Page) -> Article:
     """Read the main text of a page. Raises ValueError when there isn't any."""
     if page.status != 200:
@@ -56,9 +72,15 @@ def article(page: Page) -> Article:
             raise ValueError("this isn't a page of text")
         return Article("", page.text[:60_000], "", "")
     tree = lxml_html.fromstring(page.body)
+    whole = page.text
+    if closed := _for_subscribers(tree):
+        for part in closed:
+            if part.getparent() is not None:
+                part.drop_tree()
+        whole = lxml_html.tostring(tree, encoding="unicode")
     import trafilatura  # slow to load, so only when a page is read
 
-    found = trafilatura.bare_extraction(page.text, url=page.url, with_metadata=True, include_tables=True)
+    found = trafilatura.bare_extraction(whole, url=page.url, with_metadata=True, include_tables=True)
     text = (getattr(found, "text", "") or "").strip()
     if not text:
         for junk in tree.xpath("//script|//style|//nav|//footer|//header|//noscript|//form"):

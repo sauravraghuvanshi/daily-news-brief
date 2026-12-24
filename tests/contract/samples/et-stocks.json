@@ -1,0 +1,24 @@
+{
+ "source": "et-stocks",
+ "url": "https://economictimes.indiatimes.com/markets/stocks/news/rssfeeds/2146843.cms",
+ "type": "text/xml;charset=UTF-8",
+ "read_at": "2026-12-24T15:46:07Z",
+ "items": [
+  [
+   "2026-12-24T15:08:14Z",
+   "SEBI proposes wider automatic trading curbs to prevent insider trading",
+   "https://economictimes.indiatimes.com/markets/stocks/news/sebi-proposes-wider-automatic-trading-curbs-to-prevent-insider-trading/articleshow/137020097.cms"
+  ],
+  [
+   "2026-12-24T13:28:26Z",
+   "Vikas Khemani explains why Xerox's multibagger rally is not what it looks like",
+   "https://economictimes.indiatimes.com/markets/stocks/news/vikas-khemani-explains-why-xeroxs-multibagger-rally-is-not-what-it-looks-like/articleshow/137017450.cms"
+  ],
+  [
+   "2026-12-24T12:08:54Z",
+   "From Wall Street to India: How AI cyberattack fears sparked a rally in paper stocks",
+   "https://economictimes.indiatimes.com/markets/stocks/news/from-wall-street-to-india-how-ai-cyberattack-fears-sparked-a-rally-in-paper-stocks/slideshow/137015396.cms"
+  ]
+ ],
+ "body": "<rss xmlns:atom=\"http://www.w3.org/2005/Atom\" version=\"2.0\"><channel><title>News-Stocks-Markets-Economic Times</title><link>https://economictimes.indiatimes.com/markets/stocks/news</link><atom:link type=\"application/rss+xml\" rel=\"self\" href=\"https://economictimes.indiatimes.com/rssfeeds/2146843.cms\"/><item><title>SEBI proposes wider automatic trading curbs to prevent insider trading </title><description>The Securities and Exchange Board of India (SEBI) has proposed expanding automatic trading restrictions on designated persons of listed companies and their imme</description><link>https://economictimes.indiatimes.com/markets/stocks/news/sebi-proposes-wider-automatic-trading-curbs-to-prevent-insider-trading/articleshow/137020097.cms</link><guid>https://economictimes.indiatimes.com/markets/stocks/news/sebi-proposes-wider-automatic-trading-curbs-to-prevent-insider-trading/articleshow/137020097.cms</guid><pubDate>Thu, 24 Dec 2026 20:38:14 +0530</pubDate></item><item><title>Vikas Khemani explains why Xerox's multibagger rally is not what it looks like </title><description>Markets veteran Vikas Khemani has attributed Xerox's sharp share price rally to a short squeeze rather than a fundamental turnaround. The Nasdaq-listed company'</description><link>https://economictimes.indiatimes.com/markets/stocks/news/vikas-khemani-explains-why-xeroxs-multibagger-rally-is-not-what-it-looks-like/articleshow/137017450.cms</link><guid>https://economictimes.indiatimes.com/markets/stocks/news/vikas-khemani-explains-why-xeroxs-multibagger-rally-is-not-what-it-looks-like/articleshow/137017450.cms</guid><pubDate>Thu, 24 Dec 2026 18:58:26 +0530</pubDate></item><item><title>From Wall Street to India: How AI cyberattack fears sparked a rally in paper stocks </title><description>Fears of AI-powered cyberattacks are reviving investor interest in traditional paper records and microfilm. Xerox shares have more than doubled in four sessions</description><link>https://economictimes.indiatimes.com/markets/stocks/news/from-wall-street-to-india-how-ai-cyberattack-fears-sparked-a-rally-in-paper-stocks/slideshow/137015396.cms</link><guid>https://economictimes.indiatimes.com/markets/stocks/news/from-wall-street-to-india-how-ai-cyberattack-fears-sparked-a-rally-in-paper-stocks/slideshow/137015396.cms</guid><pubDate>Thu, 24 Dec 2026 17:38:54 +0530</pubDate></item></channel></rss>"
+}

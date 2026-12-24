@@ -23,6 +23,7 @@ CEILING = 10 ** (-1.2 / 20)  # a little under -1 dB, because MP3 can add a touch
 BITRATE = 96
 TURN_GAP = 0.20
 STORY_GAP = 0.50
+BREATH = 0.3  # seconds between two subjects in one part
 Samples = NDArray[np.int16]
 
 # The two filters from ITU-R BS.1770 that make a meter hear the way people do, for 48 kHz.
@@ -42,6 +43,15 @@ class Part:
     title: str
     audio: Samples
     lines: list[dict[str, Any]]
+
+
+def join(takes: list[Part]) -> Part:
+    """One part from several takes, with a breath between them."""
+    breath = np.zeros(round(BREATH * RATE), dtype=np.int16)
+    sound = [piece for take in takes for piece in (take.audio, breath)][:-1]
+    return Part(
+        takes[0].story, takes[0].title, np.concatenate(sound), [x for take in takes for x in take.lines]
+    )
 
 
 def read_wav(data: bytes) -> Samples:

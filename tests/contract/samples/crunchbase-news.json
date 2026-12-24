@@ -1,0 +1,24 @@
+{
+ "source": "crunchbase-news",
+ "url": "https://news.crunchbase.com/feed/",
+ "type": "application/rss+xml; charset=UTF-8",
+ "read_at": "2026-12-24T15:46:07Z",
+ "items": [
+  [
+   "2026-12-23T12:00:37Z",
+   "These 5 Charts Show How AI Dominated Venture Funding And Exits In 2026",
+   "https://news.crunchbase.com/ai/venture-funding-startups-2026-charts-data/"
+  ],
+  [
+   "2026-12-22T12:00:40Z",
+   "5 Interesting Startup Deals You May Have Missed: Factory-Built Fusion, A Phone For Kids And Smarter Wildfire Detection",
+   "https://news.crunchbase.com/startups/interesting-deals-wildfire-detection-starforge-fusion-energy-better-smarphone-for-kids/"
+  ],
+  [
+   "2026-12-21T12:00:37Z",
+   "Crunchbase Data: Buyers Are Writing Much Bigger Checks For Startups, Especially In AI",
+   "https://news.crunchbase.com/ma/ai-startup-acquisitions-size-deal-volume-data-2026/"
+  ]
+ ],
+ "body": "<rss xmlns:content=\"http://purl.org/rss/1.0/modules/content/\" xmlns:wfw=\"http://wellformedweb.org/CommentAPI/\" xmlns:dc=\"http://purl.org/dc/elements/1.1/\" xmlns:atom=\"http://www.w3.org/2005/Atom\" xmlns:sy=\"http://purl.org/rss/1.0/modules/syndication/\" xmlns:slash=\"http://purl.org/rss/1.0/modules/slash/\" version=\"2.0\">\n\n<channel>\n\t<title>Crunchbase News</title>\n\t<atom:link href=\"https://news.crunchbase.com/feed/\" rel=\"self\" type=\"application/rss+xml\"/>\n\t<link>https://news.crunchbase.com/</link>\n\t<item>\n\t\t<title>These 5 Charts Show How AI Dominated Venture Funding And Exits In 2026</title>\n\t\t<link>https://news.crunchbase.com/ai/venture-funding-startups-2026-charts-data/</link>\n\t\t\n\t\t<pubDate>Wed, 23 Dec 2026 12:00:37 +0000</pubDate>\n\t\t\t\t<guid isPermaLink=\"false\">https://news.crunchbase.com/?p=94537</guid>\n\n\t\t\t\t\t<description>Last year, there were four months in which AI startups raised more money than all other startups combined. In 2026, we’re still waiting for a month in which the</description>\n\t\t\t\t\t\t\t\t\t\t<content:encoded>Last year, there were four months in which artificial intelligence startups raised more money than all other startups combined. In 2026, we’re still waiting for</content:encoded>\n\t\t\t\t\t\n\t\t\n\t\t\n\t\t</item>\n\t\t<item>\n\t\t<title>5 Interesting Startup Deals You May Have Missed: Factory-Built Fusion, A Phone For Kids And Smarter Wildfire Detection</title>\n\t\t<link>https://news.crunchbase.com/startups/interesting-deals-wildfire-detection-starforge-fusion-energy-better-smarphone-for-kids/</link>\n\t\t\n\t\t<pubDate>Tue, 22 Dec 2026 12:00:40 +0000</pubDate>\n\t\t\t\t<guid isPermaLink=\"false\">https://news.crunchbase.com/?p=94527</guid>\n\n\t\t\t\t\t<description>What if fusion reactors could be manufactured on an assembly line? Or a smartphone could actually encourage kids to spend more time outside? Those are two of th</description>\n\t\t\t\t\t\t\t\t\t\t<content:encoded>This is a monthly column that runs down five interesting startup funding deals that may have flown under the radar. Check out our previous entry here . What if </content:encoded>\n\t\t\t\t\t\n\t\t\n\t\t\n\t\t</item>\n\t\t<item>\n\t\t<title>Crunchbase Data: Buyers Are Writing Much Bigger Checks For Startups, Especially In AI</title>\n\t\t<link>https://news.crunchbase.com/ma/ai-startup-acquisitions-size-deal-volume-data-2026/</link>\n\t\t\n\t\t<pubDate>Mon, 21 Dec 2026 12:00:37 +0000</pubDate>\n\t\t\t\t<guid isPermaLink=\"false\">https://news.crunchbase.com/?p=94543</guid>\n\n\t\t\t\t\t<description>Startup buyers seem to be increasingly willing to write big checks for sought-after companies.</description>\n\t\t\t\t\t\t\t\t\t\t<content:encoded>It’s been a big year for startup M&amp;A, at least when it comes to dollars spent. Acquirers made more than $320 billion worth of disclosed-price venture-backed sta</content:encoded>\n\t\t\t\t\t\n\t\t\n\t\t\n\t\t</item>\n\t\t</channel>\n</rss>"
+}

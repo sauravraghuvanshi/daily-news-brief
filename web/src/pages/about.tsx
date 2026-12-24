@@ -10,14 +10,14 @@ import { Away, Loaded, Page } from '../ui/parts.tsx';
 import { Prose } from '../ui/prose.tsx';
 import '../styles/pages.css';
 
-/** The nine steps of a run, in the order they happen. */
+/** The steps of a run, in the order they happen. */
 const STEPS: [string, string][] = [
   ['collect', 'Reading the sources'],
   ['events', 'Sorting items into stories'],
   ['choose', 'Choosing the stories'],
   ['stories', 'Writing and checking'],
   ['corrections', 'Checking earlier stories'],
-  ['market', 'Finding the market close'],
+  ['markets', 'Checking the markets'],
   ['text', 'Publishing the text'],
   ['script', 'Writing the podcast script'],
   ['audio', 'Recording the podcast'],

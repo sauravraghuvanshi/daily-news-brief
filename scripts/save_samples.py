@@ -32,6 +32,7 @@ from app.settings import config
 SAMPLES = ROOT / "tests" / "contract" / "samples"
 WORDS = 160
 EMAIL = re.compile(r"[\w.+-]+@[\w-]+(\.[\w-]+)+")
+LONG_ID = re.compile(r"\b[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}\b", re.I)  # looks like an Azure ID
 ENTRY_TAGS = {"title", "link", "id", "guid", "pubDate", "published", "updated", "date", "created"}
 BODY_TAGS = {"description", "summary", "content", "encoded"}
 
@@ -177,7 +178,7 @@ def keep(source: dict, page: Page, every: list, now: datetime) -> str:
     for count in (3, 2, 5, 8):
         items = every[:count]
         body = SMALL[source["kind"]](source, page, items, now)
-        body = EMAIL.sub("name@example.com", body)
+        body = LONG_ID.sub("an-id", EMAIL.sub("name@example.com", body))
         small = Page(page.url, 200, {"content-type": page.headers.get("content-type", "")}, body.encode())
         again = read(source, small, now)[: len(items)]
         if shown(again) == shown(items) and len(body) < 40_000:

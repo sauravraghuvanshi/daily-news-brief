@@ -130,6 +130,8 @@ fixed that. The news test set now checks it on every change to a prompt.
 | Right stories picked, from 20 real events | 8 of 8 | 7 |
 | Wrong stories left out | 9 of 9 | 8 |
 | Vote histories that taught the right thing | 10 of 10 | 10 |
+| Analysts' views on shares, reported when they should be | 10 of 10 | 9 |
+| Articles about shares with no wrong "buy", "sell" or "hold" | 10 of 10 | 10 |
 
 The decision model alone caught all 30 mistakes, and so did the second reader alone.
 

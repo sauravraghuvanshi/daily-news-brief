@@ -1,0 +1,24 @@
+{
+ "source": "digitimes",
+ "url": "https://www.digitimes.com/rss/daily.xml",
+ "type": "text/xml",
+ "read_at": "2026-12-24T15:46:07Z",
+ "items": [
+  [
+   "2026-12-24T12:51:48Z",
+   "MediaTek's Rick Tsai named as one of 2026's top-performing CEOs",
+   "https://www.digitimes.com/news/a20261224VL230/mediatek-rick-tsai-2026-performance-earnings.html"
+  ],
+  [
+   "2026-12-24T08:55:00Z",
+   "Physical AI could extend stretchable display tech to robot e-skin",
+   "https://www.digitimes.com/news/a20261224PD228/technology-display-robot-foldable-automotive.html"
+  ],
+  [
+   "2026-12-24T08:55:00Z",
+   "BlackBerry's playbook: How Western automakers could cash in on patents",
+   "https://www.digitimes.com/news/a20261224PD217/blackberry-iphone-patent-automakers-business.html"
+  ]
+ ],
+ "body": "<rss xmlns:dc=\"http://purl.org/dc/elements/1.1/\" xmlns:atom=\"http://www.w3.org/2005/Atom\" xmlns:media=\"http://search.yahoo.com/mrss/\" version=\"2.0\">\n<channel>\n<atom:link href=\"https://www.digitimes.com/rss/daily.xml\" rel=\"self\" type=\"application/rss+xml\"/>\n<title>DIGITIMES: News and Insight of the Global Supply Chain</title>\n<link>https://www.digitimes.com</link>\n<item>\n<title>MediaTek's Rick Tsai named as one of 2026's top-performing CEOs</title>\n<pubDate>Thu, 24 Dec 2026 12:51:48 GMT</pubDate>\n<link>https://www.digitimes.com/news/a20261224VL230/mediatek-rick-tsai-2026-performance-earnings.html</link>\n<description>MediaTek's Rick Tsai has been listed as among the world's top 10 CEOs according to performance on the S&amp;P1200 based on shareholder returns this year. His appear</description>\n<guid isPermaLink=\"true\">https://www.digitimes.com/news/a20261224VL230/mediatek-rick-tsai-2026-performance-earnings.html</guid>\n<media:content>Credit: DIGITIMES</media:content></item>\n<item>\n<title>Physical AI could extend stretchable display tech to robot e-skin</title>\n<pubDate>Thu, 24 Dec 2026 08:55:00 GMT</pubDate>\n<link>https://www.digitimes.com/news/a20261224PD228/technology-display-robot-foldable-automotive.html</link>\n<description>Display technology is advancing from foldable and rollable designs toward stretchable displays. As automotive displays and physical AI applications gain momentu</description>\n<guid isPermaLink=\"true\">https://www.digitimes.com/news/a20261224PD228/technology-display-robot-foldable-automotive.html</guid>\n<media:content>Credit: DIGITIMES</media:content></item>\n<item>\n<title>BlackBerry's playbook: How Western automakers could cash in on patents</title>\n<pubDate>Thu, 24 Dec 2026 08:55:00 GMT</pubDate>\n<link>https://www.digitimes.com/news/a20261224PD217/blackberry-iphone-patent-automakers-business.html</link>\n<description>After the iPhone upended its phone business, BlackBerry made a decisive move: it sold 32,000 noncore legacy patents to fund its transformation. In the third qua</description>\n<guid isPermaLink=\"true\">https://www.digitimes.com/news/a20261224PD217/blackberry-iphone-patent-automakers-business.html</guid>\n<media:content>Credit: AFP</media:content></item>\n</channel>\n</rss>"
+}

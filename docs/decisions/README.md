@@ -17,7 +17,8 @@ it. All were made on 23 and 24 December 2026, from live tests in an Azure subscr
 | [Talk mode](talk.md) | GPT-Live-1.2, with our app doing the work |
 | [Sign-in](sign-in.md) | Microsoft Entra ID with no client secret |
 | [Pipeline](pipeline.md) | GitHub Actions with a short-lived token |
-| [News sources](news-sources.md) | About 100 feeds and pages, within each site's rules |
+| [News sources](news-sources.md) | About 130 feeds and pages, within each site's rules |
+| [Stocks to watch](markets.md) | What named analysts say, never advice |
 | [Spending limits](spending.md) | The app gives things up in order, and the brief goes last |
 
 ## Where the app differs from the spec
@@ -28,4 +29,6 @@ it. All were made on 23 and 24 December 2026, from live tests in an Azure subscr
 - Talk mode and questions also stop when the month's budget is needed for the editions still to come.
 - Turning off every edition day pauses the weekly review and the weekly check too.
 - Browser tests live in `web/tests`, next to the pages they test.
+- For a reader who follows a stock market, the brief also reports what named analysts say about shares. The spec had only
+  the market close. See [Stocks to watch](markets.md).
 - `scripts/preflight.py --table` prints the region table, so there's no separate script for it.

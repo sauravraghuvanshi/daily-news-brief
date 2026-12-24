@@ -1,0 +1,24 @@
+{
+ "source": "marketwatch",
+ "url": "https://feeds.content.dowjones.io/public/rss/mw_topstories",
+ "type": "application/xml; charset=utf-8",
+ "read_at": "2026-12-24T15:50:42Z",
+ "items": [
+  [
+   "2026-12-24T15:45:00Z",
+   "‘The house feels hostile as we age’: We spent $35,000 making our ‘forever’ home safe for our retirement",
+   "https://www.marketwatch.com/story/the-house-feels-hostile-as-we-age-we-spent-35-000-making-our-forever-home-safe-for-our-retirement-dc9fb13f?mod=mw_rss_topstories"
+  ],
+  [
+   "2026-12-24T15:35:00Z",
+   "Ready to retire? Answer these 5 questions to make sure your life after work is a happy one.",
+   "https://www.marketwatch.com/story/ready-to-retire-answer-these-5-questions-to-make-sure-your-life-after-work-is-a-happy-one-ad372f87?mod=mw_rss_topstories"
+  ],
+  [
+   "2026-12-24T15:35:00Z",
+   "The most popular Moneyist column of 2026 came from a man in his 70s working at Walmart",
+   "https://www.marketwatch.com/story/the-most-popular-moneyist-column-of-2026-came-from-a-man-in-his-70s-working-at-walmart-f471edcb?mod=mw_rss_topstories"
+  ]
+ ],
+ "body": "<rss xmlns:content=\"http://purl.org/rss/1.0/modules/content/\" xmlns:media=\"http://search.yahoo.com/mrss/\" xmlns:dc=\"http://purl.org/dc/elements/1.1/\" version=\"2.0\">\n<channel>\n<title>MarketWatch.com - Top Stories</title>\n<link>http://www.marketwatch.com/</link>\n<item>\n<guid isPermaLink=\"false\">WP-MKTW-0005396173</guid>\n<title>‘The house feels hostile as we age’: We spent $35,000 making our ‘forever’ home safe for our retirement</title>\n<description>Our home of 30 years isn’t meant for aging in place, but we can’t afford to leave it.</description>\n<link>https://www.marketwatch.com/story/the-house-feels-hostile-as-we-age-we-spent-35-000-making-our-forever-home-safe-for-our-retirement-dc9fb13f?mod=mw_rss_topstories</link>\n<pubDate>Thu, 24 Dec 2026 15:45:00 GMT</pubDate>\n<media:content>Getty Images/iStockphoto</media:content>\n</item>\n<item>\n<guid isPermaLink=\"false\">WP-MKTW-0005396076</guid>\n<title>Ready to retire? Answer these 5 questions to make sure your life after work is a happy one.</title>\n<description>For decades, the paycheck got you out of bed. Now, you need a new reason.</description>\n<link>https://www.marketwatch.com/story/ready-to-retire-answer-these-5-questions-to-make-sure-your-life-after-work-is-a-happy-one-ad372f87?mod=mw_rss_topstories</link>\n<pubDate>Thu, 24 Dec 2026 15:35:00 GMT</pubDate>\n<media:content>Getty Images</media:content>\n</item>\n<item>\n<guid isPermaLink=\"false\">WP-MKTW-0005399191</guid>\n<title>The most popular Moneyist column of 2026 came from a man in his 70s working at Walmart</title>\n<description>Other popular letters concerned the future of Social Security and a marital dispute over an $8,000 trip to Italy.</description>\n<link>https://www.marketwatch.com/story/the-most-popular-moneyist-column-of-2026-came-from-a-man-in-his-70s-working-at-walmart-f471edcb?mod=mw_rss_topstories</link>\n<pubDate>Thu, 24 Dec 2026 15:35:00 GMT</pubDate>\n<media:content>Getty Images</media:content>\n</item>\n</channel>\n</rss>"
+}
