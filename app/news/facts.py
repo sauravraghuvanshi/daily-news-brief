@@ -254,6 +254,8 @@ def not_given(text: str, source: str) -> list[Amount]:
 def spoken(text: str) -> list[str]:
     """Words for comparing a script with a transcript. Numbers and units become one token."""
     drop = {"the", "a", "an", "and", "s"}
+    # "U.S." and "U A E" are how a voice reads "US" and "UAE".
+    text = re.sub(r"\b[A-Z](?:(?:\. ?| )[A-Z]\b)+\.?", lambda m: re.sub(r"[. ]", "", m[0]), text)
     return [
         f"#{p.amount.value:.6g}{p.amount.unit}" if p.amount else p.text
         for p in _pieces(text.replace("&", " and "))

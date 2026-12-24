@@ -172,13 +172,14 @@ class AzureBlobs:
     @contextmanager
     def lock(self, name: str) -> Iterator[bool]:
         """Hold a lease. If the app stops, Azure frees it within a minute."""
-        from azure.core.exceptions import HttpResponseError, ResourceExistsError
+        from azure.core.exceptions import HttpResponseError
 
         blob = self._blob(name)
         try:
             blob.upload_blob(b"", overwrite=False)
-        except ResourceExistsError:
-            pass
+        except HttpResponseError as error:
+            if error.status_code not in (409, 412):  # it exists, or another run holds it
+                raise
         try:
             lease = blob.acquire_lease(LEASE_SECONDS)
         except HttpResponseError as error:

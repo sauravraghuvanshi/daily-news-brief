@@ -44,19 +44,19 @@ To test them all from your computer, run `python scripts/test_sources.py`. To ch
 | [Moonshot AI](https://www.kimi.com/en/blog/) | Page | Opened | 22 Dec | 1 |
 | [Z.ai](https://docs.z.ai/release-notes/new-released) | Page | Opened | 26 Aug | 0 |
 | [MiniMax](https://platform.minimax.io/docs/release-notes/models) | Page | Opened | 3 Dec | 0 |
-| [Tencent Hunyuan](https://hy.tencent.com/research) | API | Opened | no dates | 0 |
+| [Tencent Hunyuan](https://hy.tencent.com/research) | API | Opened | 3 Dec | 0 |
 | [ByteDance Seed](https://seed.bytedance.com/en/research) | Page | Opened | 14 Dec | 0 |
-| [Baidu ERNIE](https://ernie.baidu.com/blog/) | Page | Opened | no dates | 0 |
-| [DeepSeek on Hugging Face](https://huggingface.co/api/models) | API | Opened | 12 Dec | 0 |
-| [Qwen on Hugging Face](https://huggingface.co/api/models) | API | Opened | 3 Dec | 0 |
-| [Moonshot AI on Hugging Face](https://huggingface.co/api/models) | API | Opened | 2 Nov | 0 |
-| [Z.ai on Hugging Face](https://huggingface.co/api/models) | API | Opened | 1 Dec | 0 |
-| [MiniMax on Hugging Face](https://huggingface.co/api/models) | API | Opened | 8 Nov | 0 |
-| [Tencent on Hugging Face](https://huggingface.co/api/models) | API | Opened | 22 Dec | 3 |
-| [ByteDance Seed on Hugging Face](https://huggingface.co/api/models) | API | Opened | 6 Nov | 0 |
-| [Baidu on Hugging Face](https://huggingface.co/api/models) | API | Opened | 25 Nov | 0 |
-| [StepFun on Hugging Face](https://huggingface.co/api/models) | API | Opened | 14 Oct | 0 |
-| [Xiaomi MiMo on Hugging Face](https://huggingface.co/api/models) | API | Opened | 27 Sep | 0 |
+| [Baidu ERNIE](https://ernie.baidu.com/blog/) | Page | Opened | 11 Nov | 0 |
+| [DeepSeek on Hugging Face](https://huggingface.co/deepseek-ai) | API | Opened | 12 Dec | 0 |
+| [Qwen on Hugging Face](https://huggingface.co/Qwen) | API | Opened | 3 Dec | 0 |
+| [Moonshot AI on Hugging Face](https://huggingface.co/moonshotai) | API | Opened | 2 Nov | 0 |
+| [Z.ai on Hugging Face](https://huggingface.co/zai-org) | API | Opened | 1 Dec | 0 |
+| [MiniMax on Hugging Face](https://huggingface.co/MiniMaxAI) | API | Opened | 8 Nov | 0 |
+| [Tencent on Hugging Face](https://huggingface.co/tencent) | API | Opened | 22 Dec | 3 |
+| [ByteDance Seed on Hugging Face](https://huggingface.co/ByteDance-Seed) | API | Opened | 6 Nov | 0 |
+| [Baidu on Hugging Face](https://huggingface.co/baidu) | API | Opened | 25 Nov | 0 |
+| [StepFun on Hugging Face](https://huggingface.co/stepfun-ai) | API | Opened | 14 Oct | 0 |
+| [Xiaomi MiMo on Hugging Face](https://huggingface.co/XiaomiMiMo) | API | Opened | 27 Sep | 0 |
 
 ## English coverage of China's AI
 
@@ -65,7 +65,7 @@ To test them all from your computer, run `python scripts/test_sources.py`. To ch
 | [South China Morning Post](https://www.scmp.com/rss/36/feed) | Feed | Opened | 24 Dec | 44 |
 | [Pandaily](https://pandaily.com/feed/) | Feed | Opened | 24 Dec | 20 |
 | [TechNode](https://technode.com/feed/) | Feed | Opened | 24 Dec | 30 |
-| [Hello China Tech](https://hellochinatech.com/feed) | Feed | Opened | 21 Dec | 4 |
+| [Hello China Tech](https://hellochinatech.com/feed) | Feed | Opened | 24 Dec | 4 |
 | [ChinaTalk](https://www.chinatalk.media/feed) | Feed | Opened | 17 Dec | 1 |
 | [Interconnects](https://www.interconnects.ai/feed) | Feed | Opened | 19 Dec | 1 |
 
@@ -89,7 +89,7 @@ To test them all from your computer, run `python scripts/test_sources.py`. To ch
 
 | Source | Read as | From App Service | Newest | A week |
 |---|---|---|---|---|
-| [The Decoder](https://the-decoder.com/) | Page | Opened | 23 Dec | 6 |
+| [The Decoder](https://the-decoder.com/) | Page | Opened | 24 Dec | 6 |
 | [TechCrunch](https://techcrunch.com/category/artificial-intelligence/feed/) | Feed | Opened | 23 Dec | 20 |
 | [The Verge](https://www.theverge.com/rss/ai-artificial-intelligence/index.xml) | Feed | Opened | 23 Dec | 10 |
 | [InfoQ](https://feed.infoq.com/ai-ml-data-eng/) | Feed | Opened | 23 Dec | 9 |
@@ -97,19 +97,19 @@ To test them all from your computer, run `python scripts/test_sources.py`. To ch
 | [Epoch AI](https://epoch.ai/atom.xml) | Feed | Opened | 23 Dec | 5 |
 | [The New Stack](https://thenewstack.io/feed/) | Feed | Opened | 23 Dec | 26 |
 | [SiliconANGLE](https://siliconangle.com/feed/) | Feed | Opened | 24 Dec | 30 |
-| [Data Center Dynamics](https://www.datacenterdynamics.com/en/rss/) | Feed | Opened | 23 Dec | 20 |
+| [Data Center Dynamics](https://www.datacenterdynamics.com/en/rss/) | Feed | Opened | 24 Dec | 20 |
 | [Ars Technica](https://feeds.arstechnica.com/arstechnica/index) | Feed | Opened | 23 Dec | 20 |
 | [The Guardian](https://www.theguardian.com/technology/artificialintelligenceai/rss) | Feed | Opened | 24 Dec | 20 |
 | [BBC News](https://feeds.bbci.co.uk/news/technology/rss.xml) | Feed | Opened | 23 Dec | 15 |
 | [CNBC](https://www.cnbc.com/id/19854910/device/rss/rss.html) | Feed | Opened | 24 Dec | 30 |
-| [BleepingComputer](https://www.bleepingcomputer.com/feed/) | Feed | Opened | 23 Dec | 15 |
+| [BleepingComputer](https://www.bleepingcomputer.com/feed/) | Feed | Opened | 24 Dec | 15 |
 | [The Hacker News](https://feeds.feedburner.com/TheHackersNews) | Feed | Opened | 24 Dec | 50 |
 
 ## Discussion
 
 | Source | Read as | From App Service | Newest | A week |
 |---|---|---|---|---|
-| [AINews](https://latent.space/feeds/news.xml) | Feed | Opened | 23 Dec | 5 |
+| [AINews](https://latent.space/feeds/news.xml) | Feed | Opened | 24 Dec | 5 |
 | [Techmeme](https://www.techmeme.com/feed.xml) | Feed | Opened | 24 Dec | 15 |
 | [Hacker News](https://hn.algolia.com/api/v1/search_by_date) | API | Opened | 24 Dec | 29 |
 | [TLDR AI](https://tldr.tech/api/rss/ai) | Feed | Opened | 23 Dec | 4 |
@@ -128,7 +128,7 @@ To test them all from your computer, run `python scripts/test_sources.py`. To ch
 | [Economic Times](https://economictimes.indiatimes.com/tech/information-tech/rssfeeds/78570530.cms) | Feed | Opened | 24 Dec | 9 |
 | [Economic Times](https://economictimes.indiatimes.com/markets/rssfeeds/1977021501.cms) | Feed | Opened | 24 Dec | 50 |
 | [Moneycontrol](https://www.moneycontrol.com/news/technology/) | Page | Opened | 24 Dec | not counted |
-| [Moneycontrol](https://www.moneycontrol.com/news/business/markets/) | Page | Opened | 24 Dec | 6 |
+| [Moneycontrol](https://www.moneycontrol.com/news/business/markets/) | Page | Opened | 4 Jan | 6 |
 | [The Hindu](https://www.thehindu.com/business/feeder/default.rss) | Feed | Opened | 24 Dec | 60 |
 | [The Hindu](https://www.thehindu.com/news/national/feeder/default.rss) | Feed | Opened | 24 Dec | 60 |
 | [The Hindu](https://www.thehindu.com/elections/feeder/default.rss) | Feed | Opened | 23 Dec | 10 |
@@ -138,14 +138,14 @@ To test them all from your computer, run `python scripts/test_sources.py`. To ch
 | [Hindustan Times](https://www.hindustantimes.com/feeds/rss/india-news/rssfeed.xml) | Feed | Opened | 24 Dec | 100 |
 | [Mint](https://www.livemint.com/rss/AI) | Feed | Opened | 24 Dec | 30 |
 | [Business Standard](https://www.business-standard.com/rss/technology-108.rss) | Feed | Opened | 24 Dec | 35 |
-| [Business Standard](https://www.business-standard.com/rss/companies-101.rss) | Feed | Opened | 23 Dec | 35 |
+| [Business Standard](https://www.business-standard.com/rss/companies-101.rss) | Feed | Opened | 24 Dec | 35 |
 | [Mint](https://www.livemint.com/rss/companies) | Feed | Opened | 24 Dec | 35 |
 | [The Hindu](https://www.thehindu.com/sci-tech/technology/feeder/default.rss) | Feed | Opened | 24 Dec | 59 |
 | [Business Standard](https://www.business-standard.com/rss/markets-106.rss) | Feed | Opened | 24 Dec | 35 |
-| [IndianStartupNews](https://indianstartupnews.com/rss) | Feed | Opened | 23 Dec | 36 |
+| [IndianStartupNews](https://indianstartupnews.com/rss) | Feed | Opened | 24 Dec | 36 |
 | [Reserve Bank of India](https://www.rbi.org.in/pressreleases_rss.xml) | Feed | Opened | 24 Dec | 10 |
 | [SEBI](https://www.sebi.gov.in/sebirss.xml) | Feed | Opened | 23 Dec | 30 |
-| [PRS Legislative Research](https://prsindia.org/billtrack) | Page | Opened | no dates | not counted |
+| [PRS Legislative Research](https://prsindia.org/billtrack) | Page | Opened | 24 Dec | not counted |
 
 ## Something different
 
@@ -154,7 +154,7 @@ To test them all from your computer, run `python scripts/test_sources.py`. To ch
 | [BBC News](https://feeds.bbci.co.uk/news/science_and_environment/rss.xml) | Feed | Opened | 24 Dec | 28 |
 | [Quanta Magazine](https://www.quantamagazine.org/feed/) | Feed | Opened | 23 Dec | 3 |
 | [Nature](https://www.nature.com/nature.rss) | Feed | Opened | 23 Dec | 59 |
-| [The Guardian](https://www.theguardian.com/science/rss) | Feed | Opened | 23 Dec | 19 |
+| [The Guardian](https://www.theguardian.com/science/rss) | Feed | Opened | 24 Dec | 19 |
 | [The Conversation](https://theconversation.com/global/articles.atom) | Feed | Opened | 23 Dec | 10 |
 
 ## Used only to check for misses
@@ -164,9 +164,9 @@ The app never builds an edition from these. Sunday's check compares the week wit
 | Source | Read as | Newest | A week |
 |---|---|---|---|
 | [LLM Releases](https://www.llm-releases.com/latest) | Page | 22 Dec | 4 |
-| [The Batch](https://www.deeplearning.ai/the-batch/) | Page | 18 Dec | 1 |
+| [Zvi Mowshowitz](https://thezvi.wordpress.com/feed/) | Feed | 23 Dec | 7 |
 | [Last Week in AI](https://lastweekin.ai/feed) | Feed | 1 Dec | 0 |
-| [Import AI](https://importai.substack.com/feed) | Feed | 7 Dec | 0 |
+| [Import AI](https://jack-clark.net/feed/) | Feed | 7 Dec | 0 |
 | [Recode China AI](https://www.recodechinaai.com/feed) | Feed | 20 Dec | 1 |
 | [CTC Decoded](https://ctcdecoded.com/) | Page | 24 Dec | 21 |
 
@@ -177,6 +177,7 @@ The app never builds an edition from these. Sunday's check compares the week wit
 | The Indian Express, ChinAI, VentureBeat, Scroll | They open from a home connection but refuse cloud addresses. The Hindu, Economic Times, Business Standard and NDTV cover Indian politics instead. ChinaTalk covers ChinAI's topic |
 | The Register, Lobsters, MediaNama | Their rules don't allow this use |
 | Tencent Hunyuan's research page | It's empty until JavaScript fills it in, so the app reads the list behind it |
+| The Batch | It refuses cloud addresses. Zvi Mowshowitz's round-ups do the same job for Sunday's check |
 
 ## Status pages
 

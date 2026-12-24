@@ -106,11 +106,12 @@ class Run:
         if saved is not None:
             return saved["result"]
         self._say(words)
-        began = time.monotonic()
+        began, self.waited = time.monotonic(), 0.0
         with step(f"run.{name}", run=self.id):
             result = await work()
         write_json(self.blobs, path, {"result": result})
-        self.state["steps"][name] = round(time.monotonic() - began, 1)
+        # Waiting isn't work, and the next start time is worked out from the work.
+        self.state["steps"][name] = round(time.monotonic() - began - self.waited, 1)
         self._save()
         return result
 
@@ -125,7 +126,6 @@ class Run:
     # --- The run -----------------------------------------------------------------------------
 
     async def go(self) -> None:
-        began = time.monotonic()
         with step("run", run=self.id, kind=self.kind):
             edition = await self.text_edition()
             log.info("TEXT_READY run=%s stories=%d", self.id, len(edition["stories"]))
@@ -133,10 +133,10 @@ class Run:
         self.state |= {"status": "done", "now": "", "problem": "", "finished": iso(datetime.now(UTC))}
         self._save()
         self._forget_sources()
+        minutes = sum(self.state["steps"].values()) / 60
         if self.kind == "daily":
-            minutes = sum(self.state["steps"].values()) / 60 or (time.monotonic() - began) / 60
             library.remember(self.blobs, runs=(library.state(self.blobs)["runs"] + [round(minutes, 1)])[-20:])
-        log.info("RUN_DONE run=%s minutes=%.1f", self.id, (time.monotonic() - began) / 60)
+        log.info("RUN_DONE run=%s minutes=%.1f", self.id, minutes)
 
     def _newsroom(self) -> Newsroom:
         votes = self.tables.rows("votes", "vote")
@@ -205,7 +205,9 @@ class Run:
             # Read everything once now, so the last look only fetches what changed.
             await collector.run(self.profile, self.since, self.until)
             self._say(f"Waiting for the {self.until.astimezone(zone(self.profile)):%H:%M} cut-off")
+            began = time.monotonic()
             await asyncio.sleep(max(0.0, (self.until - datetime.now(UTC)).total_seconds()))
+            self.waited = time.monotonic() - began
         found = await collector.run(self.profile, self.since, self.until)
         return {"items": [i.as_dict() for i in found.items], "failed": found.failed}
 

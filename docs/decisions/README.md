@@ -23,6 +23,8 @@ it. All were made on 23 and 24 December 2026, from live tests in an Azure subscr
 ## Where the app differs from the spec
 
 - `python scripts/connect_github.py` replaces `azd pipeline config`. See [Pipeline](pipeline.md).
+- Azure HD voices are the default and MAI-Voice is the backup, because they come closest to the sample episode's pace.
+  See [Voices](voices.md).
 - Talk mode and questions also stop when the month's budget is needed for the editions still to come.
 - Turning off every edition day pauses the weekly review and the weekly check too.
 - Browser tests live in `web/tests`, next to the pages they test.

@@ -6,7 +6,9 @@ The drills follow the failure table in docs/architecture.md, one test for each r
 import asyncio
 import base64
 import json
+import time
 from datetime import UTC, date, datetime, timedelta
+from types import SimpleNamespace
 
 import pytest
 from fastapi.testclient import TestClient
@@ -757,3 +759,35 @@ def test_a_typed_story_number_means_the_latest_edition(published):
     third = named_by_number("Tell me more about story 3")
     assert third and third["id"] == "2027-01-04-03" and third["headline"]
     assert named_by_number("Tell me about story 12") is None and named_by_number("What's the story?") is None
+
+
+@pytest.mark.parametrize("answer", [409, 412])
+def test_a_lock_that_another_run_holds_is_not_an_error(answer):
+    from azure.core.exceptions import HttpResponseError
+
+    from app.store.blobs import AzureBlobs
+
+    class Held:
+        def upload_blob(self, *_, **__):
+            raise HttpResponseError(response=SimpleNamespace(status_code=answer, reason="held"))
+
+        def acquire_lease(self, _):
+            raise HttpResponseError(response=SimpleNamespace(status_code=409, reason="leased"))
+
+    blobs = object.__new__(AzureBlobs)
+    blobs._blob = lambda name: Held()
+    with blobs.lock("runs/lock") as mine:
+        assert mine is False
+
+
+def test_waiting_for_the_cut_off_does_not_count_as_work(profile, sources, desk_ai, monkeypatch):
+    """The next start time comes from past runs. Counting the wait would move it earlier every day."""
+
+    async def a_long_wait(seconds):
+        if seconds > 60:  # only the cut-off is that far away
+            time.sleep(0.6)
+
+    monkeypatch.setattr(asyncio, "sleep", a_long_wait)
+    run_it(profile, desk_ai)
+    state = read_json(store.blobs(), "runs/2027-01-04/state.json")
+    assert state["steps"]["collect"] < 0.5

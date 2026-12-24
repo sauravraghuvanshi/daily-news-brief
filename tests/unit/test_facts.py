@@ -134,6 +134,11 @@ def test_script_and_transcript_match_when_only_the_spelling_differs():
     assert spoken(script) == spoken(heard)
 
 
+def test_initials_match_however_a_voice_reads_them():
+    assert spoken("The U.S. and the U A E signed it.") == spoken("The US and the UAE signed it.")
+    assert spoken("He got a B. She got an A.") == ["he", "got", "b", "she", "got"]
+
+
 def test_a_price_never_matches_a_date_or_a_version():
     source = "On 3 January, Example-4 launched at $1. It has 45 parameters."
     assert [a.value for a in not_given("It costs $3, or $4 with support.", source)] == [3, 4]
