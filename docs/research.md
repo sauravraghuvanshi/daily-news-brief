@@ -88,10 +88,10 @@ stories that passed the test. Sunday's check repeats this every week, and gives 
 The app chose ten stories from one real day's news four times: twice with no votes, and twice after four likes on agent
 stories and four "Not for me" votes on market stories.
 
-| | Agent stories | Market stories | The first agent story |
-|---|---|---|---|
-| Before, both times | 1 | 1 | Fourth and fifth place |
-| After, both times | 2 | 0 | Fourth and fifth place |
+| | Agent stories | Market stories |
+|---|---|---|
+| Before, both times | 1 | 1 |
+| After, both times | 2 | 0 |
 
 The two runs without votes chose the same ten stories, so the change came from the votes. The first version hardly moved.
 The score gives votes a weight of 0.15, and the Editor's own judgement hid it. Telling the Editor what the votes taught
