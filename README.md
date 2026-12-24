@@ -20,7 +20,7 @@ Then you're done for the day.
 ## Set up your own
 
 You need an Azure subscription where you are Owner, or Contributor plus Role Based Access Control
-Administrator. It takes about 20 minutes, or 30 with private networking, and most of that is waiting.
+Administrator. It takes about 20 minutes, or 35 with private networking, and most of that is waiting.
 
 1. Choose **Use this template** at the top of this page, and create a private repo.
 2. Open your repo in GitHub Codespaces: **Code**, then **Codespaces**, then **Create codespace**.

@@ -15,6 +15,7 @@ import argparse
 import json
 from datetime import date
 
+import settle
 from common import az, in_pipeline, load_yaml, run, save_setting, setting, stop
 
 # In order of preference for a reader in India. Any of these can serve the web app.
@@ -133,6 +134,8 @@ def main() -> None:
     options.add_argument("--table", action="store_true", help="print the region table and stop")
     args = options.parse_args()
 
+    if not args.region and not args.table:
+        settle.remember()
     if in_pipeline() and not args.region:
         check_pipeline()
         return

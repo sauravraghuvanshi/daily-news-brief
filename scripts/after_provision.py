@@ -3,6 +3,7 @@
 1. If a policy turned off public access to storage, switch to private networking and say so.
 2. Make the two keys the app needs, once: the podcast link key and the web alert key.
 3. Publish the agents, so the app uses the prompts in this commit.
+4. If the app's settings changed, wait until it's safe to deploy.
 """
 
 from __future__ import annotations
@@ -11,8 +12,10 @@ import base64
 import json
 import secrets
 import tempfile
+import time
 from pathlib import Path
 
+import settle
 from common import az, in_pipeline, run, save_setting, setting, stop
 
 # Order of the P-256 curve. A web alert key is a random number from 1 to this, less one.
@@ -60,12 +63,14 @@ def make_keys() -> None:
 
 
 def main() -> None:
+    updated = time.monotonic()
     check_network()
     if not in_pipeline():
         make_keys()
     import publish_agents
 
     publish_agents.main([])
+    settle.wait(since=updated)
 
 
 if __name__ == "__main__":

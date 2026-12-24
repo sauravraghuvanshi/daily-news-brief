@@ -43,6 +43,7 @@ az webapp log tail -n <app> -g <resource group>
 | You see | Do |
 |---|---|
 | It started after a deployment | Go back: on GitHub, open **Actions**, **deploy**, pick the last good run and choose **Re-run all jobs** |
+| `No module named 'app'` in the output | A deployment was cut off halfway. Do the same: **Re-run all jobs** on the last good run |
 | `files: 3 missing` | The package lost some files. The log names them after `FILES_MISSING`. A rule in `.webappignore` is the likely cause |
 | `storage: failed` | A policy may have turned off public access. Run `azd env set USE_PRIVATE_NETWORK true`, then `azd up` |
 | `model: failed` | The AI resource isn't answering, or its role is missing. Run `azd provision` to put the roles back |

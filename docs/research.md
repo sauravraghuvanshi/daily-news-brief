@@ -52,6 +52,9 @@ Done on 23 and 24 December 2026, from a live Azure subscription in India.
   agents, so the order is set there.
 - azd reads `.webappignore` more loosely than Git. The rule `/*.md` left every `.md` file out, in every folder, and with
   them the AI prompts. So the app now checks that every file in its package arrived.
+- When a setting changes, Azure starts a new build tool and stops the old one about three minutes later. One deployment
+  landed in the old one, died halfway and took the app down until the pipeline put the last version back. Setup now
+  waits five minutes after a changed setting.
 - GitHub's proof of identity lasts five minutes, and updating a Foundry resource once took twelve. The pipeline fetches the
   token it needs later while the proof is still good.
 - After a force push that replaces the first commit, GitHub starts no push workflows. An ordinary push does.
