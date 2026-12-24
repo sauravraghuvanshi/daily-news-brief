@@ -1,6 +1,7 @@
-"""Build the web app and stamp the package with its commit. azd runs this before it packs the app.
+"""Build the web app and stamp the package. azd runs this before it packs the app.
 
-The stamp lets /healthz say exactly which commit is live, so an old build can't hide.
+The stamp holds the commit and a list of the files the app needs. /healthz checks both, so an old
+build can't hide, and neither can a package that lost some files on the way.
 """
 
 from __future__ import annotations
@@ -28,6 +29,12 @@ def npm(*args: str) -> None:
         stop(f"npm {' '.join(args)} failed.")
 
 
+def needed() -> list[str]:
+    found = [p for folder in ("app", "config") for p in (ROOT / folder).rglob("*") if p.is_file()]
+    names = [p.relative_to(ROOT).as_posix() for p in found if "__pycache__" not in p.parts]
+    return sorted([*names, "profile.example.yaml"])
+
+
 def main() -> None:
     npm("ci", "--no-fund", "--no-audit")
     npm("run", "build")
@@ -35,9 +42,10 @@ def main() -> None:
         stop("The web build finished, but app/static/index.html is missing.")
     if not (ROOT / "app" / "agents" / "versions.json").is_file():
         stop("The agents aren't published yet. Run `azd provision` first.")
-    stamp = {"commit": commit(), "built_at": datetime.now(UTC).isoformat(timespec="seconds")}
+    now = datetime.now(UTC).isoformat(timespec="seconds")
+    stamp = {"commit": commit(), "built_at": now, "files": needed()}
     (ROOT / "app" / "build_info.json").write_text(json.dumps(stamp), encoding="utf-8")
-    print(f"Built commit {stamp['commit'][:7]}.")
+    print(f"Built commit {stamp['commit'][:7]}, {len(stamp['files'])} files.")
 
 
 if __name__ == "__main__":

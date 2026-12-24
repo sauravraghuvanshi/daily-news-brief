@@ -15,7 +15,7 @@ import argparse
 import json
 from datetime import date
 
-from common import ROOT, az, in_pipeline, load_yaml, run, save_setting, setting, stop
+from common import az, in_pipeline, load_yaml, run, save_setting, setting, stop
 
 # In order of preference for a reader in India. Any of these can serve the web app.
 CANDIDATES = [
@@ -163,8 +163,9 @@ def main() -> None:
         problems[region] = missing
     print(json.dumps(problems, indent=2))
     stop(
-        "No region has everything. The list above names what is missing. Free up quota, ask for "
-        f"more, or choose a different model in {ROOT.name}/config/models.yaml."
+        "No region has everything. The list above names what is missing. For quota, lower that "
+        "model's capacity in config/models.yaml, free some up or ask for more. For a model that "
+        "isn't offered, choose another one there."
     )
 
 

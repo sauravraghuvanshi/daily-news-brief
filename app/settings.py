@@ -55,9 +55,9 @@ def config(name: str) -> dict[str, Any]:
 
 
 @lru_cache
-def build_info() -> dict[str, str]:
-    """The commit this copy was built from. scripts/build_web.py writes it."""
+def build_info() -> dict[str, Any]:
+    """The commit this copy was built from, and its files. scripts/build_web.py writes it."""
     path = ROOT / "app" / "build_info.json"
     if path.exists():
         return json.loads(path.read_text(encoding="utf-8"))
-    return {"commit": "local", "built_at": ""}
+    return {"commit": "local", "built_at": "", "files": []}

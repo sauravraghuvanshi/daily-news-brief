@@ -14,7 +14,7 @@ from ..jobs.status_check import StatusDesk
 from ..news.dates import iso
 from ..profile import sources as active_sources
 from ..security.signin import Person, reader
-from ..settings import build_info, config
+from ..settings import ROOT, build_info, config
 from ..store import blobs, library, tables
 from ..store.blobs import read_json
 from ..telemetry import log
@@ -23,11 +23,20 @@ from .votes import needs_profile
 
 router = APIRouter()
 Reader = Annotated[Person, Depends(reader)]
-HEALTH: dict[str, str] = {"storage": "checking", "model": "checking", "checked": ""}
+HEALTH: dict[str, str] = {"files": "checking", "storage": "checking", "model": "checking", "checked": ""}
+
+
+def files_here() -> str:
+    """Did every file in the package arrive?"""
+    gone = [name for name in build_info().get("files", []) if not (ROOT / name).is_file()]
+    if gone:
+        log.error("FILES_MISSING %s", ", ".join(gone[:20]))
+    return f"{len(gone)} missing" if gone else "ok"
 
 
 async def self_test() -> None:
-    """One look at storage and one tiny model call when the app starts. /healthz reports both."""
+    """When the app starts: are its files, storage and models all there? /healthz reports the answers."""
+    HEALTH["files"] = files_here()
     try:
         stamp = iso(datetime.now(UTC)).encode()
         await asyncio.to_thread(blobs().write, "runs/health/check.txt", stamp)

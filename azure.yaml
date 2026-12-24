@@ -5,6 +5,12 @@ metadata:
 infra:
   provider: bicep
   path: infra
+# Without this, azd packages the app first. The package needs the agents, which come from provision.
+workflows:
+  up:
+    steps:
+      - azd: provision
+      - azd: deploy --all
 hooks:
   preprovision:
     windows: { shell: pwsh, run: python scripts/preflight.py }

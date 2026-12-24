@@ -2,8 +2,8 @@
 
     python scripts/smoke.py --url https://... --expect-commit <sha>
 
-It checks the live commit, the health page, storage, one small model call, the sign-in wall and the
-podcast path. It needs no rights: everything it reads is open, or should refuse it.
+It checks the live commit, that every file arrived, storage, one small model call, the sign-in wall
+and the podcast path. It needs no rights: everything it reads is open, or should refuse it.
 """
 
 from __future__ import annotations
@@ -64,7 +64,9 @@ def main() -> None:
     url = (args.url or stop("Give the app's address with --url.")).rstrip("/")
 
     facts = wait_for(url, args.expect_commit, args.minutes)
-    problems = [f"{part} check: {facts[part]}" for part in ("storage", "model") if facts[part] != "ok"]
+    problems = [
+        f"{part}: {facts.get(part)}" for part in ("files", "storage", "model") if facts.get(part) != "ok"
+    ]
 
     for path in ("/", "/api/today", "/api/profile", "/api/settings"):
         code, headers, _ = get(f"{url}{path}")
@@ -82,7 +84,7 @@ def main() -> None:
     if problems:
         stop("The live app has problems:\n- " + "\n- ".join(problems))
     print(
-        f"Live and healthy: commit {facts['commit'][:7]}, storage ok, model ok, sign-in wall up, podcast path closed."
+        f"Live and healthy: commit {facts['commit'][:7]}. Files, storage and model ok, sign-in wall up, podcast path closed."
     )
 
 

@@ -1,5 +1,5 @@
-# What stays out of the package that goes to App Service. Same rules as .gitignore. A slash at the
-# start means the top folder only: app/agents/prompts holds .md files the app needs.
+# What stays out of the package that goes to App Service. Name each file in full: azd reads "/*.md"
+# as every .md file in every folder, and that once left the AI prompts out of the live app.
 /.*
 /web/
 /infra/
@@ -8,7 +8,9 @@
 /scripts/
 /tests/
 /voices/
-/*.md
+/AGENTS.md
+/README.md
+/SECURITY.md
 /azure.yaml
 /pyproject.toml
 /requirements-dev.*

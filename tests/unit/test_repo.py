@@ -3,6 +3,7 @@
 import re
 import subprocess
 import sys
+from fnmatch import fnmatch
 from pathlib import Path
 
 import pytest
@@ -52,19 +53,18 @@ def test_nothing_private_is_in_the_repo():
 
 
 def test_the_package_keeps_every_file_the_app_needs():
-    """A rule in .webappignore once left the prompts out of the live app."""
-    needed = [p.relative_to(ROOT).as_posix() for p in files()]
+    """azd reads these rules more loosely than Git: "/*.md" once left every AI prompt out of the live app.
+    So no rule may match the name of any file or folder that the app needs, wherever it is."""
+    lines = (ROOT / ".webappignore").read_text(encoding="utf-8").splitlines()
+    rules = [line.strip("/") for line in lines if line and not line.startswith("#")]
+    needed = [p.relative_to(ROOT).parts for p in files()]
     needed = [
-        n
-        for n in needed
-        if n.startswith(("app/", "config/")) or n in ("profile.example.yaml", "requirements.txt")
+        parts for parts in needed if parts[0] in ("app", "config", "profile.example.yaml", "requirements.txt")
     ]
-    git = ["git", "-c", "core.excludesFile=.webappignore", "check-ignore", "--no-index", "--stdin"]
-    asked = "\n".join(
-        [*needed, "tests/conftest.py"]
-    ).encode()  # bytes, so Windows doesn't change the line ends
-    left_out = subprocess.run(git, cwd=ROOT, input=asked, capture_output=True).stdout.decode().split()
-    assert len(needed) > 70 and left_out == ["tests/conftest.py"]
+    lost = [
+        (rule, "/".join(parts)) for rule in rules for parts in needed if any(fnmatch(p, rule) for p in parts)
+    ]
+    assert len(needed) > 70 and "web" in rules and lost == []
 
 
 def test_nothing_generated_or_personal_is_in_the_repo():

@@ -738,3 +738,14 @@ def test_the_weekly_check_says_which_sources_it_could_not_read():
     said = weekly._count(40, 38, ["Import AI"])
     assert said == "40 big stories this week. We carried 38. We couldn't read Import AI."
     assert weekly._count(1, 1, []) == "1 big story this week. We carried 1."
+
+
+def test_a_file_that_did_not_arrive_is_noticed(monkeypatch):
+    from app.api import status
+
+    for files, said in (
+        (["app/main.py"], "ok"),
+        (["app/main.py", "app/agents/prompts/gone.md"], "1 missing"),
+    ):
+        monkeypatch.setattr(status, "build_info", lambda files=files: {"commit": "abc", "files": files})
+        assert status.files_here() == said
