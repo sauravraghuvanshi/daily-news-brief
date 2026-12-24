@@ -142,9 +142,9 @@ sources:
 # Used only to measure what the brief missed. The app never builds an edition from these.
 check_sources:
   - { id: llm-releases, name: LLM Releases, kind: links, match: "^/models/.+", layer: check, url: "https://www.llm-releases.com/latest" }
-  - { id: the-batch, name: The Batch, kind: links, match: "^/the-batch/issue-[0-9]+/?$", layer: check, url: "https://www.deeplearning.ai/the-batch/" }
+  - { id: zvi, name: Zvi Mowshowitz, kind: feed, layer: check, url: "https://thezvi.wordpress.com/feed/" }
   - { id: last-week-in-ai, name: Last Week in AI, kind: feed, layer: check, url: "https://lastweekin.ai/feed" }
-  - { id: import-ai, name: Import AI, kind: feed, layer: check, url: "https://importai.substack.com/feed" }
+  - { id: import-ai, name: Import AI, kind: feed, layer: check, url: "https://jack-clark.net/feed/" }
   - { id: recode-china-ai, name: Recode China AI, kind: feed, layer: check, url: "https://www.recodechinaai.com/feed" }
   - { id: ctc-decoded, name: CTC Decoded, kind: links, match: "^/(?!about|privacy|terms|contact|tag|category|author)[a-z0-9-]+/.+|^/[a-z0-9-]{20,}/?$", layer: check, url: "https://ctcdecoded.com/" }
 

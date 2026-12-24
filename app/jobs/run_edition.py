@@ -62,6 +62,7 @@ class Run:
         self.blobs, self.tables, self.fetcher, self.ai = blobs, tables, fetcher, ai
         self.id = library.edition_id(kind, day)
         self.scheduled = scheduled
+        self.most = 5 if kind == "weekly" else profile["edition"]["max_stories"]
         self.state: dict[str, Any] = read_json(blobs, f"runs/{self.id}/state.json") or {
             "id": self.id, "kind": kind, "started": iso(datetime.now(UTC)), "steps": {}, "status": "running", "now": "",
         }  # fmt: skip
@@ -170,11 +171,7 @@ class Run:
         async def choose() -> dict[str, Any]:
             pool = [Event.from_dict(e) for e in events]
             fresh = pool if self.kind == "weekly" else await room.drop_carried(room.shortlist(pool), carried)
-            most = (
-                5
-                if self.kind == "weekly"
-                else self.profile["edition"]["max_stories"] + config("scoring")["write_extra"]
-            )
+            most = self.most + config("scoring")["write_extra"]
             chosen = await room.choose(room.shortlist(fresh), most)
             return {"events": [e.as_dict() for e in chosen], "dropped": room.dropped, "doubts": room.doubts}
 
@@ -278,10 +275,9 @@ class Run:
         self, written: dict[str, Any], failed: list[str], corrections: list[Any], market: Any
     ) -> dict[str, Any]:
         ready = written["stories"]
-        kept = which_to_keep(
-            [(s["topic"], s.get("always", "")) for s in ready], self.profile["edition"]["max_stories"]
-        )
-        stories = [ready[n] for n in kept]
+        kept = which_to_keep([(s["topic"], s.get("always", "")) for s in ready], self.most)
+        # A weekly review is the five that mattered most, in the Editor's order.
+        stories = ready[: self.most] if self.kind == "weekly" else [ready[n] for n in kept]
         if not stories:
             raise NothingToPublish("no story passed its checks, so there is nothing to publish")
         for place, story in enumerate(stories, 1):

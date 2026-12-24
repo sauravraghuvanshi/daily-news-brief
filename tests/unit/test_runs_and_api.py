@@ -13,7 +13,7 @@ from fastapi.testclient import TestClient
 
 from app import store
 from app.agents.client import ModelFailed
-from app.jobs import run_edition, scheduler, status_check
+from app.jobs import run_edition, scheduler, status_check, weekly
 from app.jobs.run_edition import Run
 from app.jobs.status_check import StatusDesk
 from app.news.dates import iso
@@ -732,3 +732,9 @@ def test_a_failed_run_says_why_in_plain_words():
     ]
     assert words[0].startswith("The AI service didn't answer") and "nothing to publish" in words[1]
     assert "KeyError" not in words[2]
+
+
+def test_the_weekly_check_says_which_sources_it_could_not_read():
+    said = weekly._count(40, 38, ["Import AI"])
+    assert said == "40 big stories this week. We carried 38. We couldn't read Import AI."
+    assert weekly._count(1, 1, []) == "1 big story this week. We carried 1."

@@ -368,6 +368,7 @@ def names(text: str) -> set[str]:
         words = re.findall(r"[^\W\d_][\w.&'’-]*", sentence)
         for place, word in enumerate(words):
             plain = re.sub(r"['’]s?$", "", word).strip(".-'’")
+            plain = re.sub(r"(-[a-z]+)+$", "", plain)  # "GitHub-hosted" names GitHub
             if len(plain) < 2 or not plain[0].isupper() or plain.lower() in _COMMON:
                 continue
             inside = any(c.isupper() for c in plain[1:])

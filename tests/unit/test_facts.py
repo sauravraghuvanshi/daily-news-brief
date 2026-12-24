@@ -116,6 +116,10 @@ def test_names_skip_ordinary_sentence_starts():
     assert names("Revenue rose at Sarvam AI. OpenAI said so. Moonshot AI agreed.") == {
         "Sarvam", "OpenAI", "Moonshot",
     }  # fmt: skip
+    assert names("It checks GitHub-hosted skills from AI-powered shops and Coca-Cola.") == {
+        "GitHub",
+        "Coca-Cola",
+    }
 
 
 def test_names_match_their_other_forms():

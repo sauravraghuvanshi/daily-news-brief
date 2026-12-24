@@ -51,6 +51,7 @@ class WeeklyCheck:
     def __init__(self, profile: Profile, blobs: Blobs, tables: Tables, fetcher: Fetcher, ai: Foundry) -> None:
         self.profile, self.blobs, self.tables = profile, blobs, tables
         self.fetcher, self.ai = fetcher, ai
+        self.unread: list[str] = []
 
     # --- What was big this week --------------------------------------------------------------
 
@@ -94,6 +95,7 @@ class WeeklyCheck:
             items = await asyncio.to_thread(read, source, page, now)
         except (Blocked, FetchFailed, ValueError) as problem:
             log.warning("CHECK_SOURCE_FAILED %s: %s", source["id"], problem)
+            self.unread.append(source["name"])
             return []
         recent = [
             i for i in items if (w := parse_stamp(i.published)) and since.date() <= w.date() <= until.date()
@@ -178,7 +180,7 @@ class WeeklyCheck:
             "from": since.date().isoformat(),
             "big": len(big),
             "carried": len(big) - len(missed),
-            "text": _count(len(big), len(big) - len(missed)),
+            "text": _count(len(big), len(big) - len(missed), self.unread),
             "missed": [
                 {"what": b.event.title, "reason": b.reason, "fix": b.fix, "url": b.event.items[0].url}
                 for b in missed
@@ -293,10 +295,11 @@ class WeeklyCheck:
         }
 
 
-def _count(big: int, carried: int) -> str:
+def _count(big: int, carried: int, unread: list[str]) -> str:
+    text = f"{big} big {'story' if big == 1 else 'stories'} this week. We carried {carried}."
     if not big:
-        return "No big stories were found to compare this week."
-    return f"{big} big {'story' if big == 1 else 'stories'} this week. We carried {carried}."
+        text = "No big stories were found to compare this week."
+    return f"{text} We couldn't read {' or '.join(unread)}." if unread else text
 
 
 async def work(look_back: bool) -> dict[str, Any] | None:
