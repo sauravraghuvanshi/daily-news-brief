@@ -18,7 +18,7 @@ from ..settings import ROOT, build_info, config
 from ..store import blobs, library, tables
 from ..store.blobs import read_json
 from ..telemetry import log
-from ..usage import Usage, fixed_costs
+from ..usage import Usage, defender_cost, fixed_costs
 from .votes import needs_profile
 
 router = APIRouter()
@@ -127,6 +127,8 @@ def about(who: Reader) -> dict[str, Any]:
             "ai_month": round(usage.spent_this_month(), 2),
             "fixed_so_far": round(fixed * share, 2),
             "fixed_month": round(fixed, 2),
+            "defender_so_far": round(defender_cost() * share, 2),
+            "defender_month": defender_cost(),
             "today": round(usage.spent_today(), 2),
             "day_limit": profile["limits"]["usd_per_day"],
             "month_limit": profile["limits"]["usd_per_month"],

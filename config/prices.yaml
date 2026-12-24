@@ -32,3 +32,8 @@ fixed:
   private_network: 23.40     # three private endpoints and three private DNS zones
   logs_and_alerts: 2.00
   storage_and_keys: 0.50
+
+# Microsoft Defender for Cloud, only where it's switched on for the whole subscription. Per month, for
+# the web app (15.24), storage (14.89) and keys (0.25). The app can't turn it off, so About this brief
+# shows it on its own line and the monthly limit leaves it out.
+defender: 30.38

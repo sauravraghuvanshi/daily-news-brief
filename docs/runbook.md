@@ -82,7 +82,25 @@ brief, raise the limit in **Settings**.
 **Look:** in the Azure portal, open the resource group and choose **Cost analysis**. Compare it with
 [the estimate](costs.md).
 
-**Fix:** 50% by mid-month is normal. If it comes early, look at the day-by-day chart for the service that jumped.
+**Fix:** 50% by mid-month is normal. If it comes early, look at the day-by-day chart for the service that jumped. With
+private networking and Microsoft Defender for Cloud, a normal month is about $98, so expect all three emails. To move the
+alert, run `azd env set MONTHLY_BUDGET_USD 110`, then `azd provision`, then `python scripts/connect_github.py`.
+
+## GitHub says a run failed
+
+**It means** a new version didn't pass its checks. Your brief carries on: either nothing was deployed, or the pipeline
+put the last good version back.
+
+**Look:** open the link in the email. The step with the red cross is the reason.
+
+| The step | Do |
+|---|---|
+| `Scan every commit up to this one for secrets` | If it's a real secret, replace it first. If it's a false alarm, copy the fingerprint from the log into a file called `.gitleaksignore`, and push |
+| `Update Azure and publish the agents`, with `InsufficientQuota` | Another app is using the AI quota. Free some up, or lower `capacity` in `config/models.yaml`, then choose **Re-run failed jobs** |
+| `Check the live app` | The new version was faulty. Fix it and push again |
+| Any step on a pull request from Dependabot | The newer package doesn't work here yet. Close the pull request |
+
+**To stop these emails:** on GitHub, open **Settings**, then **Notifications**, then **Actions**.
 
 ## Jobs you may need to do
 

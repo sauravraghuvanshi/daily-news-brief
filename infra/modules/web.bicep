@@ -19,6 +19,7 @@ param foundryEndpoint string
 param foundryProjectEndpoint string
 param appInsightsName string
 param logWorkspaceId string
+param defenderForCloud bool
 
 var azureCli = '04b07795-8ddb-461a-bbee-02f9e1bf7b46'
 
@@ -70,6 +71,7 @@ resource site 'Microsoft.Web/sites@2023-12-01' = {
       APPLICATIONINSIGHTS_CONNECTION_STRING: appInsights.properties.ConnectionString
       APP_BASE_URL: siteUrl
       AZURE_CLIENT_ID: appClientId
+      DEFENDER_FOR_CLOUD: defenderForCloud ? 'true' : 'false' // so About this brief shows its cost
       FOUNDRY_ENDPOINT: foundryEndpoint
       FOUNDRY_PROJECT_ENDPOINT: foundryProjectEndpoint
       KEY_VAULT_NAME: vaultName

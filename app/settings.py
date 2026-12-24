@@ -26,6 +26,7 @@ class Settings:
     insights: str
     local_data: Path
     private_network: bool
+    defender: bool
     in_azure: bool
 
 
@@ -43,6 +44,7 @@ def settings() -> Settings:
         insights=env("APPLICATIONINSIGHTS_CONNECTION_STRING", ""),
         local_data=Path(env("LOCAL_DATA", str(ROOT / ".localdata"))),
         private_network=env("PRIVATE_NETWORK", "") == "true",
+        defender=env("DEFENDER_FOR_CLOUD", "") == "true",
         # App Service sets this. It decides whether sign-in headers can be trusted.
         in_azure=bool(env("WEBSITE_INSTANCE_ID")),
     )

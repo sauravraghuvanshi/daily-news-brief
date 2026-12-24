@@ -33,6 +33,9 @@ param serviceManagementReference string = ''
 @description('Reach Storage and Key Vault through private endpoints. Needed where a policy turns off public access.')
 param usePrivateNetwork bool = false
 
+@description('Is Microsoft Defender for Cloud on for this subscription? scripts/preflight.py finds out, so the app shows its cost.')
+param defenderForCloud bool = false
+
 @description('Subject claim of the GitHub repo that may deploy. scripts/connect_github.py works it out.')
 param githubSubject string = ''
 
@@ -149,6 +152,7 @@ module web 'modules/web.bicep' = {
     foundryProjectEndpoint: foundry.outputs.projectEndpoint
     appInsightsName: monitoring.outputs.appInsightsName
     logWorkspaceId: monitoring.outputs.workspaceId
+    defenderForCloud: defenderForCloud
   }
 }
 

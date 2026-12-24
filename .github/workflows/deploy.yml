@@ -40,6 +40,8 @@ jobs:
       AUTH_CLIENT_ID: ${{ vars.AUTH_CLIENT_ID }}
       OWNER_OBJECT_ID: ${{ vars.OWNER_OBJECT_ID }}
       USE_PRIVATE_NETWORK: ${{ vars.USE_PRIVATE_NETWORK }}
+      DEFENDER_FOR_CLOUD: ${{ vars.DEFENDER_FOR_CLOUD || 'false' }}
+      MONTHLY_BUDGET_USD: ${{ vars.MONTHLY_BUDGET_USD || '75' }}
       WEB_APP_URL: ${{ vars.WEB_APP_URL }}
       FOUNDRY_PROJECT_ENDPOINT: ${{ vars.FOUNDRY_PROJECT_ENDPOINT }}
       ALERT_EMAIL: ${{ secrets.ALERT_EMAIL }}

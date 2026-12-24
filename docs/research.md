@@ -9,7 +9,7 @@ Done on 23 and 24 December 2026, from a live Azure subscription in India.
 | Services | App Service, Storage, Key Vault, Microsoft Foundry, Application Insights. [Why](decisions/README.md) |
 | Regions | AI in Sweden Central, everything else in Central India. [The live check](regions.md) |
 | Models | gpt-6.2-sol writes, gpt-6.1-sol searches, Microsoft-Decision-1.1 and gpt-6.1-terra check. [All of them](decisions/models.md) |
-| Cost | About $45 a month, or $68 with private networking. [Line by line](costs.md) |
+| Cost | About $45 a month, or $68 with private networking. Microsoft Defender for Cloud adds about $30 where a subscription has it on. [Line by line](costs.md) |
 | Go or ask | Go. Every risky part passed or has a working fallback |
 
 **Open risks**
@@ -145,6 +145,9 @@ It found five faults, all fixed now:
 - Two copies didn't fit in one subscription's quota.
 - Science stories were dropped for having nothing to do with her work, though she had asked for them.
 - `azd down` left the app registration behind.
+
+We tested the last fix again with a smaller copy. `azd down --purge` removed the group and its app registration, and left
+the first app's alone.
 
 ## What others do
 

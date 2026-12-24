@@ -12,6 +12,7 @@
     "authClientId": { "value": "${AUTH_CLIENT_ID=}" },
     "serviceManagementReference": { "value": "${SERVICE_MANAGEMENT_REFERENCE=}" },
     "usePrivateNetwork": { "value": "${USE_PRIVATE_NETWORK=false}" },
+    "defenderForCloud": { "value": "${DEFENDER_FOR_CLOUD=false}" },
     "githubSubject": { "value": "${GITHUB_SUBJECT=}" },
     "monthlyBudgetUsd": { "value": "${MONTHLY_BUDGET_USD=75}" }
   }

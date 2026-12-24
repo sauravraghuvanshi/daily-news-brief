@@ -24,6 +24,8 @@ VARIABLES = [
     "AUTH_CLIENT_ID",
     "OWNER_OBJECT_ID",
     "USE_PRIVATE_NETWORK",
+    "DEFENDER_FOR_CLOUD",
+    "MONTHLY_BUDGET_USD",
     "WEB_APP_URL",
     "FOUNDRY_ENDPOINT",
     "FOUNDRY_PROJECT_ENDPOINT",
@@ -51,6 +53,8 @@ def main() -> None:
     values["AZURE_CLIENT_ID"] = values["GITHUB_CLIENT_ID"]
     values["AZURE_TENANT_ID"] = setting("AZURE_TENANT_ID") or az("account", "show")["tenantId"]
     values.setdefault("USE_PRIVATE_NETWORK", "false")
+    values.setdefault("DEFENDER_FOR_CLOUD", "false")
+    values.setdefault("MONTHLY_BUDGET_USD", "75")
     for key in ["AZURE_CLIENT_ID", "AZURE_TENANT_ID", *VARIABLES]:
         run("gh", "variable", "set", key, "--repo", repo, "--body", values.get(key, ""))
     # The address isn't a password, but as a secret it stays out of the logs.

@@ -59,7 +59,8 @@ Next, [set up your phone](docs/phone-setup.md): the podcast, outage alerts and t
 
 ## What it costs
 
-About **$45 a month** for a daily edition, or **$68** where a policy makes you use private networking. Talk
+About **$45 a month** for a daily edition, or **$68** where a policy makes you use private networking. If your
+subscription has Microsoft Defender for Cloud switched on, add about $30. `azd up` tells you if either applies. Talk
 mode costs about 5 cents a minute and uses only what's left of your monthly limit. The app stops itself at $3 a day, and Azure
 emails you at half, 80% and all of $75 a month. [Every line of the estimate](docs/costs.md).
 

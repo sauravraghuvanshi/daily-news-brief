@@ -101,6 +101,21 @@ def check_web_plan(location: str) -> None:
         stop(f"App Service has no Linux B1 plan in {location}. Choose another AZURE_LOCATION.")
 
 
+def check_defender() -> None:
+    """It's switched on for a whole subscription, and then it charges for this app too."""
+    answer = az("security", "pricing", "list", check=False)
+    if answer is None:
+        return
+    on = {p["name"] for p in answer.get("value", []) if p.get("pricingTier") == "Standard"}
+    found = bool(on & {"AppServices", "StorageAccounts", "KeyVaults"})
+    save_setting("DEFENDER_FOR_CLOUD", str(found).lower())
+    if found:
+        usd = load_yaml("config/prices.yaml")["defender"]
+        print(
+            f"Note: Microsoft Defender for Cloud is on for this subscription. It adds about ${usd:.0f} a month."
+        )
+
+
 def print_table(config: dict) -> None:
     regions = [*CANDIDATES, setting("AZURE_LOCATION", "centralindia")]
     reports = {region: region_report(region, config, {}) for region in regions}
@@ -145,6 +160,7 @@ def main() -> None:
     location = setting("AZURE_LOCATION", "centralindia")
     save_setting("AZURE_LOCATION", location)
     check_web_plan(location)
+    check_defender()
 
     group = setting("AZURE_RESOURCE_GROUP")
     current, already = existing_deployments(group) if group else ("", {})

@@ -688,6 +688,8 @@ export const about = (): About => ({
     ai_month: 3.48,
     fixed_so_far: 7.81,
     fixed_month: 39.04,
+    defender_so_far: 6.08,
+    defender_month: 30.38,
     today: 0.61,
     day_limit: 3,
     month_limit: 75,

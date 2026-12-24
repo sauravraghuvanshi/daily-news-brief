@@ -29,6 +29,11 @@ def fixed_costs() -> float:
     return sum(usd for name, usd in fixed.items() if name != "private_network" or settings().private_network)
 
 
+def defender_cost() -> float:
+    """What Microsoft Defender for Cloud adds a month. The app can't control it, so no limit counts it."""
+    return float(config("prices")["defender"]) if settings().defender else 0.0
+
+
 class Usage:
     """Costs are kept per day in the reader's time zone, because the limit is per day."""
 

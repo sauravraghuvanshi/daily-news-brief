@@ -272,6 +272,15 @@ def test_talk_and_questions_leave_enough_for_the_editions_to_come(profile, ai, m
     assert ai.usage.refusal("questions") == ""
 
 
+def test_defender_is_shown_on_its_own_and_takes_nothing_from_talk(profile, client, monkeypatch):
+    before = client.get("/api/about").json()["cost"]
+    monkeypatch.setattr("app.usage.settings", lambda: SimpleNamespace(private_network=False, defender=True))
+    after = client.get("/api/about").json()["cost"]
+    assert (before["defender_month"], after["defender_month"]) == (0, 30.38)
+    assert after["defender_so_far"] > 0
+    assert after["left_to_talk"] == before["left_to_talk"] and after["fixed_month"] == before["fixed_month"]
+
+
 def test_a_correction_is_marked_and_carried(profile):
     old = an_edition("2027-01-01", 1)
     library.publish(store.blobs(), store.tables(), old)

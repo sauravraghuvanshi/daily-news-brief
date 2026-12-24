@@ -176,7 +176,8 @@ test('about says what was missed, what failed, what it cost and what happens to 
   await expect(page.getByText('None of our sources had it.')).toBeVisible();
   await expect(page.getByText("2 of 106 didn't answer last time.")).toBeVisible();
   await expect(page.getByText('Example Wire covers the same topic and is working.')).toBeVisible();
-  await expect(page.getByText('US$11.29 so far this month.')).toBeVisible();
+  await expect(page.getByText('US$17.37 so far this month.')).toBeVisible();
+  await expect(page.getByRole('row', { name: /^Microsoft Defender for Cloud.* US\$6\.08$/ })).toBeVisible();
   await expect(page.getByRole('row', { name: 'Writing and checking 1 min 45 sec' })).toBeVisible();
   await expect(page.getByRole('row', { name: 'Left for talk and questions this month US$7.20' })).toBeVisible();
   await expect(page.getByText('Example Motors plans a smaller battery')).toBeVisible();

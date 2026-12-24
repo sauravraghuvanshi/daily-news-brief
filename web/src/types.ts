@@ -360,6 +360,9 @@ export interface About {
     ai_month: number;
     fixed_so_far: number;
     fixed_month: number;
+    /** Microsoft Defender for Cloud, where the subscription has it on. Zero otherwise. */
+    defender_so_far: number;
+    defender_month: number;
     today: number;
     day_limit: number;
     month_limit: number;

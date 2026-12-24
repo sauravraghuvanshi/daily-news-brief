@@ -8,6 +8,9 @@ own limits, set in the profile.
 - **Each month**, talk mode and questions may use only what's left after the app's fixed costs and the
   editions still to come. So a chatty week can't cost you an edition.
 
+**What the limits leave out.** Microsoft Defender for Cloud, where a subscription has it on. It charges about $30 a month
+for this app, and the app can't turn it off. About this brief shows it on its own line.
+
 **Why.** An edition costs about a dollar, so a normal day is far below the limit. The limit is there for a fault
 or a change in prices.
 

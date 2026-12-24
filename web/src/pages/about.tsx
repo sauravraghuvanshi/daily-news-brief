@@ -211,7 +211,7 @@ function LeftOut({ dropped }: { dropped: { title: string; why: string }[] }) {
 function Cost({ cost }: Pick<About, 'cost'>) {
   return (
     <Part title="What it costs">
-      <p className="figure">{dollars(cost.ai_month + cost.fixed_so_far)} so far this month.</p>
+      <p className="figure">{dollars(cost.ai_month + cost.fixed_so_far + cost.defender_so_far)} so far this month.</p>
       <table className="figures">
         <caption className="unseen">This month's cost</caption>
         <tbody>
@@ -223,6 +223,12 @@ function Cost({ cost }: Pick<About, 'cost'>) {
             <th scope="row">Fixed costs, {dollars(cost.fixed_month)} a month</th>
             <td>{dollars(cost.fixed_so_far)}</td>
           </tr>
+          {cost.defender_month > 0 && (
+            <tr>
+              <th scope="row">Microsoft Defender for Cloud, about {dollars(cost.defender_month)} a month</th>
+              <td>{dollars(cost.defender_so_far)}</td>
+            </tr>
+          )}
           <tr>
             <th scope="row">Your limit for a month</th>
             <td>{dollars(cost.month_limit)}</td>
@@ -237,6 +243,13 @@ function Cost({ cost }: Pick<About, 'cost'>) {
           </tr>
         </tbody>
       </table>
+      {cost.defender_month > 0 && (
+        <p className="small">
+          <Prose>
+            {"Defender is switched on for your whole Azure subscription. The app can't turn it off, so your limit doesn't count it."}
+          </Prose>
+        </p>
+      )}
       <p className="small">
         <Prose>{`Worked out from prices checked on ${dayMonth(cost.prices_checked)}. The Azure bill is always the truth.`}</Prose>
       </p>
