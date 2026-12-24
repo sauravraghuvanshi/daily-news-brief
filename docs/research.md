@@ -78,6 +78,7 @@ about 1.5 seconds.
 | Voices | Length | Words a minute |
 |---|---|---|
 | Azure HD, Ava and Andrew | 53.2 s | 187 |
+| Azure HD, Indian English: five women, each with Arjun | 50.6 to 54.6 s | 178 to 192 |
 | MAI-Voice-2.1, Priya and Dhruv | 61.1 s | 163 |
 | MAI-Voice-2.1, Harper and Grant | 62.3 s | 160 |
 | The sample episode | | 195 |

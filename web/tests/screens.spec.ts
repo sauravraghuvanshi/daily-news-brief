@@ -186,11 +186,20 @@ test('voices can be compared and chosen', async ({ page, open }) => {
 
 test('the first samples can be recorded from the page', async ({ page, open }) => {
   const world = await open('/voices', {
-    answers: { 'GET /api/voices/samples': () => ({ json: { ...samples(), items: [] } }) },
+    answers: { 'GET /api/voices/samples': () => ({ json: { ...samples(), items: [], missing: 3 } }) },
   });
   await page.getByRole('button', { name: 'Record the samples' }).click();
   await expect(page.getByRole('heading', { name: 'American, Azure HD' })).toBeVisible();
   expect(sent(world, 'POST', '/api/voices/samples')).toEqual([{}]);
+});
+
+test('voices added later can be recorded next to the ones that are there', async ({ page, open }) => {
+  const some = { ...samples(), items: samples().items.slice(0, 2), missing: 1 };
+  await open('/voices', { answers: { 'GET /api/voices/samples': () => ({ json: some }) } });
+  await expect(page.getByText('One more pair has no sample yet.')).toBeVisible();
+  await page.getByRole('button', { name: 'Record the missing samples' }).click();
+  await expect(page.getByRole('heading', { name: 'Indian, MAI-Voice' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Record the missing samples' })).toHaveCount(0);
 });
 
 test('about says what was missed, what failed, what it cost and what happens to the data', async ({ page, open }) => {

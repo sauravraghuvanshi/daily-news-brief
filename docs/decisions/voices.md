@@ -5,6 +5,7 @@
 | Voices | Words a minute | Result |
 |---|---|---|
 | Azure HD, Ava and Andrew | 187 | Closest to the sample |
+| Azure HD, Indian English: Aarti, Diya, Lavanya, Meera or Neerja, each with Arjun | 178 to 192 | Clear, and close to the sample. Arjun is the only man |
 | MAI-Voice-2.1, Priya and Dhruv (Indian English) | 163 | Clear, slower |
 | MAI-Voice-2.1, Harper and Grant | 160 | Clear, slower |
 | GPT-Live-1.2 | | Matched its script word for word once, and refused once |

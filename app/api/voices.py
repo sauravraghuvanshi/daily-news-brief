@@ -68,13 +68,14 @@ def samples(who: Owner) -> dict[str, Any]:
             for k in pairs
             if k in known
         ],
+        "missing": sum(k not in known for k in pairs),
         "mine": "/api/voices/samples/mine.mp3" if blobs().stat(f"{FOLDER}/mine.mp3") else None,
     }
 
 
 @router.post("/samples")
 async def record(who: Owner) -> dict[str, Any]:
-    """Record the same minute with every pair. A pair that fails is left out."""
+    """Record the same minute with each pair that has no sample yet. A pair that fails is left out."""
     from ..audio import mix  # slow to load, so only when it's needed
 
     def tidy(wav: bytes) -> tuple[bytes, float]:
@@ -84,24 +85,32 @@ async def record(who: Owner) -> dict[str, Any]:
     record_pace.check(who.id)
     profile = needs_profile()
     script = lines(profile)
+    count = sum(len(text.split()) for _, text in script)
+    known: dict[str, Any] = read_json(blobs(), f"{FOLDER}/index.json", {})
+    waiting = [name for name in config("models")["voices"]["pairs"] if name not in known]
     ai = Foundry(Usage(tables(), profile, "voices"))
-    known: dict[str, Any] = {}
-    try:
-        for name in config("models")["voices"]["pairs"]:
-            voices = voice.pair(name)
-            turns = [(voices[speaker], escape(say(text))) for speaker, text in script]
+    few = asyncio.Semaphore(3)
+
+    async def one(name: str) -> dict[str, Any] | None:
+        voices = voice.pair(name)
+        turns = [(voices[speaker], escape(say(text))) for speaker, text in script]
+        async with few:
             try:
                 mp3, seconds = await asyncio.to_thread(tidy, await ai.speak(turns, voices["family"]))
             except (ModelFailed, ValueError):
-                continue
-            blobs().write(f"{FOLDER}/{name}.mp3", mp3, "audio/mpeg")
-            count = sum(len(text.split()) for _, text in script)
-            known[name] = {"seconds": round(seconds, 1), "words_per_minute": round(count / seconds * 60)}
+                return None
+        blobs().write(f"{FOLDER}/{name}.mp3", mp3, "audio/mpeg")
+        return {"seconds": round(seconds, 1), "words_per_minute": round(count / seconds * 60)}
+
+    try:
+        made = dict(zip(waiting, await asyncio.gather(*map(one, waiting)), strict=True))
     finally:
         await ai.close()
-    if not known:
+    if waiting and not any(made.values()):
         raise HTTPException(503, "No voice answered. Try again in a few minutes.")
-    write_json(blobs(), f"{FOLDER}/index.json", known)
+    write_json(
+        blobs(), f"{FOLDER}/index.json", known | {name: facts for name, facts in made.items() if facts}
+    )
     return samples(who)
 
 

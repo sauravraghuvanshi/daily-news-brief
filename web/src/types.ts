@@ -339,6 +339,8 @@ export interface Draft {
 export interface VoiceSamples {
   script: string;
   items: { id: string; label: string; url: string; seconds: number; words_per_minute: number; chosen: boolean }[];
+  /** How many pairs have no sample yet. */
+  missing: number;
   mine: string | null;
 }
 

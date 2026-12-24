@@ -87,6 +87,15 @@ function Samples({ samples }: { samples: VoiceSamples }) {
           )}
         </ul>
       )}
+      {samples.items.length > 0 && samples.missing > 0 && (
+        <div className="empty">
+          <p>
+            {samples.missing === 1 ? 'One more pair has' : `${samples.missing} more pairs have`} no sample yet. Recording
+            takes about a minute and costs about 2 cents a pair.
+          </p>
+          <Action act={record}>Record the missing samples</Action>
+        </div>
+      )}
       {samples.script && (
         <Reveal label="Read the words">
           <p className="script">{samples.script}</p>

@@ -103,19 +103,45 @@ voices:
   regions:
     mai: [swedencentral, francecentral, centralindia, southeastasia, eastasia, japaneast, canadacentral, eastus, eastus2, westus, westus2, westus3, westeurope, northeurope]
     hd: [swedencentral, francecentral, centralindia, southeastasia, canadacentral, eastus, eastus2, westus2, westeurope]
+  # Shown in this order. Arjun is the only Indian man among the Azure HD voices.
   pairs:
+    hd-us:
+      label: "American, Azure HD: Ava and Andrew"
+      family: hd
+      host: en-US-Ava:DragonHDLatestNeural
+      guest: en-US-Andrew:DragonHDLatestNeural
+    hd-in-aarti:
+      label: "Indian, Azure HD: Aarti and Arjun"
+      family: hd
+      host: en-IN-Aarti:DragonHDLatestNeural
+      guest: en-IN-Arjun:DragonHDLatestNeural
+    hd-in-diya:
+      label: "Indian, Azure HD: Diya and Arjun"
+      family: hd
+      host: en-IN-Diya:DragonHDLatestNeural
+      guest: en-IN-Arjun:DragonHDLatestNeural
+    hd-in-lavanya:
+      label: "Indian, Azure HD: Lavanya and Arjun"
+      family: hd
+      host: en-IN-Lavanya:DragonHDLatestNeural
+      guest: en-IN-Arjun:DragonHDLatestNeural
+    hd-in-meera:
+      label: "Indian, Azure HD: Meera and Arjun"
+      family: hd
+      host: en-IN-Meera:DragonHDLatestNeural
+      guest: en-IN-Arjun:DragonHDLatestNeural
+    hd-in-neerja:
+      label: "Indian, Azure HD: Neerja and Arjun"
+      family: hd
+      host: en-IN-Neerja:DragonHDLatestNeural
+      guest: en-IN-Arjun:DragonHDLatestNeural
     mai-us:
-      label: American, MAI-Voice
+      label: "American, MAI-Voice: Harper and Grant"
       family: mai
       host: en-US-Harper:MAI-Voice-2.1
       guest: en-US-Grant:MAI-Voice-2.1
     mai-in:
-      label: Indian, MAI-Voice
+      label: "Indian, MAI-Voice: Priya and Dhruv"
       family: mai
       host: en-IN-Priya:MAI-Voice-2.1
       guest: en-IN-Dhruv:MAI-Voice-2.1
-    hd-us:
-      label: American, Azure HD
-      family: hd
-      host: en-US-Ava:DragonHDLatestNeural
-      guest: en-US-Andrew:DragonHDLatestNeural

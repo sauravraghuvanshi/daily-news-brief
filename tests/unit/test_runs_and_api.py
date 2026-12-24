@@ -727,8 +727,14 @@ def test_every_address_the_pages_use_exists(client, published):
 def test_voice_samples_can_be_recorded_and_played(client, published, ai, monkeypatch):
     monkeypatch.setattr("app.api.voices.Foundry", lambda usage: ai)
     ai.voice_down = {"mai"}
-    items = client.post("/api/voices/samples", headers=HEADERS).json()["items"]
-    assert [i["id"] for i in items] == ["hd-us"], "a pair that fails is left out"
+    first = client.post("/api/voices/samples", headers=HEADERS).json()
+    items = first["items"]
+    assert first["missing"] == 2 and all(i["id"].startswith("hd-") for i in items), (
+        "a pair that fails is left out"
+    )
+    ai.voice_down, ai.calls = set(), []
+    assert client.post("/api/voices/samples", headers=HEADERS).json()["missing"] == 0
+    assert ai.calls == ["speak-mai", "speak-mai"], "only the missing ones are recorded"
     assert client.get(items[0]["url"]).headers["content-type"] == "audio/mpeg"
     assert client.put("/api/voices/samples/mine", content=b"not audio", headers=HEADERS).status_code == 422
 

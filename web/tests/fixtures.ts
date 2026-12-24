@@ -747,6 +747,7 @@ export const samples = (): VoiceSamples => ({
       chosen: false,
     },
   ],
+  missing: 0,
   mine: null,
 });
 

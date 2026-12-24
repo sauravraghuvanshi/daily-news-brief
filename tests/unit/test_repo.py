@@ -76,7 +76,9 @@ def test_nothing_generated_or_personal_is_in_the_repo():
             r"(^|/)(profile\.yaml|\.env.*|versions\.json|build_info\.json)$|^app/static/|\.ipynb$|\.wav$", n
         )
     ]
-    assert not [p for p in files() if p.stat().st_size > 1_500_000]
+    # The README's example episode is the one large file that belongs here.
+    large = {p.relative_to(ROOT).as_posix() for p in files() if p.stat().st_size > 1_500_000}
+    assert large <= {"docs/example/2026-12-24.mp3"}
 
 
 @pytest.mark.parametrize("path", sorted((ROOT / "config").glob("*.yaml")), ids=lambda p: p.name)
