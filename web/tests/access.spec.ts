@@ -1,0 +1,171 @@
+/** Checks every screen and main state with axe, in light and dark. */
+
+import AxeBuilder from '@axe-core/playwright';
+import type { Page } from '@playwright/test';
+import type { World } from './fake.ts';
+import { catchUp, edition, me, today, TODAY } from './fixtures.ts';
+import { expect, story, test } from './helpers.ts';
+import { pretendToTalk, tell } from './talk-fake.ts';
+
+interface Screen {
+  name: string;
+  path: string;
+  world?: () => Partial<World>;
+  before?: (page: Page) => Promise<void>;
+  /** Opens the parts that start closed. */
+  act?: (page: Page) => Promise<void>;
+}
+
+const yesterday = () => edition({ id: '2027-01-05' });
+const building = { id: TODAY, status: 'running' as const, now: 'Writing and checking 10 stories', done: 3 };
+
+const screens: Screen[] = [
+  {
+    name: 'today, with everything open',
+    path: '/',
+    world: () => ({ today: today({ catch_up: catchUp }) }),
+    act: async (page) => {
+      await page.getByRole('button', { name: 'Transcript' }).click();
+      await page.getByRole('button', { name: /^Story 2:/ }).click();
+      await story(page, 1)
+        .getByRole('button', { name: /^Confirmed/ })
+        .click();
+      await story(page, 1).getByRole('button', { name: 'Why am I seeing this?' }).click();
+      await story(page, 1).getByRole('button', { name: 'Dislike, story 1', exact: true }).click();
+      await story(page, 3).getByRole('button', { name: 'Like, story 3', exact: true }).click();
+      await expect(page.locator('.dock')).toBeVisible();
+    },
+  },
+  {
+    name: 'today, being made',
+    path: '/',
+    world: () => ({ today: today({ state: 'building', edition: yesterday(), building }) }),
+  },
+  { name: 'today, failed', path: '/', world: () => ({ today: today({ state: 'failed', edition: yesterday() }) }) },
+  {
+    name: 'today, before the first brief',
+    path: '/',
+    world: () => ({ today: today({ state: 'none', edition: null }) }),
+  },
+  {
+    name: 'signed out',
+    path: '/',
+    world: () => ({ answers: { 'GET /api/me': () => ({ status: 401, json: { message: 'No' } }) } }),
+  },
+  { name: 'status', path: '/status' },
+  {
+    name: 'ask, with an answer',
+    path: '/ask?q=How%20much%20does%20it%20cost%3F',
+    act: async (page) => {
+      await page.getByRole('main').getByRole('button', { name: 'Ask', exact: true }).click();
+      await expect(page.getByRole('article')).toBeVisible();
+    },
+  },
+  {
+    name: 'talk',
+    path: '/ask',
+    before: pretendToTalk,
+    act: async (page) => {
+      await page.getByRole('button', { name: 'Talk instead' }).click();
+      await expect(page.getByRole('heading', { name: 'The microphone is on' })).toBeVisible();
+      await tell(
+        page,
+        { type: 'session.input_transcript.delta', delta: 'Hello' },
+        { type: 'session.output_transcript.delta', delta: 'Good morning.' },
+      );
+    },
+  },
+  { name: 'archive', path: '/archive' },
+  { name: 'an edition from the archive', path: '/archive/2027-01-02-weekly' },
+  { name: 'more', path: '/more' },
+  {
+    name: 'my taste, with a topic and a source open',
+    path: '/taste',
+    act: async (page) => {
+      await page.getByRole('button', { name: /^AI models and labs 3 sources/ }).click();
+      await page.getByRole('button', { name: 'Edit Cloud services' }).click();
+      await page.getByLabel('Name', { exact: true }).fill('Cloud prices');
+    },
+  },
+  { name: 'saved links', path: '/saved' },
+  {
+    name: 'settings, with the link shown',
+    path: '/settings',
+    act: async (page) => {
+      await page.getByRole('button', { name: 'Show the link' }).click();
+      await page.getByRole('button', { name: 'Create a new link' }).click();
+      await page.getByLabel('Ready by').fill('06:45');
+    },
+  },
+  { name: 'voices', path: '/voices' },
+  { name: 'about', path: '/about' },
+  {
+    name: 'setup, the plan',
+    path: '/setup?step=planning',
+    world: () => ({ me: me({ set_up: false }) }),
+    act: (page) => expect(page.getByRole('heading', { level: 1 })).toHaveText("Here's your plan"),
+  },
+  {
+    name: 'setup, a question',
+    path: '/setup?step=3',
+    world: () => ({ me: me({ set_up: false }) }),
+  },
+];
+
+for (const colorScheme of ['light', 'dark'] as const) {
+  for (const { name, path, world, before, act } of screens) {
+    test(`${name}, in ${colorScheme}`, async ({ page, open }) => {
+      await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' });
+      await before?.(page);
+      await open(path, world?.());
+      await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+      await expect(page.locator('.loading')).toHaveCount(0);
+      await act?.(page);
+      const { violations } = await new AxeBuilder({ page }).analyze();
+      const serious = violations
+        .filter(({ impact }) => impact === 'serious' || impact === 'critical')
+        .map(
+          ({ id, help, nodes }) =>
+            `${id}: ${help}\n  ${nodes
+              .slice(0, 4)
+              .map((node) => `${node.target.join(' ')} ${node.any[0]?.message ?? ''}`)
+              .join('\n  ')}`,
+        );
+      expect(serious).toEqual([]);
+    });
+  }
+}
+
+test('nothing is wider than a small phone, even with text at twice the size', async ({ page, open }, info) => {
+  test.skip(info.project.name !== 'phone', 'It sets its own width.');
+  await page.addInitScript(() => {
+    addEventListener('DOMContentLoaded', () => (document.documentElement.style.fontSize = '200%'));
+  });
+  await open('/');
+  for (const path of ['/', '/status', '/ask', '/archive', '/taste', '/saved', '/settings', '/voices', '/about']) {
+    await page.goto(path);
+    await expect(page.locator('.loading')).toHaveCount(0);
+    const over = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+    expect(over, path).toBeLessThanOrEqual(0);
+  }
+});
+
+test('what a finger touches is at least 44 pixels tall', async ({ page, open }, info) => {
+  test.skip(info.project.name !== 'phone', 'Only phones are touched.');
+  await open('/');
+  for (const path of ['/', '/status', '/ask', '/archive', '/more', '/taste', '/saved', '/settings', '/voices']) {
+    await page.goto(path);
+    await expect(page.locator('.loading')).toHaveCount(0);
+    const small = await page.evaluate(() =>
+      [
+        ...document.querySelectorAll<HTMLElement>(
+          'button, select, input, textarea, .nav a, .minute a, .sources a, .editions a, .more a, .button',
+        ),
+      ]
+        .filter((element) => element.offsetParent && !element.closest('.tick, .days, p'))
+        .filter((element) => element.getBoundingClientRect().height < 43.5)
+        .map((element) => `${element.tagName} ${element.className} ${element.textContent?.slice(0, 30)}`),
+    );
+    expect(small, path).toEqual([]);
+  }
+});

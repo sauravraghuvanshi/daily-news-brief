@@ -1,0 +1,318 @@
+/* Buttons, fields and messages. Everything a finger touches is at least 44px tall. */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.875rem;
+  padding: 0.5rem 1.375rem;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 600;
+  font-size: 1.0625rem;
+  line-height: 1.25;
+  text-align: center;
+  text-decoration: none;
+}
+
+.button.quiet {
+  background: none;
+  color: var(--ink);
+}
+
+@media (hover: hover) {
+  .button:hover:not(:disabled) {
+    background: color-mix(in srgb, var(--ink) 85%, var(--paper));
+  }
+
+  .button.quiet:hover:not(:disabled) {
+    background: var(--sunk);
+  }
+}
+
+.button:disabled {
+  opacity: 0.55;
+}
+
+.button.danger {
+  background: none;
+  border-color: var(--sun-text);
+  color: var(--sun-text);
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+/* A button that reads like a line of text. */
+.reveal,
+.plain {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-height: 2.75rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--bar);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+}
+
+.reveal[aria-expanded='true'] > svg:last-child {
+  transform: rotate(180deg);
+}
+
+.revealed {
+  flex-basis: 100%;
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  min-height: 2.75rem;
+  margin: -0.5rem 0 0.75rem -0.375rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.chip {
+  min-height: 2.75rem;
+  padding: 0.375rem 1rem;
+  border: 1.5px solid var(--bar);
+  border-radius: 999px;
+  background: var(--paper);
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+@media (hover: hover) {
+  .chip:hover {
+    border-color: var(--ink);
+  }
+}
+
+.outside {
+  display: inline-block;
+  vertical-align: -0.1em;
+  margin-left: 0.15em;
+  color: var(--soft);
+}
+
+/* --- What happened after a button ---------------------------------------------------------------- */
+
+.action {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+}
+
+.told {
+  font-size: 1rem;
+  color: var(--soft);
+}
+
+.told.bad {
+  color: var(--sun-text);
+  font-weight: 500;
+}
+
+.told textarea {
+  display: block;
+  margin-top: 0.5rem;
+  width: 100%;
+}
+
+.problem {
+  display: grid;
+  grid-template-columns: 1.5rem 1fr;
+  gap: 0.875rem 0.75rem;
+  justify-items: start;
+  margin-top: 1.5rem;
+}
+
+.problem .level {
+  color: var(--sun-text);
+}
+
+.problem .button {
+  grid-column: 2;
+}
+
+.empty {
+  margin-top: 1.75rem;
+}
+
+.empty > * + * {
+  margin-top: 1rem;
+}
+
+.empty .sunrise {
+  width: 6rem;
+}
+
+/* --- Waiting ------------------------------------------------------------------------------------- */
+
+.loading {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1.75rem;
+  color: var(--soft);
+  animation: appear 0.3s 0.35s both;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+.bars {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 1.125rem;
+}
+
+.bars i {
+  width: 4px;
+  height: 100%;
+  border-radius: 2px;
+  background: var(--sun);
+  transform-origin: bottom;
+  animation: speak 1s ease-in-out infinite alternate;
+}
+
+.bars i:nth-child(2) {
+  animation-delay: -0.6s;
+}
+
+.bars i:nth-child(3) {
+  animation-delay: -0.3s;
+}
+
+@keyframes speak {
+  from {
+    transform: scaleY(0.3);
+  }
+}
+
+.button .bars i {
+  background: currentColor;
+}
+
+/* --- Fields -------------------------------------------------------------------------------------- */
+
+.field {
+  display: grid;
+  gap: 0.375rem;
+}
+
+.field > label,
+.field > .label,
+legend {
+  font-weight: 650;
+}
+
+input:where(:not([type='checkbox'], [type='radio'], [type='file'], [type='range'])),
+select,
+textarea {
+  width: 100%;
+  min-height: 2.875rem;
+  padding: 0.5rem 0.875rem;
+  border: 1.5px solid var(--bar);
+  border-radius: 8px;
+  background: var(--paper);
+  font-size: 1.0625rem;
+}
+
+::placeholder {
+  color: var(--soft);
+  opacity: 1;
+}
+
+textarea {
+  line-height: 1.45;
+  resize: vertical;
+}
+
+select {
+  appearance: none;
+  padding-right: 2.5rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23828a91' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6.5 9.5 5.5 5.5 5.5-5.5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.75rem center;
+  background-size: 1.25rem;
+}
+
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline-offset: 1px;
+  border-radius: 8px;
+}
+
+.tick {
+  display: grid;
+  grid-template-columns: 1.5rem 1fr;
+  gap: 0 0.75rem;
+  align-items: center;
+  min-height: 2.75rem;
+}
+
+.tick input {
+  appearance: none;
+  display: grid;
+  place-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  margin: 0;
+  border: 2px solid var(--bar);
+  border-radius: 6px;
+  background: var(--paper);
+  cursor: pointer;
+}
+
+.tick input[type='radio'] {
+  border-radius: 50%;
+}
+
+.tick input::before {
+  content: '';
+  width: 0.875rem;
+  height: 0.875rem;
+  clip-path: polygon(12% 48%, 0 62%, 40% 100%, 100% 16%, 86% 4%, 38% 74%);
+  background: var(--paper);
+  transform: scale(0);
+}
+
+.tick input[type='radio']::before {
+  clip-path: circle(38%);
+}
+
+.tick input:checked {
+  border-color: var(--ink);
+  background: var(--ink);
+}
+
+.tick input:checked::before {
+  transform: none;
+}
+
+.tick label {
+  padding-block: 0.5rem;
+  cursor: pointer;
+}
+
+.tick .help {
+  grid-column: 2;
+  margin-top: -0.375rem;
+  padding-bottom: 0.375rem;
+}

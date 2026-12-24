@@ -1,0 +1,24 @@
+{
+ "source": "nature",
+ "url": "https://www.nature.com/nature.rss",
+ "type": "application/rss+xml; charset=utf-8",
+ "read_at": "2026-12-23T18:54:09Z",
+ "items": [
+  [
+   "2026-12-23T00:00:00Z",
+   "Squeaky sneakers and a big Schrödinger’s cat — the Nature Podcast highlights of 2026",
+   "https://www.nature.com/articles/d41586-026-03924-0"
+  ],
+  [
+   "2026-12-23T00:00:00Z",
+   "Stabilizing low work function by basic phenoxides for organic photovoltaics",
+   "https://www.nature.com/articles/s41586-026-11569-2"
+  ],
+  [
+   "2026-12-23T00:00:00Z",
+   "Defective human somitogenesis in the absence of HOX genes",
+   "https://www.nature.com/articles/s41586-026-11564-7"
+  ]
+ ],
+ "body": "<rdf:RDF xmlns:rdf=\"http://www.w3.org/1999/02/22-rdf-syntax-ns#\" xmlns:prism=\"http://prismstandard.org/namespaces/basic/2.0/\" xmlns:dc=\"http://purl.org/dc/elements/1.1/\" xmlns:content=\"http://purl.org/rss/1.0/modules/content/\" xmlns=\"http://purl.org/rss/1.0/\" xmlns:admin=\"http://webns.net/mvcb/\">\n    <item rdf:about=\"https://www.nature.com/articles/d41586-026-03924-0\">\n            <title>Squeaky sneakers and a big Schrödinger’s cat — the &lt;i&gt;Nature Podcast&lt;/i&gt; highlights of 2026</title>\n            <link>https://www.nature.com/articles/d41586-026-03924-0</link>\n            <content:encoded>Nature, Published online: 23 December 2026; doi:10.1038/d41586-026-03924-0 The team select some of their standout stories from the past 12 months.</content:encoded>\n            <dc:title>Squeaky sneakers and a big Schrödinger’s cat — the &lt;i&gt;Nature Podcast&lt;/i&gt; highlights of 2026</dc:title>\n            <dc:date>2026-12-23</dc:date>\n            </item>\n    \n        <item rdf:about=\"https://www.nature.com/articles/s41586-026-11569-2\">\n            <title>Stabilizing low work function by basic phenoxides for organic photovoltaics</title>\n            <link>https://www.nature.com/articles/s41586-026-11569-2</link>\n            <content:encoded>Nature, Published online: 23 December 2026; doi:10.1038/s41586-026-11569-2 Stabilizing low work function by basic phenoxides for organic photovoltaics</content:encoded>\n            <dc:title>Stabilizing low work function by basic phenoxides for organic photovoltaics</dc:title>\n            <dc:date>2026-12-23</dc:date>\n            </item>\n    \n        <item rdf:about=\"https://www.nature.com/articles/s41586-026-11564-7\">\n            <title>Defective human somitogenesis in the absence of &lt;i&gt;HOX&lt;/i&gt; genes</title>\n            <link>https://www.nature.com/articles/s41586-026-11564-7</link>\n            <content:encoded>Nature, Published online: 23 December 2026; doi:10.1038/s41586-026-11564-7 Defective human somitogenesis in the absence of HOX genes</content:encoded>\n            <dc:title>Defective human somitogenesis in the absence of &lt;i&gt;HOX&lt;/i&gt; genes</dc:title>\n            <dc:date>2026-12-23</dc:date>\n            </item>\n    \n        </rdf:RDF>"
+}

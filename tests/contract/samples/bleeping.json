@@ -1,0 +1,24 @@
+{
+ "source": "bleeping",
+ "url": "https://www.bleepingcomputer.com/feed/",
+ "type": "text/xml; charset=utf-8",
+ "read_at": "2026-12-23T18:54:09Z",
+ "items": [
+  [
+   "2026-12-23T18:33:14Z",
+   "W3C resets all account passwords after hackers breach its systems",
+   "https://www.bleepingcomputer.com/news/security/w3c-resets-all-account-passwords-after-hackers-breach-its-systems/"
+  ],
+  [
+   "2026-12-23T17:40:49Z",
+   "DigiCert, Barnes & Noble sites compromised to steal credit cards",
+   "https://www.bleepingcomputer.com/news/security/digicert-barnes-and-noble-sites-compromised-to-steal-credit-cards/"
+  ],
+  [
+   "2026-12-23T15:00:10Z",
+   "InfraTrust warns of exploited network device flaws, AI-powered attacks",
+   "https://www.bleepingcomputer.com/news/security/infratrust-warns-of-exploited-network-device-flaws-ai-powered-attacks/"
+  ]
+ ],
+ "body": "<rss xmlns:content=\"http://purl.org/rss/1.0/modules/content/\" xmlns:wfw=\"http://wellformedweb.org/CommentAPI/\" xmlns:dc=\"http://purl.org/dc/elements/1.1/\" xmlns:atom=\"http://www.w3.org/2005/Atom\" version=\"2.0\">\n\n<channel>\n        <title>BleepingComputer</title>\n\n        <link>https://www.bleepingcomputer.com/</link>\n        <atom:link href=\"https://www.bleepingcomputer.com/feed/\" rel=\"self\" type=\"application/rss+xml\"/>\n        \n <item>\n        <title>W3C resets all account passwords after hackers breach its systems</title>\n        <link>https://www.bleepingcomputer.com/news/security/w3c-resets-all-account-passwords-after-hackers-breach-its-systems/</link>\n        <pubDate>Wed, 23 Dec 2026 13:33:14 -0500</pubDate>\n        <guid>https://www.bleepingcomputer.com/news/security/w3c-resets-all-account-passwords-after-hackers-breach-its-systems/</guid>\n        <description>The World Wide Web Consortium (W3C) disclosed a security breach that exposed account credentials, internal databases, emails, confidential documents, and source</description>\n </item>\n\n <item>\n        <title>DigiCert, Barnes &amp; Noble sites compromised to steal credit cards</title>\n        <link>https://www.bleepingcomputer.com/news/security/digicert-barnes-and-noble-sites-compromised-to-steal-credit-cards/</link>\n        <pubDate>Wed, 23 Dec 2026 12:40:49 -0500</pubDate>\n        <guid>https://www.bleepingcomputer.com/news/security/digicert-barnes-and-noble-sites-compromised-to-steal-credit-cards/</guid>\n        <description>Hackers compromised third-party scripts used by companies including DigiCert and Barnes &amp; Noble, planting malicious code that stole payment card data from DigiC</description>\n </item>\n\n <item>\n        <title>InfraTrust warns of exploited network device flaws, AI-powered attacks</title>\n        <link>https://www.bleepingcomputer.com/news/security/infratrust-warns-of-exploited-network-device-flaws-ai-powered-attacks/</link>\n        <pubDate>Wed, 23 Dec 2026 10:00:10 -0500</pubDate>\n        <guid>https://www.bleepingcomputer.com/news/security/infratrust-warns-of-exploited-network-device-flaws-ai-powered-attacks/</guid>\n        <description>Eclypsium's December InfraTrust report warns of attacks targeting network appliances from Fortinet, F5, Cisco, and Palo Alto Networks, as threat actors increasi</description>\n </item>\n\n </channel>\n</rss>"
+}

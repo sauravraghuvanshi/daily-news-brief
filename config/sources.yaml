@@ -1,0 +1,171 @@
+# Where the news comes from. Change this to add, remove or fix a source for everyone who
+# copies the app. A reader's own additions live in their profile, not here.
+#
+# kind    how to read it: feed, links, changelog, huggingface, papers, hackernews or tencent.
+#         "links" needs "match", a pattern for the address of an article.
+# post    what to send, for a list that only answers a POST.
+# layer   official    the facts, from whoever made the news
+#         reporting   independent outlets
+#         discussion  what people are talking about. Never the only source for a fact
+# topic   a hint. The app still decides the topic of each story.
+# owner   who owns it, when that isn't the name. Two brands of one owner count as one outlet.
+# page    the address to show people, when "url" is a version made for machines.
+# covers  the names in a profile's "follow" lists that this source reports on directly.
+#
+# After a change, run: python scripts/test_sources.py
+
+checked: "2026-12-23"
+
+sources:
+  # --- AI labs outside China
+  - { id: openai, name: OpenAI, kind: feed, layer: official, topic: ai-labs, url: "https://openai.com/news/rss.xml", covers: [OpenAI] }
+  - { id: openai-api, name: OpenAI API changelog, owner: OpenAI, kind: changelog, layer: official, topic: ai-labs, url: "https://developers.openai.com/api/docs/changelog.md", page: "https://developers.openai.com/api/docs/changelog", covers: [OpenAI] }
+  - { id: anthropic, name: Anthropic, kind: links, match: "^/(news|research|engineering)/[^/]+$|^/claude-[^/]+$", layer: official, topic: ai-labs, url: "https://www.anthropic.com/news", covers: [Anthropic] }
+  - { id: claude-changelog, name: Claude changelog, owner: Anthropic, kind: links, match: "^/(changelog|blog)/", layer: official, topic: ai-labs, url: "https://claude.com/changelog", covers: [Anthropic] }
+  - { id: claude-api, name: Claude API release notes, owner: Anthropic, kind: changelog, layer: official, topic: ai-labs, url: "https://platform.claude.com/docs/en/release-notes/overview", covers: [Anthropic] }
+  - { id: deepmind, name: Google DeepMind, owner: Google, kind: feed, layer: official, topic: ai-labs, url: "https://deepmind.google/blog/rss.xml", covers: [Google DeepMind] }
+  - { id: google-ai, name: Google AI blog, owner: Google, kind: feed, layer: official, topic: ai-labs, url: "https://blog.google/innovation-and-ai/rss/", covers: [Google DeepMind] }
+  - { id: google-research, name: Google Research, owner: Google, kind: feed, layer: official, topic: ai-labs, url: "https://research.google/blog/rss/", covers: [Google DeepMind] }
+  - { id: gemini-api, name: Gemini API changelog, owner: Google, kind: changelog, layer: official, topic: ai-labs, url: "https://ai.google.dev/gemini-api/docs/changelog.md.txt", page: "https://ai.google.dev/gemini-api/docs/changelog", covers: [Google DeepMind] }
+  - { id: meta-ai, name: Meta AI research, owner: Meta, kind: links, match: "^/blog/.+", layer: official, topic: ai-labs, url: "https://research.meta.ai/blog/", covers: [Meta] }
+  - { id: meta-news, name: Meta newsroom, owner: Meta, kind: feed, layer: official, topic: ai-labs, url: "https://about.fb.com/news/feed/", covers: [Meta] }
+  - { id: mistral, name: Mistral, kind: links, match: "^/news/.+", layer: official, topic: ai-labs, url: "https://mistral.ai/news", covers: [Mistral] }
+  - { id: xai, name: SpaceX Super Intelligence, kind: links, match: "^/news/.+", layer: official, topic: ai-labs, url: "https://spacexsi.com/news", covers: ["xAI (SpaceX Super Intelligence)", xAI] }
+  - { id: microsoft-blog, name: Official Microsoft Blog, owner: Microsoft, kind: feed, layer: official, topic: ai-labs, url: "https://blogs.microsoft.com/feed/", covers: [Microsoft AI] }
+  - { id: nvidia, name: NVIDIA blog, owner: NVIDIA, kind: feed, layer: official, topic: ai-labs, url: "https://blogs.nvidia.com/feed/", covers: [NVIDIA] }
+  - { id: nvidia-press, name: NVIDIA press releases, owner: NVIDIA, kind: feed, layer: official, topic: ai-labs, url: "https://nvidianews.nvidia.com/releases.xml", covers: [NVIDIA] }
+  - { id: cohere, name: Cohere, kind: links, match: "^/blog/.+", layer: official, topic: ai-labs, url: "https://cohere.com/blog", covers: [Cohere] }
+  - { id: thinking-machines, name: Thinking Machines, kind: links, match: "^/(blog|news)/.+", layer: official, topic: ai-labs, url: "https://thinkingmachines.ai/blog/" }
+  - { id: hugging-face, name: Hugging Face blog, owner: Hugging Face, kind: feed, layer: official, topic: ai-labs, url: "https://huggingface.co/blog/feed.xml", covers: [Hugging Face] }
+
+  # --- China's AI labs: each lab's own page, and its models on Hugging Face
+  - { id: deepseek, name: DeepSeek, kind: changelog, layer: official, topic: china-ai, url: "https://api-docs.deepseek.com/updates/", covers: [DeepSeek] }
+  - { id: qwen, name: Alibaba Cloud Model Studio, owner: Alibaba, kind: changelog, layer: official, topic: china-ai, url: "https://www.alibabacloud.com/help/en/model-studio/newly-released-models", covers: [Qwen] }
+  - { id: kimi, name: Moonshot AI, kind: links, match: "^/en/blog/.+", layer: official, topic: china-ai, url: "https://www.kimi.com/en/blog/", covers: [Moonshot AI] }
+  - { id: zai, name: Z.ai, kind: changelog, layer: official, topic: china-ai, url: "https://docs.z.ai/release-notes/new-released", covers: [Z.ai] }
+  - { id: minimax, name: MiniMax, kind: changelog, layer: official, topic: china-ai, url: "https://platform.minimax.io/docs/release-notes/models", covers: [MiniMax] }
+  - { id: hunyuan, name: Tencent Hunyuan, owner: Tencent, kind: tencent, post: { pageNum: 1, pageSize: 20 }, layer: official, topic: china-ai, url: "https://api.hunyuan.tencent.com/api/blog/publicList", page: "https://hy.tencent.com/research", covers: [Tencent Hunyuan] }
+  - { id: bytedance-seed, name: ByteDance Seed, owner: ByteDance, kind: links, match: "^/en/(research|blog|models|public_papers)/.+", layer: official, topic: china-ai, url: "https://seed.bytedance.com/en/research", covers: [ByteDance Seed] }
+  - { id: ernie, name: Baidu ERNIE, owner: Baidu, kind: links, match: "^/(release|research/posts)/.+", layer: official, topic: china-ai, url: "https://ernie.baidu.com/blog/", covers: [Baidu ERNIE] }
+  - { id: hf-deepseek, name: DeepSeek on Hugging Face, owner: DeepSeek, kind: huggingface, layer: official, topic: china-ai, url: "https://huggingface.co/api/models?author=deepseek-ai&sort=createdAt&direction=-1&limit=20", covers: [DeepSeek] }
+  - { id: hf-qwen, name: Qwen on Hugging Face, owner: Alibaba, kind: huggingface, layer: official, topic: china-ai, url: "https://huggingface.co/api/models?author=Qwen&sort=createdAt&direction=-1&limit=20", covers: [Qwen] }
+  - { id: hf-moonshot, name: Moonshot AI on Hugging Face, owner: Moonshot AI, kind: huggingface, layer: official, topic: china-ai, url: "https://huggingface.co/api/models?author=moonshotai&sort=createdAt&direction=-1&limit=20", covers: [Moonshot AI] }
+  - { id: hf-zai, name: Z.ai on Hugging Face, owner: Z.ai, kind: huggingface, layer: official, topic: china-ai, url: "https://huggingface.co/api/models?author=zai-org&sort=createdAt&direction=-1&limit=20", covers: [Z.ai] }
+  - { id: hf-minimax, name: MiniMax on Hugging Face, owner: MiniMax, kind: huggingface, layer: official, topic: china-ai, url: "https://huggingface.co/api/models?author=MiniMaxAI&sort=createdAt&direction=-1&limit=20", covers: [MiniMax] }
+  - { id: hf-tencent, name: Tencent on Hugging Face, owner: Tencent, kind: huggingface, layer: official, topic: china-ai, url: "https://huggingface.co/api/models?author=tencent&sort=createdAt&direction=-1&limit=20", covers: [Tencent Hunyuan] }
+  - { id: hf-seed, name: ByteDance Seed on Hugging Face, owner: ByteDance, kind: huggingface, layer: official, topic: china-ai, url: "https://huggingface.co/api/models?author=ByteDance-Seed&sort=createdAt&direction=-1&limit=20", covers: [ByteDance Seed] }
+  - { id: hf-baidu, name: Baidu on Hugging Face, owner: Baidu, kind: huggingface, layer: official, topic: china-ai, url: "https://huggingface.co/api/models?author=baidu&sort=createdAt&direction=-1&limit=20", covers: [Baidu ERNIE] }
+  - { id: hf-stepfun, name: StepFun on Hugging Face, owner: StepFun, kind: huggingface, layer: official, topic: china-ai, url: "https://huggingface.co/api/models?author=stepfun-ai&sort=createdAt&direction=-1&limit=20", covers: [StepFun] }
+  - { id: hf-mimo, name: Xiaomi MiMo on Hugging Face, owner: Xiaomi, kind: huggingface, layer: official, topic: china-ai, url: "https://huggingface.co/api/models?author=XiaomiMiMo&sort=createdAt&direction=-1&limit=20", covers: [Xiaomi MiMo] }
+
+  # --- English coverage of China's AI
+  - { id: scmp-tech, name: South China Morning Post, owner: Alibaba, kind: feed, layer: reporting, topic: china-ai, url: "https://www.scmp.com/rss/36/feed" }
+  - { id: pandaily, name: Pandaily, kind: feed, layer: reporting, topic: china-ai, url: "https://pandaily.com/feed/" }
+  - { id: technode, name: TechNode, kind: feed, layer: reporting, topic: china-ai, url: "https://technode.com/feed/" }
+  - { id: hello-china-tech, name: Hello China Tech, kind: feed, layer: reporting, topic: china-ai, url: "https://hellochinatech.com/feed" }
+  - { id: chinatalk, name: ChinaTalk, kind: feed, layer: reporting, topic: china-ai, url: "https://www.chinatalk.media/feed" }
+  - { id: interconnects, name: Interconnects, kind: feed, layer: reporting, topic: china-ai, url: "https://www.interconnects.ai/feed" }
+
+  # --- Cloud and developer tools
+  - { id: azure-updates, name: Azure updates, owner: Microsoft, kind: feed, layer: official, topic: cloud, url: "https://www.microsoft.com/releasecommunications/api/v2/azure/rss", covers: [Azure] }
+  - { id: foundry-blog, name: Microsoft Foundry blog, owner: Microsoft, kind: feed, layer: official, topic: cloud, url: "https://devblogs.microsoft.com/foundry/feed/", covers: [Azure] }
+  - { id: aws-new, name: AWS what's new, owner: Amazon, kind: feed, layer: official, topic: cloud, url: "https://aws.amazon.com/about-aws/whats-new/recent/feed/", covers: [AWS] }
+  - { id: aws-blog, name: AWS News Blog, owner: Amazon, kind: feed, layer: official, topic: cloud, url: "https://aws.amazon.com/blogs/aws/feed/", covers: [AWS] }
+  - { id: gcp-notes, name: Google Cloud release notes, owner: Google, kind: feed, layer: official, topic: cloud, url: "https://docs.cloud.google.com/feeds/gcp-release-notes.xml", covers: [Google Cloud] }
+  - { id: gcp-blog, name: Google Cloud blog, owner: Google, kind: feed, layer: official, topic: cloud, url: "https://cloudblog.withgoogle.com/rss/", covers: [Google Cloud] }
+  - { id: cloudflare, name: Cloudflare changelog, owner: Cloudflare, kind: feed, layer: official, topic: cloud, url: "https://developers.cloudflare.com/changelog/rss/index.xml", covers: [Cloudflare] }
+  - { id: github, name: GitHub changelog, owner: Microsoft, kind: feed, layer: official, topic: agents, url: "https://github.blog/changelog/feed/", covers: [GitHub, coding agents] }
+  - { id: vercel, name: Vercel changelog, owner: Vercel, kind: feed, layer: official, topic: agents, url: "https://vercel.com/atom", covers: [agent frameworks] }
+  - { id: oracle, name: Oracle Cloud release notes, owner: Oracle, kind: links, match: "/iaas/releasenotes/(?!services/)[^/]+/.+[.]htm", layer: official, topic: cloud, url: "https://docs.oracle.com/en-us/iaas/releasenotes/", covers: [Oracle Cloud] }
+  - { id: alibaba-cloud, name: Alibaba Cloud blog, owner: Alibaba, kind: links, match: "^/blog/.+_\\d+", layer: official, topic: cloud, url: "https://www.alibabacloud.com/blog" }
+
+  # --- News and analysis
+  - { id: the-decoder, name: The Decoder, kind: links, match: "^/[a-z0-9-]{25,}/$", layer: reporting, topic: ai-labs, url: "https://the-decoder.com/", covers: [OpenAI, Anthropic, Google DeepMind, Meta, Mistral, xAI] }
+  - { id: techcrunch-ai, name: TechCrunch, kind: feed, layer: reporting, topic: ai-labs, url: "https://techcrunch.com/category/artificial-intelligence/feed/", covers: [OpenAI, Anthropic, AI-first startups] }
+  - { id: verge-ai, name: The Verge, owner: Vox Media, kind: feed, layer: reporting, topic: ai-labs, url: "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml" }
+  - { id: infoq-ai, name: InfoQ, kind: feed, layer: reporting, topic: agents, url: "https://feed.infoq.com/ai-ml-data-eng/", covers: [agent frameworks, evaluation] }
+  - { id: simon-willison, name: Simon Willison, kind: feed, layer: reporting, topic: agents, url: "https://simonwillison.net/atom/everything/", covers: [coding agents, MCP] }
+  - { id: epoch, name: Epoch AI, kind: feed, layer: reporting, topic: ai-labs, url: "https://epoch.ai/atom.xml", covers: [evaluation, inference cost] }
+  - { id: new-stack, name: The New Stack, owner: Insight Partners, kind: feed, layer: reporting, topic: agents, url: "https://thenewstack.io/feed/", covers: [agent frameworks, coding agents, MCP] }
+  - { id: siliconangle, name: SiliconANGLE, kind: feed, layer: reporting, topic: cloud, url: "https://siliconangle.com/feed/", covers: [AWS, Google Cloud, Azure, Oracle Cloud] }
+  - { id: dcd, name: Data Center Dynamics, kind: feed, layer: reporting, topic: cloud, url: "https://www.datacenterdynamics.com/en/rss/", covers: [Azure, AWS, Google Cloud] }
+  - { id: ars, name: Ars Technica, owner: Conde Nast, kind: feed, layer: reporting, topic: ai-labs, url: "https://feeds.arstechnica.com/arstechnica/index" }
+  - { id: guardian-ai, name: The Guardian, owner: Guardian Media Group, kind: feed, layer: reporting, topic: ai-labs, url: "https://www.theguardian.com/technology/artificialintelligenceai/rss" }
+  - { id: bbc-tech, name: BBC News, owner: BBC, kind: feed, layer: reporting, topic: ai-labs, url: "https://feeds.bbci.co.uk/news/technology/rss.xml" }
+  - { id: cnbc-tech, name: CNBC, owner: Versant, kind: feed, layer: reporting, topic: markets, url: "https://www.cnbc.com/id/19854910/device/rss/rss.html", covers: [global technology earnings] }
+  - { id: bleeping, name: BleepingComputer, kind: feed, layer: reporting, topic: security, url: "https://www.bleepingcomputer.com/feed/", covers: [cloud accounts, open-source packages] }
+  - { id: hacker-news-security, name: The Hacker News, kind: feed, layer: reporting, topic: security, url: "https://feeds.feedburner.com/TheHackersNews", covers: [AI apps, coding agents, cloud accounts] }
+
+  # --- Discussion
+  - { id: ainews, name: AINews, owner: Latent Space, kind: feed, layer: discussion, topic: discussion, url: "https://latent.space/feeds/news.xml" }
+  - { id: techmeme, name: Techmeme, kind: feed, layer: discussion, topic: discussion, url: "https://www.techmeme.com/feed.xml" }
+  - { id: hn, name: Hacker News, owner: Y Combinator, kind: hackernews, layer: discussion, topic: discussion, url: "https://hn.algolia.com/api/v1/search_by_date?tags=story&numericFilters=points%3E120,created_at_i%3E{since}&hitsPerPage=60" }
+  - { id: tldr-ai, name: TLDR AI, owner: TLDR, kind: feed, layer: discussion, topic: discussion, url: "https://tldr.tech/api/rss/ai" }
+  - { id: hf-papers, name: Hugging Face papers, owner: Hugging Face, kind: papers, layer: discussion, topic: discussion, url: "https://huggingface.co/api/daily_papers" }
+
+  # --- India
+  - { id: entrackr, name: Entrackr, kind: feed, layer: reporting, topic: india-startups, url: "https://entrackr.com/rss", covers: [funding, IPOs, unit economics] }
+  - { id: inc42, name: Inc42, kind: feed, layer: reporting, topic: india-startups, url: "https://inc42.com/feed/", covers: [funding, IPOs, AI-first startups] }
+  - { id: yourstory, name: YourStory, kind: feed, layer: reporting, topic: india-startups, url: "https://yourstory.com/feed", covers: [funding, AI-first startups] }
+  - { id: et-ai, name: Economic Times, owner: Times Group, kind: links, match: "^/tech/.+/articleshow/", layer: reporting, topic: india-startups, url: "https://economictimes.indiatimes.com/tech/artificial-intelligence", covers: [IndiaAI Mission, Sarvam AI] }
+  - { id: et-tech, name: Economic Times, owner: Times Group, kind: feed, layer: reporting, topic: india-startups, url: "https://economictimes.indiatimes.com/tech/rssfeeds/13357270.cms", covers: [Indian technology shares] }
+  - { id: et-startups, name: Economic Times, owner: Times Group, kind: feed, layer: reporting, topic: india-startups, url: "https://economictimes.indiatimes.com/tech/startups/rssfeeds/78570540.cms", covers: [funding, IPOs, unit economics, AI-first startups] }
+  - { id: et-it, name: Economic Times, owner: Times Group, kind: feed, layer: reporting, topic: india-startups, url: "https://economictimes.indiatimes.com/tech/information-tech/rssfeeds/78570530.cms", covers: [Indian technology shares] }
+  - { id: et-markets, name: Economic Times, owner: Times Group, kind: feed, layer: reporting, topic: markets, url: "https://economictimes.indiatimes.com/markets/rssfeeds/1977021501.cms", covers: [Sensex, Nifty, SEBI] }
+  - { id: moneycontrol-tech, name: Moneycontrol, owner: Network18, kind: links, match: "^/news/(technology|business|india)/.+-\\d+\\.html", layer: reporting, topic: india-startups, url: "https://www.moneycontrol.com/news/technology/", covers: [Indian technology shares] }
+  - { id: moneycontrol-markets, name: Moneycontrol, owner: Network18, kind: links, match: "^/news/business/(markets|stocks|economy|ipo)/.+-\\d+\\.html", layer: reporting, topic: markets, url: "https://www.moneycontrol.com/news/business/markets/", covers: [Sensex, Nifty] }
+  - { id: hindu-business, name: The Hindu, owner: THG Publishing, kind: feed, layer: reporting, topic: markets, url: "https://www.thehindu.com/business/feeder/default.rss", covers: [Sensex, Nifty, RBI] }
+  - { id: hindu-national, name: The Hindu, owner: THG Publishing, kind: feed, layer: reporting, topic: india-politics, url: "https://www.thehindu.com/news/national/feeder/default.rss", covers: [Parliament, elections, national policy] }
+  - { id: hindu-elections, name: The Hindu, owner: THG Publishing, kind: feed, layer: reporting, topic: india-politics, url: "https://www.thehindu.com/elections/feeder/default.rss", covers: [elections] }
+  - { id: et-politics, name: Economic Times, owner: Times Group, kind: feed, layer: reporting, topic: india-politics, url: "https://economictimes.indiatimes.com/news/politics-and-nation/rssfeeds/1052732854.cms", covers: [Parliament, elections, national policy, state policy that affects technology] }
+  - { id: bs-politics, name: Business Standard, kind: feed, layer: reporting, topic: india-politics, url: "https://www.business-standard.com/rss/politics-155.rss", covers: [Parliament, elections, national policy] }
+  - { id: ndtv, name: NDTV, owner: AMG Media Networks, kind: feed, layer: reporting, topic: india-politics, url: "https://feeds.feedburner.com/ndtvnews-india-news", covers: [Parliament, elections, national policy, state policy that affects technology] }
+  - { id: hindustan-times, name: Hindustan Times, owner: HT Media, kind: feed, layer: reporting, topic: india-politics, url: "https://www.hindustantimes.com/feeds/rss/india-news/rssfeed.xml", covers: [Parliament, elections, national policy] }
+  - { id: mint-ai, name: Mint, owner: HT Media, kind: feed, layer: reporting, topic: india-startups, url: "https://www.livemint.com/rss/AI", covers: [IndiaAI Mission, Sarvam AI] }
+  - { id: bs-tech, name: Business Standard, kind: feed, layer: reporting, topic: india-startups, url: "https://www.business-standard.com/rss/technology-108.rss", covers: [Indian technology shares, funding] }
+  - { id: bs-companies, name: Business Standard, kind: feed, layer: reporting, topic: india-startups, url: "https://www.business-standard.com/rss/companies-101.rss", covers: [funding, IPOs, Indian technology shares] }
+  - { id: mint-companies, name: Mint, owner: HT Media, kind: feed, layer: reporting, topic: india-startups, url: "https://www.livemint.com/rss/companies", covers: [funding, IPOs] }
+  - { id: hindu-tech, name: The Hindu, owner: THG Publishing, kind: feed, layer: reporting, topic: india-startups, url: "https://www.thehindu.com/sci-tech/technology/feeder/default.rss", covers: [Sarvam AI, IndiaAI Mission] }
+  - { id: bs-markets, name: Business Standard, kind: feed, layer: reporting, topic: markets, url: "https://www.business-standard.com/rss/markets-106.rss", covers: [Sensex, Nifty, SEBI, RBI] }
+  - { id: indian-startup-news, name: IndianStartupNews, kind: feed, layer: reporting, topic: india-startups, url: "https://indianstartupnews.com/rss", covers: [funding, AI-first startups] }
+  - { id: rbi, name: Reserve Bank of India, kind: feed, layer: official, topic: markets, url: "https://www.rbi.org.in/pressreleases_rss.xml", covers: [RBI] }
+  - { id: sebi, name: SEBI, kind: feed, layer: official, topic: markets, url: "https://www.sebi.gov.in/sebirss.xml", covers: [SEBI] }
+  - { id: prs, name: PRS Legislative Research, kind: links, match: "^/billtrack/.+", layer: official, topic: india-politics, url: "https://prsindia.org/billtrack", covers: [Parliament] }
+
+  # --- Something different: science, space, health, climate, history and culture
+  - { id: bbc-science, name: BBC News, owner: BBC, kind: feed, layer: reporting, topic: different, url: "https://feeds.bbci.co.uk/news/science_and_environment/rss.xml" }
+  - { id: quanta, name: Quanta Magazine, kind: feed, layer: reporting, topic: different, url: "https://www.quantamagazine.org/feed/" }
+  - { id: nature, name: Nature, owner: Springer Nature, kind: feed, layer: reporting, topic: different, url: "https://www.nature.com/nature.rss" }
+  - { id: guardian-science, name: The Guardian, owner: Guardian Media Group, kind: feed, layer: reporting, topic: different, url: "https://www.theguardian.com/science/rss" }
+  - { id: conversation, name: The Conversation, kind: feed, layer: reporting, topic: different, url: "https://theconversation.com/global/articles.atom" }
+
+# Used only to measure what the brief missed. The app never builds an edition from these.
+check_sources:
+  - { id: llm-releases, name: LLM Releases, kind: links, match: "^/models/.+", layer: check, url: "https://www.llm-releases.com/latest" }
+  - { id: the-batch, name: The Batch, kind: links, match: "^/the-batch/issue-[0-9]+/?$", layer: check, url: "https://www.deeplearning.ai/the-batch/" }
+  - { id: last-week-in-ai, name: Last Week in AI, kind: feed, layer: check, url: "https://lastweekin.ai/feed" }
+  - { id: import-ai, name: Import AI, kind: feed, layer: check, url: "https://importai.substack.com/feed" }
+  - { id: recode-china-ai, name: Recode China AI, kind: feed, layer: check, url: "https://www.recodechinaai.com/feed" }
+  - { id: ctc-decoded, name: CTC Decoded, kind: links, match: "^/(?!about|privacy|terms|contact|tag|category|author)[a-z0-9-]+/.+|^/[a-z0-9-]{20,}/?$", layer: check, url: "https://ctcdecoded.com/" }
+
+# Where "Is anything down?" gets its answer, checked every three minutes.
+#
+# name   must match a name under "services" in the profile
+# kind   which reader understands the format. See app/news/sources/status.py
+# urls   what the app reads
+# page   what a person sees when they tap the service
+# note   shown on the Status screen when the answer has a limit worth knowing
+# skip_parts  parts to ignore. Cloudflare lists every city, and some are always being moved
+# words  names people use for it, for "People are reporting problems"
+status_pages:
+  - { name: Azure, kind: azure, urls: ["https://rssfeed.azure.status.microsoft/en-us/status/feed/"], page: "https://azure.status.microsoft/en-us/status", note: "Azure's public page covers widespread incidents only.", words: [azure] }
+  - { name: Microsoft 365, kind: m365, urls: ["https://status.cloud.microsoft/api/posts/mac", "https://status.cloud.microsoft/api/posts/m365Consumer"], page: "https://status.cloud.microsoft/m365/", note: "Microsoft's public page covers the largest incidents only.", words: [microsoft 365, office 365, teams, outlook] }
+  - { name: AWS, kind: aws, urls: ["https://health.aws.amazon.com/public/currentevents"], page: "https://health.aws.amazon.com/health/status", words: [aws, amazon web services] }
+  - { name: Google Cloud, kind: gcp, urls: ["https://status.cloud.google.com/incidents.json"], page: "https://status.cloud.google.com/", words: [google cloud, gcp] }
+  - { name: OpenAI, kind: statuspage, urls: ["https://status.openai.com/api/v2/summary.json", "https://status.openai.com/api/v2/incidents.json"], page: "https://status.openai.com/", words: [openai, chatgpt] }
+  - { name: Claude, kind: statuspage-html, urls: ["https://status.claude.com/"], page: "https://status.claude.com/", words: [claude, anthropic] }
+  - { name: GitHub, kind: statuspage-html, urls: ["https://www.githubstatus.com/"], page: "https://www.githubstatus.com/", words: [github] }
+  - { name: Gemini API, kind: gcp, only: Gemini, urls: ["https://status.cloud.google.com/incidents.json"], page: "https://aistudio.google.com/status", note: "Checked through Google Cloud's status page. AI Studio's own page can't be read by an app.", words: [gemini] }
+  - { name: Cloudflare, kind: statuspage, urls: ["https://www.cloudflarestatus.com/api/v2/summary.json"], page: "https://www.cloudflarestatus.com/", skip_parts: "[(][A-Z]{3}[)]$", words: [cloudflare] }
+  - { name: Hugging Face, kind: betterstack, urls: ["https://status.huggingface.co/index.json"], page: "https://status.huggingface.co/", words: [hugging face, huggingface] }
+  - { name: DeepSeek, kind: flashduty, urls: ["https://status.deepseek.com/history.rss"], page: "https://status.deepseek.com/", words: [deepseek] }

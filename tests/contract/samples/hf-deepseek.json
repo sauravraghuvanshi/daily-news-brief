@@ -1,0 +1,24 @@
+{
+ "source": "hf-deepseek",
+ "url": "https://huggingface.co/api/models?author=deepseek-ai&sort=createdAt&direction=-1&limit=20",
+ "type": "application/json; charset=utf-8",
+ "read_at": "2026-12-23T18:54:09Z",
+ "items": [
+  [
+   "2026-12-12T15:40:56Z",
+   "deepseek-ai/DeepSeek-V4.1-Flash-1214 published on Hugging Face",
+   "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214"
+  ],
+  [
+   "2026-10-17T02:40:38Z",
+   "deepseek-ai/DeepSeek-V4.1-Flash-1017 published on Hugging Face",
+   "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017"
+  ],
+  [
+   "2026-09-10T02:17:58Z",
+   "deepseek-ai/DeepSeek-V4.1-Flash published on Hugging Face",
+   "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash"
+  ]
+ ],
+ "body": "[{\"id\": \"deepseek-ai/DeepSeek-V4.1-Flash-1214\", \"pipeline_tag\": \"image-text-to-text\", \"createdAt\": \"2026-12-12T15:40:56.000Z\", \"tags\": [\"license:mit\"]}, {\"id\": \"deepseek-ai/DeepSeek-V4.1-Flash-1017\", \"pipeline_tag\": \"image-text-to-text\", \"createdAt\": \"2026-10-17T02:40:38.000Z\", \"tags\": [\"license:mit\"]}, {\"id\": \"deepseek-ai/DeepSeek-V4.1-Flash\", \"pipeline_tag\": \"image-text-to-text\", \"createdAt\": \"2026-09-10T02:17:58.000Z\", \"tags\": [\"license:mit\"]}]"
+}

@@ -1,0 +1,24 @@
+{
+ "source": "entrackr",
+ "url": "https://entrackr.com/rss",
+ "type": "application/xml",
+ "read_at": "2026-12-23T18:54:09Z",
+ "items": [
+  [
+   "2026-12-23T12:33:24Z",
+   "Bounce raises $27 Mn led by Sofina, Eicher Motors joins the round",
+   "https://entrackr.com/news/bounce-raises-27-mn-led-by-sofina-eicher-motors-joins-the-round-12940405"
+  ],
+  [
+   "2026-12-23T12:01:53Z",
+   "Groww crosses 5 Cr demat accounts, commands over 20% market share",
+   "https://entrackr.com/news/groww-crosses-5-cr-demat-accounts-commands-over-20-market-share-12940263"
+  ],
+  [
+   "2026-12-23T10:01:52Z",
+   "Stable Money reports Rs 2,439 Cr gross revenue in FY26; losses jumps 2.4X",
+   "https://entrackr.com/fintrackr/stable-money-reports-rs-2439-cr-gross-revenue-in-fy26-losses-jumps-24x-12939799"
+  ]
+ ],
+ "body": "<rss xmlns:atom=\"http://www.w3.org/2005/Atom\" xmlns:content=\"http://purl.org/rss/1.0/modules/content/\" xmlns:dc=\"http://purl.org/dc/elements/1.1/\" xmlns:dcterms=\"http://purl.org/dc/terms/\" xmlns:geo=\"http://www.w3.org/2003/01/geo/wgs84_pos#\" xmlns:georss=\"http://www.georss.org/georss\" xmlns:media=\"http://search.yahoo.com/mrss/\" xmlns:slash=\"http://purl.org/rss/1.0/modules/slash/\" xmlns:sy=\"http://purl.org/rss/1.0/modules/syndication/\" xmlns:wfw=\"http://wellformedweb.org/CommentAPI/\" version=\"2.0\"><channel xmlns:media=\"http://search.yahoo.com/mrss/\"><title>Entrackr : Latest Posts</title><link>https://entrackr.com</link><atom:link href=\"https://entrackr.com/rss\" rel=\"self\"/><item><title>Bounce raises $27 Mn led by Sofina, Eicher Motors joins the round </title><link>https://entrackr.com/news/bounce-raises-27-mn-led-by-sofina-eicher-motors-joins-the-round-12940405</link><description>Electric two-wheeler startup Bounce has raised $27 million (around Rs 240 crore) in an equity funding round led by Belgium-based investment firm Sofina, with pa</description><pubDate>Wed, 23 Dec 2026 18:03:24 +0530</pubDate><guid isPermaLink=\"true\"> https://entrackr.com/news/bounce-raises-27-mn-led-by-sofina-eicher-motors-joins-the-round-12940405</guid><media:content></media:content></item><item><title>Groww crosses 5 Cr demat accounts, commands over 20% market share </title><link>https://entrackr.com/news/groww-crosses-5-cr-demat-accounts-commands-over-20-market-share-12940263</link><description>Groww has crossed 5 crore demat accounts, becoming the first investment platform in India to achieve the milestone. The Bengaluru-based company now accounts for</description><pubDate>Wed, 23 Dec 2026 17:31:53 +0530</pubDate><guid isPermaLink=\"true\"> https://entrackr.com/news/groww-crosses-5-cr-demat-accounts-commands-over-20-market-share-12940263</guid><media:content></media:content></item><item><title>Stable Money reports Rs 2,439 Cr gross revenue in FY26; losses jumps 2.4X </title><link>https://entrackr.com/fintrackr/stable-money-reports-rs-2439-cr-gross-revenue-in-fy26-losses-jumps-24x-12939799</link><description>Stable Money, a wealthtech platform focused on fixed-return investment products such as fixed deposits and bonds, reported a more than 23-fold jump in its gross</description><pubDate>Wed, 23 Dec 2026 15:31:52 +0530</pubDate><guid isPermaLink=\"true\"> https://entrackr.com/fintrackr/stable-money-reports-rs-2439-cr-gross-revenue-in-fy26-losses-jumps-24x-12939799</guid><media:content></media:content></item></channel></rss>"
+}

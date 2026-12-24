@@ -1,0 +1,117 @@
+# Daily News Brief
+
+A private morning news brief that ends. Each weekday it reads about 100 sources, picks up to ten
+stories, checks every claim against its source, and records a two-host podcast of 6 to 8 minutes.
+Then you're done for the day.
+
+<p>
+  <img src="docs/screenshots/today-phone.png" width="240" alt="Today's edition on a phone: the date, a sound wave split into numbered stories, and large play controls.">
+  <img src="docs/screenshots/story-phone-dark.png" width="240" alt="A story in dark mode: headline, summary, why it matters, its sources, and buttons to like, dislike and save.">
+  <img src="docs/screenshots/end-phone.png" width="240" alt="The end of the edition: one thing to remember, the market close, and the words You're done for today.">
+</p>
+
+- **One edition a day**, ready before you leave home. No feed, no streaks, no unread counts.
+- **A podcast** in your usual podcast app, through a private link.
+- **"Is anything down?"** answered every morning, and an alert when a service you follow breaks.
+- **It learns** from likes and dislikes. Every Sunday it tells you what it missed.
+- **It's yours.** Each copy serves one reader and runs in their own Azure subscription. All AI goes
+  through Microsoft Foundry.
+
+## Set up your own
+
+You need an Azure subscription where you are Owner, or Contributor plus Role Based Access Control
+Administrator. It takes about 20 minutes, and most of that is waiting.
+
+1. Choose **Use this template** at the top of this page, and create a private repo.
+2. Open your repo in GitHub Codespaces: **Code**, then **Codespaces**, then **Create codespace**.
+   Everything you need is installed. To use your own computer instead, see [below](#on-your-own-computer).
+3. Sign in to Azure, once for each tool:
+
+   ```bash
+   az login --use-device-code
+   azd auth login --use-device-code
+   ```
+
+   If your organisation blocks this from Codespaces, do these steps on your own computer.
+4. Create everything and deploy it:
+
+   ```bash
+   azd up
+   ```
+
+   Give the environment a short name such as `news`, and choose your subscription, the region nearest
+   you, and a new resource group. A check then picks an AI region where every model and voice is
+   available. If something is missing, it says what. If a policy in your organisation blocks public
+   storage, it tells you to run `azd up` again, and uses private networking.
+5. Open the web address it prints, sign in, and say what you want to follow. Your first edition
+   starts building straight away and takes about 15 minutes.
+6. Let your repo deploy itself from now on:
+
+   ```bash
+   gh auth login
+   python scripts/connect_github.py
+   ```
+
+   Every push to `main` is then tested and deployed. No password or key is stored in GitHub.
+
+Next, [set up your phone](docs/phone-setup.md): the podcast, outage alerts and the car.
+
+## What it costs
+
+About **$45 a month** for a daily edition, or **$68** where a policy makes you use private networking. Talk
+mode costs about 5 cents a minute and uses only what's left of your monthly limit. The app stops itself at $3 a day, and Azure
+emails you at half, 80% and all of $75 a month. [Every line of the estimate](docs/costs.md).
+
+## Change it
+
+| To change | Go to |
+|---|---|
+| Topics, sources and what it has learned | **My taste** in the app |
+| Schedule, voices, alerts, limits | **Settings** in the app |
+| Everything about you, as one file | **Settings**, then **Download my profile**. Its shape is in [profile.example.yaml](profile.example.yaml) |
+| Which model does what, or a different AI region | [config/models.yaml](config/models.yaml) |
+| How stories are scored | [config/scoring.yaml](config/scoring.yaml) |
+| The shared list of sources | [config/sources.yaml](config/sources.yaml) |
+| How the voices say a name | [config/pronunciation.yaml](config/pronunciation.yaml) |
+| The instructions each AI agent follows | [app/agents/prompts](app/agents/prompts) |
+
+Push the change to `main` and it goes live in about 15 minutes. If the live check fails, the last
+good version is put back.
+
+## Pause it, go back, or remove it
+
+- **Pause:** in **Settings**, turn off every edition day. Outage alerts carry on.
+- **Go back:** on GitHub, open **Actions**, then **deploy**, pick an earlier run and choose
+  **Re-run all jobs**.
+- **Remove:** run `azd down --purge`. It deletes everything in the resource group, frees the names,
+  and deletes the app registration.
+
+## On your own computer
+
+Install [Python 3.13 or later](https://www.python.org/downloads/), [Node.js 22 or later](https://nodejs.org),
+the [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli),
+[azd](https://learn.microsoft.com/azure/developer/azure-developer-cli/install-azd) and the
+[GitHub CLI](https://cli.github.com). On Windows, also install
+[PowerShell 7](https://learn.microsoft.com/powershell/scripting/install/installing-powershell-on-windows).
+Then, in the repo:
+
+```bash
+python -m pip install -r requirements-dev.txt
+npm --prefix web ci
+```
+
+| To | Run |
+|---|---|
+| Run the tests, with no Azure needed | `pytest` and `npm --prefix web test` |
+| Run the app, with its data on your computer | `python scripts/local.py` |
+| Test the AI against the news test set | `python -m evals.run` |
+| Test every news source | `python scripts/test_sources.py` |
+
+## Read more
+
+- [How it works](docs/architecture.md), and [why it's built this way](docs/decisions)
+- [What to do when it emails you](docs/runbook.md)
+- [Research and test results](docs/research.md), [regions](docs/regions.md), [sources](docs/sources.md)
+- [The full specification](docs/spec.md)
+
+[MIT licence](LICENSE). Found a security problem? See [SECURITY.md](SECURITY.md).

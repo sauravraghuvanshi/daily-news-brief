@@ -1,0 +1,24 @@
+{
+ "source": "tldr-ai",
+ "url": "https://tldr.tech/api/rss/ai",
+ "type": "text/xml",
+ "read_at": "2026-12-23T18:54:09Z",
+ "items": [
+  [
+   "2026-12-23T00:00:00Z",
+   "METR’s Anthropic report 📝, Mistral Discovery 🔬, Devin on iPhone 📱, agent oversight gaps 🔐",
+   "https://tldr.tech/ai/2026-12-23"
+  ],
+  [
+   "2026-12-22T00:00:00Z",
+   "Opus 5.6 🚀, OpenAI Voyager 🔒, GPT-6.2 Cyber 🔐",
+   "https://tldr.tech/ai/2026-12-22"
+  ],
+  [
+   "2026-12-21T00:00:00Z",
+   "Gemini Helium ⚡, Muse Glimmer 1.5 💻, GPT-Live-1.2 🎥",
+   "https://tldr.tech/ai/2026-12-21"
+  ]
+ ],
+ "body": "<rss xmlns:dc=\"http://purl.org/dc/elements/1.1/\" xmlns:content=\"http://purl.org/rss/1.0/modules/content/\" xmlns:atom=\"http://www.w3.org/2005/Atom\" version=\"2.0\"><channel><title>TLDR AI RSS Feed</title><link>https://tldr.tech</link><atom:link href=\"https://tldr.tech/rss\" rel=\"self\" type=\"application/rss+xml\"/><item><title>METR’s Anthropic report 📝, Mistral Discovery 🔬, Devin on iPhone 📱, agent oversight gaps 🔐</title><link>https://tldr.tech/ai/2026-12-23</link><guid isPermaLink=\"true\">https://tldr.tech/ai/2026-12-23</guid><pubDate>Wed, 23 Dec 2026 00:00:00 GMT</pubDate></item><item><title>Opus 5.6 🚀, OpenAI Voyager 🔒, GPT-6.2 Cyber 🔐</title><link>https://tldr.tech/ai/2026-12-22</link><guid isPermaLink=\"true\">https://tldr.tech/ai/2026-12-22</guid><pubDate>Tue, 22 Dec 2026 00:00:00 GMT</pubDate></item><item><title>Gemini Helium ⚡, Muse Glimmer 1.5 💻, GPT-Live-1.2 🎥</title><link>https://tldr.tech/ai/2026-12-21</link><guid isPermaLink=\"true\">https://tldr.tech/ai/2026-12-21</guid><pubDate>Mon, 21 Dec 2026 00:00:00 GMT</pubDate></item></channel></rss>"
+}

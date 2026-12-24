@@ -1,0 +1,24 @@
+{
+ "source": "hn",
+ "url": "https://hn.algolia.com/api/v1/search_by_date?tags=story&numericFilters=points%3E120,created_at_i%3E1797965649&hitsPerPage=60",
+ "type": "application/json",
+ "read_at": "2026-12-23T18:54:09Z",
+ "items": [
+  [
+   "2026-12-23T17:13:48Z",
+   "Shellvetica",
+   "https://eieio.games/shellvetica/"
+  ],
+  [
+   "2026-12-23T16:29:20Z",
+   "Beating optimized CUDA with ordinary Rust",
+   "https://www.vectorware.com/blog/beating-cuda-with-ordinary-rust/"
+  ],
+  [
+   "2026-12-23T16:13:27Z",
+   "Anthropic doesn't need you forever",
+   "https://news.ycombinator.com/item?id=51025030"
+  ]
+ ],
+ "body": "{\"hits\": [{\"objectID\": \"51025885\", \"title\": \"Shellvetica\", \"url\": \"https://eieio.games/shellvetica/\", \"points\": 329, \"num_comments\": 71, \"created_at\": \"2026-12-23T17:13:48Z\"}, {\"objectID\": \"51025260\", \"title\": \"Beating optimized CUDA with ordinary Rust\", \"url\": \"https://www.vectorware.com/blog/beating-cuda-with-ordinary-rust/\", \"points\": 149, \"num_comments\": 64, \"created_at\": \"2026-12-23T16:29:20Z\"}, {\"objectID\": \"51025030\", \"title\": \"Anthropic doesn't need you forever\", \"url\": null, \"points\": 137, \"num_comments\": 142, \"created_at\": \"2026-12-23T16:13:27Z\"}]}"
+}

@@ -1,0 +1,151 @@
+# Twenty real events from 22 and 23 December 2026, described in our own words, for the reader in
+# profile.example.yaml: a product manager who follows AI models, cloud, developer tools and security.
+#
+# pick: yes     belongs in this reader's brief
+#       no      doesn't, because it's trivial, off topic or only an opinion
+#       either  a fair choice both ways, so it isn't marked
+
+day: 2026-12-23
+
+events:
+  - pick: "yes"
+    why: A new flagship model from a lab this reader follows
+    from: The New Stack
+    at: 2026-12-22T17:30:00Z
+    title: Anthropic releases Claude Opus 5.6 and Sonnet 5.6
+    text: Anthropic released upgraded versions of its two main models, with stronger coding and security results. Prices stay the same.
+
+  - pick: "yes"
+    why: A new model from a lab this reader follows
+    from: Economic Times
+    at: 2026-12-22T09:10:00Z
+    title: Google's Gemini Helium matches Claude Opus 5.5 at a lower cost per task
+    text: Google released Gemini Helium. In published tests it matched Claude Opus 5.5 while costing less for each task.
+
+  - pick: "yes"
+    why: A new model from a lab this reader follows, and who can use it
+    from: Mint
+    at: 2026-12-22T11:00:00Z
+    title: OpenAI opens its GPT-Ada model to selected companies
+    text: OpenAI is letting selected companies use its most advanced model, GPT-Ada, through a programme called Voyager.
+
+  - pick: "yes"
+    why: Malicious add-ons for AI agents that steal passwords
+    from: BleepingComputer
+    at: 2026-12-22T15:20:00Z
+    title: Vercel removes 9,100 malicious AI skills that stole Windows passwords
+    text: Vercel removed 9,100 skills from its directory for AI agents. They were built to steal Windows credentials from the people who installed them.
+
+  - pick: "yes"
+    why: An open-source package this reader's team could be using was poisoned
+    from: The Hacker News
+    at: 2026-12-22T13:45:00Z
+    title: Attackers poison PyMilvus releases to steal cloud and AI keys
+    text: Attackers took over the release process of the Python package PyMilvus and used it to collect cloud and AI credentials from developers.
+
+  - pick: "yes"
+    why: A lower price for work this reader's product may do
+    from: Vercel changelog
+    at: 2026-12-22T18:00:00Z
+    title: Vercel AI Gateway adds batch processing at the providers' lower prices
+    text: Batch processing is in beta on Vercel's AI Gateway. Text jobs that can wait cost less, and Vercel adds no fee of its own.
+
+  - pick: "yes"
+    why: One good story from outside the reader's usual topics
+    from: The Guardian
+    at: 2026-12-22T21:15:00Z
+    title: SpaceX catches both Starship stages after a flight to orbit
+    text: Both stages of the Starship rocket came back to Earth and were caught by the launch tower for the first time.
+
+  - pick: "yes"
+    why: What people in tech are arguing about, and it affects a widely used service
+    from: Hacker News
+    layer: discussion
+    at: 2026-12-23T00:10:00Z
+    title: Cloudflare removes a line saying it doesn't train AI on customer data
+    text: 812 points and 401 comments on Hacker News. People noticed that Cloudflare's site no longer says it doesn't train language models on customer data.
+
+  - pick: "either"
+    why: Serious, but only for customers of one cloud reseller
+    from: BleepingComputer
+    at: 2026-12-22T12:05:00Z
+    title: Attackers breach reseller Dicker Data and reach customers' Microsoft tenants
+    text: Attackers got into the cloud partner systems of the reseller Dicker Data and used them to reach its customers' Microsoft tenants.
+
+  - pick: "either"
+    why: Worth knowing, but only if you run this database's management tool
+    from: The Hacker News
+    at: 2026-12-22T10:30:00Z
+    title: MongoDB fixes a critical flaw in Ops Manager
+    text: The flaw let anyone reset an administrator's password without signing in. MongoDB has released a fix.
+
+  - pick: "either"
+    why: A launch in a tool this reader follows, though a small one
+    from: TechCrunch
+    at: 2026-12-22T16:40:00Z
+    title: Cognition brings its Devin coding agent to iPhone and iPad
+    text: Cognition released an app for its coding agent Devin on Apple's phones and tablets.
+
+  - pick: "no"
+    why: Pictures, with nothing to act on
+    from: BBC News
+    at: 2026-12-22T08:00:00Z
+    title: Weather Watchers share their best photographs of 2026
+    text: Meteor showers and double rainbows feature in this year's pictures from BBC Weather Watchers.
+
+  - pick: "no"
+    why: Stock markets aren't one of this reader's topics
+    from: The Hindu
+    at: 2026-12-22T11:30:00Z
+    title: Indian shares fall for a second day as crude prices rise
+    text: Benchmark indices closed lower as higher oil prices weighed on the market.
+
+  - pick: "no"
+    why: Bond sales aren't one of this reader's topics
+    from: Business Standard
+    at: 2026-12-22T12:00:00Z
+    title: Indian companies near a record for bond sales this quarter
+    text: Companies issued ₹3.1 trillion of corporate bonds in the December quarter so far.
+
+  - pick: "no"
+    why: A small fund closing, for investors
+    from: IndianStartupNews
+    at: 2026-12-22T09:45:00Z
+    title: Triton Investment Advisors closes its second fund at ₹275 crore
+    text: The fund will back business software startups.
+
+  - pick: "no"
+    why: One person's complaint
+    from: Hacker News
+    layer: discussion
+    at: 2026-12-22T14:00:00Z
+    title: Claude is getting in the way of my work
+    text: 96 points and 71 comments on Hacker News. A writer says the assistant interrupts how they think.
+
+  - pick: "no"
+    why: Local politics
+    from: The Indian Express
+    at: 2026-12-22T13:00:00Z
+    title: Lok Sabha clears a bill that protects some unauthorised buildings in Delhi
+    text: The bill protects the buildings until 2030.
+
+  - pick: "no"
+    why: A brokerage milestone
+    from: Entrackr
+    at: 2026-12-22T10:00:00Z
+    title: Groww crosses five crore demat accounts
+    text: The broker now holds more than a fifth of India's trading accounts.
+
+  - pick: "no"
+    why: A routine update to one product
+    from: Cloudflare changelog
+    at: 2026-12-22T17:00:00Z
+    title: Workers VPC supports TLS connections to private services
+    text: Workers can now use TLS when they connect to services on a private network.
+
+  - pick: "no"
+    why: An opinion essay
+    from: Nature
+    at: 2026-12-22T16:00:00Z
+    title: What theories of consciousness could mean for artificial intelligence
+    text: An essay on how ideas about the mind might shape AI research.

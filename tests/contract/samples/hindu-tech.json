@@ -1,0 +1,24 @@
+{
+ "source": "hindu-tech",
+ "url": "https://www.thehindu.com/sci-tech/technology/feeder/default.rss",
+ "type": "application/xml",
+ "read_at": "2026-12-23T18:54:09Z",
+ "items": [
+  [
+   "2026-12-23T17:14:09Z",
+   "Restricting children’s access to social media leads to drop in online harm: Australian study",
+   "https://www.thehindu.com/news/international/restricting-childrens-access-to-social-media-leads-to-drop-in-online-harm-australian-study/article71849584.ece"
+  ],
+  [
+   "2026-12-23T14:37:08Z",
+   "JNTUA V-C urges SITAMS graduates to adapt to rapidly changing technologies",
+   "https://www.thehindu.com/news/national/andhra-pradesh/jntua-v-c-urges-sitams-graduates-to-adapt-to-rapidly-changing-technologies/article71848785.ece"
+  ],
+  [
+   "2026-12-23T05:09:47Z",
+   "Nvidia chips found in Iranian drones, says report",
+   "https://www.thehindu.com/sci-tech/technology/nvidia-chips-found-in-iranian-drones-says-report/article71847597.ece"
+  ]
+ ],
+ "body": "<rss xmlns:atom=\"http://www.w3.org/2005/Atom\" xmlns:media=\"http://search.yahoo.com/mrss/\" version=\"2.0\"><channel><atom:link href=\"https://www.thehindu.com/sci-tech/technology/feeder/default.rss\" rel=\"self\" type=\"application/rss+xml\"/><title>Technology News Today, Latest Tech News | The Hindu</title><link>https://www.thehindu.com/sci-tech/technology/</link><item><title>Restricting children’s access to social media leads to drop in online harm: Australian study</title><description>While 6.1% of children had received an intimate video or photo before the limits were enforced, six months after, that had dropped to 4.1%</description><link>https://www.thehindu.com/news/international/restricting-childrens-access-to-social-media-leads-to-drop-in-online-harm-australian-study/article71849584.ece</link><guid isPermaLink=\"false\">article-71849584</guid><pubDate>Wed, 23 Dec 2026 22:44:09 +0530</pubDate><media:content></media:content></item><item><title>JNTUA V-C urges SITAMS graduates to adapt to rapidly changing technologies</title><description>Addressing the students at SITAMS graduation day celebrations, H. Sudarsana Rao says the demand for conventional software engineering roles had declined conside</description><link>https://www.thehindu.com/news/national/andhra-pradesh/jntua-v-c-urges-sitams-graduates-to-adapt-to-rapidly-changing-technologies/article71848785.ece</link><guid isPermaLink=\"false\">article-71848785</guid><pubDate>Wed, 23 Dec 2026 20:07:08 +0530</pubDate><media:content></media:content></item><item><title>Nvidia chips found in Iranian drones, says report</title><description>Among the equipment identified were Jetson Thor chips, which contain Blackwell processors, some of Nvidia's most advanced products</description><link>https://www.thehindu.com/sci-tech/technology/nvidia-chips-found-in-iranian-drones-says-report/article71847597.ece</link><guid isPermaLink=\"false\">article-71847597</guid><pubDate>Wed, 23 Dec 2026 10:39:47 +0530</pubDate><media:content></media:content></item></channel></rss>"
+}

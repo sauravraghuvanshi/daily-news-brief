@@ -1,0 +1,24 @@
+{
+ "source": "quanta",
+ "url": "https://www.quantamagazine.org/feed/",
+ "type": "application/rss+xml; charset=UTF-8",
+ "read_at": "2026-12-23T18:54:09Z",
+ "items": [
+  [
+   "2026-12-23T15:18:59Z",
+   "The Year Mathematics Changed Forever",
+   "https://www.quantamagazine.org/the-year-mathematics-changed-forever-20261223/"
+  ],
+  [
+   "2026-12-21T16:25:56Z",
+   "Disproof of a Flagship Hypothesis Leaves Computer Scientists Reeling",
+   "https://www.quantamagazine.org/disproof-of-a-flagship-hypothesis-leaves-computer-scientists-reeling-20261221/"
+  ],
+  [
+   "2026-12-18T14:37:27Z",
+   "Why Does Nature Rhyme?",
+   "https://www.quantamagazine.org/why-does-nature-rhyme-20261218/"
+  ]
+ ],
+ "body": "<rss xmlns:content=\"http://purl.org/rss/1.0/modules/content/\" xmlns:media=\"http://search.yahoo.com/mrss/\" xmlns:wfw=\"http://wellformedweb.org/CommentAPI/\" xmlns:dc=\"http://purl.org/dc/elements/1.1/\" xmlns:atom=\"http://www.w3.org/2005/Atom\" xmlns:sy=\"http://purl.org/rss/1.0/modules/syndication/\" xmlns:slash=\"http://purl.org/rss/1.0/modules/slash/\" version=\"2.0\">\n\n<channel>\n\t<title>Quanta Magazine</title>\n\t<atom:link href=\"https://www.quantamagazine.org/feed/\" rel=\"self\" type=\"application/rss+xml\"/>\n\t<link>https://www.quantamagazine.org</link>\n\t<item>\n\t\t<title>The Year Mathematics Changed Forever</title>\n\t\t<link>https://www.quantamagazine.org/the-year-mathematics-changed-forever-20261223/</link>\n\t\t<pubDate>Wed, 23 Dec 2026 15:18:59 +0000</pubDate>\n    <guid isPermaLink=\"false\">https://www.quantamagazine.org/?p=170255</guid>\n\t\t<description>This year’s video recapping the biggest breakthroughs in mathematics had to race to keep up with a torrent of groundbreaking AI-powered proofs. The post The Yea</description>\n\t\t\t\t<content:encoded>On October 6, 2025, we published a video on Quanta’s YouTube channel titled “A Once-in-a-Century Proof: The Kakeya Conjecture.” Two mathematicians, Hong Wang an</content:encoded>\n\t\t\t<media:content></media:content>\n\t</item>\n\t\t<item>\n\t\t<title>Disproof of a Flagship Hypothesis Leaves Computer Scientists Reeling</title>\n\t\t<link>https://www.quantamagazine.org/disproof-of-a-flagship-hypothesis-leaves-computer-scientists-reeling-20261221/</link>\n\t\t<pubDate>Mon, 21 Dec 2026 16:25:56 +0000</pubDate>\n    <guid isPermaLink=\"false\">https://www.quantamagazine.org/?p=170161</guid>\n\t\t<description>The result, which deals with a question closely related to the famous “P versus NP” problem, has upended core assumptions about how hard computational problems </description>\n\t\t\t\t<content:encoded>On October 21, the theoretical computer scientist Ryan Williams of the Massachusetts Institute of Technology emailed four prominent colleagues and asked them to</content:encoded>\n\t\t\t<media:content></media:content>\n\t</item>\n\t\t<item>\n\t\t<title>Why Does Nature Rhyme?</title>\n\t\t<link>https://www.quantamagazine.org/why-does-nature-rhyme-20261218/</link>\n\t\t<pubDate>Fri, 18 Dec 2026 14:37:27 +0000</pubDate>\n    <guid isPermaLink=\"false\">https://www.quantamagazine.org/?p=170125</guid>\n\t\t<description>Equations from disparate parts of physics can closely resemble one another. The reason for this spans coincidence, universal truth, and human nature. The post W</description>\n\t\t\t\t<content:encoded>“History doesn’t repeat itself, but it often rhymes,” the aphorism goes. The same can be said about the universe. I’ve long puzzled over the way equations from </content:encoded>\n\t\t\t<media:content></media:content>\n\t</item>\n\t\t</channel>\n</rss>"
+}

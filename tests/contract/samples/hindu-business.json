@@ -1,0 +1,24 @@
+{
+ "source": "hindu-business",
+ "url": "https://www.thehindu.com/business/feeder/default.rss",
+ "type": "application/xml",
+ "read_at": "2026-12-23T18:54:09Z",
+ "items": [
+  [
+   "2026-12-23T18:21:38Z",
+   "GST Bills will reduce compliance costs, further ease of doing business: Sitharaman",
+   "https://www.thehindu.com/news/national/gst-bills-will-reduce-compliance-costs-further-ease-of-doing-business-sitharaman/article71850171.ece"
+  ],
+  [
+   "2026-12-23T17:01:29Z",
+   "Government eases FDI disclosure norms for investors linked to land-border countries",
+   "https://www.thehindu.com/business/government-eases-fdi-disclosure-norms-for-investors-linked-to-land-border-countries/article71850178.ece"
+  ],
+  [
+   "2026-12-23T16:45:58Z",
+   "ONGC announces two new oil, gas discoveries in Assam and Tripura",
+   "https://www.thehindu.com/business/ongc-announces-two-new-oil-gas-discoveries-in-assam-and-tripura/article71850157.ece"
+  ]
+ ],
+ "body": "<rss xmlns:atom=\"http://www.w3.org/2005/Atom\" xmlns:media=\"http://search.yahoo.com/mrss/\" version=\"2.0\"><channel><atom:link href=\"https://www.thehindu.com/business/feeder/default.rss\" rel=\"self\" type=\"application/rss+xml\"/><title>Business News Today – Finance, Industry &amp; Economy | The Hindu</title><link>https://www.thehindu.com/business/</link><item><title>GST Bills will reduce compliance costs, further ease of doing business: Sitharaman</title><description>Finance Minister says Bills will provide certainty; provisions entail removing GST officers’ power to arrest, raising the prosecution threshold to ₹5 crore, and</description><link>https://www.thehindu.com/news/national/gst-bills-will-reduce-compliance-costs-further-ease-of-doing-business-sitharaman/article71850171.ece</link><guid isPermaLink=\"false\">article-71850171</guid><pubDate>Wed, 23 Dec 2026 23:51:38 +0530</pubDate><media:content></media:content></item><item><title>Government eases FDI disclosure norms for investors linked to land-border countries</title><description>The relaxation applies to Land Bordering Countries investments that qualify for exemptions from prior government approval under the existing foreign direct inve</description><link>https://www.thehindu.com/business/government-eases-fdi-disclosure-norms-for-investors-linked-to-land-border-countries/article71850178.ece</link><guid isPermaLink=\"false\">article-71850178</guid><pubDate>Wed, 23 Dec 2026 22:31:29 +0530</pubDate><media:content></media:content></item><item><title>ONGC announces two new oil, gas discoveries in Assam and Tripura</title><description>ONGC said the discovery has, for the first time, established commercial quantities of oil from the Tura Formation in the Rudrasagar structure, making it a signi</description><link>https://www.thehindu.com/business/ongc-announces-two-new-oil-gas-discoveries-in-assam-and-tripura/article71850157.ece</link><guid isPermaLink=\"false\">article-71850157</guid><pubDate>Wed, 23 Dec 2026 22:15:58 +0530</pubDate><media:content></media:content></item></channel></rss>"
+}

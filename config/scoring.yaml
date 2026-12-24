@@ -1,0 +1,50 @@
+# How stories are chosen. Change these to shift what gets in. Every story keeps its scores, so
+# "Why am I seeing this?" can always be answered. After a change, run the news test set.
+
+# These add up to 1. Each part runs from 0 to 1.
+weights:
+  relevance: 0.35    # how well it fits the reader's topics and work
+  importance: 0.20   # how much it changes for people building on AI and cloud
+  pickup: 0.15       # independent outlets covering it, counted up to "pickup_full"
+  freshness: 0.15    # 1 when new, falling to 0 at the end of the window
+  taste: 0.15        # from votes, 0.5 until there are enough
+pickup_full: 5
+
+# When two items are the same event
+same_event:
+  similarity: 0.72         # how alike two headlines are in meaning. Tuned on the news test set
+  title_overlap: 0.80      # or how many words they share
+already_carried:
+  days: 7
+  similarity: 0.70
+
+# An event this many days before the last edition is old news, unless something new has happened.
+old_after_days: 2
+
+# How many events go forward at each step
+shortlist: 34              # events the Editor chooses from
+write_extra: 3             # stories written beyond the maximum, in case some fail their checks
+least_relevance: 0.35      # below this, an item is dropped before scoring
+
+checks:
+  # Gate 2. In the news test set every false claim scores below 0.5 and every true one above 0.6.
+  support_pass_mark: 0.65
+  rewrites: 1
+
+learning:
+  skip_weight: 0.3         # skipping within five seconds, as part of a dislike
+  replay_weight: 0.3       # replaying, as part of a like
+  distrust_votes: 1        # a distrusted source needs a second one after this many votes
+
+search:
+  gap_searches: 3          # looking for what the feeds missed
+  source_searches: 4       # finding the original or an independent source
+
+# When the day's spending passes this share of the limit, that thing stops. Text goes last.
+give_up_at:
+  talk: 0.70
+  questions: 0.80
+  extra_searches: 0.85
+  re_recording: 0.90
+  audio: 1.00
+  text: 1.50

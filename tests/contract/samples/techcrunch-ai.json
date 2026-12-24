@@ -1,0 +1,24 @@
+{
+ "source": "techcrunch-ai",
+ "url": "https://techcrunch.com/category/artificial-intelligence/feed/",
+ "type": "application/rss+xml; charset=UTF-8",
+ "read_at": "2026-12-23T18:54:09Z",
+ "items": [
+  [
+   "2026-12-23T18:51:10Z",
+   "Inside Anthropic, AI agents run the show and humans try to catch up",
+   "https://techcrunch.com/2026/12/23/inside-anthropic-ai-agents-run-the-show-and-humans-try-to-catch-up/"
+  ],
+  [
+   "2026-12-23T16:43:29Z",
+   "Cloudflare reports 3,000% jump in cyberattack response calls in December as AI hacking takes off",
+   "https://techcrunch.com/2026/12/23/cloudflare-reports-3000-jump-in-cyberattack-response-calls-in-december-as-ai-hacking-takes-off/"
+  ],
+  [
+   "2026-12-22T21:13:30Z",
+   "Friend’s AI pendant now does errands — for a whopping $999 a month",
+   "https://techcrunch.com/2026/12/22/friends-ai-pendant-now-does-errands-for-a-whopping-999-a-month/"
+  ]
+ ],
+ "body": "<rss xmlns:content=\"http://purl.org/rss/1.0/modules/content/\" xmlns:wfw=\"http://wellformedweb.org/CommentAPI/\" xmlns:dc=\"http://purl.org/dc/elements/1.1/\" xmlns:atom=\"http://www.w3.org/2005/Atom\" xmlns:sy=\"http://purl.org/rss/1.0/modules/syndication/\" xmlns:slash=\"http://purl.org/rss/1.0/modules/slash/\" version=\"2.0\">\n\n<channel>\n\t<title>AI News &amp; Artificial Intelligence | TechCrunch</title>\n\t<atom:link href=\"https://techcrunch.com/category/artificial-intelligence/feed/\" rel=\"self\" type=\"application/rss+xml\"/>\n\t<link>https://techcrunch.com/category/artificial-intelligence/</link>\n\t<item>\n\t\t<title>Inside Anthropic, AI agents run the show and humans try to catch up</title>\n\t\t<link>https://techcrunch.com/2026/12/23/inside-anthropic-ai-agents-run-the-show-and-humans-try-to-catch-up/</link>\n\t\t\n\t\t<pubDate>Wed, 23 Dec 2026 18:51:10 +0000</pubDate>\n\t\t\t\t<guid isPermaLink=\"false\">https://techcrunch.com/?p=3203045</guid>\n\n\t\t\t\t\t<description>Anthropic, the first publicly-traded AI company is operated by tens of thousands of agents while humans struggle to catch up, according to employees and two new</description>\n\t\t\n\t\t\n\t\t\n\t\t\t</item>\n\t\t<item>\n\t\t<title>Cloudflare reports 3,000% jump in cyberattack response calls in December as AI hacking takes off</title>\n\t\t<link>https://techcrunch.com/2026/12/23/cloudflare-reports-3000-jump-in-cyberattack-response-calls-in-december-as-ai-hacking-takes-off/</link>\n\t\t\n\t\t<pubDate>Wed, 23 Dec 2026 16:43:29 +0000</pubDate>\n\t\t\t\t<guid isPermaLink=\"false\">https://techcrunch.com/?p=3203042</guid>\n\n\t\t\t\t\t<description>AI-powered hacking tools are allowing attackers, including nation-states, to accelerate their campaigns and exploit overlooked security weaknesses.</description>\n\t\t\n\t\t\n\t\t\n\t\t\t</item>\n\t\t<item>\n\t\t<title>Friend’s AI pendant now does errands — for a whopping $999 a month</title>\n\t\t<link>https://techcrunch.com/2026/12/22/friends-ai-pendant-now-does-errands-for-a-whopping-999-a-month/</link>\n\t\t\n\t\t<pubDate>Tue, 22 Dec 2026 21:13:30 +0000</pubDate>\n\t\t\t\t<guid isPermaLink=\"false\">https://techcrunch.com/?p=3202787</guid>\n\n\t\t\t\t\t<description>The AI companion is adding web browsing and shopping capabilities, as the startup shifts to a premium subscription model.</description>\n\t\t\n\t\t\n\t\t\n\t\t\t</item>\n\t\t</channel>\n</rss>"
+}

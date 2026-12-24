@@ -1,0 +1,24 @@
+{
+ "source": "foundry-blog",
+ "url": "https://devblogs.microsoft.com/foundry/feed/",
+ "type": "application/rss+xml; charset=UTF-8",
+ "read_at": "2026-12-23T18:54:09Z",
+ "items": [
+  [
+   "2026-12-18T23:55:03Z",
+   "Disable Preview Features on the Foundry Project API",
+   "https://devblogs.microsoft.com/foundry/disable-preview-features-on-the-foundry-project-api/"
+  ],
+  [
+   "2026-12-15T17:00:08Z",
+   "CI/CD for prompt agents in Microsoft Foundry",
+   "https://devblogs.microsoft.com/foundry/cicd-for-microsoft-foundry-prompt-agents/"
+  ],
+  [
+   "2026-12-15T02:05:21Z",
+   "Foundry Local, ONNX Runtime, and Olive repository update",
+   "https://devblogs.microsoft.com/foundry/foundry-local-repository-update/"
+  ]
+ ],
+ "body": "<rss xmlns:content=\"http://purl.org/rss/1.0/modules/content/\" xmlns:wfw=\"http://wellformedweb.org/CommentAPI/\" xmlns:dc=\"http://purl.org/dc/elements/1.1/\" xmlns:atom=\"http://www.w3.org/2005/Atom\" xmlns:sy=\"http://purl.org/rss/1.0/modules/syndication/\" xmlns:slash=\"http://purl.org/rss/1.0/modules/slash/\" version=\"2.0\">\n\n<channel>\n\t<title>Microsoft Foundry Blog</title>\n\t<atom:link href=\"https://devblogs.microsoft.com/foundry/feed/\" rel=\"self\" type=\"application/rss+xml\"/>\n\t<link>https://devblogs.microsoft.com/foundry/</link>\n\t<item>\n\t\t<title>Disable Preview Features on the Foundry Project API</title>\n\t\t<link>https://devblogs.microsoft.com/foundry/disable-preview-features-on-the-foundry-project-api/</link>\n\t\t\t\t\t<pubDate>Fri, 18 Dec 2026 23:55:03 +0000</pubDate>\n\t\t\t\t<guid isPermaLink=\"false\">https://devblogs.microsoft.com/foundry/?p=3556</guid>\n\n\t\t\t\t\t<description>Microsoft Foundry resource administrators can now block preview calls to the Foundry project API. For teams that need to keep production or regulated workloads </description>\n\t\t\t\t\t\t\t\t\t\t<content:encoded>Microsoft Foundry resource administrators can now block preview calls to the Foundry project API. For teams that need to keep production or regulated workloads </content:encoded>\n\t\t\t\t\t\n\t\t\t\t\t</item>\n\t\t<item>\n\t\t<title>CI/CD for prompt agents in Microsoft Foundry</title>\n\t\t<link>https://devblogs.microsoft.com/foundry/cicd-for-microsoft-foundry-prompt-agents/</link>\n\t\t\t\t\t<pubDate>Tue, 15 Dec 2026 17:00:08 +0000</pubDate>\n\t\t\t\t<guid isPermaLink=\"false\">https://devblogs.microsoft.com/foundry/?p=3536</guid>\n\n\t\t\t\t\t<description>Set up CI/CD for prompt agents in Microsoft Foundry. Use GitHub Actions to deploy changes, test each version, and choose when it goes live. The post CI/CD for p</description>\n\t\t\t\t\t\t\t\t\t\t<content:encoded>CI/CD for prompt agents in Microsoft Foundry lets you review changes in Git, deploy with GitHub Actions, and test a version before it goes live. The playground </content:encoded>\n\t\t\t\t\t\n\t\t\t\t\t</item>\n\t\t<item>\n\t\t<title>Foundry Local, ONNX Runtime, and Olive repository update</title>\n\t\t<link>https://devblogs.microsoft.com/foundry/foundry-local-repository-update/</link>\n\t\t\t\t\t<pubDate>Tue, 15 Dec 2026 02:05:21 +0000</pubDate>\n\t\t\t\t<guid isPermaLink=\"false\">https://devblogs.microsoft.com/foundry/?p=3542</guid>\n\n\t\t\t\t\t<description>Foundry Local and ONNX Runtime repositories are restored. The post Foundry Local, ONNX Runtime, and Olive repository update appeared first on Microsoft Foundry </description>\n\t\t\t\t\t\t\t\t\t\t<content:encoded>Foundry Local, ONNX Runtime, Olive repository update Update, 17th December, 2026: the Olive recipes repository is now also restored. Update, 16th December, 2026</content:encoded>\n\t\t\t\t\t\n\t\t\t\t\t</item>\n\t\t</channel>\n</rss>"
+}

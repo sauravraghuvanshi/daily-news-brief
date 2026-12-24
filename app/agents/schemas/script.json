@@ -1,0 +1,21 @@
+{
+  "type": "object",
+  "properties": {
+    "lines": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "story": {"type": "string"},
+          "speaker": {"type": "string", "enum": ["host", "guest"]},
+          "text": {"type": "string"},
+          "claims": {"type": "array", "items": {"type": "string"}}
+        },
+        "required": ["story", "speaker", "text", "claims"],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": ["lines"],
+  "additionalProperties": false
+}

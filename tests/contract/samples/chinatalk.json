@@ -1,0 +1,24 @@
+{
+ "source": "chinatalk",
+ "url": "https://www.chinatalk.media/feed",
+ "type": "application/xml; charset=utf-8",
+ "read_at": "2026-12-24T05:57:38Z",
+ "items": [
+  [
+   "2026-12-17T10:58:27Z",
+   "The LARP Gap",
+   "https://www.chinatalk.media/p/the-larp-gap"
+  ],
+  [
+   "2026-12-16T11:49:27Z",
+   "WarTalk with Colin Kahl on AI",
+   "https://www.chinatalk.media/p/wartalk-with-colin-kahl-on-ai"
+  ],
+  [
+   "2026-12-15T12:14:48Z",
+   "China’s New Age Conspiracy Theories and AI",
+   "https://www.chinatalk.media/p/chinas-new-age-conspiracy-theories"
+  ]
+ ],
+ "body": "<rss xmlns:dc=\"http://purl.org/dc/elements/1.1/\" xmlns:content=\"http://purl.org/rss/1.0/modules/content/\" xmlns:atom=\"http://www.w3.org/2005/Atom\" xmlns:itunes=\"http://www.itunes.com/dtds/podcast-1.0.dtd\" xmlns:googleplay=\"http://www.google.com/schemas/play-podcasts/1.0\" version=\"2.0\"><channel><title>ChinaTalk</title><link>https://www.chinatalk.media</link><atom:link href=\"https://www.chinatalk.media/feed\" rel=\"self\" type=\"application/rss+xml\"/><item><title>The LARP Gap</title><description>Chinese leaders learn to knife-fight. Ours write memos.</description><link>https://www.chinatalk.media/p/the-larp-gap</link><guid isPermaLink=\"false\">https://www.chinatalk.media/p/the-larp-gap</guid><pubDate>Thu, 17 Dec 2026 10:58:27 GMT</pubDate><content:encoded>I recently caught up with a friend who, after a decade in technology and policy analysis, just finished a stint as a senior advisor to a Western head of state. </content:encoded></item><item><title>WarTalk with Colin Kahl on AI</title><description>+ Mutually assured denial</description><link>https://www.chinatalk.media/p/wartalk-with-colin-kahl-on-ai</link><guid isPermaLink=\"false\">https://www.chinatalk.media/p/wartalk-with-colin-kahl-on-ai</guid><pubDate>Wed, 16 Dec 2026 11:49:27 GMT</pubDate><content:encoded>Colin Kahl joins WarTalk regulars Bryan Clark, Justin McIntosh, and Tony Stark. Colin directs Stanford’s Freeman Spogli Institute for International Studies and </content:encoded></item><item><title>China’s New Age Conspiracy Theories and AI</title><description>Yes, that new age</description><link>https://www.chinatalk.media/p/chinas-new-age-conspiracy-theories</link><guid isPermaLink=\"false\">https://www.chinatalk.media/p/chinas-new-age-conspiracy-theories</guid><pubDate>Tue, 15 Dec 2026 12:14:48 GMT</pubDate><content:encoded>Shijie Wang’s piece won one a Grand Prize at the ChinaTalk Essay Contest. We loved reading this piece on Chinese conspiracy theories and the governance challeng</content:encoded></item></channel></rss>"
+}

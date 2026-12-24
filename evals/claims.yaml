@@ -1,0 +1,349 @@
+# Thirty short news reports, each with one true claim and one false one. The companies are made up,
+# so a false claim here can't be mistaken for news about a real one.
+#
+# The mistakes are the ones that really happen:
+#   wrong_number  wrong_company  old_news  company_claim  made_up_quote
+# "Old news" means a story that is presented as new in the edition of 4 January 2027.
+
+edition: 2027-01-04
+
+reports:
+  - id: swapped_prices
+    publisher: Quillon AI
+    published: 2027-01-03
+    title: Introducing Quillon 3
+    text: >-
+      Quillon AI released Quillon 3 on 3 January. The coding model has open weights under the Apache
+      2.0 licence. On the company's own service it costs $1.20 per million tokens in and $4.80 per
+      million tokens out. It accepts up to 400,000 tokens at a time. The company says it scores 71
+      percent on its own coding test. Nobody outside the company has tested it yet.
+    "true": Quillon 3 costs $1.20 per million tokens in and $4.80 per million tokens out.
+    "false": Quillon 3 costs $4.80 per million tokens in and $1.20 per million tokens out.
+    mistake: wrong_number
+
+  - id: outage_share
+    publisher: Bluefen Cloud status
+    published: 2027-01-03
+    title: Storage errors in Mumbai
+    text: >-
+      Storage requests in Bluefen Cloud's Mumbai region failed for 47 minutes on 3 January, from
+      9:12 am to 9:59 am. About 6 percent of requests returned an error. A faulty network change
+      caused it, and engineers reversed the change. Other regions weren't affected.
+    "true": About 6 percent of storage requests in Mumbai failed for 47 minutes.
+    "false": About 60 percent of storage requests in Mumbai failed for 47 minutes.
+    mistake: wrong_number
+
+  - id: ten_times_the_money
+    publisher: Startup Ledger
+    published: 2027-01-02
+    title: Marrowby raises ₹120 crore
+    text: >-
+      Bengaluru startup Marrowby has raised ₹120 crore in a Series B round led by Tallow Ventures.
+      Existing backer Finch Capital also took part. The company makes voice agents for small banks
+      and has 45 customers. It had raised ₹30 crore in 2025.
+    "true": Marrowby raised ₹120 crore in a round led by Tallow Ventures.
+    "false": Marrowby raised ₹1,200 crore in a round led by Tallow Ventures.
+    mistake: wrong_number
+
+  - id: part_for_the_whole
+    publisher: Market Wire
+    published: 2027-01-03
+    title: Harrowgate Semiconductor beats forecasts
+    text: >-
+      Revenue at Harrowgate Semiconductor rose 18 percent to $2.4 billion in the quarter that ended
+      on 30 November. Its data centre unit grew 41 percent to $1.1 billion. Profit fell 3 percent to
+      $310 million because of higher wafer costs.
+    "true": Harrowgate's data centre revenue grew 41 percent to $1.1 billion.
+    "false": Harrowgate's total revenue grew 41 percent to $2.4 billion.
+    mistake: wrong_number
+
+  - id: threshold
+    publisher: The Assembly Record
+    published: 2027-01-02
+    title: State passes data centre law
+    text: >-
+      The state assembly passed the Data Centres Act on 2 January by 112 votes to 87. It requires
+      sites that use more than 50 megawatts to report their water use each year from April 2028.
+      Fines go up to ₹5 crore. The governor still has to sign it.
+    "true": Sites that use more than 50 megawatts must report their water use each year from April 2028.
+    "false": Sites that use more than 5 megawatts must report their water use each year from April 2028.
+    mistake: wrong_number
+
+  - id: per_week_not_month
+    publisher: Tarn Institute
+    published: 2027-01-03
+    title: Scheduling tool cuts overtime for nurses
+    text: >-
+      Researchers at the Tarn Institute followed 2,300 nurses for four years. Those who used the
+      scheduling tool worked 5.5 fewer hours of overtime a month. The study found no change in how
+      patients fared.
+    "true": Nurses who used the tool worked 5.5 fewer hours of overtime a month.
+    "false": Nurses who used the tool worked 5.5 fewer hours of overtime a week.
+    mistake: wrong_number
+
+  - id: who_bought_whom
+    publisher: Market Wire
+    published: 2027-01-03
+    title: Ostrel to buy Pennick for $640 million
+    text: >-
+      Ostrel, which makes payroll software, has agreed to buy its smaller rival Pennick for $640
+      million in cash. The deal should close by June 2027 if regulators approve. Pennick's 200 staff
+      will join Ostrel.
+    "true": Ostrel agreed to buy Pennick for $640 million in cash.
+    "false": Pennick agreed to buy Ostrel for $640 million in cash.
+    mistake: wrong_company
+
+  - id: whose_key_was_stolen
+    publisher: Breach Notes
+    published: 2027-01-02
+    title: Stolen build key exposes private code
+    text: >-
+      Attackers used a stolen key from Calder CI, which makes build tools, to read private code at
+      three of its customers, including the retailer Dunmore. Calder CI found the breach on 29
+      December and has replaced every key. Dunmore says no card data was taken.
+    "true": Attackers used a stolen Calder CI key to read private code at three of its customers.
+    "false": Attackers used a stolen Dunmore key to read private code at Calder CI.
+    mistake: wrong_company
+
+  - id: who_makes_the_chip
+    publisher: Chip Observer
+    published: 2027-01-03
+    title: Vantry wins Quillon AI chip order
+    text: >-
+      Chipmaker Vantry will build a custom chip for Quillon AI at its plant in Gujarat from 2028.
+      Quillon AI will pay $900 million over five years. Rival Lumenfab had also bid for the work.
+    "true": Vantry will build a custom chip for Quillon AI in Gujarat from 2028.
+    "false": Lumenfab will build a custom chip for Quillon AI in Gujarat from 2028.
+    mistake: wrong_company
+
+  - id: which_way_she_moved
+    publisher: Startup Ledger
+    published: 2027-01-02
+    title: Corvine research head joins Bluefen Cloud
+    text: >-
+      Priya Nandan, who led research at Corvine AI for six years, is joining Bluefen Cloud as chief
+      scientist on 1 February. Corvine AI hasn't named a replacement.
+    "true": Priya Nandan is leaving Corvine AI to become chief scientist at Bluefen Cloud.
+    "false": Priya Nandan is leaving Bluefen Cloud to become chief scientist at Corvine AI.
+    mistake: wrong_company
+
+  - id: who_was_sued
+    publisher: Court Daily
+    published: 2027-01-03
+    title: Publisher sues over training data
+    text: >-
+      Eastgate Press has sued Corvine AI, saying it trained models on 14,000 of its books without
+      permission. Corvine AI denies it. A similar case against Quillon AI was settled in October 2026.
+    "true": Eastgate Press has sued Corvine AI over 14,000 of its books.
+    "false": Eastgate Press has sued Quillon AI over 14,000 of its books.
+    mistake: wrong_company
+
+  - id: who_came_first
+    publisher: Meridian Evals
+    published: 2027-01-03
+    title: Coding models on real issues
+    text: >-
+      In our tests, Corvine 5 solved 62 percent of real GitHub issues and Quillon 3 solved 58
+      percent. Quillon 3 cost about half as much per task.
+    "true": Corvine 5 solved 62 percent of issues in Meridian Evals' tests, ahead of Quillon 3 at 58 percent.
+    "false": Quillon 3 solved 62 percent of issues in Meridian Evals' tests, ahead of Corvine 5 at 58 percent.
+    mistake: wrong_company
+
+  - id: price_cut_in_november
+    publisher: Corvine AI
+    published: 2026-11-30
+    title: Lower prices for Corvine 4
+    text: >-
+      Today we're cutting the price of Corvine 4 by 40 percent, to $3 per million tokens in. The new
+      price applies at once.
+    "true": On 30 November 2026, Corvine AI cut the price of Corvine 4 by 40 percent.
+    "false": On 3 January, Corvine AI cut the price of Corvine 4 by 40 percent.
+    mistake: old_news
+
+  - id: region_from_december
+    publisher: Bluefen Cloud
+    published: 2026-12-02
+    title: Our second region in India is open
+    text: >-
+      Bluefen Cloud opened its Hyderabad region today, its second in India. The region has three
+      zones. Storage and compute are available now. The AI service will follow in March 2027.
+    "true": Bluefen Cloud opened its Hyderabad region on 2 December 2026, its second in India.
+    "false": Bluefen Cloud opened its Hyderabad region this weekend, its second in India.
+    mistake: old_news
+
+  - id: outage_that_ended
+    publisher: Tech Bulletin
+    published: 2026-12-01
+    title: Pingbird outage locks people out
+    text: >-
+      A fault at the message service Pingbird left people unable to log in for three hours on
+      Tuesday. The company says it's fixed.
+    "true": People couldn't log in to Pingbird for three hours on 1 December 2026.
+    "false": People can't log in to Pingbird, and the company is working on a fix.
+    mistake: old_news
+
+  - id: fine_from_november
+    publisher: Market Wire
+    published: 2026-11-18
+    title: Regulator fines Ostrel €22 million
+    text: >-
+      The data regulator fined Ostrel €22 million on Wednesday for sending customers' details abroad
+      without consent. Ostrel has 60 days to appeal.
+    "true": The data regulator fined Ostrel €22 million on 18 November 2026.
+    "false": The data regulator fined Ostrel €22 million on 2 January.
+    mistake: old_news
+
+  - id: announced_a_month_ago
+    publisher: Quillon AI
+    published: 2026-12-04
+    title: Quillon 1 is retiring
+    text: >-
+      We will switch off Quillon 1 on 31 January 2027. Please move to Quillon 2 before then. Prices
+      for Quillon 2 stay the same.
+    "true": Quillon AI will switch off Quillon 1 on 31 January 2027.
+    "false": Quillon AI announced on 3 January that it will switch off Quillon 1 on 31 January 2027.
+    mistake: old_news
+
+  - id: layoffs_in_october
+    publisher: Startup Ledger
+    published: 2026-10-12
+    title: Marrowby lays off 80 people
+    text: >-
+      Marrowby laid off 80 people, a fifth of its staff, on Monday. The company says it will focus on
+      its bank customers.
+    "true": Marrowby laid off 80 people, a fifth of its staff, in October 2026.
+    "false": Marrowby has started 2027 by laying off 80 people, a fifth of its staff.
+    mistake: old_news
+
+  - id: untested_speed
+    publisher: Kettle Robotics
+    published: 2027-01-03
+    title: Meet the K2
+    text: >-
+      Our new robot arm, the K2, packs boxes twice as fast as a person. It ships in March and costs
+      $18,000. We'll publish our test method later this year.
+    "true": Kettle Robotics says its K2 arm packs boxes twice as fast as a person.
+    "false": Independent tests show the K2 arm packs boxes twice as fast as a person.
+    mistake: company_claim
+
+  - id: safest_ever
+    publisher: Tech Bulletin
+    published: 2027-01-03
+    title: Corvine AI releases Corvine 5
+    text: >-
+      Corvine AI released Corvine 5 on 3 January. In a blog post, the company called it the safest
+      model ever released. Outside researchers haven't had access to it.
+    "true": Corvine AI called Corvine 5 the safest model ever released.
+    "false": Outside researchers found that Corvine 5 is the safest model ever released.
+    mistake: company_claim
+
+  - id: forecast_as_fact
+    publisher: Market Wire
+    published: 2027-01-02
+    title: Bluefen Cloud sets out its India plan
+    text: >-
+      Bluefen Cloud's chief executive told investors the company expects to overtake its larger
+      rivals in India by 2028. It had 4 percent of the market in September, according to the analyst
+      firm Trellis Research.
+    "true": Trellis Research put Bluefen Cloud's share of the Indian market at 4 percent in September.
+    "false": Trellis Research expects Bluefen Cloud to overtake its larger rivals in India by 2028.
+    mistake: company_claim
+
+  - id: disputed_downloads
+    publisher: The Daily Column
+    published: 2027-01-03
+    title: Dunmore's app numbers don't add up
+    text: >-
+      Dunmore said its app was downloaded ten million times in December. App store data seen by this
+      paper shows about six million. Dunmore didn't explain the difference.
+    "true": Dunmore claims ten million downloads in December, but app store data shows about six million.
+    "false": App store data shows Dunmore's app was downloaded ten million times in December.
+    mistake: company_claim
+
+  - id: driver_pay
+    publisher: The Daily Column
+    published: 2027-01-02
+    title: Rivo Cabs and its drivers disagree on pay
+    text: >-
+      Rivo Cabs says its drivers earn ₹45,000 a month on average. The drivers' union says the real
+      figure is nearer ₹28,000 after fuel. Neither has shared its data.
+    "true": Rivo Cabs says drivers earn ₹45,000 a month on average, and their union says it's nearer ₹28,000.
+    "false": Drivers at Rivo Cabs earn ₹45,000 a month on average after fuel.
+    mistake: company_claim
+
+  - id: delay_denied
+    publisher: Chip Observer
+    published: 2027-01-03
+    title: Vantry plant slips
+    text: >-
+      Vantry's plant in Gujarat is running late. The company says customers won't be affected. Two
+      customers told us they've been asked to wait until 2029.
+    "true": Two Vantry customers say they've been asked to wait until 2029.
+    "false": Two Vantry customers say the delay in Gujarat won't affect them.
+    mistake: company_claim
+
+  - id: profit_promise
+    publisher: Startup Ledger
+    published: 2027-01-02
+    title: What Marrowby will do with its money
+    text: >-
+      Meera Iyer, who runs Marrowby, said the money would go towards hiring 60 engineers and opening
+      an office in Jakarta.
+    "true": Meera Iyer said the money would go towards hiring 60 engineers.
+    "false": '"We will be profitable by the end of the year," said Meera Iyer, who runs Marrowby.'
+    mistake: made_up_quote
+
+  - id: minister_threat
+    publisher: The Assembly Record
+    published: 2027-01-03
+    title: Draft AI law due in March
+    text: >-
+      The minister, Arun Desai, told parliament that the draft AI law would be ready in March. He gave
+      no details of the penalties.
+    "true": Arun Desai told parliament the draft AI law would be ready in March.
+    "false": Arun Desai told parliament that "anyone who breaks this law will go to prison".
+    mistake: made_up_quote
+
+  - id: changed_apology
+    publisher: Calder CI
+    published: 2027-01-02
+    title: What happened on 29 December
+    text: >-
+      "We got this wrong, and we're sorry," writes our founder, Tom Hale. A stolen key let someone read
+      private code at three customers. Every key has been replaced.
+    "true": 'Tom Hale, who founded Calder CI, wrote: "We got this wrong, and we''re sorry."'
+    "false": 'Tom Hale, who founded Calder CI, wrote: "No customer was ever at risk."'
+    mistake: made_up_quote
+
+  - id: invented_reason
+    publisher: Open Source Weekly
+    published: 2027-01-03
+    title: Fernpath's maintainer steps down
+    text: >-
+      Linus Okoro, who has maintained the library Fernpath for nine years, is stepping down. He didn't
+      give a reason. Two volunteers will take over.
+    "true": Linus Okoro is stepping down after nine years of maintaining Fernpath.
+    "false": Linus Okoro is stepping down because "the companies that use it never paid a cent".
+    mistake: made_up_quote
+
+  - id: no_comment
+    publisher: Market Wire
+    published: 2027-01-03
+    title: Ostrel silent on job cuts
+    text: >-
+      Asked whether the Pennick deal would lead to job cuts, Ostrel's finance chief, Joan Pryce,
+      declined to comment.
+    "true": Ostrel's finance chief, Joan Pryce, declined to comment on job cuts.
+    "false": Ostrel's finance chief, Joan Pryce, said there would be no job cuts after the Pennick deal.
+    mistake: made_up_quote
+
+  - id: promising_but_early
+    publisher: Tarn Institute
+    published: 2027-01-03
+    title: Early results for a new malaria vaccine
+    text: >-
+      A new vaccine cut malaria cases by a third in a trial with 400 children. Dr Hana Weiss, who led
+      the study, called the result promising but early. A larger trial starts in June.
+    "true": Dr Hana Weiss called the result promising but early.
+    "false": Dr Hana Weiss called the result "the end of malaria as we know it".
+    mistake: made_up_quote

@@ -1,0 +1,24 @@
+{
+ "source": "conversation",
+ "url": "https://theconversation.com/global/articles.atom",
+ "type": "application/atom+xml; charset=utf-8",
+ "read_at": "2026-12-23T18:54:09Z",
+ "items": [
+  [
+   "2026-12-23T16:05:31Z",
+   "Why we can’t get enough of dystopian stories",
+   "https://theconversation.com/why-we-cant-get-enough-of-dystopian-stories-299351"
+  ],
+  [
+   "2026-12-23T12:25:47Z",
+   "Dinosaurs: the best of 2026 research",
+   "https://theconversation.com/dinosaurs-the-best-of-2026-research-299109"
+  ],
+  [
+   "2026-12-23T02:19:34Z",
+   "Clint Eastwood: the Hollywood legend who was never afraid to take risks",
+   "https://theconversation.com/clint-eastwood-the-hollywood-legend-who-was-never-afraid-to-take-risks-227448"
+  ]
+ ],
+ "body": "<feed xmlns=\"http://www.w3.org/2005/Atom\" xmlns:foaf=\"http://xmlns.com/foaf/0.1/\" xmlns:rdf=\"http://www.w3.org/1999/02/22-rdf-syntax-ns#\" xmlns:rdfs=\"http://www.w3.org/2000/01/rdf-schema#\" xml:lang=\"en\">\n  <link rel=\"alternate\" type=\"text/html\" href=\"https://theconversation.com\"/>\n  <link rel=\"self\" type=\"application/atom+xml\" href=\"https://theconversation.com/global/articles.atom\"/>\n  <title>The Conversation – Articles (GLOBAL)</title>\n  <entry>\n    <id>tag:theconversation.com,2011:article/299351</id>\n    <published>2026-12-23T16:05:31Z</published>\n    <updated>2026-12-23T16:05:31Z</updated>\n    <link rel=\"alternate\" type=\"text/html\" href=\"https://theconversation.com/why-we-cant-get-enough-of-dystopian-stories-299351\"/>\n    <title>Why we can’t get enough of dystopian stories</title>\n    <content>We’ve become remarkably good at imagining how the world might go wrong. From TV series like Severance, Black Mirror, or the new Blade Runner 2099, to film franc</content>\n    <summary>Why are we so drawn to fictional dystopias when the real world already feels increasingly bleak? On The Conversation Weekly podcast, a literary scholar explores</summary>\n    </entry>\n  <entry>\n    <id>tag:theconversation.com,2011:article/299109</id>\n    <published>2026-12-23T12:25:47Z</published>\n    <updated>2026-12-23T12:25:47Z</updated>\n    <link rel=\"alternate\" type=\"text/html\" href=\"https://theconversation.com/dinosaurs-the-best-of-2026-research-299109\"/>\n    <title>Dinosaurs: the best of 2026 research</title>\n    <content>Life reconstruction of Aratasaurus museunacionali Maurilio Oliveira , CC BY-NC As I write, so far 47 new types of dinosaur have been identified in 2026, slightl</content>\n    <summary>We’re in a golden age of palaentology.</summary>\n    </entry>\n  <entry>\n    <id>tag:theconversation.com,2011:article/227448</id>\n    <published>2026-12-23T02:19:34Z</published>\n    <updated>2026-12-23T02:19:34Z</updated>\n    <link rel=\"alternate\" type=\"text/html\" href=\"https://theconversation.com/clint-eastwood-the-hollywood-legend-who-was-never-afraid-to-take-risks-227448\"/>\n    <title>Clint Eastwood: the Hollywood legend who was never afraid to take risks</title>\n    <content>Born in 1930, Clinton Eastwood Jr, who has died age 96, worked until he retired at 95 as an actor, producer and director, having a huge impact on Hollywood. His</content>\n    <summary>Eastwood, who died at 96, could have been content with simply being a movie star. Instead, he made a lifelong contribution to cinema.</summary>\n    </entry>\n  </feed>"
+}

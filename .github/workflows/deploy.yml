@@ -1,0 +1,85 @@
+# A push to main tests, updates Azure, publishes the agents, deploys, and checks the live app.
+# If the live check fails, it puts the last good version back and marks the run as failed.
+name: deploy
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ["docs/**", "*.md"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# One deployment at a time, and never stop one halfway.
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  checks:
+    uses: ./.github/workflows/ci.yml
+
+  deploy:
+    needs: checks
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: read
+      id-token: write # to sign in to Azure with a short-lived token
+      actions: read # to find the last good deployment
+    env:
+      AZURE_CLIENT_ID: ${{ vars.AZURE_CLIENT_ID }}
+      AZURE_TENANT_ID: ${{ vars.AZURE_TENANT_ID }}
+      AZURE_SUBSCRIPTION_ID: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      AZURE_ENV_NAME: ${{ vars.AZURE_ENV_NAME }}
+      AZURE_LOCATION: ${{ vars.AZURE_LOCATION }}
+      AZURE_AI_LOCATION: ${{ vars.AZURE_AI_LOCATION }}
+      AZURE_RESOURCE_GROUP: ${{ vars.AZURE_RESOURCE_GROUP }}
+      AUTH_CLIENT_ID: ${{ vars.AUTH_CLIENT_ID }}
+      OWNER_OBJECT_ID: ${{ vars.OWNER_OBJECT_ID }}
+      USE_PRIVATE_NETWORK: ${{ vars.USE_PRIVATE_NETWORK }}
+      WEB_APP_URL: ${{ vars.WEB_APP_URL }}
+      FOUNDRY_PROJECT_ENDPOINT: ${{ vars.FOUNDRY_PROJECT_ENDPOINT }}
+      ALERT_EMAIL: ${{ secrets.ALERT_EMAIL }}
+      DEPLOYER_TYPE: ServicePrincipal
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.14"
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "lts/*"
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - uses: Azure/setup-azd@413f112a14d9b57e38ed09d704c451124cd4ff08 # v2.4.1
+      - run: python -m pip install --constraint requirements.txt pyyaml
+      - name: Sign in with a short-lived token
+        uses: azure/login@dd104cccd42cbd608de2c6d3d0c5822097a29b4e # v3.1.1
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      - run: azd config set auth.useAzCliAuth true
+      - name: Update Azure and publish the agents
+        run: azd provision --no-prompt
+      - name: Deploy the app
+        run: azd deploy --no-prompt
+      - name: Check the live app
+        run: python scripts/smoke.py --expect-commit "$GITHUB_SHA"
+      - name: Put the last good version back
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          good=$(gh run list --workflow deploy.yml --branch main --status success --limit 1 --json headSha --jq '.[0].headSha')
+          if [ -z "$good" ]; then echo "There is no earlier good deployment."; exit 0; fi
+          echo "Going back to $good"
+          git checkout --quiet "$good"
+          python scripts/publish_agents.py
+          GITHUB_SHA="$good" azd deploy --no-prompt
+          python scripts/smoke.py --expect-commit "$good"

@@ -1,0 +1,24 @@
+{
+ "source": "ndtv",
+ "url": "https://feeds.feedburner.com/ndtvnews-india-news",
+ "type": "text/xml; charset=utf-8",
+ "read_at": "2026-12-24T05:57:38Z",
+ "items": [
+  [
+   "2026-12-24T05:04:49Z",
+   "\"Thank You For Buying\": Trump To Air India On Boeing Aircraft Deployment",
+   "https://www.ndtv.com/world-news/thank-you-for-buying-trump-to-air-india-on-boeing-aircraft-deployment-12506799#publisher=newsstand"
+  ],
+  [
+   "2026-12-24T05:01:32Z",
+   "Congress Seeks Data On Foreign Nationals Identified During SIR In Telangana",
+   "https://www.ndtv.com/india-news/congress-seeks-data-on-foreign-nationals-identified-during-sir-in-telangana-12506940#publisher=newsstand"
+  ],
+  [
+   "2026-12-24T04:54:26Z",
+   "Odisha Invites Applications For Scholarship At Top 200 QS-Ranked Universities, Check Details",
+   "https://www.ndtv.com/education/study-abroad-odisha-invites-applications-for-scholarship-at-top-200-qs-ranked-universities-check-details-12506921#publisher=newsstand"
+  ]
+ ],
+ "body": "<rss xmlns:content=\"http://purl.org/rss/1.0/modules/content/\" xmlns:media=\"http://search.yahoo.com/mrss/\" version=\"2.0\">\n    <channel>       \n                        \n            <title>NDTV News Search Records Found 1000</title>\n            <link>https://www.ndtv.com/</link>\n            <item>\n            <guid isPermaLink=\"true\">https://www.ndtv.com/world-news/thank-you-for-buying-trump-to-air-india-on-boeing-aircraft-deployment-12506799#publisher=newsstand</guid>\n<title>\"Thank You For Buying\": Trump To Air India On Boeing Aircraft Deployment</title>\n<link>https://www.ndtv.com/world-news/thank-you-for-buying-trump-to-air-india-on-boeing-aircraft-deployment-12506799#publisher=newsstand</link>\n<pubDate>Thu, 24 Dec 2026 10:34:49 +0530</pubDate>\n<media:content></media:content>\n<description>Air India on Wednesday announced that it will introduce its brand-new Boeing 787-9 aircraft on all flights between Mumbai and New York from January 9, 2027.</description>\n<content:encoded>Air India on Wednesday announced that it will introduce its brand-new Boeing 787-9 aircraft on all flights between Mumbai and New York from January 9, 2027.</content:encoded>\n   \n        </item>\n        <item>\n            <guid isPermaLink=\"true\">https://www.ndtv.com/india-news/congress-seeks-data-on-foreign-nationals-identified-during-sir-in-telangana-12506940#publisher=newsstand</guid>\n<title>Congress Seeks Data On Foreign Nationals Identified During SIR In Telangana</title>\n<link>https://www.ndtv.com/india-news/congress-seeks-data-on-foreign-nationals-identified-during-sir-in-telangana-12506940#publisher=newsstand</link>\n<pubDate>Thu, 24 Dec 2026 10:31:32 +0530</pubDate>\n<media:content>The Congress has demanded state-wise, district-wise, Assembly constituency-wise data.</media:content>\n<description>The demand assumes significance as the official SIR report records 59,820 electors as ineligible following the notice and hearing process.</description>\n<content:encoded>The demand assumes significance as the official SIR report records 59,820 electors as ineligible following the notice and hearing process.</content:encoded>\n   \n        </item>\n        <item>\n            <guid isPermaLink=\"true\">https://www.ndtv.com/education/study-abroad-odisha-invites-applications-for-scholarship-at-top-200-qs-ranked-universities-check-details-12506921#publisher=newsstand</guid>\n<title>Odisha Invites Applications For Scholarship At Top 200 QS-Ranked Universities, Check Details</title>\n<link>https://www.ndtv.com/education/study-abroad-odisha-invites-applications-for-scholarship-at-top-200-qs-ranked-universities-check-details-12506921#publisher=newsstand</link>\n<pubDate>Thu, 24 Dec 2026 10:24:26 +0530</pubDate>\n<media:content>Odisha Bidesh Sikhyabruti' Scholarship Scheme: Applications will be accepted until January 20, 2027.</media:content>\n<description>The Bidesh Sikhyabruti Scholarship Scheme aims to support meritorious SC and ST students in pursuing postgraduate and PhD programmes at leading international un</description>\n<content:encoded>The Bidesh Sikhyabruti Scholarship Scheme aims to support meritorious SC and ST students in pursuing postgraduate and PhD programmes at leading international un</content:encoded>\n   \n        </item>\n        </channel>\n</rss>"
+}

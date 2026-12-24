@@ -1,0 +1,38 @@
+{
+  "type": "object",
+  "properties": {
+    "events": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "what": {"type": "string"},
+          "companies": {"type": "array", "items": {"type": "string"}},
+          "happened_on": {"type": "string"},
+          "kind": {
+            "type": "string",
+            "enum": [
+              "release",
+              "price",
+              "outage",
+              "security",
+              "law",
+              "funding",
+              "market",
+              "politics",
+              "research",
+              "product",
+              "company",
+              "discussion"
+            ]
+          },
+          "headline": {"type": "boolean"}
+        },
+        "required": ["what", "companies", "happened_on", "kind", "headline"],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": ["events"],
+  "additionalProperties": false
+}

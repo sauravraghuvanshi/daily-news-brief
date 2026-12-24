@@ -1,0 +1,24 @@
+{
+ "source": "bs-companies",
+ "url": "https://www.business-standard.com/rss/companies-101.rss",
+ "type": "application/rss+xml",
+ "read_at": "2026-12-23T18:54:09Z",
+ "items": [
+  [
+   "2026-12-23T16:30:21Z",
+   "Reliance consolidates Network18 holding through ₹1,779 crore stake deal",
+   "https://www.business-standard.com/companies/news/reliance-consolidates-network18-holding-through-1-779-crore-stake-deal-126122301406_1.html"
+  ],
+  [
+   "2026-12-23T16:28:06Z",
+   "CSM Technologies bags $250,000 Zambia deal for electronic auction platform",
+   "https://www.business-standard.com/companies/news/csm-technologies-bags-250-000-zambia-deal-for-electronic-auction-platform-126122301404_1.html"
+  ],
+  [
+   "2026-12-23T16:20:58Z",
+   "France's Vinci Highways enters India with €1.5 bn Macquarie highway deal",
+   "https://www.business-standard.com/companies/news/france-s-vinci-highways-enters-india-with-1-5-bn-macquarie-highway-deal-126122301386_1.html"
+  ]
+ ],
+ "body": "<rss xmlns:media=\"http://search.yahoo.com/mrss/\" xmlns:atom=\"http://www.w3.org/2005/Atom\" xmlns:dc=\"http://purl.org/dc/elements/1.1/\" xmlns:bs=\"https://www.business-standard.com/rss/\" version=\"2.0\">\n  <channel>\n    <title>Companies</title>\n    <link>https://www.business-standard.com/companies</link>\n    <atom:link href=\"https://www.business-standard.com/rss/companies-101.rss\" rel=\"self\" type=\"application/rss+xml\"/>\n    <item>\n      <title>Reliance consolidates Network18 holding through ₹1,779 crore stake deal</title>\n      <link>https://www.business-standard.com/companies/news/reliance-consolidates-network18-holding-through-1-779-crore-stake-deal-126122301406_1.html</link>\n      <guid>https://www.business-standard.com/companies/news/reliance-consolidates-network18-holding-through-1-779-crore-stake-deal-126122301406_1.html</guid>\n      <description>Reliance Industries acquired 785.56 million shares of Network18 Media &amp; Investments at ₹22.7 apiece from six other promoter entities, consolidating its holding </description>\n      <media:content>reliance industries</media:content>\n      <pubDate>Wed, 23 Dec 2026 22:00:21 +0530</pubDate>\n      </item>\n    <item>\n      <title>CSM Technologies bags $250,000 Zambia deal for electronic auction platform</title>\n      <link>https://www.business-standard.com/companies/news/csm-technologies-bags-250-000-zambia-deal-for-electronic-auction-platform-126122301404_1.html</link>\n      <guid>https://www.business-standard.com/companies/news/csm-technologies-bags-250-000-zambia-deal-for-electronic-auction-platform-126122301404_1.html</guid>\n      <description>The World Bank-backed project aims to improve broadband connectivity in underserved regions of Zambia through transparent digital procurement and competitive re</description>\n      <media:content>United States Trade, India US Trade Deal, US India relations</media:content>\n      <pubDate>Wed, 23 Dec 2026 21:58:06 +0530</pubDate>\n      </item>\n    <item>\n      <title>France's Vinci Highways enters India with €1.5 bn Macquarie highway deal</title>\n      <link>https://www.business-standard.com/companies/news/france-s-vinci-highways-enters-india-with-1-5-bn-macquarie-highway-deal-126122301386_1.html</link>\n      <guid>https://www.business-standard.com/companies/news/france-s-vinci-highways-enters-india-with-1-5-bn-macquarie-highway-deal-126122301386_1.html</guid>\n      <description>The acquisition of Safeway Concessions marks Vinci Highways' entry into India with nine highway concessions spanning 681 kilometres across Gujarat and Andhra Pr</description>\n      <media:content>Highways: UP's path to become first $1 trn state</media:content>\n      <pubDate>Wed, 23 Dec 2026 21:50:58 +0530</pubDate>\n      </item>\n    </channel>\n</rss>"
+}

@@ -1,0 +1,24 @@
+{
+ "source": "microsoft-blog",
+ "url": "https://blogs.microsoft.com/feed/",
+ "type": "application/rss+xml; charset=UTF-8",
+ "read_at": "2026-12-23T18:54:09Z",
+ "items": [
+  [
+   "2026-12-08T12:00:02Z",
+   "AI safety can’t wait—We need bold action now to protect the public",
+   "https://blogs.microsoft.com/blog/2026/12/08/ai-safety-cant-wait/"
+  ],
+  [
+   "2026-11-17T18:36:03Z",
+   "Ignite 2026: Building the frontier ecosystem",
+   "https://blogs.microsoft.com/blog/2026/11/17/ignite-2026-building-the-frontier-ecosystem/"
+  ],
+  [
+   "2026-11-12T17:00:03Z",
+   "From AI ambition to business impact",
+   "https://blogs.microsoft.com/blog/2026/11/12/from-ai-ambition-to-business-impact/"
+  ]
+ ],
+ "body": "<rss xmlns:content=\"http://purl.org/rss/1.0/modules/content/\" xmlns:wfw=\"http://wellformedweb.org/CommentAPI/\" xmlns:dc=\"http://purl.org/dc/elements/1.1/\" xmlns:atom=\"http://www.w3.org/2005/Atom\" xmlns:sy=\"http://purl.org/rss/1.0/modules/syndication/\" xmlns:slash=\"http://purl.org/rss/1.0/modules/slash/\" version=\"2.0\">\n\n<channel>\n\t<title>The Official Microsoft Blog</title>\n\t<atom:link href=\"https://blogs.microsoft.com/feed/\" rel=\"self\" type=\"application/rss+xml\"/>\n\t<link>https://blogs.microsoft.com/</link>\n\t<item>\n\t\t<title>AI safety can’t wait—We need bold action now to protect the public</title>\n\t\t<link>https://blogs.microsoft.com/blog/2026/12/08/ai-safety-cant-wait/</link>\n\t\t\n\t\t<pubDate>Tue, 08 Dec 2026 12:00:02 +0000</pubDate>\n\t\t\t\t<guid isPermaLink=\"false\">https://blogs.microsoft.com/?p=52563277</guid>\n\n\t\t\t\t\t<description>AI must remain under human control. Yet in 2026, AI systems have defied instructions, AI-enabled cyberattacks have penetrated and taken down services and expert</description>\n\t\t\t\t\t\t\t\t\t\t<content:encoded>AI must remain under human control. Yet in 2026, AI systems have defied instructions, AI-enabled cyberattacks have penetrated and taken down services and expert</content:encoded>\n\t\t\t\t\t\n\t\t\n\t\t\n\t\t\t</item>\n\t\t<item>\n\t\t<title>Ignite 2026: Building the frontier ecosystem</title>\n\t\t<link>https://blogs.microsoft.com/blog/2026/11/17/ignite-2026-building-the-frontier-ecosystem/</link>\n\t\t\n\t\t<pubDate>Tue, 17 Nov 2026 18:36:03 +0000</pubDate>\n\t\t\t\t<guid isPermaLink=\"false\">https://blogs.microsoft.com/?p=52563191</guid>\n\n\t\t\t\t\t<description>Satya Nadella, Microsoft Chairman and CEO, delivered the opening keynote at Ignite in San Francisco this morning. Here is an edited version of his remarks. This</description>\n\t\t\t\t\t\t\t\t\t\t<content:encoded>Satya Nadella, Microsoft Chairman and CEO, delivered the opening keynote at Ignite in San Francisco this morning. Here is an edited version of his remarks. This</content:encoded>\n\t\t\t\t\t\n\t\t\n\t\t\n\t\t\t</item>\n\t\t<item>\n\t\t<title>From AI ambition to business impact</title>\n\t\t<link>https://blogs.microsoft.com/blog/2026/11/12/from-ai-ambition-to-business-impact/</link>\n\t\t\n\t\t<pubDate>Thu, 12 Nov 2026 17:00:03 +0000</pubDate>\n\t\t\t\t<guid isPermaLink=\"false\">https://blogs.microsoft.com/?p=52563237</guid>\n\n\t\t\t\t\t<description>Most business leaders I meet no longer need to be convinced that AI works. They’ve seen the pilots, the demos and the copilots. The question I hear in boardroom</description>\n\t\t\t\t\t\t\t\t\t\t<content:encoded>Most business leaders I meet no longer need to be convinced that AI works. They’ve seen the pilots, the demos and the copilots. The question I hear in boardroom</content:encoded>\n\t\t\t\t\t\n\t\t\n\t\t\n\t\t\t</item>\n\t\t</channel>\n</rss>"
+}

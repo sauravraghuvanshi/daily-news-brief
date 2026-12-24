@@ -1,0 +1,24 @@
+{
+ "source": "recode-china-ai",
+ "url": "https://www.recodechinaai.com/feed",
+ "type": "application/xml; charset=utf-8",
+ "read_at": "2026-12-23T18:54:09Z",
+ "items": [
+  [
+   "2026-12-20T12:36:33Z",
+   "🗞️Apple’s AI Arrives in China, DeepSeek Trains on Nvidia and Huawei Chips, and ByteDance Shuts Down Its Smartphone Agent",
+   "https://www.recodechinaai.com/p/apples-ai-arrives-in-china-deepseek"
+  ],
+  [
+   "2026-12-14T13:12:32Z",
+   "📖 Top 10 China AI Stories in 2026: A Year-End Review",
+   "https://www.recodechinaai.com/p/top-10-china-ai-stories-in-2026-a"
+  ],
+  [
+   "2026-12-13T12:15:38Z",
+   "🗞️DeepSeek Eyes $250B IPO, OpenAI’s Chinese Subsidiary, and Alibaba Doubles Down on Enterprise AI",
+   "https://www.recodechinaai.com/p/deepseek-eyes-250b-ipo-openais-chinese"
+  ]
+ ],
+ "body": "<rss xmlns:dc=\"http://purl.org/dc/elements/1.1/\" xmlns:content=\"http://purl.org/rss/1.0/modules/content/\" xmlns:atom=\"http://www.w3.org/2005/Atom\" xmlns:itunes=\"http://www.itunes.com/dtds/podcast-1.0.dtd\" xmlns:googleplay=\"http://www.google.com/schemas/play-podcasts/1.0\" version=\"2.0\"><channel><title>Recode China AI</title><link>https://www.recodechinaai.com</link><atom:link href=\"https://www.recodechinaai.com/feed\" rel=\"self\" type=\"application/rss+xml\"/><item><title>🗞️Apple’s AI Arrives in China, DeepSeek Trains on Nvidia and Huawei Chips, and ByteDance Shuts Down Its Smartphone Agent</title><description>China AI Weekly Digest (Dec 13, 2026-Dec 19, 2026)</description><link>https://www.recodechinaai.com/p/apples-ai-arrives-in-china-deepseek</link><guid isPermaLink=\"false\">https://www.recodechinaai.com/p/apples-ai-arrives-in-china-deepseek</guid><pubDate>Sun, 20 Dec 2026 12:36:33 GMT</pubDate><content:encoded>China AI Weekly Digest summarizes the week’s big news, model updates, compute, policy, products, and research, drawn from the China AI Index newsfeed . The dige</content:encoded></item><item><title>📖 Top 10 China AI Stories in 2026: A Year-End Review</title><description>Thanks to everyone who subscribed and read my stories this year!</description><link>https://www.recodechinaai.com/p/top-10-china-ai-stories-in-2026-a</link><guid isPermaLink=\"false\">https://www.recodechinaai.com/p/top-10-china-ai-stories-in-2026-a</guid><pubDate>Mon, 14 Dec 2026 13:12:32 GMT</pubDate><content:encoded>2026 was no ordinary year. We witnessed the market debut of Anthropic and SpaceX, which created the two largest IPOs in human history. We watched with dropped j</content:encoded></item><item><title>🗞️DeepSeek Eyes $250B IPO, OpenAI’s Chinese Subsidiary, and Alibaba Doubles Down on Enterprise AI</title><description>China AI Weekly Digest (Dec 6, 2026-Dec 12, 2026)</description><link>https://www.recodechinaai.com/p/deepseek-eyes-250b-ipo-openais-chinese</link><guid isPermaLink=\"false\">https://www.recodechinaai.com/p/deepseek-eyes-250b-ipo-openais-chinese</guid><pubDate>Sun, 13 Dec 2026 12:15:38 GMT</pubDate><content:encoded>China AI Weekly Digest summarizes the week’s big news, model updates, compute, policy, products, and research, drawn from the China AI Index newsfeed . The dige</content:encoded></item></channel></rss>"
+}

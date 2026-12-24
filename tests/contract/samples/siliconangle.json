@@ -1,0 +1,24 @@
+{
+ "source": "siliconangle",
+ "url": "https://siliconangle.com/feed/",
+ "type": "application/rss+xml; charset=UTF-8",
+ "read_at": "2026-12-23T18:56:49Z",
+ "items": [
+  [
+   "2026-12-23T17:15:04Z",
+   "Italian startup BionIT raises $7.2M to adapt its bionic hands for robotics",
+   "https://siliconangle.com/2026/12/23/italian-startup-bionit-raises-7-2m-to-adapt-its-bionic-hands-for-robotics/"
+  ],
+  [
+   "2026-12-23T16:00:30Z",
+   "Fortytwo launches Laser Blue, says it beats frontier models at machine learning research",
+   "https://siliconangle.com/2026/12/23/fortytwo-launches-laser-blue-says-it-beats-frontier-models-at-machine-learning-research/"
+  ],
+  [
+   "2026-12-23T03:29:05Z",
+   "The geography of risk: How geospatial intelligence informs AI infrastructure investment",
+   "https://siliconangle.com/2026/12/22/geography-risk-geospatial-intelligence-informs-ai-infrastructure-investment-aifactoriesdatacenters/"
+  ]
+ ],
+ "body": "<rss xmlns:content=\"http://purl.org/rss/1.0/modules/content/\" xmlns:wfw=\"http://wellformedweb.org/CommentAPI/\" xmlns:dc=\"http://purl.org/dc/elements/1.1/\" xmlns:atom=\"http://www.w3.org/2005/Atom\" xmlns:sy=\"http://purl.org/rss/1.0/modules/syndication/\" xmlns:slash=\"http://purl.org/rss/1.0/modules/slash/\" xmlns:company=\"http://purl.org/rss/1.0/modules/company\" version=\"2.0\">\n\n<channel>\n\t<title>SiliconANGLE</title>\n\t<atom:link href=\"https://siliconangle.com/feed/\" rel=\"self\" type=\"application/rss+xml\"/>\n\t<link>https://siliconangle.com/</link>\n\t<item>\n\t\t<title>Italian startup BionIT raises $7.2M to adapt its bionic hands for robotics</title>\n\t\t<link>https://siliconangle.com/2026/12/23/italian-startup-bionit-raises-7-2m-to-adapt-its-bionic-hands-for-robotics/</link>\n\t\t\n\t\t<pubDate>Wed, 23 Dec 2026 17:15:04 +0000</pubDate>\n\t\t\t\t<guid isPermaLink=\"false\">https://siliconangle.com/?p=858874</guid>\n\n\t\t\t\t\t<description>BionIT Labs S.R.L., an Italian startup developing bionic hands for people with upper-limb differences, today announced it raised €6.7 million, around $7.2 milli</description>\n\t\t\n\t\t\n\t\t\n\t\t<media:content xmlns:media=\"http://search.yahoo.com/mrss/\">SiliconANGLE</media:content>\n</item>\n\t\t<item>\n\t\t<title>Fortytwo launches Laser Blue, says it beats frontier models at machine learning research</title>\n\t\t<link>https://siliconangle.com/2026/12/23/fortytwo-launches-laser-blue-says-it-beats-frontier-models-at-machine-learning-research/</link>\n\t\t\n\t\t<pubDate>Wed, 23 Dec 2026 16:00:30 +0000</pubDate>\n\t\t\t\t<guid isPermaLink=\"false\">https://siliconangle.com/?p=858634</guid>\n\n\t\t\t\t\t<description>Swarm inference startup Fortytwo MENA Ltd. today launched Laser Blue, a general-purpose artificial intelligence model it claims can beat frontier models at mach</description>\n\t\t\n\t\t\n\t\t\n\t\t<media:content xmlns:media=\"http://search.yahoo.com/mrss/\">SiliconANGLE</media:content>\n</item>\n\t\t<item>\n\t\t<title>The geography of risk: How geospatial intelligence informs AI infrastructure investment</title>\n\t\t<link>https://siliconangle.com/2026/12/22/geography-risk-geospatial-intelligence-informs-ai-infrastructure-investment-aifactoriesdatacenters/</link>\n\t\t\n\t\t<pubDate>Wed, 23 Dec 2026 03:29:05 +0000</pubDate>\n\t\t\t\t<guid isPermaLink=\"false\">https://siliconangle.com/?p=858247</guid>\n\n\t\t\t\t\t<description>Geospatial intelligence is emerging as a critical component of financial due diligence as the data center construction boom exposes investors to a new spectrum </description>\n\t\t\n\t\t\n\t\t\n\t\t<media:content xmlns:media=\"http://search.yahoo.com/mrss/\">SiliconANGLE</media:content>\n</item>\n\t\t</channel>\n</rss>"
+}

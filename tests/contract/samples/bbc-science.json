@@ -1,0 +1,24 @@
+{
+ "source": "bbc-science",
+ "url": "https://feeds.bbci.co.uk/news/science_and_environment/rss.xml",
+ "type": "text/xml; charset=utf-8",
+ "read_at": "2026-12-23T18:54:09Z",
+ "items": [
+  [
+   "2026-12-23T12:54:11Z",
+   "Severe weather threatens busy US holiday travel",
+   "https://www.bbc.co.uk/news/articles/crn88j3z3w00o?at_medium=RSS&at_campaign=rss"
+  ],
+  [
+   "2026-12-23T10:18:51Z",
+   "Dozens killed in second deadly mudslide in Peru in a week",
+   "https://www.bbc.co.uk/news/articles/c8755641ylxeo?at_medium=RSS&at_campaign=rss"
+  ],
+  [
+   "2026-12-23T09:18:38Z",
+   "Final supermoon of 2026 to brighten UK skies tonight",
+   "https://www.bbc.co.uk/weather/articles/crly5zexykv0o?at_medium=RSS&at_campaign=rss"
+  ]
+ ],
+ "body": "<rss xmlns:dc=\"http://purl.org/dc/elements/1.1/\" xmlns:content=\"http://purl.org/rss/1.0/modules/content/\" xmlns:atom=\"http://www.w3.org/2005/Atom\" xmlns:media=\"http://search.yahoo.com/mrss/\" version=\"2.0\">\n    <channel>\n        <title>BBC News</title>\n        <link>https://www.bbc.co.uk/news/science_and_environment</link>\n        <atom:link href=\"https://feeds.bbci.co.uk/news/science_and_environment/rss.xml\" rel=\"self\" type=\"application/rss+xml\"/>\n        <item>\n            <title>Severe weather threatens busy US holiday travel</title>\n            <description>Powerful winter storms are hitting much of the US this week, bringing heavy rain and snow ahead of Christmas.</description>\n            <link>https://www.bbc.co.uk/news/articles/crn88j3z3w00o?at_medium=RSS&amp;at_campaign=rss</link>\n            <guid isPermaLink=\"false\">https://www.bbc.co.uk/news/articles/crn88j3z3w00o#0</guid>\n            <pubDate>Wed, 23 Dec 2026 12:54:11 GMT</pubDate>\n            </item>\n        <item>\n            <title>Dozens killed in second deadly mudslide in Peru in a week</title>\n            <description>The mudslides come during increased rain and flooding linked to this year's strongest-ever El Niño phenomenon.</description>\n            <link>https://www.bbc.co.uk/news/articles/c8755641ylxeo?at_medium=RSS&amp;at_campaign=rss</link>\n            <guid isPermaLink=\"false\">https://www.bbc.co.uk/news/articles/c8755641ylxeo#0</guid>\n            <pubDate>Wed, 23 Dec 2026 10:18:51 GMT</pubDate>\n            </item>\n        <item>\n            <title>Final supermoon of 2026 to brighten UK skies tonight</title>\n            <description>December's Cold Moon will be the closest full Moon to Earth in 2026, appearing larger and brighter than usual as it reaches peak fullness.</description>\n            <link>https://www.bbc.co.uk/weather/articles/crly5zexykv0o?at_medium=RSS&amp;at_campaign=rss</link>\n            <guid isPermaLink=\"false\">https://www.bbc.co.uk/weather/articles/crly5zexykv0o#0</guid>\n            <pubDate>Wed, 23 Dec 2026 09:18:38 GMT</pubDate>\n            </item>\n        </channel>\n</rss>"
+}

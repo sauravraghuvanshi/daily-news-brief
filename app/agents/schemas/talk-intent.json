@@ -1,0 +1,51 @@
+{
+  "type": "object",
+  "properties": {
+    "intent": {
+      "type": "string",
+      "enum": [
+        "more",
+        "answer",
+        "play",
+        "next",
+        "previous",
+        "pause",
+        "resume",
+        "like",
+        "dislike",
+        "save",
+        "skip_topic",
+        "yes",
+        "no",
+        "stop"
+      ]
+    },
+    "story": {
+      "type": "integer"
+    },
+    "topic": {
+      "type": "string"
+    },
+    "reason": {
+      "type": "string",
+      "enum": [
+        "",
+        "not_for_me",
+        "already_knew",
+        "too_basic",
+        "distrust_source"
+      ]
+    },
+    "question": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "intent",
+    "story",
+    "topic",
+    "reason",
+    "question"
+  ],
+  "additionalProperties": false
+}

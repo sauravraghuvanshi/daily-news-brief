@@ -1,0 +1,24 @@
+{
+ "source": "claude-changelog",
+ "url": "https://claude.com/changelog",
+ "type": "text/html; charset=utf-8",
+ "read_at": "2026-12-23T18:58:00Z",
+ "items": [
+  [
+   "",
+   "Changelog",
+   "https://claude.com/changelog/rss.xml"
+  ],
+  [
+   "2026-12-22T00:00:00Z",
+   "Projects can now message each other",
+   "https://claude.com/changelog/projects-can-message-each-other"
+  ],
+  [
+   "2026-12-21T00:00:00Z",
+   "You can now choose a model and effort level in Claude Duet",
+   "https://claude.com/changelog/choose-claude-duet-model-on-more-plans"
+  ]
+ ],
+ "body": "<meta charset=\"utf-8\"><html><body><div><div><main id=\"main-content\"><div><div><div><h1>Changelog</h1><p>New features and improvements across Claude.</p></div><div><label><div></div><input></label><div><span>Filter</span></div><div></div><div><div><details><summary>Launch stage<div></div></summary><div><label><input>Beta</label><label><input>Deprecated</label><label><input>Generally available</label></div></details><details><summary>Product<div></div></summary><div><label><input>Claude</label><label><input>Claude Code</label><label><input>Claude Duet</label><label><input>Claude Managed Agents</label><label><input>Claude Platform</label><label><input>Claude Science</label><label><input>Claude Security</label><label><input>Claude Tag</label></div></details><details><summary>Feature<div></div></summary><div><label><input>Admin controls</label><label><input>Artifacts</label><label><input>Browser and computer use</label><label><input>Code execution</label><label><input>Design</label><label><input>Extended thinking</label><label><input>Fast mode</label><label><input>Memory</label><label><input>Plugins</label><label><input>Projects</label><label><input>Safeguards</label><label><input>Security and compliance</label><label><input>Usage and billing</label><label><input>Voice</label><label><input>Web search</label></div></details><details><summary>Surface<div></div></summary><div><label><input>Claude Console</label><label><input>Claude for Google Workspace</label><label><input>Claude for Microsoft 365</label><label><input>Claude in Chrome</label><label><input>CLI</label><label><input>Desktop</label><label><input>IDE</label><label><input>Mobile</label><label><input>Slack</label><label><input>Web</label></div></details><details><summary>Model<div></div></summary><div><label><input>Claude Fable</label><label><input>Claude Haiku</label><label><input>Claude Mythos</label><label><input>Claude Opus</label><label><input>Claude Sonnet</label></div></details><details><summary>Department<div></div></summary><div><label><input>Data science</label><label><input>Design</label><label><input>Engineering</label><label><input>Finance</label><label><input>IT and admins</label><label><input>Legal</label><label><input>Marketing</label><label><input>Operations</label><label><input>Sales</label><label><input>Security</label></div></details><details><summary>Account type<div></div></summary><div><label><input>API</label><label><input>Enterprise</label><label><input>Individual</label><label><input>Team</label></div></details></div></div><div><a id=\"_R_mdinpfivalb_\" href=\"https://claude.com/changelog/rss.xml\"><div></div>Get updates by RSS</a><button><span><div></div></span>Copy link</button></div></div></div><div><section><div><i></i><span>Dec 22, 2026</span></div><div><article><div><span>Dec 22, 2026</span><h2><a href=\"https://claude.com/changelog/projects-can-message-each-other\">Projects can now message each other</a></h2><div><p>You can now let one project message your other projects, in beta on Pro, Max, and Ultra plans.</p></div><div><a href=\"https://claude.com/changelog?stage=beta\">Beta</a><a href=\"https://claude.com/changelog?feature=projects\">Projects</a><a href=\"https://claude.com/changelog?product=claude\">Claude</a><button>+2</button></div><div></div></div></article></div></section><section><div><article><div><span>Dec 21, 2026</span><h2><a href=\"https://claude.com/changelog/choose-claude-duet-model-on-more-plans\">You can now choose a model and effort level in Claude Duet</a></h2><div><p>Pick a model and effort level for Claude Duet on Pro, Max, and Ultra plans and, where your organization allows it, on Team plans.</p></div><div><a href=\"https://claude.com/changelog?product=claude\">Claude</a><a href=\"https://claude.com/changelog?product=claude-duet\">Claude Duet</a><a href=\"https://claude.com/changelog?account=individual\">Individual</a><button>+1</button></div></div></article></div></section></div></div></main></div></div></body></html>"
+}

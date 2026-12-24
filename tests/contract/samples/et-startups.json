@@ -1,0 +1,24 @@
+{
+ "source": "et-startups",
+ "url": "https://economictimes.indiatimes.com/tech/startups/rssfeeds/78570540.cms",
+ "type": "text/xml;charset=UTF-8",
+ "read_at": "2026-12-23T18:54:09Z",
+ "items": [
+  [
+   "2026-12-23T15:15:42Z",
+   "Atomberg’s B2B engineering arm raises Rs 82 crore from Mirae Asset, Jungle Ventures",
+   "https://economictimes.indiatimes.com/tech/startups/atombergs-b2b-engineering-arm-raises-rs-82-crore-from-mirae-asset-jungle-ventures/articleshow/136988563.cms"
+  ],
+  [
+   "2026-12-23T14:15:45Z",
+   "Unacademy’s Roman Saini, Sumit Jain set up Longshot Capital; Gaurav Munjal joins as advisory partner",
+   "https://economictimes.indiatimes.com/tech/startups/unacademys-roman-saini-sumit-jain-set-up-longshot-capital-gaurav-munjal-joins-as-advisory-partner/articleshow/136986997.cms"
+  ],
+  [
+   "2026-12-23T13:01:01Z",
+   "Bounce raises $27 million from Sofina and Eicher Motors, plans to expand electric scooter fleet",
+   "https://economictimes.indiatimes.com/tech/startups/bounce-raises-27-million-from-sofina-eicher-others-to-scale-fleet-to-on-lakh-scooters/articleshow/136984906.cms"
+  ]
+ ],
+ "body": "<rss xmlns:atom=\"http://www.w3.org/2005/Atom\" version=\"2.0\"><channel><title>Startups-Tech-Economic Times</title><link>https://economictimes.indiatimes.com/tech/startups</link><atom:link type=\"application/rss+xml\" rel=\"self\" href=\"https://economictimes.indiatimes.com/rssfeeds/78570540.cms\"/><item><title>Atomberg’s B2B engineering arm raises Rs 82 crore from Mirae Asset, Jungle Ventures </title><description>The fundraise was subsequently disclosed in Atomberg’s IPO documents, which showed that the subsidiary had entered into agreements with the four investors on De</description><link>https://economictimes.indiatimes.com/tech/startups/atombergs-b2b-engineering-arm-raises-rs-82-crore-from-mirae-asset-jungle-ventures/articleshow/136988563.cms</link><guid>https://economictimes.indiatimes.com/tech/startups/atombergs-b2b-engineering-arm-raises-rs-82-crore-from-mirae-asset-jungle-ventures/articleshow/136988563.cms</guid><pubDate>Wed, 23 Dec 2026 20:45:42 +0530</pubDate></item><item><title>Unacademy’s Roman Saini, Sumit Jain set up Longshot Capital; Gaurav Munjal joins as advisory partner </title><description>Saini announced the plans in a post on X on Wednesday, saying the fund would build on their experience as angel investors.</description><link>https://economictimes.indiatimes.com/tech/startups/unacademys-roman-saini-sumit-jain-set-up-longshot-capital-gaurav-munjal-joins-as-advisory-partner/articleshow/136986997.cms</link><guid>https://economictimes.indiatimes.com/tech/startups/unacademys-roman-saini-sumit-jain-set-up-longshot-capital-gaurav-munjal-joins-as-advisory-partner/articleshow/136986997.cms</guid><pubDate>Wed, 23 Dec 2026 19:45:45 +0530</pubDate></item><item><title>Bounce raises $27 million from Sofina and Eicher Motors, plans to expand electric scooter fleet </title><description>Bounce will use the money to expand its fleet of electric scooters rented to gig and delivery workers from 15,000 now to 50,000 in 12 months and 100,000 in 24 m</description><link>https://economictimes.indiatimes.com/tech/startups/bounce-raises-27-million-from-sofina-eicher-others-to-scale-fleet-to-on-lakh-scooters/articleshow/136984906.cms</link><guid>https://economictimes.indiatimes.com/tech/startups/bounce-raises-27-million-from-sofina-eicher-others-to-scale-fleet-to-on-lakh-scooters/articleshow/136984906.cms</guid><pubDate>Wed, 23 Dec 2026 18:31:01 +0530</pubDate></item></channel></rss>"
+}

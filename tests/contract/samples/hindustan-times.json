@@ -1,0 +1,24 @@
+{
+ "source": "hindustan-times",
+ "url": "https://www.hindustantimes.com/feeds/rss/india-news/rssfeed.xml",
+ "type": "application/rss+xml;charset=UTF-8",
+ "read_at": "2026-12-23T18:54:09Z",
+ "items": [
+  [
+   "2026-12-23T17:29:57Z",
+   "Anti-doping bill passed in Rajya Sabha; Union minister Mansukh Mandaviya says no criminal action against athletes",
+   "https://www.hindustantimes.com/india-news/anti-doping-bill-passed-in-rajya-sabha-union-minister-mansukh-mandaviya-says-no-criminal-action-against-athletes-101798046769708.html"
+  ],
+  [
+   "2026-12-23T17:27:11Z",
+   "‘Grateful for your warmth’: Mohammed Shami's Insta post after meeting PM Modi",
+   "https://www.hindustantimes.com/india-news/grateful-for-your-warmth-mohammed-shamis-insta-post-after-meeting-pm-modi-101798043976039.html"
+  ],
+  [
+   "2026-12-23T17:12:41Z",
+   "‘Don't try to become my mother-in-law’: Delhi CM Rekha Gupta slams AAP over saree jibe during building collapse visit",
+   "https://www.hindustantimes.com/india-news/dont-try-to-become-my-mother-in-law-delhi-cm-rekha-gupta-slams-aap-over-saree-jibe-during-building-collapse-visit-101798042696937.html"
+  ]
+ ],
+ "body": "<rss xmlns:atom=\"http://www.w3.org/2005/Atom\" xmlns:media=\"http://search.yahoo.com/mrss/\" version=\"2.0\"><channel><atom:link href=\"https://www.hindustantimes.com/feeds/rss/india-news/rssfeed.xml\" rel=\"self\" type=\"application/rss+xml\"/><title>India News: Latest India News, Today breaking News Headlines, Real-time News coverage from India | Hindustan Times</title><link>https://www.hindustantimes.com/india-news</link><item><title>Anti-doping bill passed in Rajya Sabha; Union minister Mansukh Mandaviya says no criminal action against athletes</title><description>The bill proposes jail terms ranging from five to 10 years, with the maximum punishment for those found guilty of smuggling prohibited substances to minors.</description><link>https://www.hindustantimes.com/india-news/anti-doping-bill-passed-in-rajya-sabha-union-minister-mansukh-mandaviya-says-no-criminal-action-against-athletes-101798046769708.html</link><guid>https://www.hindustantimes.com/india-news/anti-doping-bill-passed-in-rajya-sabha-union-minister-mansukh-mandaviya-says-no-criminal-action-against-athletes-101798046769708.html</guid><pubDate>Wed, 23 Dec 2026 22:59:57 +0530</pubDate><media:content></media:content></item><item><title>‘Grateful for your warmth’: Mohammed Shami's Insta post after meeting PM Modi</title><description>Cricketer Mohammed Shami called it an 'honour' to meet PM Narendra Modi at a Hapur event on National Farmers' Day, where the PM hugged him.</description><link>https://www.hindustantimes.com/india-news/grateful-for-your-warmth-mohammed-shamis-insta-post-after-meeting-pm-modi-101798043976039.html</link><guid>https://www.hindustantimes.com/india-news/grateful-for-your-warmth-mohammed-shamis-insta-post-after-meeting-pm-modi-101798043976039.html</guid><pubDate>Wed, 23 Dec 2026 22:57:11 +0530</pubDate><media:content></media:content></item><item><title>‘Don't try to become my mother-in-law’: Delhi CM Rekha Gupta slams AAP over saree jibe during building collapse visit</title><description>The Delhi CM alleged that AAP leaders were more interested in commenting on her clothes than focusing on rescue operations.</description><link>https://www.hindustantimes.com/india-news/dont-try-to-become-my-mother-in-law-delhi-cm-rekha-gupta-slams-aap-over-saree-jibe-during-building-collapse-visit-101798042696937.html</link><guid>https://www.hindustantimes.com/india-news/dont-try-to-become-my-mother-in-law-delhi-cm-rekha-gupta-slams-aap-over-saree-jibe-during-building-collapse-visit-101798042696937.html</guid><pubDate>Wed, 23 Dec 2026 22:42:41 +0530</pubDate><media:content></media:content></item></channel></rss>"
+}

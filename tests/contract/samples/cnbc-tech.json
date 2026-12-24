@@ -1,0 +1,24 @@
+{
+ "source": "cnbc-tech",
+ "url": "https://www.cnbc.com/id/19854910/device/rss/rss.html",
+ "type": "application/xml",
+ "read_at": "2026-12-23T18:54:09Z",
+ "items": [
+  [
+   "2026-12-23T18:14:15Z",
+   "SpaceX says it found ‘extensive’ unauthorized drone use by Ukraine after Starlink speed limits",
+   "https://www.cnbc.com/2026/12/23/spacex-starlink-ukraine-drone-use.html"
+  ],
+  [
+   "2026-12-23T17:48:13Z",
+   "Bitcoin's four-year cycle faces a major test in 2027 as rate hikes, quantum concerns challenge institutional demand",
+   "https://www.cnbc.com/2026/12/23/bitcoin-four-year-cycle-2027-outlook.html"
+  ],
+  [
+   "2026-12-23T17:10:38Z",
+   "ASML plans lobbying push against U.S. AI chip bill that targeted Nvidia",
+   "https://www.cnbc.com/2026/12/23/asml-ai-chip-export-bill-china.html"
+  ]
+ ],
+ "body": "<rss xmlns:metadata=\"http://search.cnbc.com/rss/2.0/modules/siteContentMetadata\" xmlns:atom=\"http://www.w3.org/2005/Atom\" xmlns:content=\"http://purl.org/rss/1.0/modules/content/\" version=\"2.0\">\n  <channel>\n    <atom:link rel=\"self\" type=\"application/rss+xml\" href=\"https://www.cnbc.com/id/19854910/device/rss/rss.html\"/>\n    <title>Tech</title>\n    <link>https://www.cnbc.com/technology/</link>\n    <item>\n      <link>https://www.cnbc.com/2026/12/23/spacex-starlink-ukraine-drone-use.html</link>\n      <guid isPermaLink=\"false\">108576872</guid>\n      <metadata:id>108576872</metadata:id>\n      <title>SpaceX says it found ‘extensive’ unauthorized drone use by Ukraine after Starlink speed limits</title>\n      <description>SpaceX said it found unauthorized drone use by Ukraine on its Starlink network after Elon Musk's company throttled speed limits for the service.</description>\n      <pubDate>Wed, 23 Dec 2026 18:14:15 GMT</pubDate>\n    </item>\n    <item>\n      <link>https://www.cnbc.com/2026/12/23/bitcoin-four-year-cycle-2027-outlook.html</link>\n      <guid isPermaLink=\"false\">108576326</guid>\n      <metadata:id>108576326</metadata:id>\n      <title>Bitcoin's four-year cycle faces a major test in 2027 as rate hikes, quantum concerns challenge institutional demand</title>\n      <description>Bitcoin’s four-year cycle faces a test in 2027 as investors weigh a possible rebound, bets on Fed rate hikes and concerns about quantum computing.</description>\n      <pubDate>Wed, 23 Dec 2026 17:48:13 GMT</pubDate>\n    </item>\n    <item>\n      <link>https://www.cnbc.com/2026/12/23/asml-ai-chip-export-bill-china.html</link>\n      <guid isPermaLink=\"false\">108576411</guid>\n      <metadata:id>108576411</metadata:id>\n      <title>ASML plans lobbying push against U.S. AI chip bill that targeted Nvidia</title>\n      <description>ASML is pushing back against U.S. legislation that could restrict its ability to sell and service certain chipmaking machines in China.</description>\n      <pubDate>Wed, 23 Dec 2026 17:10:38 GMT</pubDate>\n    </item>\n    </channel>\n</rss>"
+}

@@ -1,0 +1,24 @@
+{
+ "source": "inc42",
+ "url": "https://inc42.com/feed/",
+ "type": "application/rss+xml; charset=UTF-8",
+ "read_at": "2026-12-23T18:54:09Z",
+ "items": [
+  [
+   "2026-12-23T17:00:15Z",
+   "Steadview Capital Sells BlueStone Shares Via ₹139 Cr Block Deal",
+   "https://inc42.com/buzz/steadview-capital-sells-bluestone-shares-via-%e2%82%b9139-cr-block-deal/"
+  ],
+  [
+   "2026-12-23T16:08:24Z",
+   "Why Less Could Be More For Indian Ecommerce In 2027",
+   "https://inc42.com/features/why-less-could-be-more-for-indian-ecommerce-in-2027/"
+  ],
+  [
+   "2026-12-23T14:43:54Z",
+   "Ride Hailing Startup Shoffr Halts Services Amid “Precarious Financial Condition”",
+   "https://inc42.com/buzz/ride-hailing-startup-shoffr-halts-services-amid-precarious-financial-condition/"
+  ]
+ ],
+ "body": "<rss xmlns:content=\"http://purl.org/rss/1.0/modules/content/\" xmlns:wfw=\"http://wellformedweb.org/CommentAPI/\" xmlns:dc=\"http://purl.org/dc/elements/1.1/\" xmlns:atom=\"http://www.w3.org/2005/Atom\" xmlns:sy=\"http://purl.org/rss/1.0/modules/syndication/\" xmlns:slash=\"http://purl.org/rss/1.0/modules/slash/\" version=\"2.0\">\n\n<channel>\n\t<title>Inc42 Media</title>\n\t<atom:link href=\"https://inc42.com/feed/\" rel=\"self\" type=\"application/rss+xml\"/>\n\t<link>https://inc42.com/</link>\n\t<item>\n\t\t<title>Steadview Capital Sells BlueStone Shares Via ₹139 Cr Block Deal</title>\n\t\t<link>https://inc42.com/buzz/steadview-capital-sells-bluestone-shares-via-%e2%82%b9139-cr-block-deal/</link>\n\t\t\n\t\t<pubDate>Wed, 23 Dec 2026 17:00:15 +0000</pubDate>\n\t\t\t\t<guid isPermaLink=\"false\">https://inc42.com/?p=586548</guid>\n\n\t\t\t\t\t<description>Early backer and hedge fund Steadview Capital today sold 18.9 Lakh shares of listed omnichannel jewellery brand BlueStone via an…</description>\n\t\t\t\t\t\t\t\t\t\t<content:encoded>Early backer and hedge fund Steadview Capital today sold 18.9 Lakh shares of listed omnichannel jewellery brand BlueStone via an open market transaction worth ₹</content:encoded>\n\t\t\t\t\t\n\t\t\n\t\t\n\t\t\t</item>\n\t\t<item>\n\t\t<title>Why Less Could Be More For Indian Ecommerce In 2027</title>\n\t\t<link>https://inc42.com/features/why-less-could-be-more-for-indian-ecommerce-in-2027/</link>\n\t\t\n\t\t<pubDate>Wed, 23 Dec 2026 16:08:24 +0000</pubDate>\n\t\t\t\t<guid isPermaLink=\"false\">https://inc42.com/?p=586517</guid>\n\n\t\t\t\t\t<description>Sometimes, the bigger a market gets, the narrower the opportunities. India’s ecommerce industry, which is projected to grow from $165…</description>\n\t\t\t\t\t\t\t\t\t\t<content:encoded>Sometimes, the bigger a market gets, the narrower the opportunities. India’s ecommerce industry, which is projected to grow from $165 Bn in 2026 to $450 Bn by 2</content:encoded>\n\t\t\t\t\t\n\t\t\n\t\t\n\t\t\t</item>\n\t\t<item>\n\t\t<title>Ride Hailing Startup Shoffr Halts Services Amid “Precarious Financial Condition”</title>\n\t\t<link>https://inc42.com/buzz/ride-hailing-startup-shoffr-halts-services-amid-precarious-financial-condition/</link>\n\t\t\n\t\t<pubDate>Wed, 23 Dec 2026 14:43:54 +0000</pubDate>\n\t\t\t\t<guid isPermaLink=\"false\">https://inc42.com/?p=586523</guid>\n\n\t\t\t\t\t<description>Electric cab startup Shoffr has halted its services in Bengaluru and Delhi NCR, as per reports and social media observations. …</description>\n\t\t\t\t\t\t\t\t\t\t<content:encoded>Electric cab startup Shoffr has halted its services in Bengaluru and Delhi NCR, as per reports and social media observations. Several customers said they had be</content:encoded>\n\t\t\t\t\t\n\t\t\n\t\t\n\t\t\t</item>\n\t\t</channel>\n</rss>"
+}

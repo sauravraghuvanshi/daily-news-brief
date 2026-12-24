@@ -1,0 +1,446 @@
+/* The full player, the transcript and the small bar at the bottom. */
+
+.player {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  margin-top: 1.5rem !important;
+}
+
+/* --- The wave ------------------------------------------------------------------------------------ */
+
+.wave-box {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.wave {
+  --line: 3px;
+  position: relative;
+  height: 6.5rem;
+  cursor: pointer;
+  touch-action: pan-y;
+}
+
+.wave:focus-visible {
+  outline-offset: 8px;
+}
+
+/* The horizon. */
+.wave::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: var(--line);
+  border-radius: var(--line);
+  background: var(--ink);
+}
+
+.wave-bars {
+  position: absolute;
+  inset: 0 0 calc(var(--line) + 6px);
+  overflow: hidden;
+}
+
+.wave-story {
+  position: absolute;
+  inset-block: 0;
+}
+
+.wave-story i {
+  position: absolute;
+  bottom: 0;
+  width: 4px;
+  height: 100%;
+  border-radius: 2px 2px 0 0;
+  background: var(--bar);
+  transition: transform 0.5s cubic-bezier(0.2, 0.9, 0.25, 1);
+}
+
+.wave-story.now i {
+  background: var(--ink);
+}
+
+.wave-story i.played {
+  background: var(--sun);
+}
+
+/* The sun marks your place on the horizon. */
+.sun {
+  position: absolute;
+  z-index: 1;
+  bottom: calc(var(--line) / 2 - 0.625rem);
+  left: -0.625rem;
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: 50%;
+  background: var(--sun);
+  box-shadow: 0 0 0 3px var(--paper);
+}
+
+.wave:active .sun {
+  scale: 1.25;
+}
+
+.wave-numbers {
+  position: relative;
+  height: 2.75rem;
+}
+
+.wave-numbers button {
+  position: absolute;
+  top: 0;
+  min-width: min(1.75rem, 8vw);
+  height: 2.75rem;
+  padding-top: 0.25rem;
+  translate: -50%;
+  font: 600 min(1.0625rem, 6vw) / 1 var(--serif);
+  text-align: center;
+  color: var(--soft);
+}
+
+.wave-numbers button[aria-current] {
+  color: var(--sun-text);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 0.3em;
+}
+
+@media (hover: hover) {
+  .wave-numbers button:hover {
+    color: var(--ink);
+  }
+}
+
+/* --- Under the wave ------------------------------------------------------------------------------ */
+
+.times {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 0 0.875rem;
+  min-height: 3rem;
+  font-size: 1rem;
+  line-height: 1.4;
+  color: var(--soft);
+  font-variant-numeric: tabular-nums;
+}
+
+.times-now {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+
+.times-now b {
+  font-family: var(--serif);
+  color: var(--sun-text);
+}
+
+.round {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: min(3rem, 14vw);
+  height: min(3rem, 14vw);
+  border-radius: 50%;
+}
+
+.round:disabled {
+  color: var(--bar);
+  opacity: 0.6;
+}
+
+@media (hover: hover) {
+  .round:hover:not(:disabled, .big, .sunny) {
+    background: var(--sunk);
+  }
+}
+
+.round.big,
+.round.sunny {
+  position: relative;
+  background: var(--sun);
+  color: var(--on-sun);
+}
+
+.round.big {
+  width: min(5rem, 22vw);
+  height: min(5rem, 22vw);
+}
+
+.waiting::after {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border: 3px solid var(--sun);
+  border-left-color: transparent;
+  border-radius: 50%;
+  animation: turn 1s linear infinite;
+}
+
+@keyframes turn {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+.transport {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 22rem;
+  width: 100%;
+  margin: 0.75rem auto 0;
+}
+
+.player-more {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 0.625rem;
+}
+
+.player > .told,
+.player > .small {
+  margin-top: 0.5rem;
+}
+
+.speed {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-height: 2.75rem;
+  font-weight: 600;
+}
+
+.speed select {
+  width: auto;
+  min-height: 2.75rem;
+  margin-right: -1.5rem;
+  padding: 0 1.5rem 0 0.125rem;
+  border: 0;
+  background: none;
+  font-weight: 650;
+  field-sizing: content;
+}
+
+.speed option {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.speed svg {
+  pointer-events: none;
+}
+
+@media (min-width: 48rem) {
+  .wave {
+    height: 8.5rem;
+  }
+
+  .wave-story i {
+    width: 5px;
+    border-radius: 2.5px 2.5px 0 0;
+  }
+
+  .player {
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+  }
+
+  .times {
+    min-height: 1.75rem;
+  }
+
+  .player > * {
+    grid-column: 1 / -1;
+  }
+
+  .player > .transport {
+    grid-column: 1;
+    justify-content: start;
+    gap: 0.75rem;
+    margin: 0.5rem 0 0 -0.75rem;
+  }
+
+  .player > .player-more {
+    grid-column: 2;
+    justify-content: end;
+    gap: 1.75rem;
+    margin-top: 0.5rem;
+  }
+}
+
+/* --- Transcript ---------------------------------------------------------------------------------- */
+
+.transcript-box {
+  position: relative;
+  margin-top: 1rem;
+}
+
+.transcript {
+  position: relative;
+  max-height: min(65vh, 34rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0.25rem 0 4rem;
+  border-block: 3px solid var(--ink);
+}
+
+.transcript h3 {
+  margin: 1.5rem 0 0.375rem;
+}
+
+.transcript h3 b {
+  font-family: var(--serif);
+}
+
+.line {
+  display: grid;
+  grid-template-columns: 3rem 1fr;
+  gap: 0 0.5rem;
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.75rem 0.5rem 0.25rem;
+  border-radius: 8px;
+  font-size: 1.0625rem;
+  line-height: 1.45;
+}
+
+.line-at {
+  color: var(--soft);
+  font-size: 1rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.line.guest {
+  color: var(--soft);
+}
+
+.line[aria-current] {
+  background: var(--sunk);
+  color: var(--ink);
+  font-weight: 550;
+}
+
+.line[aria-current] .line-at {
+  color: var(--sun-text);
+  font-weight: 650;
+}
+
+@media (hover: hover) {
+  .line:hover {
+    background: var(--sunk);
+  }
+}
+
+.follow {
+  position: absolute;
+  bottom: 1rem;
+  left: 50%;
+  translate: -50%;
+  white-space: nowrap;
+}
+
+/* --- The small bar ------------------------------------------------------------------------------- */
+
+.dock {
+  position: fixed;
+  z-index: 2;
+  inset: auto 0 var(--tabs);
+  background: var(--dock);
+  color: var(--dock-ink);
+}
+
+:root:has(.dock) {
+  --docked: calc(min(4.25rem, 88px) + 4px);
+}
+
+.dock-line {
+  display: flex;
+  gap: 3px;
+}
+
+.dock-line span {
+  flex-basis: 0;
+  height: 4px;
+  overflow: hidden;
+  background: var(--dock-rule);
+}
+
+.dock-line i {
+  display: block;
+  height: 100%;
+  background: var(--sun);
+  transform-origin: left;
+}
+
+.dock-row {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  max-width: calc(var(--column) + 2 * var(--edge));
+  height: min(4.25rem, 88px);
+  margin-inline: auto;
+  padding-inline: var(--edge) 0.75rem;
+}
+
+.dock .round:hover:not(.sunny) {
+  background: none;
+}
+
+@media (max-width: 63.99rem) {
+  .dock .wide-only {
+    display: none;
+  }
+}
+
+.dock :focus-visible {
+  outline-color: var(--dock-ink);
+}
+
+.dock-title {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  align-content: center;
+  min-height: 2.75rem;
+  text-decoration: none;
+  line-height: 1.3;
+}
+
+.dock-story {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: min(1.0625rem, 26px);
+}
+
+.dock-story b {
+  font-family: var(--serif);
+}
+
+.dock-time {
+  font-size: min(0.9375rem, 22px);
+  color: var(--dock-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (min-width: 64rem) {
+  .dock {
+    left: 15rem;
+  }
+}
+
+@media (forced-colors: active) {
+  .wave,
+  .sun,
+  .dock-line,
+  .story-rule {
+    forced-color-adjust: none;
+  }
+}

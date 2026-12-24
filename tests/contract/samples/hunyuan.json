@@ -1,0 +1,24 @@
+{
+ "source": "hunyuan",
+ "url": "https://api.hunyuan.tencent.com/api/blog/publicList",
+ "type": "application/json",
+ "read_at": "2026-12-24T06:48:26Z",
+ "items": [
+  [
+   "2026-12-03T00:00:00Z",
+   "Making Open-Source Models Reliable Research Assistants for Mathematicians",
+   "https://hy.tencent.com/research/hymath"
+  ],
+  [
+   "2026-12-01T00:00:00Z",
+   "HyBioBench: Evaluating AI Agents on Real-World Life Science Research",
+   "https://hy.tencent.com/research/hybiobench"
+  ],
+  [
+   "2026-11-16T00:00:00Z",
+   "Introducing Hy4 flash: Ultimate cost-efficiency for everyday productivity",
+   "https://hy.tencent.com/research/hy4-flash"
+  ]
+ ],
+ "body": "{\"data\": {\"list\": [{\"id\": 100153, \"customUrl\": \"hymath\", \"title\": \"Making Open-Source Models Reliable Research Assistants for Mathematicians\", \"desc\": \"What can open-source models contribute to frontier mathematical research? To find out, we curated 140 open mathematical problems and evaluated 7 frontier models\", \"displayPublishTime\": 1796228298}, {\"id\": 100152, \"customUrl\": \"hybiobench\", \"title\": \"HyBioBench: Evaluating AI Agents on Real-World Life Science Research\", \"desc\": \"\", \"displayPublishTime\": 1796054400}, {\"id\": 100145, \"customUrl\": \"hy4-flash\", \"title\": \"Introducing Hy4 flash: Ultimate cost-efficiency for everyday productivity\", \"desc\": \"\", \"displayPublishTime\": 1794758400}]}}"
+}

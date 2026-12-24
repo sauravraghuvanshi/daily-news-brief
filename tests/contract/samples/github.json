@@ -1,0 +1,24 @@
+{
+ "source": "github",
+ "url": "https://blog.github.com/changelog/feed/",
+ "type": "application/rss+xml; charset=utf-8",
+ "read_at": "2026-12-23T18:54:09Z",
+ "items": [
+  [
+   "2026-12-23T18:35:45Z",
+   "Secret scanning adds CrowdStrike and GoDaddy detectors",
+   "https://blog.github.com/changelog/2026-12-23-secret-scanning-adds-crowdstrike-and-godaddy-detectors/"
+  ],
+  [
+   "2026-12-22T17:07:53Z",
+   "Secret scanning adds a detector for Confluent",
+   "https://blog.github.com/changelog/2026-12-22-secret-scanning-adds-a-detector-for-confluent/"
+  ],
+  [
+   "2026-12-22T17:03:34Z",
+   "Public monitoring adds alerts for generic patterns",
+   "https://blog.github.com/changelog/2026-12-22-public-monitoring-adds-alerts-for-generic-patterns/"
+  ]
+ ],
+ "body": "<rss xmlns:content=\"http://purl.org/rss/1.0/modules/content/\" xmlns:dc=\"http://purl.org/dc/elements/1.1/\" xmlns:atom=\"http://www.w3.org/2005/Atom\" xmlns:sy=\"http://purl.org/rss/1.0/modules/syndication/\" version=\"2.0\">\n<channel>\n<title>GitHub Changelog</title>\n<atom:link href=\"https://blog.github.com/changelog/feed/\" rel=\"self\" type=\"application/rss+xml\"/>\n<link>https://blog.github.com/changelog/</link>\n<item>\n<title>Secret scanning adds CrowdStrike and GoDaddy detectors</title>\n<link>https://blog.github.com/changelog/2026-12-23-secret-scanning-adds-crowdstrike-and-godaddy-detectors/</link>\n<pubDate>Wed, 23 Dec 2026 18:35:45 +0000</pubDate>\n<guid isPermaLink=\"false\">https://github.blog/changelog/2026-12-23-secret-scanning-adds-crowdstrike-and-godaddy-detectors</guid>\n<description>This update expands secret scanning's detection coverage: The post Secret scanning adds CrowdStrike and GoDaddy detectors appeared first on The GitHub Blog .</description>\n<content:encoded>This update expands secret scanning's detection coverage: New detectors: Secret scanning now alerts you when it detects CrowdStrike CIDs, CrowdStrike Falcon tok</content:encoded>\n</item>\n<item>\n<title>Secret scanning adds a detector for Confluent</title>\n<link>https://blog.github.com/changelog/2026-12-22-secret-scanning-adds-a-detector-for-confluent/</link>\n<pubDate>Tue, 22 Dec 2026 17:07:53 +0000</pubDate>\n<guid isPermaLink=\"false\">https://github.blog/changelog/2026-12-22-secret-scanning-adds-a-detector-for-confluent</guid>\n<description>This update expands secret scanning's detection coverage: The post Secret scanning adds a detector for Confluent appeared first on The GitHub Blog .</description>\n<content:encoded>This update expands secret scanning's detection coverage: New detector: Secret scanning now alerts you when it detects Confluent Cloud API secrets in your repos</content:encoded>\n</item>\n<item>\n<title>Public monitoring adds alerts for generic patterns</title>\n<link>https://blog.github.com/changelog/2026-12-22-public-monitoring-adds-alerts-for-generic-patterns/</link>\n<pubDate>Tue, 22 Dec 2026 17:03:34 +0000</pubDate>\n<guid isPermaLink=\"false\">https://github.blog/changelog/2026-12-22-public-monitoring-adds-alerts-for-generic-patterns</guid>\n<description>In your enterprise’s \"Public monitoring\" view, you can now see alerts for secrets that aren’t tied to a specific provider, such as private keys and database con</description>\n<content:encoded>In your enterprise’s \"Public monitoring\" view, you can now see alerts for secrets that aren’t tied to a specific provider, such as private keys and database con</content:encoded>\n</item>\n</channel>\n</rss>"
+}

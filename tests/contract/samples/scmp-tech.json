@@ -1,0 +1,24 @@
+{
+ "source": "scmp-tech",
+ "url": "https://www.scmp.com/rss/36/feed/",
+ "type": "text/xml; charset=utf-8",
+ "read_at": "2026-12-23T18:56:41Z",
+ "items": [
+  [
+   "2026-12-23T13:00:07Z",
+   "5 trends defining China’s AI industry in 2026, and what to expect next year",
+   "https://www.scmp.com/tech/tech-trends/article/3379119/5-trends-defining-chinas-ai-industry-2026-and-what-expect-next-year"
+  ],
+  [
+   "2026-12-23T11:36:14Z",
+   "Experimental Parkinson’s therapy built with Alibaba AI model cleared for US clinical trials",
+   "https://www.scmp.com/tech/tech-trends/article/3379154/experimental-parkinsons-therapy-built-alibaba-ai-model-cleared-us-clinical-trials"
+  ],
+  [
+   "2026-12-23T09:31:02Z",
+   "MiniMax teams up with 4 Chinese chip software firms to boost AI-powered EDA tools",
+   "https://www.scmp.com/tech/tech-trends/article/3379127/minimax-teams-four-chinese-chip-software-firms-boost-ai-powered-eda-tools"
+  ]
+ ],
+ "body": "<rss xmlns:atom=\"http://www.w3.org/2005/Atom\" xmlns:content=\"http://purl.org/rss/1.0/modules/content/\" xmlns:dc=\"http://purl.org/dc/elements/1.1/\" xmlns:fb=\"http://www.facebook.com/2008/fbml\" xmlns:foaf=\"http://xmlns.com/foaf/0.1/\" xmlns:media=\"http://www.rssboard.org/media-rss\" xmlns:og=\"http://ogp.me/ns#\" xmlns:rdfs=\"http://www.w3.org/2000/01/rdf-schema#\" xmlns:schema=\"http://schema.org/\" xmlns:sioc=\"http://rdfs.org/sioc/ns#\" xmlns:sioct=\"http://rdfs.org/sioc/types#\" xmlns:skos=\"http://www.w3.org/2004/02/skos/core#\" xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\" version=\"2.0\" xml:base=\"link\">\n  <channel>\n    <title>Tech - South China Morning Post</title>\n    <link>https://www.scmp.com/rss/36/feed</link>\n    <atom:link href=\"https://www.scmp.com/rss/36/feed\" rel=\"self\" type=\"application/rss+xml\"/>\n    <item>\n      <description>Rapid advances in artificial intelligence intensified the US-China AI race in 2026, with Chinese developers narrowing the technological gap and gaining ground g</description>\n      <guid isPermaLink=\"true\">https://www.scmp.com/tech/tech-trends/article/3379119/5-trends-defining-chinas-ai-industry-2026-and-what-expect-next-year</guid>\n      <link>https://www.scmp.com/tech/tech-trends/article/3379119/5-trends-defining-chinas-ai-industry-2026-and-what-expect-next-year</link>\n      <pubDate>Wed, 23 Dec 2026 13:00:07 +0000</pubDate>\n      <title>5 trends defining China’s AI industry in 2026, and what to expect next year</title>\n      <media:content></media:content>\n    </item>\n    <item>\n      <description>An experimental Parkinson’s disease therapy co-developed by researchers at Hangzhou-based West Lake University and Alibaba Group Holding’s Damo Academy has won </description>\n      <guid isPermaLink=\"true\">https://www.scmp.com/tech/tech-trends/article/3379154/experimental-parkinsons-therapy-built-alibaba-ai-model-cleared-us-clinical-trials</guid>\n      <link>https://www.scmp.com/tech/tech-trends/article/3379154/experimental-parkinsons-therapy-built-alibaba-ai-model-cleared-us-clinical-trials</link>\n      <pubDate>Wed, 23 Dec 2026 11:36:14 +0000</pubDate>\n      <title>Experimental Parkinson’s therapy built with Alibaba AI model cleared for US clinical trials</title>\n      <media:content></media:content>\n    </item>\n    <item>\n      <description>Chinese artificial intelligence (AI) developer MiniMax has partnered with four leading domestic chip design software companies to apply its AI model capabilitie</description>\n      <guid isPermaLink=\"true\">https://www.scmp.com/tech/tech-trends/article/3379127/minimax-teams-four-chinese-chip-software-firms-boost-ai-powered-eda-tools</guid>\n      <link>https://www.scmp.com/tech/tech-trends/article/3379127/minimax-teams-four-chinese-chip-software-firms-boost-ai-powered-eda-tools</link>\n      <pubDate>Wed, 23 Dec 2026 09:31:02 +0000</pubDate>\n      <title>MiniMax teams up with 4 Chinese chip software firms to boost AI-powered EDA tools</title>\n      <media:content></media:content>\n    </item>\n    </channel>\n</rss>"
+}

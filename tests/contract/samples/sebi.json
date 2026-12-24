@@ -1,0 +1,24 @@
+{
+ "source": "sebi",
+ "url": "https://www.sebi.gov.in/sebirss.xml",
+ "type": "text/xml",
+ "read_at": "2026-12-23T18:54:09Z",
+ "items": [
+  [
+   "2026-12-23T00:00:00Z",
+   "Exemption Order in the matter of Naga Dhunseri Group Limited",
+   "https://www.sebi.gov.in/enforcement/orders/dec-2026/exemption-order-in-the-matter-of-naga-dhunseri-group-limited_106458.html"
+  ],
+  [
+   "2026-12-23T00:00:00Z",
+   "Framework for deployment of funds by Clearing Corporations",
+   "https://www.sebi.gov.in/legal/circulars/dec-2026/framework-for-deployment-of-funds-by-clearing-corporations_106454.html"
+  ],
+  [
+   "2026-12-23T00:00:00Z",
+   "Order in the matter of certain Investment Advisers and Research Analysts",
+   "https://www.sebi.gov.in/enforcement/orders/dec-2026/order-in-the-matter-of-certain-investment-advisers-and-research-analysts_106451.html"
+  ]
+ ],
+ "body": "<rss version=\"2.0\"><channel><title>SEBI RSS Feed</title><link>https://www.sebi.gov.in/sebirss.xml</link><item><title>Exemption Order in the matter of Naga Dhunseri Group Limited</title><description>Exemption Order in the matter of Naga Dhunseri Group Limited</description><link>https://www.sebi.gov.in/enforcement/orders/dec-2026/exemption-order-in-the-matter-of-naga-dhunseri-group-limited_106458.html</link><pubDate>23 Dec, 2026 +0530</pubDate></item><item><title>Framework for deployment of funds by Clearing Corporations</title><description>Framework for deployment of funds by Clearing Corporations</description><link>https://www.sebi.gov.in/legal/circulars/dec-2026/framework-for-deployment-of-funds-by-clearing-corporations_106454.html</link><pubDate>23 Dec, 2026 +0530</pubDate></item><item><title>Order in the matter of certain Investment Advisers and Research Analysts</title><description>Order in the matter of certain Investment Advisers and Research Analysts</description><link>https://www.sebi.gov.in/enforcement/orders/dec-2026/order-in-the-matter-of-certain-investment-advisers-and-research-analysts_106451.html</link><pubDate>23 Dec, 2026 +0530</pubDate></item></channel></rss>"
+}

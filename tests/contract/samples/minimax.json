@@ -1,0 +1,24 @@
+{
+ "source": "minimax",
+ "url": "https://platform.minimax.io/docs/release-notes/models",
+ "type": "text/html; charset=utf-8",
+ "read_at": "2026-12-23T18:54:09Z",
+ "items": [
+  [
+   "2026-12-03T00:00:00Z",
+   "MiniMax: New Open-Weight Flagship: Scaling Model Intelligence Under Compute Constraints.",
+   "https://platform.minimax.io/docs/release-notes/models#dec-3-2026"
+  ],
+  [
+   "2026-11-10T00:00:00Z",
+   "MiniMax: MiniMax H3 Image",
+   "https://platform.minimax.io/docs/release-notes/models#nov-10-2026"
+  ],
+  [
+   "2026-10-19T00:00:00Z",
+   "MiniMax: MiniMax M3.1 Flash",
+   "https://platform.minimax.io/docs/release-notes/models#oct-19-2026"
+  ]
+ ],
+ "body": "<meta charset=\"utf-8\"><html> <body> <div id=\"root\"><link><link><link><blockquote><h2>Documentation Index</h2><p>Fetch the complete documentation index at: <a>/docs/llms.txt</a></p><p>Use this file to discover all available pages before exploring further.</p></blockquote><div><a>Skip to main content</a><div><div><link><header id=\"navbar\"><div id=\"navbar-transition\"></div><div><div><div><div><div><div><a><span>MiniMax API Docs home page</span></a><div></div></div><div><button id=\"search-bar-entry\"><div><div>Search...</div></div><span>⌘K</span></button></div><div><div><button id=\"theme-preference-menu-trigger\"><span></span><span></span><span></span></button></div></div><div><button id=\"search-bar-entry-mobile\"><span>Search...</span></button><button></button></div></div></div><button><div><span>Navigation</span></div><div><div>Models</div></div></button></div><div><div><a>Developer Guides<div></div></a><a>API<div></div></a><a>M Plan<div></div></a><a>Pricing<div></div></a><a>Release Notes<div></div></a><a>Developer Program<div></div></a></div></div></div></div></header><div><main id=\"content-container\"><span id=\"background-color\"></span><div><div id=\"content-side-layout\"><div id=\"table-of-contents-layout\"><div id=\"table-of-contents\"><div><div></div></div></div></div></div><div id=\"content-area\"><header id=\"header\"><div><div><h1 id=\"page-title\">Models</h1><div id=\"page-context-menu\"><button id=\"page-context-menu-button\"><div><span><span>Copy page</span><span>Copy page</span></span></div></button><button id=\"base-ui-_R_3dohlqehld74t9_\"></button></div></div></div><div><p>Stay updated on MiniMax’s latest model releases across language, video, image, audio, and music.</p></div><div id=\"page-context-menu\"><button id=\"page-context-menu-button\"><div><span><span>Copy page</span><span>Copy page</span></span></div></button><button id=\"base-ui-_R_6phlqehld74t9_\"></button></div></header><div id=\"content\"><h4 id=\"dec-3-2026\"><a></a><span id=\"_R_55lqehld74t9_\">Dec. 3, 2026</span></h4> <div><div><div></div><div></div><div><h2 id=\"_R_d5lqehld74t9_\">MiniMax M4</h2><div id=\"_R_d5lqehld74t9H1_\"><span>New Open-Weight Flagship: Scaling Model Intelligence Under Compute Constraints.</span></div><div><button>Learn More</button></div></div></div></div> <h4 id=\"nov-10-2026\"><a></a><span id=\"_R_l5lqehld74t9_\">Nov. 10, 2026</span></h4> <div><div><div></div><div></div><div><h2 id=\"_R_t5lqehld74t9_\">MiniMax H3 Image</h2><div id=\"_R_t5lqehld74t9H1_\"><span><strong>A leading open-weight image model. From ideas to new worlds.</strong></span></div><div><button>Learn More</button></div></div></div></div> <h4 id=\"oct-19-2026\"><a></a><span id=\"_R_155lqehld74t9_\">Oct. 19, 2026</span></h4> <div><div><div></div><div></div><div><h2 id=\"_R_1d5lqehld74t9_\">MiniMax M3.1 Flash</h2><div id=\"_R_1d5lqehld74t9H1_\"><span>An ultra-efficient open-weight model for everyday work.</span></div><div><button>Learn More</button></div></div></div></div> <h4 id=\"jul-31-2026\"><a></a><span id=\"_R_1l5lqehld74t9_\">Jul. 31, 2026</span></h4> <div><div><div></div><div></div><div><h2 id=\"_R_1t5lqehld74t9_\">MiniMax H3</h2><div id=\"_R_1t5lqehld74t9H1_\"><span>A new-generation open general-purpose multimodal video model. It understands creative intent across multimodal context — text, image, video, and audio — and del</span></div><div><button>Learn More</button></div></div></div></div> <h4 id=\"jul-16-2026\"></h4> </div></div></div></main></div></div></div></div></div> </body> </html>"
+}

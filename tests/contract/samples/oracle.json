@@ -1,0 +1,24 @@
+{
+ "source": "oracle",
+ "url": "https://docs.oracle.com/en-us/iaas/releasenotes/",
+ "type": "text/html",
+ "read_at": "2026-12-23T18:58:00Z",
+ "items": [
+  [
+   "2026-12-22T00:00:00Z",
+   "Deliver messages in order with FIFO queues",
+   "https://docs.oracle.com/iaas/releasenotes/queue/fifo-queues.htm"
+  ],
+  [
+   "2026-12-22T00:00:00Z",
+   "Advanced URL Filtering for Network Firewall",
+   "https://docs.oracle.com/iaas/releasenotes/network-firewall/advanced-url-filtering.htm"
+  ],
+  [
+   "2026-12-22T00:00:00Z",
+   "OCI Cache Supports Valkey 9.2 Cache Engine Version",
+   "https://docs.oracle.com/iaas/releasenotes/oci-cache/dec2026-valkey-9-2-support.htm"
+  ]
+ ],
+ "body": "<meta charset=\"utf-8\"><html> <body> <div> <div> <div> <div> <div> <div> <div id=\"dcoc-content-body\"> <div> <article id=\"rn-all-services\"><div id=\"gen-service-note-list\"><article id=\"fifo-queues-release-note\"> <h2 id=\"fifo-queues-release-noteh2\"><a href=\"https://docs.oracle.com/iaas/releasenotes/queue/fifo-queues.htm\">Deliver messages in order with FIFO queues</a></h2> <div><ul><li><strong>Services: </strong><a href=\"https://docs.oracle.com/iaas/releasenotes/services/queue/index.htm\">Queue</a></li><li><strong>Release Date: </strong><span>December 22, 2026</span></li></ul></div> <div><div> <p>You can now create a first-in, first-out (FIFO) queue in OCI Queue. Send related messages to the same channel. ...</p></div></div></article> <article id=\"advanced_url_filtering\"> <h2 id=\"advanced_url_filteringh2\"><a href=\"https://docs.oracle.com/iaas/releasenotes/network-firewall/advanced-url-filtering.htm\">Advanced URL Filtering for Network Firewall</a></h2> <div><ul><li><strong>Services: </strong><a href=\"https://docs.oracle.com/iaas/releasenotes/services/network-firewall/index.htm\">Network Firewall</a></li><li><strong>Release Date: </strong><span>December 22, 2026</span></li></ul></div> <div><div> <p>OCI Network Firewall now supports URL filtering profiles that let you control access to websites using predefined URL categories ...</p></div></div></article> <article id=\"nov2026_valkey_9_2_support\"> <h2 id=\"nov2026_valkey_9_2_supporth2\"><a href=\"https://docs.oracle.com/iaas/releasenotes/oci-cache/dec2026-valkey-9-2-support.htm\">OCI Cache Supports Valkey 9.2 Cache Engine Version</a></h2> <div><ul><li><strong>Services: </strong><a href=\"https://docs.oracle.com/iaas/releasenotes/services/oci-cache/index.htm\">OCI Cache</a></li><li><strong>Release Date: </strong><span>December 22, 2026</span></li></ul></div> <div><div> <p>OCI Cache now supports Valkey 9.2. This version is the default engine version when you create clusters in the ...</p></div></div></article> </div></article> </div> </div> </div> </div> </div> </div> </div> </div> </body> </html>"
+}

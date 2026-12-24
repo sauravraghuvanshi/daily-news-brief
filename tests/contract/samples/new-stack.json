@@ -1,0 +1,24 @@
+{
+ "source": "new-stack",
+ "url": "https://thenewstack.io/feed/",
+ "type": "application/rss+xml; charset=UTF-8",
+ "read_at": "2026-12-23T18:54:09Z",
+ "items": [
+  [
+   "2026-12-23T18:11:58Z",
+   "Anthropic’s AI safeguards blocked just 15% of 861 simulated attacks in an independent security test",
+   "https://thenewstack.io/metr-anthropic-agent-monitoring/"
+  ],
+  [
+   "2026-12-23T17:00:00Z",
+   "Claude Opus 5.6 vs. Opus 5.5: Anthropic said it’s substantially better, so we tested it",
+   "https://thenewstack.io/claude-opus-5-6-tested/"
+  ],
+  [
+   "2026-12-23T15:00:00Z",
+   "Agentic AI resilience requires more than automating SRE firefighting",
+   "https://thenewstack.io/agentic-ai-sre-resilience/"
+  ]
+ ],
+ "body": "<rss xmlns:content=\"http://purl.org/rss/1.0/modules/content/\" xmlns:wfw=\"http://wellformedweb.org/CommentAPI/\" xmlns:dc=\"http://purl.org/dc/elements/1.1/\" xmlns:atom=\"http://www.w3.org/2005/Atom\" xmlns:sy=\"http://purl.org/rss/1.0/modules/syndication/\" xmlns:slash=\"http://purl.org/rss/1.0/modules/slash/\" version=\"2.0\">\n\n<channel>\n\t<title>The New Stack</title>\n\t<atom:link href=\"https://thenewstack.io/feed/\" rel=\"self\" type=\"application/rss+xml\"/>\n\t<link>https://thenewstack.io/</link>\n\t<item>\n\t\t<title>Anthropic’s AI safeguards blocked just 15% of 861 simulated attacks in an independent security test</title>\n\t\t<link>https://thenewstack.io/metr-anthropic-agent-monitoring/</link>\n\t\t\n\t\t<pubDate>Wed, 23 Dec 2026 18:11:58 +0000</pubDate>\n\t\t\t\t<guid isPermaLink=\"false\">https://thenewstack.io/?p=22847437</guid>\n\n\t\t\t\t\t<description>“We are no longer confident that internally deployed agents aren’t capable of exploiting these vulnerabilities undetected,” researchers at METR wrote The post A</description>\n\t\t\t\t\t\t\t\t\t\t<content:encoded>“We are no longer confident that internally deployed agents aren’t capable of exploiting these vulnerabilities undetected,” researchers at METR wrote in an inde</content:encoded>\n\t\t\t\t\t\n\t\t\n\t\t\n\t\t<content:encoded>An independent METR assessment found Anthropic's monitoring caught just 15% of simulated attempts by its own AI agents to evade oversight.</content:encoded>\t</item>\n\t\t<item>\n\t\t<title>Claude Opus 5.6 vs. Opus 5.5: Anthropic said it’s substantially better, so we tested it</title>\n\t\t<link>https://thenewstack.io/claude-opus-5-6-tested/</link>\n\t\t\n\t\t<pubDate>Wed, 23 Dec 2026 17:00:00 +0000</pubDate>\n\t\t\t\t<guid isPermaLink=\"false\">https://thenewstack.io/?p=22847431</guid>\n\n\t\t\t\t\t<description>Anthropic launched Claude Opus 5.6 on Monday, December 21st, calling it a substantial improvement over Claude Opus 5.5. With what The post Claude Opus 5.6 vs. O</description>\n\t\t\t\t\t\t\t\t\t\t<content:encoded>Anthropic launched Claude Opus 5.6 on Monday, December 21st , calling it a substantial improvement over Claude Opus 5.5 . With what seems like months of AI adva</content:encoded>\n\t\t\t\t\t\n\t\t\n\t\t\n\t\t<content:encoded>Opus 5.6 won all three coding tests and cost 40% less than 5.5. But it claimed to fix all 21 bugs in one of them and fully fixed just 13.</content:encoded>\t</item>\n\t\t<item>\n\t\t<title>Agentic AI resilience requires more than automating SRE firefighting</title>\n\t\t<link>https://thenewstack.io/agentic-ai-sre-resilience/</link>\n\t\t\n\t\t<pubDate>Wed, 23 Dec 2026 15:00:00 +0000</pubDate>\n\t\t\t\t<guid isPermaLink=\"false\">https://thenewstack.io/?p=22847144</guid>\n\n\t\t\t\t\t<description>Using artificial intelligence for site reliability engineering — AI SRE — is an obvious and increasingly popular use of the The post Agentic AI resilience requi</description>\n\t\t\t\t\t\t\t\t\t\t<content:encoded>Using artificial intelligence for site reliability engineering — AI SRE — is an obvious and increasingly popular use of the technology. Machine learning can unc</content:encoded>\n\t\t\t\t\t\n\t\t\n\t\t\n\t\t<content:encoded>AI SRE tools shouldn't create more toil. Learn how to shift from reactive firefighting to proactive reliability and empower human engineers.</content:encoded>\t</item>\n\t\t</channel>\n</rss>"
+}

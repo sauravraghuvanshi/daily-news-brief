@@ -1,0 +1,18 @@
+{
+  "type": "object",
+  "properties": {
+    "answer": {"type": "string"},
+    "links": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {"title": {"type": "string"}, "url": {"type": "string"}, "reported": {"type": "string"}},
+        "required": ["title", "url", "reported"],
+        "additionalProperties": false
+      }
+    },
+    "found": {"type": "boolean"}
+  },
+  "required": ["answer", "links", "found"],
+  "additionalProperties": false
+}

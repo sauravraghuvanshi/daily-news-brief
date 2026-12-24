@@ -1,0 +1,24 @@
+{
+ "source": "hf-mimo",
+ "url": "https://huggingface.co/api/models?author=XiaomiMiMo&sort=createdAt&direction=-1&limit=20",
+ "type": "application/json; charset=utf-8",
+ "read_at": "2026-12-23T18:54:09Z",
+ "items": [
+  [
+   "2026-09-27T04:01:00Z",
+   "XiaomiMiMo/MiMo-V2.6-Flash-MOPD published on Hugging Face",
+   "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Flash-MOPD"
+  ],
+  [
+   "2026-09-27T03:58:00Z",
+   "XiaomiMiMo/MiMo-V2.6-Pro-MOPD published on Hugging Face",
+   "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Pro-MOPD"
+  ],
+  [
+   "2026-09-21T18:18:40Z",
+   "XiaomiMiMo/MiMo-V2.6-Distill-Qwen-9B published on Hugging Face",
+   "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Distill-Qwen-9B"
+  ]
+ ],
+ "body": "[{\"id\": \"XiaomiMiMo/MiMo-V2.6-Flash-MOPD\", \"pipeline_tag\": \"text-generation\", \"createdAt\": \"2026-09-27T04:01:00.000Z\", \"tags\": [\"license:mit\"]}, {\"id\": \"XiaomiMiMo/MiMo-V2.6-Pro-MOPD\", \"pipeline_tag\": \"text-generation\", \"createdAt\": \"2026-09-27T03:58:00.000Z\", \"tags\": [\"license:mit\"]}, {\"id\": \"XiaomiMiMo/MiMo-V2.6-Distill-Qwen-9B\", \"pipeline_tag\": \"image-text-to-text\", \"createdAt\": \"2026-09-21T18:18:40.000Z\", \"tags\": [\"license:mit\"]}]"
+}

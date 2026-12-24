@@ -1,0 +1,24 @@
+{
+ "source": "et-tech",
+ "url": "https://economictimes.indiatimes.com/tech/rssfeeds/13357270.cms",
+ "type": "text/xml;charset=UTF-8",
+ "read_at": "2026-12-23T18:54:09Z",
+ "items": [
+  [
+   "2026-12-23T14:23:06Z",
+   "Meta smart glasses could face Dutch ban over privacy backlash",
+   "https://economictimes.indiatimes.com/tech/technology/meta-smart-glasses-could-face-dutch-ban-over-privacy-backlash/articleshow/136987150.cms"
+  ],
+  [
+   "2026-12-23T14:12:48Z",
+   "Social media platforms have obligation to stop dissemination of false news: Govt in Lok Sabha",
+   "https://economictimes.indiatimes.com/tech/technology/social-media-platforms-have-obligation-to-stop-dissemination-of-false-news-govt-in-lok-sabha/articleshow/136986911.cms"
+  ],
+  [
+   "2026-12-23T14:09:37Z",
+   "AI copyright battles head into 2027 with key court rulings looming",
+   "https://economictimes.indiatimes.com/tech/artificial-intelligence/ai-copyright-battles-head-into-2027-with-key-court-rulings-looming/articleshow/136986822.cms"
+  ]
+ ],
+ "body": "<rss xmlns:atom=\"http://www.w3.org/2005/Atom\" version=\"2.0\"><channel><title>Tech-Economic Times</title><link>https://economictimes.indiatimes.com/tech</link><atom:link type=\"application/rss+xml\" rel=\"self\" href=\"https://economictimes.indiatimes.com/rssfeeds/13357270.cms\"/><item><title>Meta smart glasses could face Dutch ban over privacy backlash </title><description>For market leader Meta and rivals such as Rokid, RayNeo and HTC, whose efforts to make smart glasses a mass-market product face resistance from consumer groups,</description><link>https://economictimes.indiatimes.com/tech/technology/meta-smart-glasses-could-face-dutch-ban-over-privacy-backlash/articleshow/136987150.cms</link><guid>https://economictimes.indiatimes.com/tech/technology/meta-smart-glasses-could-face-dutch-ban-over-privacy-backlash/articleshow/136987150.cms</guid><pubDate>Wed, 23 Dec 2026 19:53:06 +0530</pubDate></item><item><title>Social media platforms have obligation to stop dissemination of false news: Govt in Lok Sabha </title><description>Vaishnaw said the government notified the Information Technology (Intermediary Guidelines and Digital Media, Ethics Code) Rules, 2021 on February 25, 2021 under</description><link>https://economictimes.indiatimes.com/tech/technology/social-media-platforms-have-obligation-to-stop-dissemination-of-false-news-govt-in-lok-sabha/articleshow/136986911.cms</link><guid>https://economictimes.indiatimes.com/tech/technology/social-media-platforms-have-obligation-to-stop-dissemination-of-false-news-govt-in-lok-sabha/articleshow/136986911.cms</guid><pubDate>Wed, 23 Dec 2026 19:42:48 +0530</pubDate></item><item><title>AI copyright battles head into 2027 with key court rulings looming </title><description>Billions of dollars potentially are at issue in dozens of lawsuits filed against tech companies by copyright holders who allege that the companies stole their w</description><link>https://economictimes.indiatimes.com/tech/artificial-intelligence/ai-copyright-battles-head-into-2027-with-key-court-rulings-looming/articleshow/136986822.cms</link><guid>https://economictimes.indiatimes.com/tech/artificial-intelligence/ai-copyright-battles-head-into-2027-with-key-court-rulings-looming/articleshow/136986822.cms</guid><pubDate>Wed, 23 Dec 2026 19:39:37 +0530</pubDate></item></channel></rss>"
+}

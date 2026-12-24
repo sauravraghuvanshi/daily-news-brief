@@ -1,0 +1,24 @@
+{
+ "source": "hacker-news-security",
+ "url": "https://feeds.feedburner.com/TheHackersNews",
+ "type": "text/xml; charset=utf-8",
+ "read_at": "2026-12-23T18:56:53Z",
+ "items": [
+  [
+   "2026-12-23T16:50:51Z",
+   "New WA Sync Malware Steals WhatsApp Web Sessions, Browser Cookies, and Saved Passwords",
+   "https://thehackernews.com/2026/12/new-wa-sync-malware-steals-whatsapp-web.html"
+  ],
+  [
+   "2026-12-23T16:09:00Z",
+   "Critical MongoDB Ops Manager Flaw Lets Unauthenticated Attackers Reset Admin Passwords",
+   "https://thehackernews.com/2026/12/critical-mongodb-ops-manager-flaw-lets.html"
+  ],
+  [
+   "2026-12-23T15:43:25Z",
+   "Grafana Patches Critical SQL Expressions Flaw That Could Let Viewers Execute Arbitrary Code",
+   "https://thehackernews.com/2026/12/grafana-patches-critical-sql.html"
+  ]
+ ],
+ "body": "<rss xmlns:atom=\"http://www.w3.org/2005/Atom\" xmlns:content=\"http://purl.org/rss/1.0/modules/content/\" xmlns:dc=\"http://purl.org/dc/elements/1.1/\" xmlns:itunes=\"http://www.itunes.com/dtds/podcast-1.0.dtd\" xmlns:media=\"http://search.yahoo.com/mrss/\" xmlns:slash=\"http://purl.org/rss/1.0/modules/slash/\" xmlns:sy=\"http://purl.org/rss/1.0/modules/syndication/\" xmlns:wfw=\"http://wellformedweb.org/CommentAPI/\" version=\"2.0\"><channel><title>The Hacker News</title><link>https://thehackernews.com</link><atom:link href=\"https://feeds.feedburner.com/TheHackersNews\" rel=\"self\" type=\"application/rss+xml\"/><item><title>New WA Sync Malware Steals WhatsApp Web Sessions, Browser Cookies, and Saved Passwords</title><description>Cybersecurity researchers have disclosed details of a large WhatsApp account-theft operation targeting small and medium businesses in the Asia-Pacific region, p</description><link>https://thehackernews.com/2026/12/new-wa-sync-malware-steals-whatsapp-web.html</link><guid isPermaLink=\"false\">https://thehackernews.com/2026/12/new-wa-sync-malware-steals-whatsapp-web.html</guid><pubDate>Wed, 23 Dec 2026 22:20:51 +0530</pubDate></item><item><title>Critical MongoDB Ops Manager Flaw Lets Unauthenticated Attackers Reset Admin Passwords</title><description>A critical flaw in MongoDB Ops Manager lets an attacker without a login set the password of another local user account, including the Global Owner, the manageme</description><link>https://thehackernews.com/2026/12/critical-mongodb-ops-manager-flaw-lets.html</link><guid isPermaLink=\"false\">https://thehackernews.com/2026/12/critical-mongodb-ops-manager-flaw-lets.html</guid><pubDate>Wed, 23 Dec 2026 21:39:00 +0530</pubDate></item><item><title>Grafana Patches Critical SQL Expressions Flaw That Could Let Viewers Execute Arbitrary Code</title><description>Grafana Labs has patched a critical vulnerability in Grafana, its monitoring and dashboard software, that could crash a server and \"could be used to execute arb</description><link>https://thehackernews.com/2026/12/grafana-patches-critical-sql.html</link><guid isPermaLink=\"false\">https://thehackernews.com/2026/12/grafana-patches-critical-sql.html</guid><pubDate>Wed, 23 Dec 2026 21:13:25 +0530</pubDate></item></channel></rss>"
+}

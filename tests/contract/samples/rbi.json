@@ -1,0 +1,24 @@
+{
+ "source": "rbi",
+ "url": "https://www.rbi.org.in/pressreleases_rss.xml",
+ "type": "text/xml",
+ "read_at": "2026-12-23T18:57:01Z",
+ "items": [
+  [
+   "2026-12-23T15:40:00Z",
+   "Treasury Bills: Full Auction Result",
+   "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64246"
+  ],
+  [
+   "2026-12-23T13:55:00Z",
+   "91-Day, 182-Day and 364-Day T-Bill Auction Result: Cut-off",
+   "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64245"
+  ],
+  [
+   "2026-12-23T12:00:00Z",
+   "Result of the Overnight Variable Rate Repo (VRR) auction held on December 23, 2026",
+   "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64244"
+  ]
+ ],
+ "body": "<rss version=\"2.0\"><channel><title>PRESS RELEASES FROM RBI</title><link>http://www.rbi.org.in</link><item><title>Treasury Bills: Full Auction Result</title><description>(Amount in ₹ crore) Auction Results 91-Day* 182-Day 364-Day I. Notified Amount 8,000 8,000 7,000 II. Competitive Bids Received (i) Number 140 120 119 (ii) Amoun</description><link>https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64246</link><pubDate>Wed, 23 Dec 2026 15:40:00</pubDate></item><item><title>91-Day, 182-Day and 364-Day T-Bill Auction Result: Cut-off</title><description>T-Bill 91-Day* 182-Day 364-Day I. Total Face Value Notified ₹8,000 Crore ₹8,000 Crore ₹7,000 Crore II. Cut-off Price (₹) and Implicit Yield at Cut-Off Price 98.</description><link>https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64245</link><pubDate>Wed, 23 Dec 2026 13:55:00</pubDate></item><item><title>Result of the Overnight Variable Rate Repo (VRR) auction held on December 23, 2026</title><description>Tenor 1-day Notified Amount (in ₹ crore) 50,000 Total amount of bids received (in ₹ crore) 14,615 Amount allotted (in ₹ crore) 14,615 Cut off Rate (%) 6.01 Weig</description><link>https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64244</link><pubDate>Wed, 23 Dec 2026 12:00:00</pubDate></item></channel></rss>"
+}

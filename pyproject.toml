@@ -1,0 +1,37 @@
+[project]
+name = "daily-news-brief"
+version = "1.0.0"
+description = "A private morning news brief with a podcast. It ends."
+requires-python = ">=3.13"
+
+[tool.ruff]
+line-length = 110
+target-version = "py313"
+extend-exclude = ["web"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "S", "SIM", "RUF"]
+ignore = [
+    "E501",   # long lines are allowed where a string or a prompt reads better whole
+    "S101",   # tests use assert
+    "S311",   # random is used for waiting times, not for secrets
+    "S603", "S607", # scripts run az, azd, gh and npm by name
+    "SIM102", "SIM105", "SIM905", "RUF007", # the plainer form reads better here
+    "B008",   # FastAPI declares dependencies this way
+    "RUF001", "RUF002", "RUF003", # curly quotes and rupee signs are deliberate
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S"]
+"scripts/**" = ["S310"]
+
+[tool.mypy]
+python_version = "3.13"
+ignore_missing_imports = true
+check_untyped_defs = true
+exclude = ["web/", "tests/"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests/unit", "tests/contract"]
+pythonpath = ["."]
+filterwarnings = ["ignore::DeprecationWarning"]

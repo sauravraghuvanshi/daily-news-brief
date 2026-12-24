@@ -1,0 +1,21 @@
+{
+  "type": "object",
+  "properties": {
+    "suggestions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "change": {"type": "string", "enum": ["more", "less", "follow", "unfollow", "drop_source"]},
+          "target": {"type": "string"},
+          "words": {"type": "string"},
+          "why": {"type": "string"}
+        },
+        "required": ["change", "target", "words", "why"],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": ["suggestions"],
+  "additionalProperties": false
+}

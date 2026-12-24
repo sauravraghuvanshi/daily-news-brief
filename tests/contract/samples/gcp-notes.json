@@ -1,0 +1,24 @@
+{
+ "source": "gcp-notes",
+ "url": "https://docs.cloud.google.com/feeds/gcp-release-notes.xml",
+ "type": "text/xml",
+ "read_at": "2026-12-23T18:54:09Z",
+ "items": [
+  [
+   "2026-12-23T08:00:00Z",
+   "December 23, 2026",
+   "https://docs.cloud.google.com/release-notes#December_23_2026"
+  ],
+  [
+   "2026-12-22T08:00:00Z",
+   "December 22, 2026",
+   "https://docs.cloud.google.com/release-notes#December_22_2026"
+  ],
+  [
+   "2026-12-21T08:00:00Z",
+   "December 21, 2026",
+   "https://docs.cloud.google.com/release-notes#December_21_2026"
+  ]
+ ],
+ "body": "<feed xmlns=\"http://www.w3.org/2005/Atom\">\n  <title>Google Cloud Platform (GCP) - Release notes</title>\n  <link rel=\"self\" href=\"https://docs.cloud.google.com/feeds/gcp-release-notes.xml\"/>\n  <entry>\n    <title>December 23, 2026</title>\n    <id>tag:google.com,2016:gcp-release-notes#December_23_2026</id>\n    <updated>2026-12-23T00:00:00-08:00</updated>\n    <link rel=\"alternate\" href=\"https://docs.cloud.google.com/release-notes#December_23_2026\"/>\n    <content>Cloud Data Fusion Feature Cloud Data Fusion version 6.11.2 is generally available ( GA ) and fixes critical security vulnerabilities. For upgrade instructions, </content>\n  </entry>\n\n  <entry>\n    <title>December 22, 2026</title>\n    <id>tag:google.com,2016:gcp-release-notes#December_22_2026</id>\n    <updated>2026-12-22T00:00:00-08:00</updated>\n    <link rel=\"alternate\" href=\"https://docs.cloud.google.com/release-notes#December_22_2026\"/>\n    <content>AlloyDB for PostgreSQL Feature Optimized AI functions in AlloyDB for PostgreSQL are generally available ( GA ) with the following updates: Online (blocking) tra</content>\n  </entry>\n\n  <entry>\n    <title>December 21, 2026</title>\n    <id>tag:google.com,2016:gcp-release-notes#December_21_2026</id>\n    <updated>2026-12-21T00:00:00-08:00</updated>\n    <link rel=\"alternate\" href=\"https://docs.cloud.google.com/release-notes#December_21_2026\"/>\n    <content>App Engine flexible environment Node.js Security The following runtime language contains important security updates: Node.js 26 : 26.15.1 Take immediate action </content>\n  </entry>\n\n  </feed>"
+}
