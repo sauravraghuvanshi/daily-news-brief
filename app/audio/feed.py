@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from datetime import timedelta
 from email.utils import format_datetime
 from typing import Any
 from xml.sax.saxutils import escape, quoteattr
@@ -35,6 +36,8 @@ def feed(base: str, name: str, editions: list[dict[str, Any]], language: str) ->
         day = parse_stamp(edition["date"])
         if when is None or day is None:
             continue
+        # Podcast apps sort by this. An edition built late still belongs to its own day.
+        when = min(when, day + timedelta(hours=23, minutes=59))
         kind = "Weekly review" if edition["kind"] == "weekly" else f"{day:%A}, {day.day} {day:%B}"
         title = f"{kind}: {edition['stories'][0]['headline']}"
         link = f"{base}/{edition['id']}"

@@ -41,7 +41,7 @@ deployments:
     version: "2026-09-22"
     format: OpenAI
     sku: DataZoneStandard
-    capacity: 200
+    capacity: 150
     guard: true
     retires: "2028-03-11"
   # The name can't include "Microsoft": Azure reserves that word.
@@ -74,7 +74,7 @@ deployments:
     version: "2026-07-28"
     format: OpenAI
     sku: GlobalStandard
-    capacity: 10
+    capacity: 5
     guard: false
     retires: "2028-02-01"
 

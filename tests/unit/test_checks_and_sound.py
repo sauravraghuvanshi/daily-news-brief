@@ -2,7 +2,6 @@
 
 import asyncio
 import io
-from datetime import date
 
 import numpy as np
 import pytest
@@ -203,4 +202,6 @@ def test_the_feed_has_what_podcast_apps_need():
         "cover.png",
     ):
         assert needed in text
-    assert date.fromisoformat(edition["date"])
+    edition["audio"]["ready_at"] = "2027-01-06T09:00:00Z"  # built again, two days late
+    late = feed("https://brief.example/podcast/KEY", "Asha", [edition], "en-IN")
+    assert "<pubDate>Mon, 04 Jan 2027 23:59:00 GMT</pubDate>" in late
