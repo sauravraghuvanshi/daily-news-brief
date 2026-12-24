@@ -1,5 +1,7 @@
 # Stocks to watch: what others say, never advice
 
+<img src="../screenshots/markets-phone.png" width="240" alt="The markets on a phone, with made-up names: how India and the US closed, then a share marked Buy, and the line that it's the analysts' view and not advice.">
+
 **Options.** Leave share ratings out, show links only, or report what named analysts say.
 
 **Pick.** Report them, for a reader who follows a stock market. Each edition gives how India and the US closed

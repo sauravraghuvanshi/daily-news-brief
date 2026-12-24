@@ -29,7 +29,7 @@ Done on 23 and 24 December 2026, from a live Azure subscription in India.
 | T3 Web search | **Pass.** The search agent returns dated links. Each search reads 10,000 to 24,000 tokens, so searches are the biggest AI cost and are capped at seven an edition |
 | T4 Recorded voices | **Pass.** The app's managed identity recorded a full episode with no key. The backup voices work in the same region |
 | T5 Live voice | **Pass from a laptop, not yet from a phone.** Ten of ten answers started within 1.0 to 1.4 seconds from India |
-| T6 Sources | **Pass.** All 108 opened from the running App Service. Two labs' pages opened but held nothing the app could read, and nothing said so. Both are fixed, and an empty page now counts as a failure. [The list](sources.md) |
+| T6 Sources | **Pass.** All 134 opened from the running App Service. Two labs' pages opened but held nothing the app could read, and nothing said so. Both are fixed, and an empty page now counts as a failure. [The list](sources.md) |
 | T7 Schedule | **Pass.** Three timed runs made exactly three editions: two daily briefs and a weekly review. The clock started each one within 20 seconds of its minute. The web app was restarted in the middle of the second, and it carried on |
 | T8 Podcast link | **Pass from a script and from gPodder's own feed reader, not yet from a phone.** It reads the feed, downloads the whole episode, skips, and finds the chapters. A wrong link gets 404, and every other page asks for sign-in |
 | T9 Sign-in | **Pass.** The owner gets in. Any other account is told that the brief belongs to someone else. An invited reader can read and listen, but can't vote, ask or change settings |

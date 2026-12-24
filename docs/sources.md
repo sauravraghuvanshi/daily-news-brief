@@ -1,6 +1,6 @@
 # News sources, tested
 
-Tested on 24 December 2026. **108 of 108 sources opened from the running App Service** and gave articles the app could read.
+Tested on 24 December 2026. **134 of 134 sources opened from the running App Service** and gave articles the app could read.
 
 - **Newest** is the newest item the app saw.
 - **A week** is how many items carried a date in the last seven days. A feed that shows only its latest items can count
@@ -149,6 +149,40 @@ To test them all from your computer, run `python scripts/test_sources.py`. To ch
 | [SEBI](https://www.sebi.gov.in/sebirss.xml) | Feed | Opened | 23 Dec | 30 |
 | [PRS Legislative Research](https://prsindia.org/billtrack) | Page | Opened | 24 Dec | not counted |
 
+## Markets
+
+Added when the brief learned to report how the markets closed and [what analysts say about shares](decisions/markets.md).
+Some are read only for that part and never become stories.
+
+| Source | Read as | Used for | From App Service | Newest | A week |
+|---|---|---|---|---|---|
+| [CNBC](https://www.cnbc.com/id/20910258/device/rss/rss.html) | Feed | Stories too | Opened | 24 Dec | 5 |
+| [CNBC](https://www.cnbc.com/id/15839069/device/rss/rss.html) | Feed | Stories too | Opened | 23 Dec | 7 |
+| [CNBC](https://www.cnbc.com/id/15839135/device/rss/rss.html) | Feed | Stories too | Opened | 19 Dec | 5 |
+| [MarketWatch](https://feeds.content.dowjones.io/public/rss/mw_topstories) | Feed | Stories too | Opened | 24 Dec | 10 |
+| [The Wall Street Journal](https://feeds.content.dowjones.io/public/rss/RSSMarketsMain) | Feed | Stories too | Opened | 24 Dec | 55 |
+| [TradingView](https://www.tradingview.com/news/top-providers/tradingview/) | Page | Markets part only | Opened | 24 Dec | 30 |
+| [Yahoo Finance](https://finance.yahoo.com/topic/stock-market-news/) | Page | Markets part only | Opened | 24 Dec | 57 |
+| [Yahoo Finance](https://finance.yahoo.com/topic/tech/) | Page | Markets part only | Opened | 24 Dec | 37 |
+| [Yahoo Finance](https://finance.yahoo.com/topic/earnings/) | Page | Markets part only | Opened | 24 Dec | 25 |
+| [TheStreet](https://www.thestreet.com/.rss/full/) | Feed | Markets part only | Opened | 24 Dec | 50 |
+| [Kiplinger](https://www.kiplinger.com/feed/all) | Feed | Markets part only | Opened | 24 Dec | 50 |
+| [DIGITIMES](https://www.digitimes.com/rss/daily.xml) | Feed | Stories too | Opened | 24 Dec | 67 |
+| [TrendForce](https://www.trendforce.com/news/) | Page | Stories too | Opened | 24 Dec | 5 |
+| [TrendForce](https://www.trendforce.com/presscenter/news) | Page | Stories too | Opened | 24 Dec | 5 |
+| [StorageNewsletter](https://www.storagenewsletter.com/feed/) | Feed | Stories too | Opened | 24 Dec | 20 |
+| [Crunchbase News](https://news.crunchbase.com/feed/) | Feed | Stories too | Opened | 23 Dec | 5 |
+| [TechCrunch](https://techcrunch.com/category/venture/feed/) | Feed | Stories too | Opened | 21 Dec | 4 |
+| [Economic Times](https://economictimes.indiatimes.com/markets/stocks/news/rssfeeds/2146843.cms) | Feed | Stories too | Opened | 24 Dec | 50 |
+| [Economic Times](https://economictimes.indiatimes.com/markets/us-stocks/news) | Page | Stories too | Opened | 24 Dec | 16 |
+| [Economic Times](https://economictimes.indiatimes.com/markets/expert-view/rssfeeds/50649960.cms) | Feed | Markets part only | Opened | 24 Dec | 16 |
+| [Mint](https://www.livemint.com/rss/markets) | Feed | Stories too | Opened | 24 Dec | 35 |
+| [Moneycontrol](https://www.moneycontrol.com/news/business/stocks/) | Page | Markets part only | Opened | 24 Dec | 7 |
+| [Business Standard](https://www.business-standard.com/markets/news) | Page | Stories too | Opened | 24 Dec | 18 |
+| [BusinessLine](https://www.thehindubusinessline.com/markets/stock-markets/feeder/default.rss) | Feed | Stories too | Opened | 24 Dec | 60 |
+| [BusinessLine](https://www.thehindubusinessline.com/portfolio/feeder/default.rss) | Feed | Markets part only | Opened | 24 Dec | 45 |
+| [NDTV Profit](https://feeds.feedburner.com/ndtvprofit-latest) | Feed | Stories too | Opened | 24 Dec | 20 |
+
 ## Something different
 
 | Source | Read as | From App Service | Newest | A week |
@@ -179,6 +213,10 @@ The app never builds an edition from these. Sunday's check compares the week wit
 | The Indian Express, ChinAI, VentureBeat, Scroll | They open from a home connection but refuse cloud addresses. The Hindu, Economic Times, Business Standard and NDTV cover Indian politics instead. ChinaTalk covers ChinAI's topic |
 | The Register, Lobsters, MediaNama | Their rules don't allow this use |
 | Tencent Hunyuan's research page | It's empty until JavaScript fills it in, so the app reads the list behind it |
+| Investing.com, Benzinga, MarketScreener | They refuse cloud addresses. TradingView and Yahoo Finance carry the same ratings |
+| CNBC Pro | It's for subscribers only |
+| Blocks and Files, CNBC-TV18 | Their rules don't allow this use |
+| Old feeds from Economic Times, Moneycontrol, MarketWatch and TrendForce | They stopped months ago, so the app reads those sites' pages instead |
 | The Batch | It refuses cloud addresses. Zvi Mowshowitz's round-ups do the same job for Sunday's check |
 
 ## Status pages

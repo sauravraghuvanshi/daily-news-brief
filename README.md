@@ -7,7 +7,7 @@ Then you're done for the day.
 <p>
   <img src="docs/screenshots/today-phone.png" width="240" alt="Today's edition on a phone: the date, a sound wave split into numbered stories, and large play controls.">
   <img src="docs/screenshots/story-phone-dark.png" width="240" alt="A story in dark mode: headline, summary, why it matters, its sources, and buttons to like, dislike and save.">
-  <img src="docs/screenshots/end-phone.png" width="240" alt="The end of the edition: one thing to remember, the market close, and the words You're done for today.">
+  <img src="docs/screenshots/end-phone.png" width="240" alt="The end of the edition: one thing to remember, and the words You're done for today.">
 </p>
 
 - **One edition a day**, ready before you leave home. No feed, no streaks, no unread counts.
