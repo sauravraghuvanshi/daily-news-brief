@@ -233,6 +233,9 @@ export async function fake(target: Page | BrowserContext, change: Partial<World>
     if (world.offline) return at.abort('internetdisconnected');
     const url = new URL(request.url());
     const path = url.pathname + url.search;
+    // Azure's sign-in layer refuses a POST that doesn't say which page sent it. The app never sees it.
+    if (request.method() === 'POST' && !request.headers().referer)
+      return at.fulfill({ status: 403, contentType: 'text/html', body: '' });
     const call: Call = { method: request.method(), path, body: null, header: request.headers()['x-requested-with'] };
     if (request.headers()['content-type']?.includes('json')) call.body = request.postDataJSON();
     world.calls.push(call);

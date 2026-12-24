@@ -44,6 +44,10 @@ Done on 23 and 24 December 2026, from a live Azure subscription in India.
 - A Foundry resource accepts one change at a time, so the template creates its models one after another.
 - A new version of the app starts beside the old one, and takes over when it's ready. On Basic B1 that takes two to four
   minutes after the deployment says it's finished. So the pipeline waits until the live app reports the new commit.
+- The built-in sign-in refuses a POST from a browser when the request doesn't say which page sent it. The app's privacy
+  header hid that, so for a signed-in reader every like and question failed with 403, while reading worked. Our checks
+  had used tokens, which skip this rule. The app now names itself to itself and to nobody else, and the browser tests
+  refuse such a request too.
 - A Basic B1 starved when it opened 106 sources at once, and good sites timed out. It now opens ten at a time.
 
 **azd and GitHub Actions**

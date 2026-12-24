@@ -47,6 +47,8 @@ async function ask(method: Method, path: string, options: Options): Promise<Resp
       method,
       headers,
       redirect: 'manual',
+      // Azure's sign-in layer refuses a POST that doesn't say which page sent it.
+      referrerPolicy: 'same-origin',
       body: options.file ?? (options.body === undefined ? null : JSON.stringify(options.body)),
       signal: options.signal ?? null,
       keepalive: options.keepalive ?? false,

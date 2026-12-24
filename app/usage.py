@@ -94,7 +94,10 @@ class Usage:
         """Why talk or questions are off right now, in words for the reader. Empty when they're on."""
         name = {"talk": "Talk is", "questions": "Questions are"}[what]
         if not self.allows(what):
-            return f"{name} off until tomorrow, to keep within today's spending limit. The brief still works."
+            return (
+                f"{name} off until tomorrow, to keep within today's spending limit. You can raise it in "
+                "Settings. The brief still works."
+            )
         if self.left_this_month() <= 0:
             return (
                 f"{name} off until next month, to keep within your monthly limit. You can raise it in "

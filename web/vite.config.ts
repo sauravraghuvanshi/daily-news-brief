@@ -68,5 +68,10 @@ export default defineConfig({
     port: 5173,
     proxy: { '/api': 'http://localhost:8010', '/podcast': 'http://localhost:8010' },
   },
-  preview: { port: 4173, strictPort: true, headers: { 'Content-Security-Policy': policy } },
+  preview: {
+    port: 4173,
+    strictPort: true,
+    // The strictest referrer policy, so tests fail if a request leans on the page's own.
+    headers: { 'Content-Security-Policy': policy, 'Referrer-Policy': 'no-referrer' },
+  },
 });
