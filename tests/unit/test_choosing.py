@@ -286,6 +286,19 @@ def test_an_item_the_model_forgot_is_asked_about_again(profile):
     assert {i.title for i, _ in kept} == {"Title 1", "Title 3"}
 
 
+def test_the_sorter_is_told_which_topics_the_reader_ticked_for_a_site(profile):
+    class Desk:
+        async def ask(self, job, message):
+            self.rows = json.loads(message.split("<documents>\n")[1].split("\n</documents>")[0])
+            return {"items": [], "left_out": [0, 1]}
+
+    profile["sources"]["added"] = [{"id": "own-1", "topic": "cloud", "topics": ["cloud", "agents"]}]
+    news, mine = room(profile), item(2)
+    news.ai, mine.source = Desk(), "own-1"
+    asyncio.run(news._tag_batch([item(1), mine]))
+    assert [row.get("site_topics") for row in news.ai.rows] == [None, "cloud, agents"]
+
+
 def test_the_editor_is_told_what_votes_taught(profile):
     class Desk:
         async def agent(self, name, facts, rows):

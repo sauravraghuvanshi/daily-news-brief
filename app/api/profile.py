@@ -6,6 +6,7 @@ import io
 import json
 import re
 import zipfile
+from collections.abc import Sequence
 from datetime import UTC, datetime
 from typing import Annotated, Any
 from urllib.parse import urlsplit
@@ -52,7 +53,8 @@ class Draft(BaseModel):
 
 class Address(BaseModel):
     url: str = Field(max_length=600)
-    topic: str = Field(default="different", max_length=40)
+    topics: list[Annotated[str, Field(min_length=1, max_length=40)]] = Field(default=[], max_length=12)
+    topic: str = Field(default="", max_length=40)  # what a page saved before December 2026 sends
 
 
 class Text(BaseModel):
@@ -123,7 +125,7 @@ def import_profile(sent: Text, who: Owner) -> Profile:
 
 
 async def test_source(
-    fetcher: Fetcher, url: str, name: str = "", topic: str = "different", layer: str = "reporting"
+    fetcher: Fetcher, url: str, name: str = "", topics: Sequence[str] = (), layer: str = "reporting"
 ) -> dict[str, Any]:
     """Open an address and see whether the app can read news from it."""
     result: dict[str, Any] = {
@@ -139,7 +141,10 @@ async def test_source(
             **result,
             "problem": "The app never reads social networks. Look for a blog or newsletter instead.",
         }
-    base = {"id": f"own-{short_id(url)}", "name": result["name"], "layer": layer, "topic": topic}
+    # The first is its home. "different" is for news from outside the reader's work, so it goes last.
+    ordered = sorted(dict.fromkeys(topics or ["different"]), key=lambda t: t == "different")
+    base = {"id": f"own-{short_id(url)}", "name": result["name"], "layer": layer}
+    base |= {"topic": ordered[0], "topics": ordered}
     now = datetime.now(UTC)
     try:
         page = await fetcher.get(url, max_bytes=1_500_000, newest_part=True, timeout=20)
@@ -172,7 +177,9 @@ async def try_source(asked: Address, who: Owner) -> dict[str, Any]:
     test_pace.check(who.id)
     fetcher = Fetcher()
     try:
-        return await test_source(fetcher, asked.url.strip(), topic=asked.topic)
+        return await test_source(
+            fetcher, asked.url.strip(), topics=asked.topics or [asked.topic or "different"]
+        )
     finally:
         await fetcher.close()
 
@@ -252,7 +259,10 @@ async def draft(asked: Draft, who: Owner) -> dict[str, Any]:
         for item in found["sources"][:24]:
             home = ids.get(item["topic"], topics[0]["id"])
             tested.append(
-                {**await test_source(fetcher, item["url"], item["name"], home, item["layer"]), "topic": home}
+                {
+                    **await test_source(fetcher, item["url"], item["name"], [home], item["layer"]),
+                    "topic": home,
+                }
             )
     finally:
         await fetcher.close()

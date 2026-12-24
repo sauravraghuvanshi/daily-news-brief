@@ -78,6 +78,34 @@ test('a test alert reports what happened, and a device can be turned off', async
   expect(world.calls.some((call) => call.method === 'DELETE' && call.path === '/api/devices/d1')).toBe(true);
 });
 
+test('turning on alerts asks again when the browser refuses, then says plainly what to do', async ({ page, open }) => {
+  // Test browsers have no alert service. This stands in for one that refuses `refusals` times.
+  await page.addInitScript(() => {
+    const state = Object.assign(window, { refusals: 5 });
+    const pushManager = {
+      getSubscription: () => Promise.resolve(null),
+      subscribe: () =>
+        state.refusals-- > 0
+          ? Promise.reject(new DOMException('Registration failed - push service error', 'AbortError'))
+          : Promise.resolve({ toJSON: () => ({ endpoint: 'https://push.example/1' }) }),
+    };
+    ServiceWorkerContainer.prototype.getRegistration = () =>
+      Promise.resolve({ pushManager } as unknown as ServiceWorkerRegistration);
+    Object.defineProperty(Notification, 'permission', { value: 'granted' });
+    Notification.requestPermission = () => Promise.resolve('granted');
+  });
+  const world = await open('/settings');
+  const alerts = page.getByRole('region', { name: 'Alerts' });
+  await alerts.getByRole('button', { name: 'Turn on alerts on this device' }).click();
+  await expect(alerts.getByRole('alert')).toContainText('Restart the browser and try again');
+  expect(sent(world, 'POST', '/api/devices')).toEqual([]);
+
+  // Three of the five refusals are used up, so the third try gets through.
+  await alerts.getByRole('button', { name: 'Turn on alerts on this device' }).click();
+  await expect.poll(() => sent(world, 'POST', '/api/devices')).toHaveLength(1);
+  await expect(alerts.getByRole('alert')).toHaveCount(0);
+});
+
 test('an iPhone in the browser is shown how to add the app first', async ({ page, open }) => {
   await page.addInitScript(() => {
     Object.defineProperty(navigator, 'userAgent', {

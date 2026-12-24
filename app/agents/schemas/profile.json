@@ -164,6 +164,12 @@
               "match": {"type": "string", "maxLength": 200},
               "layer": {"enum": ["official", "reporting", "discussion"]},
               "topic": {"type": "string", "minLength": 1, "maxLength": 120},
+              "topics": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 12,
+                "items": {"type": "string", "minLength": 1, "maxLength": 120}
+              },
               "owner": {"type": "string", "minLength": 1, "maxLength": 120},
               "url": {"type": "string", "pattern": "^https?://", "maxLength": 600}
             },

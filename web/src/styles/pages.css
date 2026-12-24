@@ -150,6 +150,29 @@ p + .buttons,
   margin-top: 1.25rem;
 }
 
+.views {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.75rem;
+  margin-top: 1.25rem;
+}
+
+.views a {
+  padding-block: 0.625rem;
+  border-bottom: 4px solid transparent;
+  text-decoration: none;
+}
+
+.views a[aria-current] {
+  border-color: var(--sun);
+  font-weight: 650;
+}
+
+.views + .editions,
+.views + .empty {
+  margin-top: 0.75rem;
+}
+
 .editions {
   margin-top: 1.75rem;
 }

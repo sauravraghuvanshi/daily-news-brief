@@ -147,9 +147,19 @@ def today(request: Request, who: Reader) -> dict[str, Any]:
 
 
 @router.get("/editions")
-def editions(who: Reader, page: int = 1, q: str = "") -> dict[str, Any]:
+def editions(who: Reader, page: int = 1, q: str = "", liked: bool = False) -> dict[str, Any]:
     entries = library.index(blobs())
-    if q.strip():
+    if liked:
+        rows = [
+            {
+                "id": v["story"].rsplit("-", 1)[0],
+                "story": v["story"],
+                "date": v["story"][:10],
+                "headline": v["headline"],
+            }
+            for v in library.liked(tables())
+        ]
+    elif q.strip():
         found = library.find_stories(tables(), q[:200], limit=40)
         rows = [
             {
@@ -165,7 +175,11 @@ def editions(who: Reader, page: int = 1, q: str = "") -> dict[str, Any]:
         rows = [{**e, "story": ""} for e in entries]
     pages = max(1, -(-len(rows) // PAGE))
     page = min(max(1, page), pages)
-    return {"items": rows[(page - 1) * PAGE : page * PAGE], "page": page, "pages": pages, "total": len(rows)}
+    shown = rows[(page - 1) * PAGE : page * PAGE]
+    if liked:
+        for row in shown:
+            row["one_line"] = (tables().get("stories", row["id"], row["story"]) or {}).get("one_line", "")
+    return {"items": shown, "page": page, "pages": pages, "total": len(rows)}
 
 
 def _edition(edition_id: str) -> dict[str, Any]:

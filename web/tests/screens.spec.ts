@@ -1,6 +1,6 @@
 /** The quieter screens: status, archive, my taste, voices and about. */
 
-import { samples } from './fixtures.ts';
+import { samples, TODAY } from './fixtures.ts';
 import { expect, sent, story, test } from './helpers.ts';
 
 test('status lists every service, worst first, and never ticks one it could not check', async ({ page, open }) => {
@@ -60,6 +60,19 @@ test('search finds stories and opens them where they are', async ({ page, open }
 
   await page.goto('/archive?q=zebra');
   await expect(page.getByText('No story mentions “zebra”.')).toBeVisible();
+});
+
+test('the stories the reader liked have their own list in the archive', async ({ page, open }) => {
+  const world = await open('/archive');
+  await expect(page.getByText('stay here for a year')).toBeVisible();
+  await page.getByRole('link', { name: 'Stories you liked' }).click();
+  await expect(page.getByText('Nothing yet. Tap Like under a story')).toBeVisible();
+
+  world.today = { ...world.today, votes: { [`${TODAY}-02`]: { vote: 'like', reason: '' } } };
+  await page.goto('/archive?liked=1');
+  await expect(page.getByRole('link', { name: 'Stories you liked' })).toHaveAttribute('aria-current', 'page');
+  await page.getByRole('link', { name: /^Example Cloud ends free outbound data/ }).click();
+  await expect(page).toHaveURL(`/archive/${TODAY}#${TODAY}-02`);
 });
 
 test('a weekly review says what changed and what to watch', async ({ page, open }) => {
@@ -126,15 +139,25 @@ test('a source is tested before it is added, and can be removed and brought back
   await expect(sources.getByRole('alert')).toContainText('no articles were found on it');
 
   await sources.getByLabel('Add a source by its address').fill('cloud-costs.example/news');
-  await sources.getByLabel('Topic').selectOption('Cloud services');
   await sources.getByRole('button', { name: 'Test it' }).click();
   await expect(sources.getByText('Outbound data, explained with one invoice')).toBeVisible();
   await sources.getByRole('button', { name: 'Add this source' }).click();
+  await expect(sources.getByRole('alert')).toHaveText('Tick at least one topic first.');
+
+  await sources.getByRole('button', { name: 'Topics None yet' }).click();
+  await sources.getByRole('checkbox', { name: 'Developer tools' }).check();
+  await sources.getByRole('checkbox', { name: 'Cloud services' }).check();
+  await page.keyboard.press('Escape');
+  const picker = sources.getByRole('button', { name: 'Topics Cloud services, Developer tools' });
+  await expect(picker).toBeFocused();
+  await expect(picker).toHaveAttribute('aria-expanded', 'false');
+  await sources.getByRole('button', { name: 'Add this source' }).click();
   await expect
     .poll(() => sent(world, 'POST', '/api/sources'))
-    .toEqual([{ url: 'https://cloud-costs.example/news', topic: 'cloud' }]);
+    .toEqual([{ url: 'https://cloud-costs.example/news', topics: ['cloud', 'agents'] }]);
   await sources.getByRole('button', { name: /^Cloud services 3 sources/ }).click();
-  await expect(sources.getByRole('link', { name: /^cloud-costs\.example/ })).toBeVisible();
+  await sources.getByRole('button', { name: /^Developer tools 2 sources/ }).click();
+  await expect(sources.getByRole('link', { name: /^cloud-costs\.example/ })).toHaveCount(2);
 
   await sources.getByRole('button', { name: /^AI models and labs 3 sources, 1 not answering/ }).click();
   await expect(sources.getByText('Not answering for 4 days: the site answered 429.')).toBeVisible();

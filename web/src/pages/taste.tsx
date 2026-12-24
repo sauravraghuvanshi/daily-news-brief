@@ -161,16 +161,16 @@ function TopicList({ taste }: { taste: Taste }) {
 
 function Sources({ taste }: { taste: Taste }) {
   const { owner } = useMe();
-  const topics = taste.topics.filter((t) => taste.sources.some((s) => s.topic === t.id));
+  const topics = taste.topics.filter((t) => taste.sources.some((s) => s.topics.includes(t.id)));
   const known = new Set(topics.map((t) => t.id));
-  const others = taste.sources.filter((s) => !known.has(s.topic));
+  const others = taste.sources.filter((s) => !s.topics.some((t) => known.has(t)));
   return (
     <section aria-labelledby="sources">
       <h2 id="sources">Sources</h2>
       <ul className="rows source-groups">
         {topics.map((topic) => (
           <li key={topic.id}>
-            <SourceGroup name={topic.name} sources={taste.sources.filter((s) => s.topic === topic.id)} />
+            <SourceGroup name={topic.name} sources={taste.sources.filter((s) => s.topics.includes(topic.id))} />
           </li>
         ))}
         {others.length > 0 && (
@@ -206,8 +206,8 @@ function Sources({ taste }: { taste: Taste }) {
       {owner && (
         <AddSource
           topics={taste.topics}
-          onAdd={async (source, topic) => {
-            await call('POST', '/api/sources', { body: { url: source.url, topic } });
+          onAdd={async (source, topics) => {
+            await call('POST', '/api/sources', { body: { url: source.url, topics } });
             await refresh();
           }}
         />
@@ -262,6 +262,7 @@ function SourceRow({ source }: { source: SourceHealth }) {
             {source.newest && ` Its last story was ${onDay(source.newest, timezone)}.`}
           </p>
         )}
+        {source.topics.length > 1 && <p className="small">Listed under {source.topics.length} topics</p>}
       </div>
       {owner && (
         <Action

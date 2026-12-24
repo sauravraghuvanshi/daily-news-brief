@@ -138,7 +138,8 @@ def my_taste(who: Reader) -> dict[str, Any]:
         seen = health.get(source["id"], {})
         rows.append(
             {
-                "id": source["id"], "name": source["name"], "topic": source["topic"], "layer": source["layer"],
+                "id": source["id"], "name": source["name"], "topics": source.get("topics") or [source["topic"]],
+                "layer": source["layer"],
                 "url": source.get("page") or source["url"], "own": source["id"] in own, "ok": seen.get("ok", True),
                 "newest": seen.get("newest", ""), "failed_days": seen.get("failed_days", 0), "problem": seen.get("problem", ""),
             }

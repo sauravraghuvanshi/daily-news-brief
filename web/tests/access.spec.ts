@@ -85,7 +85,13 @@ const screens: Screen[] = [
       await page.getByRole('button', { name: /^AI models and labs 3 sources/ }).click();
       await page.getByRole('button', { name: 'Edit Cloud services' }).click();
       await page.getByLabel('Name', { exact: true }).fill('Cloud prices');
+      await page.getByRole('button', { name: 'Topics None yet' }).click();
     },
+  },
+  {
+    name: 'archive, with liked stories',
+    path: '/archive?liked=1',
+    world: () => ({ today: today({ votes: { [`${TODAY}-02`]: { vote: 'like', reason: '' } } }) }),
   },
   { name: 'saved links', path: '/saved' },
   {

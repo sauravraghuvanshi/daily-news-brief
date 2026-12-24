@@ -84,7 +84,7 @@ export async function fake(target: Page | BrowserContext, change: Partial<World>
     [/^GET \/api\/me$/, () => ({ json: world.me })],
     [/^GET \/api\/today$/, () => ({ json: world.today })],
     [/^(GET|HEAD) \/api\/editions\/[\w-]+\/audio\.mp3$/, (_, request) => sound(episode, request)],
-    [/^GET \/api\/editions\?/, ({ path }) => ({ json: list(new URL(path, 'http://x').searchParams) })],
+    [/^GET \/api\/editions\?/, ({ path }) => ({ json: list(new URL(path, 'http://x').searchParams, world) })],
     [
       /^GET \/api\/editions\/[\w-]+$/,
       ({ path }) => {
@@ -151,12 +151,12 @@ export async function fake(target: Page | BrowserContext, change: Partial<World>
     [
       /^POST \/api\/sources$/,
       ({ body }) => {
-        const { url, topic } = body as { url: string; topic: string };
+        const { url, topics } = body as { url: string; topics: string[] };
         const found = tested(url);
         const extra = {
           id: 'new-source',
           name: found.name,
-          topic,
+          topics,
           layer: 'reporting',
           url,
           own: true,
@@ -250,12 +250,16 @@ export async function fake(target: Page | BrowserContext, change: Partial<World>
   return world;
 }
 
-function list(query: URLSearchParams) {
+function list(query: URLSearchParams, world: World) {
   const words = query.get('q')?.toLowerCase();
-  if (words) {
+  if (words || query.has('liked')) {
     const items = made
       .edition()
-      .stories.filter((s) => `${s.headline} ${s.summary}`.toLowerCase().includes(words))
+      .stories.filter((s) =>
+        words
+          ? `${s.headline} ${s.summary}`.toLowerCase().includes(words)
+          : world.today.votes[s.id]?.vote === 'like',
+      )
       .map((s) => ({
         id: s.id.slice(0, 10),
         story: s.id,

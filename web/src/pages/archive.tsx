@@ -1,4 +1,4 @@
-/** Past editions, ten to a page, and a search through every story. */
+/** Past editions, ten to a page, the stories the reader liked, and a search through every story. */
 
 import { useState, type FormEvent } from 'react';
 import { duration, longDay } from '../lib/dates.ts';
@@ -15,10 +15,21 @@ export default function ArchivePage() {
   const query = new URLSearchParams(search);
   const words = query.get('q')?.trim() ?? '';
   const page = Number(query.get('page')) || 1;
+  const liked = query.has('liked');
   return (
-    <Page title="Archive">
+    <Page title="Archive" lead="Every edition, its podcast and the stories you like stay here for a year.">
       <SearchBox key={words} words={words} />
-      {words ? <Found words={words} page={page} /> : <Editions page={page} />}
+      {!words && (
+        <nav className="views" aria-label="What to show">
+          <Link to="/archive" aria-current={liked ? undefined : 'page'}>
+            Editions
+          </Link>
+          <Link to="/archive?liked=1" aria-current={liked ? 'page' : undefined}>
+            Stories you liked
+          </Link>
+        </nav>
+      )}
+      {words ? <Found words={words} page={page} /> : liked ? <Liked page={page} /> : <Editions page={page} />}
     </Page>
   );
 }
@@ -97,21 +108,7 @@ function Found({ words, page }: { words: string; page: number }) {
               : `${found.total === 1 ? 'One story' : `${found.total} stories`} for “${words}”.`}{' '}
             <Link to="/archive">Show all editions</Link>
           </p>
-          <ul className="editions">
-            {found.items.map((story) => (
-              <li key={story.story}>
-                <Link to={`/archive/${story.id}#${story.story}`}>
-                  <h2>
-                    <Prose>{story.headline}</Prose>
-                  </h2>
-                  <p>
-                    <Prose>{story.one_line}</Prose>
-                  </p>
-                  <p className="small">{longDay(story.date)}</p>
-                </Link>
-              </li>
-            ))}
-          </ul>
+          <Stories stories={found.items} />
           <Pages
             page={found.page}
             pages={found.pages}
@@ -122,6 +119,42 @@ function Found({ words, page }: { words: string; page: number }) {
     </Loaded>
   );
 }
+
+function Liked({ page }: { page: number }) {
+  const from = useLoad<PageOf<FoundStory>>(`/api/editions?liked=true&page=${page}`);
+  return (
+    <Loaded from={from} wait="Getting the stories you liked">
+      {(found) =>
+        found.items.length ? (
+          <>
+            <Stories stories={found.items} />
+            <Pages page={found.page} pages={found.pages} address={(n) => `/archive?liked=1&page=${n}`} />
+          </>
+        ) : (
+          <p className="empty">Nothing yet. Tap Like under a story, and you'll find it here.</p>
+        )
+      }
+    </Loaded>
+  );
+}
+
+const Stories = ({ stories }: { stories: FoundStory[] }) => (
+  <ul className="editions">
+    {stories.map((story) => (
+      <li key={story.story}>
+        <Link to={`/archive/${story.id}#${story.story}`}>
+          <h2>
+            <Prose>{story.headline}</Prose>
+          </h2>
+          <p>
+            <Prose>{story.one_line}</Prose>
+          </p>
+          <p className="small">{longDay(story.date)}</p>
+        </Link>
+      </li>
+    ))}
+  </ul>
+);
 
 function Pages({ page, pages, address }: { page: number; pages: number; address: (page: number) => string }) {
   if (pages < 2) return null;

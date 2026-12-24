@@ -90,7 +90,7 @@ Everything is in one private storage account in your subscription.
 
 | What | Where | Kept for |
 |---|---|---|
-| Editions, with audio, script and transcript | Blobs, `editions/` | Until you delete them |
+| Editions, with audio, script and transcript | Blobs, `editions/` | A year |
 | Your profile, and its earlier versions | Blobs, `profile/` | Until you delete them |
 | The steps of a run | Blobs, `runs/` | 14 days |
 | Stories, votes, saved links | Tables | A year for stories, always for votes and links |

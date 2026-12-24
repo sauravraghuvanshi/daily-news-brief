@@ -567,6 +567,29 @@ def test_a_vote_can_be_undone_and_a_new_one_replaces_it(client, published):
     assert client.get("/api/editions/2027-01-04").json()["votes"] == {}
 
 
+def test_the_archive_lists_the_stories_the_reader_liked(client, published, monkeypatch):
+    monkeypatch.setattr(library, "oldest", lambda day: "2027-01-01")
+    for number, vote in ((1, "like"), (2, "dislike"), (3, "like")):
+        client.post("/api/votes", json={"story": f"2027-01-04-0{number}", "vote": vote}, headers=HEADERS)
+    client.delete("/api/votes/2027-01-04-03", headers=HEADERS)
+    gone = {"story": "2026-12-31-01", "vote": "like", "headline": "Its edition has been deleted"}
+    store.tables().put("votes", "vote", gone["story"], gone)
+    found = client.get("/api/editions?liked=true").json()
+    assert [(row["id"], row["story"]) for row in found["items"]] == [("2027-01-04", "2027-01-04-01")]
+    assert found["items"][0]["one_line"].startswith("ExampleLab released Example-1")
+
+
+def test_a_site_can_have_several_topics(client, profile, monkeypatch):
+    feed = {"https://blog.example/feed": rss(9, "What outbound data costs", "One invoice, explained.")}
+    monkeypatch.setattr("app.api.profile.Fetcher", lambda: fetcher(feed))
+    body = {"url": "https://blog.example/feed", "topics": ["different", "cloud", "agents"]}
+    assert client.post("/api/sources", json=body, headers=HEADERS).status_code == 200
+    [added] = client.get("/api/profile").json()["sources"]["added"]
+    assert (added["topic"], added["topics"]) == ("cloud", ["cloud", "agents", "different"])
+    [row] = [s for s in client.get("/api/taste").json()["sources"] if s["own"]]
+    assert row["topics"] == added["topics"]
+
+
 def test_saved_links_copy_as_plain_text(client, published):
     client.post("/api/saved", json={"story": "2027-01-04-01"}, headers=HEADERS)
     assert (

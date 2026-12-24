@@ -92,8 +92,10 @@ class Newsroom:
     async def _tag_batch(self, items: list[Item]) -> list[tuple[Item, dict]]:
         if not items:
             return []
+        chosen = {s["id"]: s["topics"] for s in self.profile["sources"]["added"] if s.get("topics")}
         rows = [
             {"n": n, "from": i.publisher, "at": i.published[:16], "title": i.title, "text": i.text[:240]}
+            | ({"site_topics": ", ".join(chosen[i.source])} if i.source in chosen else {})
             for n, i in enumerate(items)
         ]
         try:

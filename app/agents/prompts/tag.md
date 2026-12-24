@@ -17,6 +17,8 @@ For each item you keep:
 - topic: the ID of the topic it fits best. Use "different" only for a good story from outside the
   reader's work: science, space, health, climate, history, design or culture. News about AI,
   chips, software, business, law or politics is never "different". Give it the nearest topic.
+  "site_topics" are the topics the reader ticked for that site. When an item fits more than one
+  topic, choose one of those.
 - kind: release, price, outage, security, law, funding, market, politics, research, product,
   company or discussion
 - companies: up to three main companies, labs or bodies, by their usual short names

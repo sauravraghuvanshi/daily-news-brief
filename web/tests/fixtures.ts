@@ -560,7 +560,7 @@ export const settings = (): Settings => ({
 const feed = (id: string, name: string, topic: string, change: Partial<Taste['sources'][number]> = {}) => ({
   id,
   name,
-  topic,
+  topics: [topic],
   layer: 'reporting',
   url: `https://${id}.example/feed.xml`,
   own: false,

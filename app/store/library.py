@@ -18,6 +18,7 @@ STATE = "profile/state.json"
 Edition = dict[str, Any]
 
 WEEKLY_CHECK = "profile/weekly_check.json"  # what Sunday's check found
+KEPT_DAYS = 365  # editions and stories. infra/modules/storage.bicep deletes the files after the same time
 
 
 def edition_id(kind: str, day: date) -> str:
@@ -48,7 +49,9 @@ def publish(blobs: Blobs, tables: Tables, full: Edition) -> None:
         "stories": len(full["stories"]),
         "seconds": (full.get("audio") or {}).get("seconds", 0),
     }
-    entries = [e for e in index(blobs) if e["id"] != full["id"]] + [entry]
+    entries = [e for e in index(blobs) if e["id"] != full["id"] and e["date"] >= oldest(full["date"])] + [
+        entry
+    ]
     entries.sort(key=lambda e: (e["date"], e["kind"]), reverse=True)
     write_json(blobs, INDEX, entries)
 
@@ -57,6 +60,18 @@ def without_vectors(full: Edition) -> Edition:
     """Vectors help find similar stories. They'd only weigh down the page."""
     hidden = ("vector", "companies")
     return {**full, "stories": [{k: v for k, v in s.items() if k not in hidden} for s in full["stories"]]}
+
+
+def oldest(day: str) -> str:
+    """The first day whose editions are still here on this day."""
+    return (date.fromisoformat(day) - timedelta(days=KEPT_DAYS)).isoformat()
+
+
+def liked(tables: Tables) -> list[dict[str, Any]]:
+    """The reader's likes, newest story first. A story's ID starts with its date."""
+    since = oldest(datetime.now(UTC).date().isoformat())
+    votes = [v for v in tables.rows("votes", "vote") if v["vote"] == "like" and not v.get("undone")]
+    return sorted((v for v in votes if v["story"] >= since), key=lambda v: v["story"], reverse=True)
 
 
 def recent_stories(tables: Tables, day: date, days: int) -> list[dict[str, Any]]:
@@ -78,7 +93,7 @@ def correct(blobs: Blobs, tables: Tables, story: dict[str, Any], correction: dic
         write_json(blobs, f"editions/{story['edition']}/edition.json", full)
 
 
-def find_stories(tables: Tables, query: str, limit: int = 5, days: int = 365) -> list[dict[str, Any]]:
+def find_stories(tables: Tables, query: str, limit: int = 5, days: int = KEPT_DAYS) -> list[dict[str, Any]]:
     """Stories that share the most words with a question, newest first when they tie."""
     from ..news.clean import words
 

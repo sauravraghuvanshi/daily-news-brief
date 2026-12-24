@@ -6,16 +6,17 @@ import { dayWord } from '../lib/dates.ts';
 import { useMe } from '../lib/me.ts';
 import type { TestedSource, Topic } from '../types.ts';
 import { Action, Bars, Field } from '../ui/parts.tsx';
+import { PickMany } from '../ui/pick-many.tsx';
 
 interface Props {
   topics: Topic[];
-  onAdd: (source: TestedSource, topic: string) => Promise<unknown>;
+  onAdd: (source: TestedSource, topics: string[]) => Promise<unknown>;
 }
 
 export function AddSource({ topics, onAdd }: Props) {
   const { timezone } = useMe();
   const [url, setUrl] = useState('');
-  const [topic, setTopic] = useState(topics[0]?.id ?? '');
+  const [chosen, setChosen] = useState<string[]>([]);
   const [state, setState] = useState<{ busy: boolean; found?: TestedSource; problem?: string }>({ busy: false });
 
   async function test(event: FormEvent) {
@@ -23,7 +24,7 @@ export function AddSource({ topics, onAdd }: Props) {
     const address = /^https?:\/\//i.test(url.trim()) ? url.trim() : `https://${url.trim()}`;
     setState({ busy: true });
     try {
-      const found = await call<TestedSource>('POST', '/api/sources/test', { body: { url: address, topic } });
+      const found = await call<TestedSource>('POST', '/api/sources/test', { body: { url: address } });
       setState({ busy: false, found, problem: found.ok ? '' : found.problem });
     } catch (problem) {
       setState({ busy: false, problem: words(problem) });
@@ -54,17 +55,13 @@ export function AddSource({ topics, onAdd }: Props) {
           />
         )}
       </Field>
-      <Field label="Topic">
-        {(ids) => (
-          <select {...ids} value={topic} onChange={(event) => setTopic(event.target.value)}>
-            {topics.map((t) => (
-              <option key={t.id} value={t.id}>
-                {t.name}
-              </option>
-            ))}
-          </select>
-        )}
-      </Field>
+      <PickMany
+        label="Topics"
+        help="Tick every topic the site covers."
+        options={topics}
+        chosen={chosen}
+        onChange={setChosen}
+      />
       <button type="submit" className="button quiet" disabled={busy}>
         Test it {busy && <Bars />}
       </button>
@@ -88,8 +85,10 @@ export function AddSource({ topics, onAdd }: Props) {
           </ul>
           <Action
             act={async () => {
-              await onAdd(found, topic);
+              if (!chosen.length) throw new Error('Tick at least one topic first.');
+              await onAdd(found, chosen);
               setUrl('');
+              setChosen([]);
               setState({ busy: false });
             }}
           >

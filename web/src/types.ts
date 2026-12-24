@@ -258,7 +258,7 @@ export interface Topic {
 export interface SourceHealth {
   id: string;
   name: string;
-  topic: string;
+  topics: string[];
   layer: string;
   url: string;
   own: boolean;
@@ -310,7 +310,7 @@ export interface Profile {
   talk: { minutes_per_session: number; minutes_per_day: number; silence_seconds: number };
   limits: { usd_per_day: number; usd_per_month: number };
   voices: { pair: string };
-  sources: { added: { id: string; name: string; url: string; topic: string }[]; removed: string[] };
+  sources: { added: { id: string; name: string; url: string; topic: string; topics?: string[] }[]; removed: string[] };
 }
 
 export interface Settings {

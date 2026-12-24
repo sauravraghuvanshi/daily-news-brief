@@ -374,11 +374,11 @@ interface ReviewProps {
 
 function Review({ draft, onChange, onStart }: ReviewProps) {
   const { data: settings } = useLoad<Settings>('/api/settings');
-  const [extra, setExtra] = useState<{ url: string; topic: string; name: string }[]>([]);
+  const [extra, setExtra] = useState<{ url: string; topics: string[]; name: string }[]>([]);
   const { profile, tested, people } = draft;
   const edit = (part: Partial<Draft['profile']>) => onChange({ ...draft, profile: { ...profile, ...part } });
-  const add = (source: { url: string; name: string }, topic: string) =>
-    setExtra((old) => [...old.filter((s) => s.url !== source.url), { ...source, topic }]);
+  const add = ({ url, name }: { url: string; name: string }, topics: string[]) =>
+    setExtra((old) => [...old.filter((s) => s.url !== url), { url, name, topics }]);
 
   function drop(source: TestedSource) {
     const added = profile.sources.added.filter((s) => s.name !== source.name);
@@ -391,7 +391,7 @@ function Review({ draft, onChange, onStart }: ReviewProps) {
 
   async function start() {
     await call('PUT', '/api/profile', { body: { ...profile, topics: withIds(profile.topics) } });
-    for (const { url, topic } of extra) await call('POST', '/api/sources', { body: { url, topic } });
+    for (const { url, topics } of extra) await call('POST', '/api/sources', { body: { url, topics } });
     onStart(await firstBuild());
   }
 
@@ -430,7 +430,7 @@ function Review({ draft, onChange, onStart }: ReviewProps) {
             </li>
           ))}
         </ul>
-        <AddSource topics={profile.topics.filter((t) => t.id)} onAdd={async (source, topic) => add(source, topic)} />
+        <AddSource topics={profile.topics.filter((t) => t.id)} onAdd={async (source, topics) => add(source, topics)} />
       </section>
       <section aria-labelledby="plan-services">
         <h2 id="plan-services">Services to watch</h2>
@@ -444,7 +444,7 @@ function Review({ draft, onChange, onStart }: ReviewProps) {
         <Followed
           people={people}
           has={(url) => [...tested, ...extra].some((s) => s.url === url)}
-          onAdd={(person) => add(person, profile.topics[0]?.id ?? '')}
+          onAdd={(person) => add(person, profile.topics.slice(0, 1).map((t) => t.id))}
         />
       )}
       <section aria-labelledby="plan-start">

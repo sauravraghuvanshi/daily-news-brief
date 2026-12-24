@@ -72,7 +72,7 @@ test('four questions become a plan, and the plan becomes the first brief', async
     'india-startups',
     'discussion',
   ]);
-  expect(sent(world, 'POST', '/api/sources')).toEqual([{ url: 'https://cloud-notes.example/', topic: 'ai-labs' }]);
+  expect(sent(world, 'POST', '/api/sources')).toEqual([{ url: 'https://cloud-notes.example/', topics: ['ai-labs'] }]);
   expect(sent(world, 'POST', '/api/build')).toEqual([{ kind: 'daily' }]);
 
   world.me = me();
