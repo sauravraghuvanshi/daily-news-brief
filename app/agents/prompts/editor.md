@@ -48,7 +48,8 @@ Write one story for each event, using only its sources.
 - one_line: the story in one sentence of 20 words or fewer, for someone who reads nothing else.
 - why_it_matters: one sentence about this reader's work. Name a cost, a choice, a risk or a
   deadline that follows from the facts. Don't predict. If there isn't one, leave the story out.
-  The topic "different" is the exception: there, say in one sentence why it's worth knowing.
+  The exceptions are "different", and any topic the reader follows out of interest rather than for
+  work, such as science or sport. There, say in one sentence why it's worth knowing.
 - claims: every fact in the headline, the summary and one_line. Each is a short full sentence with
   the ID of the source that states it. Write names, numbers and dates as the source does. Claim
   only what the source says outright. Don't list your explanation of a term as a claim, and don't

@@ -102,7 +102,7 @@ class FakeAI:
         self.heard: str | None = None
         self._said = ""
 
-    async def agent(self, name, facts, texts=None, private=False):
+    async def agent(self, name, facts, texts=None):
         self.calls.append(name)
         reply = self.replies[name]
         if isinstance(reply, Exception):

@@ -90,13 +90,11 @@ class Foundry:
 
     # --- Text models -------------------------------------------------------------------------
 
-    async def agent(
-        self, name: str, facts: str, texts: list[dict[str, Any]] | None = None, private: bool = False
-    ) -> dict:
+    async def agent(self, name: str, facts: str, texts: list[dict[str, Any]] | None = None) -> dict:
         """Run a published agent. Falls back to the same prompt on the backup model.
 
-        With `private`, Foundry is asked not to keep the exchange. Questions use it. Where no agents
-        are published, as in the news test set, the prompt in this folder is used directly.
+        Where no agents are published, as in the news test set, the prompt in this folder is used
+        directly. "store" is off in every call, so Foundry keeps no question and no article.
         """
         header, _ = prompt(name)
         message = f"{facts}\n\n{documents(texts)}" if texts else facts
@@ -105,9 +103,7 @@ class Foundry:
             return await self.ask(name, message)
         try:
             agent = {"type": "agent_reference", "name": name, "version": version}
-            body: dict[str, Any] = {"agent_reference": agent, "input": message}
-            if private:
-                body["store"] = False
+            body: dict[str, Any] = {"agent_reference": agent, "input": message, "store": False}
             return await self._respond(name, header, body)
         except Refused:
             raise

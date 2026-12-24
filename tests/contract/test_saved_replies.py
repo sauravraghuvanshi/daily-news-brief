@@ -69,6 +69,8 @@ def test_a_page_that_opens_with_nothing_on_it_is_a_problem():
         read(source, page("<html><body><p>Loading</p></body></html>", "text/html"), NOW)
     popular = {"id": "hn", "name": "HN", "layer": "discussion", "kind": "hackernews"}
     assert read(popular, page('{"hits": []}'), NOW) == []
+    quiet = {"id": "q", "name": "Q", "layer": "official", "kind": "feed"}
+    assert read(quiet, page(AZURE_FEED.format(""), "text/xml"), NOW) == []
 
 
 def test_a_page_can_name_its_own_feed():
@@ -193,7 +195,7 @@ def test_an_agent_reply_gives_its_answer_and_its_cost(profile):
 def test_a_private_question_is_not_kept_by_foundry(profile, monkeypatch):
     monkeypatch.setattr("app.agents.client.versions", lambda: {"scout": "3"})
     ai, sent = foundry(profile, httpx.Response(200, json=ANSWER))
-    asyncio.run(ai.agent("scout", "A question.", private=True))
+    asyncio.run(ai.agent("scout", "A question."))
     body = json.loads(sent[0].content)
     assert body["store"] is False and body["agent_reference"] == {
         "type": "agent_reference",

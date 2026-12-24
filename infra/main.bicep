@@ -109,7 +109,6 @@ module foundry 'modules/foundry.bicep' = {
     location: aiLocation
     tags: tags
     name: 'ai-daily-news-brief-${ending}'
-    appInsightsName: monitoring.outputs.appInsightsName
     appPrincipalId: identities.outputs.appPrincipalId
     githubPrincipalId: deployerType == 'User' ? identities.outputs.githubPrincipalId : ''
     deployerId: deployerType == 'User' ? deployerId : ''

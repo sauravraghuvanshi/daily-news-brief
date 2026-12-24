@@ -55,7 +55,7 @@ async def answer(
         facts.append(f'The reader is asking about this story: "{story["headline"]}"')
     ai = Foundry(usage, waits=(1, 3))
     try:
-        found = await ai.agent("answerer", "\n".join(facts), texts or None, private=True)
+        found = await ai.agent("answerer", "\n".join(facts), texts or None)
     except Refused:
         return {"answer": "I can't answer that one.", "links": [], "found": False}
     except ModelFailed:

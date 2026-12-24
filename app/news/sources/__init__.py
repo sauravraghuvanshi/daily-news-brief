@@ -250,7 +250,7 @@ READERS: dict[str, Callable[[Source, Page, datetime], list[Item]]] = {
     "hackernews": read_hackernews,
     "tencent": read_tencent,
 }
-POPULAR_ONLY = ("papers", "hackernews")  # we keep the few with enough votes, so none is normal
+MAY_BE_EMPTY = ("feed", "papers", "hackernews")  # a quiet day, or nothing with enough votes
 
 
 async def open_source(
@@ -270,7 +270,7 @@ def read(source: Source, page: Page, now: datetime) -> list[Item]:
     if page.status != 200:
         raise ValueError(f"the site answered {page.status}")
     items = READERS[source["kind"]](source, page, now)
-    if not items and source["kind"] not in POPULAR_ONLY:
+    if not items and source["kind"] not in MAY_BE_EMPTY:
         # A page that opens but holds nothing has changed its layout. Say so, or nobody notices.
         raise ValueError("the page opened, but the app found no articles on it")
     return items

@@ -21,7 +21,7 @@ affect another. Fixes land on `main`. To get one, update your copy from this rep
   checked, follows `robots.txt`, and shows source text as plain text. Text from a page is passed to a model as
   data, behind Foundry's prompt shields. Ten pages with hidden instructions are part of the test set.
 - **The browser** loads nothing from other sites. A strict content security policy enforces it.
-- **Your questions** aren't written to logs, and talk mode stores no audio or transcript.
+- **Your questions** aren't written to logs or kept by Foundry, and talk mode stores no audio or transcript.
 
 ## What to know before you use it
 

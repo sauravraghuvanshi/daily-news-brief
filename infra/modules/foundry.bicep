@@ -1,16 +1,17 @@
 // One Foundry resource and one project. Models come from config/models.yaml, so swapping
 // a model never needs a change here.
+//
+// The project isn't connected to Application Insights on purpose. Foundry would copy every question
+// and article into the logs, and has no setting to leave them out. The app traces each step itself.
 param location string
 param tags object
 param name string
-param appInsightsName string
 param appPrincipalId string
 param githubPrincipalId string
 param deployerId string
 
 var models = loadYamlContent('../../config/models.yaml')
 var foundryUser = '53ca6127-db72-4b80-b1b0-d745d6d5456d'
-var metricsPublisher = '3913510d-42f4-4e42-8a64-420c390055eb'
 
 resource account 'Microsoft.CognitiveServices/accounts@2025-06-01' = {
   name: name
@@ -84,39 +85,6 @@ resource deployments 'Microsoft.CognitiveServices/accounts/deployments@2025-06-0
     }
   }
 ]
-
-resource appInsights 'Microsoft.Insights/components@2020-02-02' existing = {
-  name: appInsightsName
-}
-
-// Lets the Foundry portal show each agent run, next to the app's own traces.
-resource tracing 'Microsoft.CognitiveServices/accounts/projects/connections@2025-06-01' = {
-  parent: project
-  name: 'app-insights'
-  dependsOn: [deployments]
-  properties: {
-    category: 'AppInsights'
-    target: appInsights.id
-    #disable-next-line BCP036
-    authType: 'ProjectManagedIdentity'
-    isSharedToAll: false
-    metadata: {
-      ApiType: 'Azure'
-      ResourceId: appInsights.id
-      ApplicationInsightsConnectionString: appInsights.properties.ConnectionString
-    }
-  }
-}
-
-resource projectCanTrace 'Microsoft.Authorization/roleAssignments@2022-04-01' = {
-  scope: appInsights
-  name: guid(appInsights.id, 'foundry-project', metricsPublisher)
-  properties: {
-    principalId: project.identity.principalId
-    principalType: 'ServicePrincipal'
-    roleDefinitionId: subscriptionResourceId('Microsoft.Authorization/roleDefinitions', metricsPublisher)
-  }
-}
 
 resource appRole 'Microsoft.Authorization/roleAssignments@2022-04-01' = {
   scope: account

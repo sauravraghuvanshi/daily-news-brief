@@ -96,7 +96,8 @@ Everything is in one private storage account in your subscription.
 | Stories, votes, saved links | Tables | A year for stories, always for votes and links |
 | Costs, source health, past outages | Tables | A year |
 
-Article text is deleted when a run ends. Questions aren't written to logs, and talk mode stores no audio or transcript.
+Article text is deleted when a run ends. Questions and articles aren't written to logs or kept by Foundry, and talk mode
+stores no audio or transcript.
 
 ## The code
 

@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import asyncio
-from datetime import UTC, datetime, timedelta
+from datetime import UTC, date, datetime, timedelta
 from typing import Annotated, Any
 
 from fastapi import APIRouter, Depends, Request
@@ -111,7 +111,9 @@ def about(who: Reader) -> dict[str, Any]:
     prices = config("prices")
     fixed = fixed_costs()
     today = datetime.now(UTC).date()
-    share = today.day / 30
+    first_day = date.fromisoformat(entries[-1]["date"]) if entries else today
+    days = (today - max(first_day, today.replace(day=1))).days + 1
+    share = max(1, days) / 30
     return {
         "commit": built["commit"][:7],
         "built_at": built["built_at"],
