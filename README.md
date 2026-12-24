@@ -20,7 +20,7 @@ Then you're done for the day.
 ## Set up your own
 
 You need an Azure subscription where you are Owner, or Contributor plus Role Based Access Control
-Administrator. It takes about 20 minutes, and most of that is waiting.
+Administrator. It takes about 20 minutes, or 30 with private networking, and most of that is waiting.
 
 1. Choose **Use this template** at the top of this page, and create a private repo.
 2. Open your repo in GitHub Codespaces: **Code**, then **Codespaces**, then **Create codespace**.
@@ -41,10 +41,11 @@ Administrator. It takes about 20 minutes, and most of that is waiting.
 
    Give the environment a short name such as `news`, and choose your subscription, the region nearest
    you, and a new resource group. A check then picks an AI region where every model and voice is
-   available. If something is missing, it says what. If a policy in your organisation blocks public
-   storage, it tells you to run `azd up` again, and uses private networking.
+   available. If something is missing, it says what, and what to change. If a policy in your
+   organisation blocks public storage, it asks you to run `azd up` again, and uses private networking.
+   Azure may email you that the app isn't answering while it's still being set up. That clears by itself.
 5. Open the web address it prints, sign in, and say what you want to follow. Your first edition
-   starts building straight away and takes about 15 minutes.
+   starts building straight away. You can read it after about 5 minutes and hear it after about 10.
 6. Let your repo deploy itself from now on:
 
    ```bash
