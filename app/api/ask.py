@@ -13,7 +13,7 @@ from ..agents.client import Foundry, ModelFailed, Refused
 from ..news.collect import is_social
 from ..profile import Profile, zone
 from ..security.signin import Pace, Person, owner
-from ..store import library, tables
+from ..store import blobs, library, tables
 from ..usage import Usage
 from .votes import needs_profile
 
@@ -85,4 +85,14 @@ def plain(text: str) -> str:
 async def ask(asked: Question, who: Owner) -> dict[str, Any]:
     minute.check(who.id)
     day.check(who.id)
-    return await answer(asked.question.strip(), needs_profile())
+    question = asked.question.strip()
+    return await answer(question, needs_profile(), story=named_by_number(question))
+
+
+def named_by_number(question: str) -> dict[str, Any] | None:
+    """ "Story 3" means the third story in the latest edition."""
+    asked = re.search(r"\bstory (?:number )?(\d{1,2})\b", question, re.I)
+    entries = library.index(blobs()) if asked else []
+    if not asked or not entries:
+        return None
+    return tables().get("stories", entries[0]["id"], f"{entries[0]['id']}-{int(asked[1]):02d}")

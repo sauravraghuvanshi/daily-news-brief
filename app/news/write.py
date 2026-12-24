@@ -413,9 +413,7 @@ class Newsroom:
                     continue
                 if story is None:
                     why = (
-                        "old news"
-                        if fix and fix[0].startswith("Old news")
-                        else "no real effect on the reader's work"
+                        "old news" if fix and fix[0].startswith("Old news") else "no real effect on your work"
                     )
                     self.dropped.append({"title": event.title, "why": why})
                     span.set_attribute("result", "left out by the Editor")

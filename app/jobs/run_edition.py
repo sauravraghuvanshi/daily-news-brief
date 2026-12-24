@@ -26,6 +26,7 @@ from ..news.dates import iso, parse_stamp
 from ..news.score import Taste
 from ..news.write import Newsroom, which_to_keep
 from ..profile import Profile, at, last_edition_day, load, zone
+from ..profile import sources as active_sources
 from ..security.fetch_guard import Fetcher
 from ..settings import ROOT, config
 from ..store import blobs as open_blobs
@@ -154,8 +155,8 @@ class Run:
             found: dict[str, Any] = {"items": [], "failed": []}
             events = await self.step("events", "Looking back over the week", self._week_events)
         else:
-            sources = len({s["id"] for s in config("sources")["sources"]})
-            found = await self.step("collect", f"Reading about {sources} sources", self._collect)
+            count = len(active_sources(self.profile))
+            found = await self.step("collect", f"Reading {count} sources", self._collect)
             items = room.seen = [Item(**i) for i in found["items"]]
 
             async def sort_items() -> list[dict[str, Any]]:

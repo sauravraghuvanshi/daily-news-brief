@@ -749,3 +749,11 @@ def test_a_file_that_did_not_arrive_is_noticed(monkeypatch):
     ):
         monkeypatch.setattr(status, "build_info", lambda files=files: {"commit": "abc", "files": files})
         assert status.files_here() == said
+
+
+def test_a_typed_story_number_means_the_latest_edition(published):
+    from app.api.ask import named_by_number
+
+    third = named_by_number("Tell me more about story 3")
+    assert third and third["id"] == "2027-01-04-03" and third["headline"]
+    assert named_by_number("Tell me about story 12") is None and named_by_number("What's the story?") is None
