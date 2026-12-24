@@ -3,6 +3,6 @@
 -r requirements.in
 pytest
 ruff
-mypy<2.5
+mypy<2.6
 types-pyyaml
 types-jsonschema
