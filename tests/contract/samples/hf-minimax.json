@@ -1,0 +1,24 @@
+{
+ "source": "hf-minimax",
+ "url": "https://huggingface.co/api/models?author=MiniMaxAI&sort=createdAt&direction=-1&limit=20",
+ "type": "application/json; charset=utf-8",
+ "read_at": "2026-12-23T18:54:09Z",
+ "items": [
+  [
+   "2026-11-08T15:35:23Z",
+   "MiniMaxAI/MiniMax-H3-Image-PE published on Hugging Face",
+   "https://huggingface.co/MiniMaxAI/MiniMax-H3-Image-PE"
+  ],
+  [
+   "2026-11-03T06:34:36Z",
+   "MiniMaxAI/MiniMax-H3-Image published on Hugging Face",
+   "https://huggingface.co/MiniMaxAI/MiniMax-H3-Image"
+  ],
+  [
+   "2026-10-17T06:37:50Z",
+   "MiniMaxAI/MiniMax-M3.1-Flash published on Hugging Face",
+   "https://huggingface.co/MiniMaxAI/MiniMax-M3.1-Flash"
+  ]
+ ],
+ "body": "[{\"id\": \"MiniMaxAI/MiniMax-H3-Image-PE\", \"pipeline_tag\": \"text-generation\", \"createdAt\": \"2026-11-08T15:35:23.000Z\", \"tags\": [\"license:other\"]}, {\"id\": \"MiniMaxAI/MiniMax-H3-Image\", \"pipeline_tag\": \"text-to-image\", \"createdAt\": \"2026-11-03T06:34:36.000Z\", \"tags\": [\"license:other\"]}, {\"id\": \"MiniMaxAI/MiniMax-M3.1-Flash\", \"pipeline_tag\": \"image-text-to-text\", \"createdAt\": \"2026-10-17T06:37:50.000Z\", \"tags\": [\"license:other\"]}]"
+}

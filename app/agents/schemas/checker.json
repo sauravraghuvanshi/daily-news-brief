@@ -1,0 +1,36 @@
+{
+  "type": "object",
+  "properties": {
+    "problems": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": ["old_news", "company_claim", "changed_meaning", "missing_context", "loaded_words", "unsupported"]
+          },
+          "words": {"type": "string"},
+          "source_says": {"type": "string"},
+          "fix": {"type": "string"},
+          "serious": {"type": "boolean"}
+        },
+        "required": ["kind", "words", "source_says", "fix", "serious"],
+        "additionalProperties": false
+      }
+    },
+    "correction": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {"wrong": {"type": "string"}, "right": {"type": "string"}, "sentence": {"type": "string"}},
+          "required": ["wrong", "right", "sentence"],
+          "additionalProperties": false
+        },
+        {"type": "null"}
+      ]
+    }
+  },
+  "required": ["problems", "correction"],
+  "additionalProperties": false
+}

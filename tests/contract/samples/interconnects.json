@@ -1,0 +1,24 @@
+{
+ "source": "interconnects",
+ "url": "https://www.interconnects.ai/feed",
+ "type": "application/xml; charset=utf-8",
+ "read_at": "2026-12-23T18:54:09Z",
+ "items": [
+  [
+   "2026-12-19T14:24:43Z",
+   "Anthropic’s guardrails against open science will rapidly increase AI risk",
+   "https://www.interconnects.ai/p/anthropics-guardrails-against-open"
+  ],
+  [
+   "2026-12-15T12:02:51Z",
+   "Can you trust Hugging Face downloads as a metric of success?",
+   "https://www.interconnects.ai/p/can-you-trust-hugging-face-downloads"
+  ],
+  [
+   "2026-12-14T13:46:03Z",
+   "Latest open artifacts (#26): New DeepSeek Today!, Thinking Machines on top, and finally getting Qwen 4 amid open-models’ regulatory uncertainty",
+   "https://www.interconnects.ai/p/latest-open-artifacts-26-new-deepseek"
+  ]
+ ],
+ "body": "<rss xmlns:dc=\"http://purl.org/dc/elements/1.1/\" xmlns:content=\"http://purl.org/rss/1.0/modules/content/\" xmlns:atom=\"http://www.w3.org/2005/Atom\" xmlns:itunes=\"http://www.itunes.com/dtds/podcast-1.0.dtd\" xmlns:googleplay=\"http://www.google.com/schemas/play-podcasts/1.0\" version=\"2.0\"><channel><title>Interconnects AI</title><link>https://www.interconnects.ai</link><atom:link href=\"https://www.interconnects.ai/feed\" rel=\"self\" type=\"application/rss+xml\"/><item><title>Anthropic’s guardrails against open science will rapidly increase AI risk</title><description>Dear Anthropic: Knowledge in your hands isn’t safer than knowledge in ours. Safety is a problem you cannot solve on your own.</description><link>https://www.interconnects.ai/p/anthropics-guardrails-against-open</link><guid isPermaLink=\"false\">https://www.interconnects.ai/p/anthropics-guardrails-against-open</guid><pubDate>Sat, 19 Dec 2026 14:24:43 GMT</pubDate><content:encoded>Yesterday, Anthropic Co-Founder and Responsible Scaling Officer Sam McCandlish posted an update, expanding on their safeguards on AI research . This is a major </content:encoded></item><item><title>Can you trust Hugging Face downloads as a metric of success?</title><description>+ a constant acceleration in local model adoption across 2026.</description><link>https://www.interconnects.ai/p/can-you-trust-hugging-face-downloads</link><guid isPermaLink=\"false\">https://www.interconnects.ai/p/can-you-trust-hugging-face-downloads</guid><pubDate>Tue, 15 Dec 2026 12:02:51 GMT</pubDate><content:encoded>This is part of my new series researching the open model economy &amp; ecosystem. More writing in the series is here (paywalled) and the data is here (freely availa</content:encoded></item><item><title>Latest open artifacts (#26): New DeepSeek Today!, Thinking Machines on top, and finally getting Qwen 4 amid open-models’ regulatory uncertainty</title><description>The (American) frontier also moves with the release of Kimi K3.1 Pro, Inkling-Small and Amazon Ergo</description><link>https://www.interconnects.ai/p/latest-open-artifacts-26-new-deepseek</link><guid isPermaLink=\"false\">https://www.interconnects.ai/p/latest-open-artifacts-26-new-deepseek</guid><pubDate>Mon, 14 Dec 2026 13:46:03 GMT</pubDate><content:encoded>155 days after I (Nathan) wrote my warning for coming regulatory attacks on the prospects of an open model economy, called 6 months to live for open models , we</content:encoded></item></channel></rss>"
+}

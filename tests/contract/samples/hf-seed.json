@@ -1,0 +1,24 @@
+{
+ "source": "hf-seed",
+ "url": "https://huggingface.co/api/models?author=ByteDance-Seed&sort=createdAt&direction=-1&limit=20",
+ "type": "application/json; charset=utf-8",
+ "read_at": "2026-12-23T18:54:09Z",
+ "items": [
+  [
+   "2026-11-06T06:59:36Z",
+   "ByteDance-Seed/Cola2 published on Hugging Face",
+   "https://huggingface.co/ByteDance-Seed/Cola2"
+  ],
+  [
+   "2026-11-05T13:38:56Z",
+   "ByteDance-Seed/Qwen3-30B-A3B-MoE-SAE published on Hugging Face",
+   "https://huggingface.co/ByteDance-Seed/Qwen3-30B-A3B-MoE-SAE"
+  ],
+  [
+   "2026-11-05T06:56:16Z",
+   "ByteDance-Seed/Cross-Layer-TopK-CLT published on Hugging Face",
+   "https://huggingface.co/ByteDance-Seed/Cross-Layer-TopK-CLT"
+  ]
+ ],
+ "body": "[{\"id\": \"ByteDance-Seed/Cola2\", \"pipeline_tag\": \"text-generation\", \"createdAt\": \"2026-11-06T06:59:36.000Z\", \"tags\": []}, {\"id\": \"ByteDance-Seed/Qwen3-30B-A3B-MoE-SAE\", \"pipeline_tag\": \"feature-extraction\", \"createdAt\": \"2026-11-05T13:38:56.000Z\", \"tags\": [\"license:apache-2.0\"]}, {\"id\": \"ByteDance-Seed/Cross-Layer-TopK-CLT\", \"pipeline_tag\": \"feature-extraction\", \"createdAt\": \"2026-11-05T06:56:16.000Z\", \"tags\": [\"license:apache-2.0\"]}]"
+}

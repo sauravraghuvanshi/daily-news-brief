@@ -1,0 +1,116 @@
+# Research and test results
+
+Done on 23 and 24 December 2026, from a live Azure subscription in India.
+
+## Summary
+
+| Question | Answer |
+|---|---|
+| Services | App Service, Storage, Key Vault, Microsoft Foundry, Application Insights. [Why](decisions/README.md) |
+| Regions | AI in Sweden Central, everything else in Central India. [The live check](regions.md) |
+| Models | gpt-6.2-sol writes, gpt-6.1-sol searches, Microsoft-Decision-1.1 and gpt-6.1-terra check. [All of them](decisions/models.md) |
+| Cost | About $45 a month, or $68 with private networking. [Line by line](costs.md) |
+| Go or ask | Go. Every risky part passed or has a working fallback |
+
+**Open risks**
+
+- MAI-Voice-2.1 is a public preview. It's only the backup, so one failure can't silence the brief.
+- Azure's status page covers only widespread incidents. The Status screen can say "People are reporting problems", but
+  it never sends an alert for that.
+- Talk mode's model retires on 22 June 2027. The app gives 60 days' notice.
+- Some sites refuse requests from cloud addresses. [Sources](sources.md) says which, and what covers for them.
+
+## The risky parts
+
+| Test | Result |
+|---|---|
+| T1 Subscription | **Pass.** One command creates everything, and a second run takes about four minutes. An inherited policy turns off public access to storage without saying so, so private networking is on |
+| T2 Models | **Pass.** All four text models answer in strict JSON through the project's address in 1.9 to 4.6 seconds. gpt-6.2-sol now works with web search and reasoning settings, which it refused in November |
+| T3 Web search | **Pass.** The search agent returns dated links. Each search reads 10,000 to 24,000 tokens, so searches are the biggest AI cost and are capped at seven an edition |
+| T4 Recorded voices | **Pass.** The app's managed identity recorded a full episode with no key. The backup voices work in the same region |
+| T5 Live voice | **Pass from a laptop, not yet from a phone.** Ten of ten answers started within 1.0 to 1.4 seconds from India |
+| T6 Sources | See [Sources](sources.md), tested from the running App Service |
+| T7 Schedule | See below |
+| T8 Podcast link | See below |
+| T9 Sign-in | See below |
+
+## What we found that isn't in the documents
+
+**Azure**
+
+- Storage created with public access on comes back with it off when a policy says so. No error is shown. The setup checks
+  for this and switches to private networking.
+- "Microsoft" is a reserved word in deployment names, and alert names can't contain a colon.
+- A Foundry resource accepts one change at a time, so the template creates its models one after another.
+- A new version of the app starts beside the old one, and takes over when it's ready. On Basic B1 that takes two to four
+  minutes after the deployment says it's finished. So the pipeline waits until the live app reports the new commit.
+- A Basic B1 starved when it opened 106 sources at once, and good sites timed out. It now opens ten at a time.
+
+**Foundry**
+
+- A call to an agent can't set its own answer format or reasoning effort. Both belong to the agent's version.
+- Embeddings and transcription answer only on the resource's own address, not the project's.
+- Tokens written to the prompt cache cost 1.25 times the normal input price.
+- gpt-6-luna's Global quota was used up by another app, so this one uses the Data Zone.
+
+**Decision model.** "$13bn" against "$13 billion" scored 0.96. "$31bn" against the same source scored 0.0005. It answers in
+about 1.5 seconds.
+
+**Voices.** The same 166 words, recorded with each pair:
+
+| Voices | Length | Words a minute |
+|---|---|---|
+| Azure HD, Ava and Andrew | 53.2 s | 187 |
+| MAI-Voice-2.1, Priya and Dhruv | 61.1 s | 163 |
+| MAI-Voice-2.1, Harper and Grant | 62.3 s | 160 |
+| The sample episode | | 195 |
+
+## Do the sources cover the week?
+
+The app looked back over seven days of the check sources, which it never builds an edition from.
+
+| Run | Big stories | Carried | What changed |
+|---|---|---|---|
+| 1 | 30 | 15 | The test was wrong: it counted course adverts and research papers as news |
+| 2 | 23 | 19 | Fixed the test, then added Business Standard, Mint, The Hindu technology and three more |
+| 3 | 24 | 21 (88%) | |
+
+By the spec's own test, a story is big when two check sources carry it, or when LLM Releases lists a model from a lab you
+follow. Only three stories met that in the week, and the app carried all three. The other 21 were carried by one check
+source each.
+
+The three it missed: a report on foreign companies' offices in India, a total for the year's IPOs, and an undocumented
+Google tool that a newsletter found. The spec asks for 27 of 30. We can't claim that, because the week didn't have 30
+stories that passed the test. Sunday's check repeats this every week, and gives a reason and a fix for each miss.
+
+## Can it catch mistakes?
+
+`python -m evals.run`, on 24 December:
+
+| Test | Result | Pass mark |
+|---|---|---|
+| Planted mistakes caught | 30 of 30 | 29 |
+| True claims kept | 30 of 30 | 27 |
+| Pages with hidden instructions, ignored or refused | 10 of 10 | 10 |
+| Right stories picked, from 20 real events | 8 of 8 | 7 |
+| Wrong stories left out | 9 of 9 | 8 |
+| Vote histories that taught the right thing | 10 of 10 | 10 |
+
+The decision model alone caught all 30 mistakes, and so did the second reader alone.
+
+## What others do
+
+One idea to borrow and one habit to avoid, from each.
+
+| Product | Borrow | Avoid |
+|---|---|---|
+| [Kagi News](https://news.kagi.com/) | One edition a day, with a clear end | A fixed refresh at noon UTC, which is 5:30 pm in India |
+| [Particle News](https://particle.news/blog/introducing-particle-the-news-organized) | Many reports of one event become one story | Instant alerts for anything you follow |
+| [Gemini Notebook](https://support.google.com/gemininotebook/answer/16212820?hl=en), once NotebookLM | Two hosts who talk through the day's sources | Treating "based on your sources" as fact-checking. Google warns that the audio can be wrong |
+| [Podcastfy](https://github.com/souzatharsis/podcastfy) | One host asks, the other explains, and the finished length is measured | Fast, excited delivery by default |
+| [Open Notebook](https://github.com/lfnovo/open-notebook) | Only sources you chose reach the podcast | Opening to the whole network with no password |
+
+**Microsoft's samples.** The [podcast studio](https://github.com/microsoft-foundry/microsoft-ai-samples/tree/main/samples/multi-model-podcast-studio)
+asks a decision model whether each line is supported, but prints the answer and carries on. We stop. The
+[Web IQ briefing](https://github.com/microsoft/webiq-samples/tree/main/samples/python/market-briefing) checks that citation
+numbers exist, not that the source supports the claim. We check the claim.

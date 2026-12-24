@@ -1,0 +1,24 @@
+{
+ "source": "et-it",
+ "url": "https://economictimes.indiatimes.com/tech/information-tech/rssfeeds/78570530.cms",
+ "type": "text/xml;charset=UTF-8",
+ "read_at": "2026-12-23T18:54:09Z",
+ "items": [
+  [
+   "2026-12-22T16:44:44Z",
+   "HCLTech secures Societe Generale IT outsourcing deal worth up to $250 million",
+   "https://economictimes.indiatimes.com/tech/information-tech/hcltech-secures-societe-generale-it-outsourcing-deal-worth-up-to-250-million/articleshow/136958056.cms"
+  ],
+  [
+   "2026-12-22T00:30:00Z",
+   "AI squeeze and frozen client tech budgets dim Indian IT’s Q3 hopes",
+   "https://economictimes.indiatimes.com/tech/information-tech/ai-squeeze-and-frozen-client-tech-budgets-dim-indian-its-q3-hopes/articleshow/136931822.cms"
+  ],
+  [
+   "2026-12-22T00:30:00Z",
+   "IT deal closures taking longer due to AI, macro uncertainties: experts",
+   "https://economictimes.indiatimes.com/tech/information-tech/it-deal-closures-taking-longer-due-to-ai-macro-uncertainties-experts/articleshow/136926580.cms"
+  ]
+ ],
+ "body": "<rss xmlns:atom=\"http://www.w3.org/2005/Atom\" version=\"2.0\"><channel><title>IT-Tech-Economic Times</title><link>https://economictimes.indiatimes.com/tech/information-tech</link><atom:link type=\"application/rss+xml\" rel=\"self\" href=\"https://economictimes.indiatimes.com/rssfeeds/78570530.cms\"/><item><title>HCLTech secures Societe Generale IT outsourcing deal worth up to $250 million </title><description>The restructuring at Paris-based Societe Generale will impact at least 700 full-time equivalents globally, 224 of those in France, including the global solution</description><link>https://economictimes.indiatimes.com/tech/information-tech/hcltech-secures-societe-generale-it-outsourcing-deal-worth-up-to-250-million/articleshow/136958056.cms</link><guid>https://economictimes.indiatimes.com/tech/information-tech/hcltech-secures-societe-generale-it-outsourcing-deal-worth-up-to-250-million/articleshow/136958056.cms</guid><pubDate>Tue, 22 Dec 2026 22:14:44 +0530</pubDate></item><item><title>AI squeeze and frozen client tech budgets dim Indian IT’s Q3 hopes </title><description>While cost optimisation and efficiency-led programmes continue to support demand, industry experts see little evidence of a broader recovery in spending between</description><link>https://economictimes.indiatimes.com/tech/information-tech/ai-squeeze-and-frozen-client-tech-budgets-dim-indian-its-q3-hopes/articleshow/136931822.cms</link><guid>https://economictimes.indiatimes.com/tech/information-tech/ai-squeeze-and-frozen-client-tech-budgets-dim-indian-its-q3-hopes/articleshow/136931822.cms</guid><pubDate>Tue, 22 Dec 2026 06:00:00 +0530</pubDate></item><item><title>IT deal closures taking longer due to AI, macro uncertainties: experts </title><description>Deal closures are taking anywhere from six months to more than one year, according to data from tech research and advisory firm Information Services Group (ISG)</description><link>https://economictimes.indiatimes.com/tech/information-tech/it-deal-closures-taking-longer-due-to-ai-macro-uncertainties-experts/articleshow/136926580.cms</link><guid>https://economictimes.indiatimes.com/tech/information-tech/it-deal-closures-taking-longer-due-to-ai-macro-uncertainties-experts/articleshow/136926580.cms</guid><pubDate>Tue, 22 Dec 2026 06:00:00 +0530</pubDate></item></channel></rss>"
+}

@@ -1,0 +1,8 @@
+# Tools for working on the app. `requirements-dev.txt` is made from this file:
+#   uv pip compile requirements-dev.in --universal --python-version 3.14 -o requirements-dev.txt
+-r requirements.in
+pytest
+ruff
+mypy<2.5
+types-pyyaml
+types-jsonschema

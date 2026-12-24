@@ -1,0 +1,24 @@
+{
+ "source": "import-ai",
+ "url": "https://importai.substack.com/feed",
+ "type": "application/xml; charset=utf-8",
+ "read_at": "2026-12-23T18:54:09Z",
+ "items": [
+  [
+   "2026-12-07T14:02:45Z",
+   "Import AI 484: Semi-autonomous AI research; Google's cell LLM; and a love letter for an AI",
+   "https://importai.substack.com/p/import-ai-484-semi-autonomous-ai"
+  ],
+  [
+   "2026-11-30T13:31:36Z",
+   "Import AI 483: Google's self-healing datacenter; autonomous electrical engineering; AI and the scientific method",
+   "https://importai.substack.com/p/import-ai-483-googles-self-healing"
+  ],
+  [
+   "2026-11-23T14:11:17Z",
+   "Import AI 482: Huawei kernel benchmarks; airborne drone detection; and a national lab's AI science benchmark",
+   "https://importai.substack.com/p/import-ai-482-huawei-kernel-benchmarks"
+  ]
+ ],
+ "body": "<rss xmlns:dc=\"http://purl.org/dc/elements/1.1/\" xmlns:content=\"http://purl.org/rss/1.0/modules/content/\" xmlns:atom=\"http://www.w3.org/2005/Atom\" xmlns:itunes=\"http://www.itunes.com/dtds/podcast-1.0.dtd\" xmlns:googleplay=\"http://www.google.com/schemas/play-podcasts/1.0\" version=\"2.0\"><channel><title>Import AI</title><link>https://importai.substack.com</link><atom:link href=\"https://importai.substack.com/feed\" rel=\"self\" type=\"application/rss+xml\"/><item><title>Import AI 484: Semi-autonomous AI research; Google's cell LLM; and a love letter for an AI</title><description>Who decides about the moon?</description><link>https://importai.substack.com/p/import-ai-484-semi-autonomous-ai</link><guid isPermaLink=\"false\">https://importai.substack.com/p/import-ai-484-semi-autonomous-ai</guid><pubDate>Mon, 07 Dec 2026 14:02:45 GMT</pubDate><content:encoded>Welcome to Import AI, a newsletter about AI research. Import AI runs on arXiv, cappuccinos, and feedback from readers. A shorter issue than usual this week beca</content:encoded></item><item><title>Import AI 483: Google's self-healing datacenter; autonomous electrical engineering; AI and the scientific method</title><description>What else reaches back in time besides AI?</description><link>https://importai.substack.com/p/import-ai-483-googles-self-healing</link><guid isPermaLink=\"false\">https://importai.substack.com/p/import-ai-483-googles-self-healing</guid><pubDate>Mon, 30 Nov 2026 13:31:36 GMT</pubDate><content:encoded>Welcome to Import AI, a newsletter about AI research. Import AI runs on arXiv, cappuccinos, and feedback from readers. Subscribe now WorldLeague says powerful A</content:encoded></item><item><title>Import AI 482: Huawei kernel benchmarks; airborne drone detection; and a national lab's AI science benchmark</title><description>Could the scientific method be emergent?</description><link>https://importai.substack.com/p/import-ai-482-huawei-kernel-benchmarks</link><guid isPermaLink=\"false\">https://importai.substack.com/p/import-ai-482-huawei-kernel-benchmarks</guid><pubDate>Mon, 23 Nov 2026 14:11:17 GMT</pubDate><content:encoded>Welcome to Import AI, a newsletter about AI research. Import AI runs on arXiv, cappuccinos, and feedback from readers. Subscribe now Chinese researchers optimiz</content:encoded></item></channel></rss>"
+}

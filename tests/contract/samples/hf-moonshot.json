@@ -1,0 +1,24 @@
+{
+ "source": "hf-moonshot",
+ "url": "https://huggingface.co/api/models?author=moonshotai&sort=createdAt&direction=-1&limit=20",
+ "type": "application/json; charset=utf-8",
+ "read_at": "2026-12-23T18:54:09Z",
+ "items": [
+  [
+   "2026-11-02T04:13:51Z",
+   "moonshotai/Kimi-K3.1-Pro published on Hugging Face",
+   "https://huggingface.co/moonshotai/Kimi-K3.1-Pro"
+  ],
+  [
+   "2026-06-13T06:42:57Z",
+   "moonshotai/Kimi-K3 published on Hugging Face",
+   "https://huggingface.co/moonshotai/Kimi-K3"
+  ],
+  [
+   "2026-06-11T07:51:47Z",
+   "moonshotai/Kimi-K2.7-Code published on Hugging Face",
+   "https://huggingface.co/moonshotai/Kimi-K2.7-Code"
+  ]
+ ],
+ "body": "[{\"id\": \"moonshotai/Kimi-K3.1-Pro\", \"pipeline_tag\": \"image-text-to-text\", \"createdAt\": \"2026-11-02T04:13:51.000Z\", \"tags\": [\"license:other\"]}, {\"id\": \"moonshotai/Kimi-K3\", \"pipeline_tag\": \"image-text-to-text\", \"createdAt\": \"2026-06-13T06:42:57.000Z\", \"tags\": [\"license:other\"]}, {\"id\": \"moonshotai/Kimi-K2.7-Code\", \"pipeline_tag\": \"image-text-to-text\", \"createdAt\": \"2026-06-11T07:51:47.000Z\", \"tags\": [\"license:other\"]}]"
+}

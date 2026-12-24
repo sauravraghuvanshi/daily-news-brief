@@ -1,0 +1,24 @@
+{
+ "source": "hindu-elections",
+ "url": "https://www.thehindu.com/elections/feeder/default.rss",
+ "type": "application/xml",
+ "read_at": "2026-12-24T05:57:38Z",
+ "items": [
+  [
+   "2026-12-23T18:15:45Z",
+   "Uttar Pradesh Assembly polls: the seat-sharing between SP and Congress",
+   "https://www.thehindu.com/data/uttar-pradesh-assembly-polls-the-seat-sharing-between-sp-and-congress/article71850279.ece"
+  ],
+  [
+   "2026-12-23T17:28:55Z",
+   "How AI is reshaping poll campaigns",
+   "https://www.thehindu.com/elections/how-ai-is-reshaping-poll-campaigns/article71850148.ece"
+  ],
+  [
+   "2026-12-23T11:00:13Z",
+   "Amit Shah honours Ram Temple ‘martyrs’, targets rivals over caste politics",
+   "https://www.thehindu.com/news/national/uttar-pradesh/union-home-minister-amit-shah-ayodhya-visit-on-december-23-2026/article71848231.ece"
+  ]
+ ],
+ "body": "<rss xmlns:atom=\"http://www.w3.org/2005/Atom\" xmlns:media=\"http://search.yahoo.com/mrss/\" version=\"2.0\"><channel><atom:link href=\"https://www.thehindu.com/elections/feeder/default.rss\" rel=\"self\" type=\"application/rss+xml\"/><title>Assembly Elections 2026: Full Schedule, State-wise Poll Dates, Opinion, Exit Polls and Results | The Hindu</title><link>https://www.thehindu.com/elections/</link><item><title>Uttar Pradesh Assembly polls: the seat-sharing between SP and Congress</title><description>While the Congress has a stronger basis for seeking more seats, its reported demand of 100 to 120 seats seems to exceed its expanded electoral footprint</description><link>https://www.thehindu.com/data/uttar-pradesh-assembly-polls-the-seat-sharing-between-sp-and-congress/article71850279.ece</link><guid isPermaLink=\"false\">article-71850279</guid><pubDate>Wed, 23 Dec 2026 23:45:45 +0530</pubDate><media:content></media:content></item><item><title>How AI is reshaping poll campaigns</title><description>The use of AI-generated deepfakes, ‘slopaganda’ content, and cheapfakes created using simple editing tools has aggravated the spread of misinformation in electi</description><link>https://www.thehindu.com/elections/how-ai-is-reshaping-poll-campaigns/article71850148.ece</link><guid isPermaLink=\"false\">article-71850148</guid><pubDate>Wed, 23 Dec 2026 22:58:55 +0530</pubDate><media:content></media:content></item><item><title>Amit Shah honours Ram Temple ‘martyrs’, targets rivals over caste politics</title><description>The Union Home Minister invokes Shabari and Nishadraj temples to counter caste divisions ahead of the Assembly polls in Uttar Pradesh</description><link>https://www.thehindu.com/news/national/uttar-pradesh/union-home-minister-amit-shah-ayodhya-visit-on-december-23-2026/article71848231.ece</link><guid isPermaLink=\"false\">article-71848231</guid><pubDate>Wed, 23 Dec 2026 16:30:13 +0530</pubDate><media:content></media:content></item></channel></rss>"
+}

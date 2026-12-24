@@ -1,0 +1,24 @@
+{
+ "source": "hf-tencent",
+ "url": "https://huggingface.co/api/models?author=tencent&sort=createdAt&direction=-1&limit=20",
+ "type": "application/json; charset=utf-8",
+ "read_at": "2026-12-23T18:54:09Z",
+ "items": [
+  [
+   "2026-12-17T11:44:28Z",
+   "tencent/Qwen4-35B-A3B-DSpine2-b8 published on Hugging Face",
+   "https://huggingface.co/tencent/Qwen4-35B-A3B-DSpine2-b8"
+  ],
+  [
+   "2026-12-14T11:42:36Z",
+   "tencent/LIVoice-Simul-4B published on Hugging Face",
+   "https://huggingface.co/tencent/LIVoice-Simul-4B"
+  ],
+  [
+   "2026-12-09T09:34:34Z",
+   "tencent/WePocketModel1.0-2B-MLX-4bit published on Hugging Face",
+   "https://huggingface.co/tencent/WePocketModel1.0-2B-MLX-4bit"
+  ]
+ ],
+ "body": "[{\"id\": \"tencent/Qwen4-35B-A3B-DSpine2-b8\", \"pipeline_tag\": \"text-generation\", \"createdAt\": \"2026-12-17T11:44:28.000Z\", \"tags\": [\"license:apache-2.0\"]}, {\"id\": \"tencent/LIVoice-Simul-4B\", \"pipeline_tag\": \"audio-to-audio\", \"createdAt\": \"2026-12-14T11:42:36.000Z\", \"tags\": [\"license:apache-2.0\"]}, {\"id\": \"tencent/WePocketModel1.0-2B-MLX-4bit\", \"pipeline_tag\": \"image-text-to-text\", \"createdAt\": \"2026-12-09T09:34:34.000Z\", \"tags\": [\"license:apache-2.0\"]}]"
+}

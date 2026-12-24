@@ -1,0 +1,24 @@
+{
+ "source": "guardian-science",
+ "url": "https://www.theguardian.com/science/rss",
+ "type": "text/xml; charset=UTF-8",
+ "read_at": "2026-12-23T18:54:09Z",
+ "items": [
+  [
+   "2026-12-23T06:00:25Z",
+   "A 3.7bn-year-old continental core in Botswana is rewriting plate tectonics",
+   "https://www.theguardian.com/science/2026/dec/23/a-37bn-year-old-continental-core-in-botswana-is-rewriting-plate-tectonics"
+  ],
+  [
+   "2026-12-22T21:31:11Z",
+   "SpaceX’s Starship fully caught upon Earth re-entry for first time: ‘It could not have been more perfect’",
+   "https://www.theguardian.com/science/2026/dec/22/spacex-starship-full-capture"
+  ],
+  [
+   "2026-12-23T06:00:25Z",
+   "Demand for medical cannabis is soaring – could it soon be available on NHS?",
+   "https://www.theguardian.com/society/2026/dec/23/gps-prescribe-medical-cannabis-oils-gummies-nhs"
+  ]
+ ],
+ "body": "<rss xmlns:media=\"http://search.yahoo.com/mrss/\" xmlns:dc=\"http://purl.org/dc/elements/1.1/\" version=\"2.0\">\n  <channel>\n    <title>Science | The Guardian</title>\n    <link>https://www.theguardian.com/science</link>\n    <item>\n      <title>A 3.7bn-year-old continental core in Botswana is rewriting plate tectonics</title>\n      <link>https://www.theguardian.com/science/2026/dec/23/a-37bn-year-old-continental-core-in-botswana-is-rewriting-plate-tectonics</link>\n      <description>Reactivated fault challenges long-held assumptions and offers geologists rare look at how continental rifts form Ancient continental plates are the most stable </description>\n      <pubDate>Wed, 23 Dec 2026 06:00:25 GMT</pubDate>\n      <guid>https://www.theguardian.com/science/2026/dec/23/a-37bn-year-old-continental-core-in-botswana-is-rewriting-plate-tectonics</guid>\n      <media:content>Photograph: Guillem Sartorio/AFP/Getty Images</media:content>\n      <media:content>Photograph: Guillem Sartorio/AFP/Getty Images</media:content>\n      <media:content>Photograph: Guillem Sartorio/AFP/Getty Images</media:content>\n      <dc:date>2026-12-23T06:00:25Z</dc:date>\n    </item>\n    <item>\n      <title>SpaceX’s Starship fully caught upon Earth re-entry for first time: ‘It could not have been more perfect’</title>\n      <link>https://www.theguardian.com/science/2026/dec/22/spacex-starship-full-capture</link>\n      <description>Historic capture marks breakthrough in Elon Musk’s drive to make space launches cheaper via reusable spacecraft SpaceX ’s Starship returned from orbit on Tuesda</description>\n      <pubDate>Tue, 22 Dec 2026 21:31:11 GMT</pubDate>\n      <guid>https://www.theguardian.com/science/2026/dec/22/spacex-starship-full-capture</guid>\n      <media:content>Photograph: Tim Warner/Getty Images</media:content>\n      <media:content>Photograph: Tim Warner/Getty Images</media:content>\n      <media:content>Photograph: Tim Warner/Getty Images</media:content>\n      <dc:date>2026-12-22T21:31:11Z</dc:date>\n    </item>\n    <item>\n      <title>Demand for medical cannabis is soaring – could it soon be available on NHS?</title>\n      <link>https://www.theguardian.com/society/2026/dec/23/gps-prescribe-medical-cannabis-oils-gummies-nhs</link>\n      <description>Amid warnings over booming private market, report calling for urgent clinical trials could pave way for GP prescriptions It was during a trip to Amsterdam for h</description>\n      <pubDate>Wed, 23 Dec 2026 06:00:25 GMT</pubDate>\n      <guid>https://www.theguardian.com/society/2026/dec/23/gps-prescribe-medical-cannabis-oils-gummies-nhs</guid>\n      <media:content>Photograph: Chalinee Thirasupa/Reuters</media:content>\n      <media:content>Photograph: Chalinee Thirasupa/Reuters</media:content>\n      <media:content>Photograph: Chalinee Thirasupa/Reuters</media:content>\n      <dc:date>2026-12-23T06:00:25Z</dc:date>\n    </item>\n    </channel>\n</rss>"
+}

@@ -1,0 +1,24 @@
+{
+ "source": "bs-politics",
+ "url": "https://www.business-standard.com/rss/politics-155.rss",
+ "type": "application/rss+xml",
+ "read_at": "2026-12-24T05:57:38Z",
+ "items": [
+  [
+   "2026-12-23T16:15:43Z",
+   "PM Modi cites trade agreements' benefits in West UP farmer outreach",
+   "https://www.business-standard.com/politics/pm-modi-cites-trade-agreements-benefits-to-woo-uttar-pradesh-farmers-126122301261_1.html"
+  ],
+  [
+   "2026-12-23T09:23:12Z",
+   "Rahul alleges 'criminal negligence' behind Bengal mine blast, seeks probe",
+   "https://www.business-standard.com/politics/rahul-alleges-criminal-negligence-behind-bengal-mine-blast-seeks-probe-126122300605_1.html"
+  ],
+  [
+   "2026-12-23T08:57:19Z",
+   "JPC examining bill to remove jailed PM, CMs more time to submit report",
+   "https://www.business-standard.com/politics/jpc-examining-bill-to-remove-jailed-pm-cms-more-time-to-submit-report-126122300526_1.html"
+  ]
+ ],
+ "body": "<rss xmlns:media=\"http://search.yahoo.com/mrss/\" xmlns:atom=\"http://www.w3.org/2005/Atom\" xmlns:dc=\"http://purl.org/dc/elements/1.1/\" xmlns:bs=\"https://www.business-standard.com/rss/\" version=\"2.0\">\n  <channel>\n    <title>Politics News</title>\n    <link>https://www.business-standard.com/politics</link>\n    <atom:link href=\"https://www.business-standard.com/rss/politics-155.rss\" rel=\"self\" type=\"application/rss+xml\"/>\n    <item>\n      <title>PM Modi cites trade agreements' benefits in West UP farmer outreach</title>\n      <link>https://www.business-standard.com/politics/pm-modi-cites-trade-agreements-benefits-to-woo-uttar-pradesh-farmers-126122301261_1.html</link>\n      <guid>https://www.business-standard.com/politics/pm-modi-cites-trade-agreements-benefits-to-woo-uttar-pradesh-farmers-126122301261_1.html</guid>\n      <description>PM Narendra Modi used a farmers' rally in Hapur to highlight the export opportunities from India's trade agreements, as the BJP-led NDA steps up its outreach in</description>\n      <media:content>Prime Minister Narendra Modi addresses a farmers' rally in Hapur, highlighting the potential of trade agreements to boost agricultural exports and farmers' inco</media:content>\n      <pubDate>Wed, 23 Dec 2026 21:45:43 +0530</pubDate>\n      </item>\n    <item>\n      <title>Rahul alleges 'criminal negligence' behind Bengal mine blast, seeks probe</title>\n      <link>https://www.business-standard.com/politics/rahul-alleges-criminal-negligence-behind-bengal-mine-blast-seeks-probe-126122300605_1.html</link>\n      <guid>https://www.business-standard.com/politics/rahul-alleges-criminal-negligence-behind-bengal-mine-blast-seeks-probe-126122300605_1.html</guid>\n      <description>Congress leader Rahul Gandhi on Wednesday alleged that the Chinakuri coal mine blast in West Bengal was a result of \"criminal negligence\", while accusing the au</description>\n      <media:content>Rahul Gandhi, Rahul</media:content>\n      <pubDate>Wed, 23 Dec 2026 14:53:12 +0530</pubDate>\n      </item>\n    <item>\n      <title>JPC examining bill to remove jailed PM, CMs more time to submit report</title>\n      <link>https://www.business-standard.com/politics/jpc-examining-bill-to-remove-jailed-pm-cms-more-time-to-submit-report-126122300526_1.html</link>\n      <guid>https://www.business-standard.com/politics/jpc-examining-bill-to-remove-jailed-pm-cms-more-time-to-submit-report-126122300526_1.html</guid>\n      <description>The Lok Sabha on Wednesday gave a parliamentary committee examining a bill on the removal of a prime minister, chief minister or minister held in custody for 30</description>\n      <media:content>lok sabha</media:content>\n      <pubDate>Wed, 23 Dec 2026 14:27:19 +0530</pubDate>\n      </item>\n    </channel>\n</rss>"
+}

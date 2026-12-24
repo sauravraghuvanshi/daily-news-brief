@@ -1,0 +1,42 @@
+# Local Azure state: holds IDs and an email address, so it never goes in the repo
+.azure/
+.env
+.env.*
+
+# Personal profile. The repo carries profile.example.yaml only
+profile.yaml
+profile.local.yaml
+
+# Local data written when the app runs on a laptop
+.localdata/
+
+# Build output
+app/static/
+app/build_info.json
+web/dist/
+web/node_modules/
+web/test-results/
+web/playwright-report/
+infra/*.json
+!infra/main.parameters.json
+!infra/bicepconfig.json
+evals/results/
+voices/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Written by scripts/publish_agents.py, and shipped with the app
+app/agents/versions.json

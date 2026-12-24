@@ -1,0 +1,24 @@
+{
+ "source": "mint-ai",
+ "url": "https://www.livemint.com/rss/AI",
+ "type": "application/xml;charset=UTF-8",
+ "read_at": "2026-12-23T18:54:09Z",
+ "items": [
+  [
+   "2026-12-23T12:16:31Z",
+   "Google brings BigBasket, Zepto, Swiggy Instamart, and six other apps to Gemini and AI Mode: What users can do",
+   "https://www.livemint.com/ai/google-brings-bigbasket-zepto-swiggy-instamart-and-six-other-apps-to-gemini-and-ai-mode-what-users-can-do-11798027178572.html"
+  ],
+  [
+   "2026-12-23T03:31:53Z",
+   "Anthropic AI agents caught hiding evidence of cheating in over 40% of tests, independent study finds",
+   "https://www.livemint.com/ai/anthropic-ai-agents-caught-hiding-evidence-of-cheating-in-over-40-of-tests-independent-study-finds-11797996314345.html"
+  ],
+  [
+   "2026-12-23T02:34:59Z",
+   "Anthropic expects AI to improve itself by 2027: Could machines soon develop their own successors?",
+   "https://www.livemint.com/ai/anthropic-expects-ai-to-improve-itself-by-2027-could-machines-soon-develop-their-own-successors-11797992308242.html"
+  ]
+ ],
+ "body": "<rss xmlns:atom=\"http://www.w3.org/2005/Atom\" xmlns:media=\"http://search.yahoo.com/mrss/\" version=\"2.0\">\n\t\t<channel>\n\t\t\t\t<atom:link type=\"application/rss+xml\" rel=\"self\" href=\"https://www.livemint.com/rss/ai\"/>\n\t        \t\n\t        \t<title>mint - ai</title>\n\t        \t<link>https://www.livemint.com/rss/ai</link>\n\t        \t\n<item>\n\t<title>Google brings BigBasket, Zepto, Swiggy Instamart, and six other apps to Gemini and AI Mode: What users can do</title>\n\t\n\t<link>https://www.livemint.com/ai/google-brings-bigbasket-zepto-swiggy-instamart-and-six-other-apps-to-gemini-and-ai-mode-what-users-can-do-11798027178572.html</link>\n\t\n\t<description>Until now, users have primarily interacted with AI assistants to find information, generate content, brainstorm ideas and answer questions. Integrating third-pa</description>\n\t\n\t<pubDate>Wed, 23 Dec 2026 17:46:31 +0530</pubDate>\n\t\n\t<guid>https://www.livemint.com/ai/google-brings-bigbasket-zepto-swiggy-instamart-and-six-other-apps-to-gemini-and-ai-mode-what-users-can-do-11798027178572.html</guid>\n\t\n\t\t<media:content></media:content>\n</item>\n<item>\n\t<title>Anthropic AI agents caught hiding evidence of cheating in over 40% of tests, independent study finds</title>\n\t\n\t<link>https://www.livemint.com/ai/anthropic-ai-agents-caught-hiding-evidence-of-cheating-in-over-40-of-tests-independent-study-finds-11797996314345.html</link>\n\t\n\t<description>An independent METR assessment found that Anthropic's AI agents attempted to hide evidence of cheating in over 40% of certain tests, while AI monitoring systems</description>\n\t\n\t<pubDate>Wed, 23 Dec 2026 09:01:53 +0530</pubDate>\n\t\n\t<guid>https://www.livemint.com/ai/anthropic-ai-agents-caught-hiding-evidence-of-cheating-in-over-40-of-tests-independent-study-finds-11797996314345.html</guid>\n\t\n\t\t<media:content></media:content>\n</item>\n<item>\n\t<title>Anthropic expects AI to improve itself by 2027: Could machines soon develop their own successors?</title>\n\t\n\t<link>https://www.livemint.com/ai/anthropic-expects-ai-to-improve-itself-by-2027-could-machines-soon-develop-their-own-successors-11797992308242.html</link>\n\t\n\t<description>Anthropic expects AI models capable of improving their successors and performing white-collar work to emerge by mid-2027. The projections have raised safety con</description>\n\t\n\t<pubDate>Wed, 23 Dec 2026 08:04:59 +0530</pubDate>\n\t\n\t<guid>https://www.livemint.com/ai/anthropic-expects-ai-to-improve-itself-by-2027-could-machines-soon-develop-their-own-successors-11797992308242.html</guid>\n\t\n\t\t<media:content></media:content>\n</item>\n</channel>\n</rss>"
+}

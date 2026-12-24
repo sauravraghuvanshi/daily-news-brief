@@ -1,0 +1,107 @@
+/* The talk is the radio on the page: dark, and impossible to miss while the microphone is on. */
+
+.talk {
+  margin-top: 1.25rem;
+}
+
+.talk-top {
+  position: sticky;
+  z-index: 1;
+  top: 0;
+  display: grid;
+  gap: 1.25rem;
+  margin-inline: calc(-1 * var(--edge));
+  padding: 1.25rem var(--edge) 1rem;
+  background: var(--dock);
+  color: var(--dock-ink);
+}
+
+.talk h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  font-size: min(1.375rem, 7vw);
+}
+
+.talk h2 svg {
+  color: var(--sun);
+}
+
+.voices {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  height: min(5.5rem, 12vh);
+  overflow: hidden;
+  border-bottom: 3px solid var(--dock-ink);
+}
+
+.voices i {
+  width: min(0.875rem, 5vw);
+  height: 100%;
+  border-radius: 0.4375rem 0.4375rem 0 0;
+  background: var(--sun);
+}
+
+.voices.reply i {
+  background: var(--dock-ink);
+}
+
+.talk-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-variant-numeric: tabular-nums;
+}
+
+.talk-end {
+  border-color: var(--dock-ink);
+  background: var(--dock-ink);
+  color: var(--dock);
+}
+
+@media (hover: hover) {
+  .talk-end:hover:not(:disabled) {
+    background: var(--dock-soft);
+  }
+}
+
+.captions {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+
+.captions .voice {
+  padding-left: 1.25rem;
+}
+
+.captions b {
+  display: block;
+  font-size: 1rem;
+  color: var(--soft);
+}
+
+.captions .bars {
+  margin-right: 0.5rem;
+}
+
+.talk .sources {
+  margin-top: 1.25rem;
+}
+
+.talk-over {
+  margin-top: 1.5rem;
+}
+
+.talk-over > * + * {
+  margin-top: 1rem;
+}
+
+@media (min-width: 48rem) {
+  .talk-top {
+    margin-inline: 0;
+    padding: 1.5rem 1.75rem 1.25rem;
+    border-radius: 18px;
+  }
+}

@@ -1,0 +1,24 @@
+{
+ "source": "mint-companies",
+ "url": "https://www.livemint.com/rss/companies",
+ "type": "application/xml;charset=UTF-8",
+ "read_at": "2026-12-23T18:54:09Z",
+ "items": [
+  [
+   "2026-12-23T18:42:14Z",
+   "Exclusive-Sports streamer DAZN explores sale, other options, sources say",
+   "https://www.livemint.com/companies/exclusivesports-streamer-dazn-explores-sale-other-options-sources-say-11798051334966.html"
+  ],
+  [
+   "2026-12-23T18:35:01Z",
+   "Luxury Needs to Shrink or Die in New China",
+   "https://www.livemint.com/companies/luxuryneeds-to-shrink-or-die-in-new-china-11798050902343.html"
+  ],
+  [
+   "2026-12-23T17:35:04Z",
+   "Who is Anil Soni? NTPC veteran takes charge of Group Company as CEO of Ayana Renewable Power",
+   "https://www.livemint.com/companies/people/who-is-anil-soni-ntpc-veteran-takes-charge-of-group-company-as-ceo-of-ayana-renewable-power-11798042441878.html"
+  ]
+ ],
+ "body": "<rss xmlns:atom=\"http://www.w3.org/2005/Atom\" xmlns:media=\"http://search.yahoo.com/mrss/\" version=\"2.0\">\n\t\t<channel>\n\t\t\t\t<atom:link type=\"application/rss+xml\" rel=\"self\" href=\"https://www.livemint.com/rss/companies\"/>\n\t        \t\n\t        \t<title>mint - companies</title>\n\t        \t<link>https://www.livemint.com/rss/companies</link>\n\t        \t\n<item>\n\t<title>Exclusive-Sports streamer DAZN explores sale, other options, sources say</title>\n\t\n\t<link>https://www.livemint.com/companies/exclusivesports-streamer-dazn-explores-sale-other-options-sources-say-11798051334966.html</link>\n\t\n\t<description>DAZN-M-A:Exclusive-Sports streamer DAZN explores sale, other options, sources say</description>\n\t\n\t<pubDate>Thu, 24 Dec 2026 00:12:14 +0530</pubDate>\n\t\n\t<guid>https://www.livemint.com/companies/exclusivesports-streamer-dazn-explores-sale-other-options-sources-say-11798051334966.html</guid>\n\t\n\t\t<media:content></media:content>\n</item>\n<item>\n\t<title>Luxury Needs to Shrink or Die in New China</title>\n\t\n\t<link>https://www.livemint.com/companies/luxuryneeds-to-shrink-or-die-in-new-china-11798050902343.html</link>\n\t\n\t<description>Louis Vuitton opened its biggest global flagship store this month in Hong Kong in an effort to woo back reluctant Chinese shoppers. With a cafe, chocolate shop </description>\n\t\n\t<pubDate>Thu, 24 Dec 2026 00:05:01 +0530</pubDate>\n\t\n\t<guid>https://www.livemint.com/companies/luxuryneeds-to-shrink-or-die-in-new-china-11798050902343.html</guid>\n\t\n\t\t<media:content></media:content>\n</item>\n<item>\n\t<title>Who is Anil Soni? NTPC veteran takes charge of Group Company as CEO of Ayana Renewable Power</title>\n\t\n\t<link>https://www.livemint.com/companies/people/who-is-anil-soni-ntpc-veteran-takes-charge-of-group-company-as-ceo-of-ayana-renewable-power-11798042441878.html</link>\n\t\n\t<description>Soni's appointment also comes at a time when public-sector energy companies are stepping up investments in renewable generation, energy storage and integrated c</description>\n\t\n\t<pubDate>Wed, 23 Dec 2026 23:05:04 +0530</pubDate>\n\t\n\t<guid>https://www.livemint.com/companies/people/who-is-anil-soni-ntpc-veteran-takes-charge-of-group-company-as-ceo-of-ayana-renewable-power-11798042441878.html</guid>\n\t\n\t\t<media:content></media:content>\n</item>\n</channel>\n</rss>"
+}

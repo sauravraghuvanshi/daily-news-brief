@@ -1,0 +1,34 @@
+# Prices in US dollars, used to show the month's cost and to keep the daily limit.
+# Change these when a price changes, and update the date. The Azure bill is always the truth.
+#
+# Text models: dollars per million tokens. "cached" is for input the model has seen recently.
+
+checked: "2026-12-23"
+source: Azure Retail Prices API, prices for Sweden Central and Central India
+
+models:
+  gpt-6.2-sol: { in: 2.00, cached: 0.10, out: 10.00 }
+  gpt-6.1-sol: { in: 2.00, cached: 0.10, out: 10.00 }
+  gpt-6.1-terra: { in: 1.00, cached: 0.05, out: 5.00 }
+  gpt-6-luna: { in: 0.12, cached: 0.012, out: 0.60 }
+  decision: { in: 0.042, cached: 0.042, out: 0.0 }
+  text-embedding-3-small: { in: 0.02, cached: 0.02, out: 0.0 }
+
+cache_write: 1.25            # keeping input for next time costs this many times the "in" price
+per_search: 0.007            # each web search
+per_million_characters:      # recorded voices
+  mai: 22.00
+  hd: 22.00
+per_transcribed_hour: 0.27   # turning audio back into text
+per_talk_minute: 0.05        # live voice, before the answers behind it
+
+# What one edition costs on average, measured. Talk mode and questions leave this much for each
+# edition still to come this month, so the brief is always paid for.
+an_edition: 1.10
+
+# What the app costs before it does anything, per month.
+fixed:
+  web_app: 13.14
+  private_network: 23.40     # three private endpoints and three private DNS zones
+  logs_and_alerts: 2.00
+  storage_and_keys: 0.50

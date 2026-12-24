@@ -1,0 +1,24 @@
+{
+ "source": "hf-stepfun",
+ "url": "https://huggingface.co/api/models?author=stepfun-ai&sort=createdAt&direction=-1&limit=20",
+ "type": "application/json; charset=utf-8",
+ "read_at": "2026-12-23T18:54:09Z",
+ "items": [
+  [
+   "2026-10-14T02:59:00Z",
+   "stepfun-ai/Step-5-Preview-NVFP4 published on Hugging Face",
+   "https://huggingface.co/stepfun-ai/Step-5-Preview-NVFP4"
+  ],
+  [
+   "2026-09-20T03:52:06Z",
+   "stepfun-ai/Step-5-Preview-BF16 published on Hugging Face",
+   "https://huggingface.co/stepfun-ai/Step-5-Preview-BF16"
+  ],
+  [
+   "2026-09-20T03:15:06Z",
+   "stepfun-ai/Step-5-Preview published on Hugging Face",
+   "https://huggingface.co/stepfun-ai/Step-5-Preview"
+  ]
+ ],
+ "body": "[{\"id\": \"stepfun-ai/Step-5-Preview-NVFP4\", \"pipeline_tag\": null, \"createdAt\": \"2026-10-14T02:59:00.000Z\", \"tags\": [\"license:other\"]}, {\"id\": \"stepfun-ai/Step-5-Preview-BF16\", \"pipeline_tag\": null, \"createdAt\": \"2026-09-20T03:52:06.000Z\", \"tags\": [\"license:other\"]}, {\"id\": \"stepfun-ai/Step-5-Preview\", \"pipeline_tag\": null, \"createdAt\": \"2026-09-20T03:15:06.000Z\", \"tags\": [\"license:other\"]}]"
+}

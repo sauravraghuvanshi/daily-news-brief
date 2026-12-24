@@ -1,0 +1,24 @@
+{
+ "source": "bs-markets",
+ "url": "https://www.business-standard.com/rss/markets-106.rss",
+ "type": "application/rss+xml",
+ "read_at": "2026-12-23T18:54:09Z",
+ "items": [
+  [
+   "2026-12-23T15:16:03Z",
+   "Svatantra Microfin makes muted market debut, lists at 1.8% premium on NSE",
+   "https://www.business-standard.com/markets/ipo/svatantra-microfin-makes-muted-market-debut-lists-at-1-8-premium-on-nse-126122301299_1.html"
+  ],
+  [
+   "2026-12-23T12:23:37Z",
+   "Short selling should be easier and fully transparent: Sebi chief Pandey",
+   "https://www.business-standard.com/markets/news/short-selling-should-be-easier-and-fully-transparent-sebi-chief-pandey-126122300970_1.html"
+  ],
+  [
+   "2026-12-23T12:18:38Z",
+   "Sebi's revised SME IPO norms to reshape listing choices, improve access",
+   "https://www.business-standard.com/markets/news/sebi-s-revised-sme-ipo-norms-to-reshape-listing-choices-improve-access-126122300960_1.html"
+  ]
+ ],
+ "body": "<rss xmlns:media=\"http://search.yahoo.com/mrss/\" xmlns:atom=\"http://www.w3.org/2005/Atom\" xmlns:dc=\"http://purl.org/dc/elements/1.1/\" xmlns:bs=\"https://www.business-standard.com/rss/\" version=\"2.0\">\n  <channel>\n    <title>Share Market Today</title>\n    <link>https://www.business-standard.com/markets</link>\n    <atom:link href=\"https://www.business-standard.com/rss/markets-106.rss\" rel=\"self\" type=\"application/rss+xml\"/>\n    <item>\n      <title>Svatantra Microfin makes muted market debut, lists at 1.8% premium on NSE</title>\n      <link>https://www.business-standard.com/markets/ipo/svatantra-microfin-makes-muted-market-debut-lists-at-1-8-premium-on-nse-126122301299_1.html</link>\n      <guid>https://www.business-standard.com/markets/ipo/svatantra-microfin-makes-muted-market-debut-lists-at-1-8-premium-on-nse-126122301299_1.html</guid>\n      <description>Ananya Birla-promoted Svatantra Microfin's IPO was subscribed 2.45 times, with the qualified institutional buyers' portion receiving the highest subscription at</description>\n      <media:content>SVATANTRA MICROFIN</media:content>\n      <pubDate>Wed, 23 Dec 2026 20:46:03 +0530</pubDate>\n      </item>\n    <item>\n      <title>Short selling should be easier and fully transparent: Sebi chief Pandey</title>\n      <link>https://www.business-standard.com/markets/news/short-selling-should-be-easier-and-fully-transparent-sebi-chief-pandey-126122300970_1.html</link>\n      <guid>https://www.business-standard.com/markets/news/short-selling-should-be-easier-and-fully-transparent-sebi-chief-pandey-126122300970_1.html</guid>\n      <description>Sebi is reviewing its securities lending and short-selling frameworks to deepen the cash market and improve price discovery, while also working on corporate bon</description>\n      <media:content>Tuhin Kanta Pandey, Tuhin Kanta, BFSI, Insight Summit, BFSI Insight Summit 2025</media:content>\n      <pubDate>Wed, 23 Dec 2026 17:53:37 +0530</pubDate>\n      </item>\n    <item>\n      <title>Sebi's revised SME IPO norms to reshape listing choices, improve access</title>\n      <link>https://www.business-standard.com/markets/news/sebi-s-revised-sme-ipo-norms-to-reshape-listing-choices-improve-access-126122300960_1.html</link>\n      <guid>https://www.business-standard.com/markets/news/sebi-s-revised-sme-ipo-norms-to-reshape-listing-choices-improve-access-126122300960_1.html</guid>\n      <description>Sebi's revised SME IPO framework offers mid-sized issuers greater flexibility in choosing listing platforms, while easing trading norms to improve liquidity and</description>\n      <media:content>Sebi, Securities and Exchange Board of India</media:content>\n      <pubDate>Wed, 23 Dec 2026 17:48:38 +0530</pubDate>\n      </item>\n    </channel>\n</rss>"
+}

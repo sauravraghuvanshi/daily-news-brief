@@ -1,0 +1,42 @@
+{
+  "type": "object",
+  "properties": {
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "n": {"type": "integer"},
+          "topic": {"type": "string"},
+          "kind": {
+            "type": "string",
+            "enum": [
+              "release",
+              "price",
+              "outage",
+              "security",
+              "law",
+              "funding",
+              "market",
+              "politics",
+              "research",
+              "product",
+              "company",
+              "discussion"
+            ]
+          },
+          "companies": {"type": "array", "items": {"type": "string"}},
+          "what": {"type": "string"},
+          "relevance": {"type": "number"},
+          "importance": {"type": "number"},
+          "always": {"type": "string", "enum": ["outage", "flagship", "pricing", "security", "law", "none"]}
+        },
+        "required": ["n", "topic", "kind", "companies", "what", "relevance", "importance", "always"],
+        "additionalProperties": false
+      }
+    },
+    "left_out": {"type": "array", "items": {"type": "integer"}}
+  },
+  "required": ["items", "left_out"],
+  "additionalProperties": false
+}

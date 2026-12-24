@@ -1,0 +1,43 @@
+# Asks Azure whether another AI region could run the app: models, quota and plans. Nothing is
+# created. Use it before moving regions or changing config/models.yaml.
+name: preflight
+
+on:
+  workflow_dispatch:
+    inputs:
+      region:
+        description: AI region to check, such as swedencentral or francecentral
+        required: true
+        default: francecentral
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      REGION: ${{ inputs.region }}
+      AZURE_RESOURCE_GROUP: ${{ vars.AZURE_RESOURCE_GROUP }}
+      AZURE_LOCATION: ${{ vars.AZURE_LOCATION }}
+      AUTH_CLIENT_ID: ${{ vars.AUTH_CLIENT_ID }}
+      USE_PRIVATE_NETWORK: ${{ vars.USE_PRIVATE_NETWORK }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: azure/login@dd104cccd42cbd608de2c6d3d0c5822097a29b4e # v3.1.1
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      - name: Validate the template in this region
+        run: |
+          case "$REGION" in *[!a-z0-9]*) echo "That isn't a region name."; exit 1;; esac
+          az deployment group validate \
+            --resource-group "$AZURE_RESOURCE_GROUP" \
+            --template-file infra/main.bicep \
+            --parameters environmentName="check-$REGION" location="$AZURE_LOCATION" aiLocation="$REGION" \
+              authClientId="$AUTH_CLIENT_ID" usePrivateNetwork="${USE_PRIVATE_NETWORK:-false}" deployerType=ServicePrincipal \
+            --query "properties.provisioningState" --output tsv
+          echo "Every model, its quota and every plan is available with the AI resource in $REGION."

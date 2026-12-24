@@ -1,0 +1,26 @@
+# azd project. `azd up` runs these in order: preflight, provision, keys, agents, deploy.
+name: daily-news-brief
+metadata:
+  template: daily-news-brief@1.0
+infra:
+  provider: bicep
+  path: infra
+hooks:
+  preprovision:
+    windows: { shell: pwsh, run: python scripts/preflight.py }
+    posix: { shell: sh, run: python scripts/preflight.py }
+  postprovision:
+    windows: { shell: pwsh, run: python scripts/after_provision.py }
+    posix: { shell: sh, run: python scripts/after_provision.py }
+  postdown:
+    windows: { shell: pwsh, run: python scripts/remove_app_registration.py }
+    posix: { shell: sh, run: python scripts/remove_app_registration.py }
+services:
+  web:
+    project: .
+    language: py
+    host: appservice
+    hooks:
+      prepackage:
+        windows: { shell: pwsh, run: python scripts/build_web.py }
+        posix: { shell: sh, run: python scripts/build_web.py }

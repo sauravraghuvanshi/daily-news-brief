@@ -1,0 +1,170 @@
+{
+  "type": "object",
+  "properties": {
+    "choices": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "event": {"type": "string"},
+          "topic": {"type": "string"},
+          "always": {"type": "string", "enum": ["outage", "flagship", "pricing", "security", "law", "none"]},
+          "merge": {"type": "array", "items": {"type": "string"}},
+          "reason": {"type": "string"}
+        },
+        "required": ["event", "topic", "always", "merge", "reason"],
+        "additionalProperties": false
+      }
+    },
+    "stories": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "event": {"type": "string"},
+          "topic": {"type": "string"},
+          "kind": {
+            "type": "string",
+            "enum": [
+              "release",
+              "price",
+              "outage",
+              "security",
+              "law",
+              "funding",
+              "market",
+              "politics",
+              "research",
+              "product",
+              "company",
+              "discussion"
+            ]
+          },
+          "headline": {"type": "string"},
+          "summary": {"type": "string"},
+          "one_line": {"type": "string"},
+          "why_it_matters": {"type": "string"},
+          "certainty": {"type": "string", "enum": ["confirmed", "reported", "unconfirmed"]},
+          "company": {"type": "string"},
+          "happened_on": {"type": "string"},
+          "began_on": {"type": "string"},
+          "claims": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {"text": {"type": "string"}, "source": {"type": "string"}},
+              "required": ["text", "source"],
+              "additionalProperties": false
+            }
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {"id": {"type": "string"}, "role": {"type": "string", "enum": ["original", "independent"]}},
+              "required": ["id", "role"],
+              "additionalProperties": false
+            }
+          },
+          "release": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "maker": {"type": "string"},
+                  "model": {"type": "string"},
+                  "released_on": {"type": "string"},
+                  "weights": {"type": "string", "enum": ["open", "closed", "not stated"]},
+                  "licence": {"type": "string"},
+                  "context_tokens": {"anyOf": [{"type": "integer"}, {"type": "null"}]},
+                  "usd_per_million_in": {"anyOf": [{"type": "number"}, {"type": "null"}]},
+                  "usd_per_million_out": {"anyOf": [{"type": "number"}, {"type": "null"}]},
+                  "runs_on": {
+                    "type": "object",
+                    "properties": {
+                      "maker_api": {"type": "string", "enum": ["yes", "no", "not checked"]},
+                      "microsoft_foundry": {"type": "string", "enum": ["yes", "no", "not checked"]},
+                      "amazon_bedrock": {"type": "string", "enum": ["yes", "no", "not checked"]},
+                      "google_cloud": {"type": "string", "enum": ["yes", "no", "not checked"]},
+                      "hugging_face": {"type": "string", "enum": ["yes", "no", "not checked"]}
+                    },
+                    "required": ["maker_api", "microsoft_foundry", "amazon_bedrock", "google_cloud", "hugging_face"],
+                    "additionalProperties": false
+                  },
+                  "benchmarks": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "name": {"type": "string"},
+                        "result": {"type": "string"},
+                        "tested_by": {"type": "string", "enum": ["company's own", "independent"]}
+                      },
+                      "required": ["name", "result", "tested_by"],
+                      "additionalProperties": false
+                    }
+                  }
+                },
+                "required": [
+                  "maker",
+                  "model",
+                  "released_on",
+                  "weights",
+                  "licence",
+                  "context_tokens",
+                  "usd_per_million_in",
+                  "usd_per_million_out",
+                  "runs_on",
+                  "benchmarks"
+                ],
+                "additionalProperties": false
+              },
+              {"type": "null"}
+            ]
+          },
+          "outage": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "affected": {"type": "string"},
+                  "where": {"type": "string"},
+                  "since": {"type": "string"},
+                  "latest_words": {"type": "string"},
+                  "workaround": {"type": "string"}
+                },
+                "required": ["affected", "where", "since", "latest_words", "workaround"],
+                "additionalProperties": false
+              },
+              {"type": "null"}
+            ]
+          },
+          "what_changed": {"type": "string"},
+          "what_to_watch": {"type": "string"}
+        },
+        "required": [
+          "event",
+          "topic",
+          "kind",
+          "headline",
+          "summary",
+          "one_line",
+          "why_it_matters",
+          "certainty",
+          "company",
+          "happened_on",
+          "began_on",
+          "claims",
+          "sources",
+          "release",
+          "outage",
+          "what_changed",
+          "what_to_watch"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": ["choices", "stories"],
+  "additionalProperties": false
+}

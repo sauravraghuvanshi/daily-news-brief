@@ -1,0 +1,24 @@
+{
+ "source": "epoch",
+ "url": "https://epoch.ai/atom.xml",
+ "type": "application/xml",
+ "read_at": "2026-12-23T18:54:09Z",
+ "items": [
+  [
+   "2026-12-23T00:00:00Z",
+   "Will Nvidia’s Rubin accelerate the AI compute buildout?",
+   "https://epoch.ai/latest/nvidia-rubin-ai-compute-buildout"
+  ],
+  [
+   "2026-12-23T00:00:00Z",
+   "How US adults used AI for the 2026 midterms",
+   "https://epoch.ai/publications/how-us-adults-used-ai-2026-midterms"
+  ],
+  [
+   "2026-12-22T00:00:00Z",
+   "Frontier AI performance arrives in laptop-sized open models approximately 11 months later",
+   "https://epoch.ai/data-insights/laptop-open-models-eci-gap"
+  ]
+ ],
+ "body": "<feed xmlns=\"http://www.w3.org/2005/Atom\">\n    <title>Epoch AI — Latest</title>\n    <link rel=\"alternate\" href=\"https://epoch.ai/\"/>\n    <link rel=\"self\" href=\"https://epoch.ai/atom.xml\"/>\n    <entry>\n        <title type=\"html\">Will Nvidia’s Rubin accelerate the AI compute buildout?</title>\n        <id>https://epoch.ai/latest/nvidia-rubin-ai-compute-buildout</id>\n        <link href=\"https://epoch.ai/latest/nvidia-rubin-ai-compute-buildout\"/>\n        <updated>2026-12-23T00:00:00.000Z</updated>\n        <summary>Epoch AI estimates Nvidia shipped around 200,000 Rubin GPUs in its first quarter on sale through October 2026, worth almost 1.8 million H100 equivalents, though</summary>\n        <published>2026-12-23T00:00:00.000Z</published>\n    </entry>\n    <entry>\n        <title type=\"html\">How US adults used AI for the 2026 midterms</title>\n        <id>https://epoch.ai/publications/how-us-adults-used-ai-2026-midterms</id>\n        <link href=\"https://epoch.ai/publications/how-us-adults-used-ai-2026-midterms\"/>\n        <updated>2026-12-23T00:00:00.000Z</updated>\n        <summary>Half of voters who used AI to research the 2026 midterms say it likely changed how they voted, per a new Epoch AI/PF Global survey of 2,114 US adults.</summary>\n        <published>2026-12-23T00:00:00.000Z</published>\n    </entry>\n    <entry>\n        <title type=\"html\">Frontier AI performance arrives in laptop-sized open models approximately 11 months later</title>\n        <id>https://epoch.ai/data-insights/laptop-open-models-eci-gap</id>\n        <link href=\"https://epoch.ai/data-insights/laptop-open-models-eci-gap\"/>\n        <updated>2026-12-22T00:00:00.000Z</updated>\n        <summary>Open-weight models under 40 billion parameters match frontier capability an average of 11.2 months later on the Epoch Capabilities Index.</summary>\n        <published>2026-12-22T00:00:00.000Z</published>\n    </entry>\n    </feed>"
+}

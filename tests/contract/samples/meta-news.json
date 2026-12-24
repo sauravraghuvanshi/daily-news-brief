@@ -1,0 +1,24 @@
+{
+ "source": "meta-news",
+ "url": "https://about.fb.com/news/feed/",
+ "type": "application/rss+xml; charset=UTF-8",
+ "read_at": "2026-12-23T18:54:09Z",
+ "items": [
+  [
+   "2026-12-21T20:20:58Z",
+   "Muse Network: Connect Your Muses and Get More Done Together",
+   "https://about.fb.com/news/2026/12/muse-network-connect-your-muses-and-get-more-done-together/"
+  ],
+  [
+   "2026-12-18T20:00:47Z",
+   "Meta’s 2026 Highlights: Muse, AI Glasses, and Building a Positive AI Future",
+   "https://about.fb.com/news/2026/12/meta-2026-highlights-ai-glasses-data-centers-muse-youth-well-being/"
+  ],
+  [
+   "2026-12-16T13:30:06Z",
+   "Introducing the Strongest Standard for Teens on Instagram and Facebook — And Asking Our Peers to Join Us",
+   "https://about.fb.com/news/2026/12/introducing-strongest-standard-teens-instagram-and-facebook/"
+  ]
+ ],
+ "body": "<rss xmlns:content=\"http://purl.org/rss/1.0/modules/content/\" xmlns:wfw=\"http://wellformedweb.org/CommentAPI/\" xmlns:dc=\"http://purl.org/dc/elements/1.1/\" xmlns:atom=\"http://www.w3.org/2005/Atom\" xmlns:sy=\"http://purl.org/rss/1.0/modules/syndication/\" xmlns:slash=\"http://purl.org/rss/1.0/modules/slash/\" xmlns:media=\"http://search.yahoo.com/mrss/\" version=\"2.0\">\n\n<channel>\n\t<title>Newsroom | Meta Newsroom</title>\n\t<atom:link href=\"https://about.fb.com/news/feed/\" rel=\"self\" type=\"application/rss+xml\"/>\n\t<link>https://about.fb.com/news/</link>\n\t<item>\n\t\t<title>Muse Network: Connect Your Muses and Get More Done Together</title>\n\t\t<link>https://about.fb.com/news/2026/12/muse-network-connect-your-muses-and-get-more-done-together/</link>\n\t\t\n\t\t<pubDate>Mon, 21 Dec 2026 20:20:58 +0000</pubDate>\n\t\t\t\t<guid isPermaLink=\"false\">https://about.fb.com/?p=51675</guid>\n\n\t\t\t\t\t<description>Muse Network lets your Muse work with the Muses of the people closest to you to coordinate plans, work on projects, and handle follow-ups on your behalf. The po</description>\n\t\t\t\t\t\t\t\t\t\t<content:encoded>We built Muse as a step toward personal superintelligence — AI that helps you do more of what matters to you. As your personal AI agent, Muse proactively helps </content:encoded>\n\t\t\t\t\t\n\t\t\n\t\t\n\t\t</item>\n\t\t<item>\n\t\t<title>Meta’s 2026 Highlights: Muse, AI Glasses, and Building a Positive AI Future</title>\n\t\t<link>https://about.fb.com/news/2026/12/meta-2026-highlights-ai-glasses-data-centers-muse-youth-well-being/</link>\n\t\t\n\t\t<pubDate>Fri, 18 Dec 2026 20:00:47 +0000</pubDate>\n\t\t\t\t<guid isPermaLink=\"false\">https://about.fb.com/?p=51443</guid>\n\n\t\t\t\t\t<description>This year, we launched Muse, the world’s first personal AI agent, introduced new AI glasses and capabilities, continued to advance our AI infrastructure, increa</description>\n\t\t\t\t\t\t\t\t\t\t<content:encoded>This year, we launched Muse, the world’s first personal AI agent, introduced new AI glasses and capabilities, continued to advance our AI infrastructure, increa</content:encoded>\n\t\t\t\t\t\n\t\t\n\t\t\n\t\t</item>\n\t\t<item>\n\t\t<title>Introducing the Strongest Standard for Teens on Instagram and Facebook — And Asking Our Peers to Join Us</title>\n\t\t<link>https://about.fb.com/news/2026/12/introducing-strongest-standard-teens-instagram-and-facebook/</link>\n\t\t\n\t\t<pubDate>Wed, 16 Dec 2026 13:30:06 +0000</pubDate>\n\t\t\t\t<guid isPermaLink=\"false\">https://about.fb.com/?p=51356</guid>\n\n\t\t\t\t\t<description>Today, we're starting to roll out our most significant protections to date for teens and parents on Instagram and Facebook. The post Introducing the Strongest S</description>\n\t\t\t\t\t\t\t\t\t\t<content:encoded>Today, we’re marking an important step toward a true youth industry standard by starting to roll out our most significant protections for teens and parents on I</content:encoded>\n\t\t\t\t\t\n\t\t\n\t\t\n\t\t<media:content>Rolling out our strongest teen protections on Instagram and Facebook_Header</media:content>\n\t</item>\n\t\t</channel>\n</rss>"
+}

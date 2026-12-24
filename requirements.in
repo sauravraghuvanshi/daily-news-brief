@@ -1,0 +1,35 @@
+# What the app needs to run. `requirements.txt` is made from this file:
+#   uv pip compile requirements.in --universal --python-version 3.14 -o requirements.txt
+# Edit this file, never requirements.txt.
+
+# Web app
+fastapi
+uvicorn
+httpx
+pyyaml
+jsonschema
+
+# Azure, using identities only
+azure-identity
+azure-storage-blob
+azure-data-tables
+azure-monitor-opentelemetry
+
+# Reading feeds and pages
+feedparser
+lxml
+trafilatura
+
+# Making the podcast. Both carry their own native code, so no ffmpeg is needed
+numpy
+scipy
+lameenc
+mutagen
+
+# Phone alerts and talk mode
+pywebpush
+cryptography
+websockets
+
+# Time zones on machines that don't have them
+tzdata

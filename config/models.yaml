@@ -1,0 +1,121 @@
+# Which model does which job. This is the only place model names appear.
+#
+# Change it when a model is retired, a better one arrives, or your subscription has no
+# quota for one of these. Then run `azd up`, or push to main. No code change is needed.
+#
+# deployments  what Azure creates. "capacity" is in thousands of tokens a minute for text
+#              models. "retires" is checked monthly, and the app warns 60 days ahead.
+# jobs         which deployment does each job, and which one takes over if it fails.
+# voices       the podcast voices. The backup pair comes from a different voice family.
+
+checked: "2026-12-23"
+
+deployments:
+  - name: gpt-6.2-sol
+    model: gpt-6.2-sol
+    version: "2026-11-17"
+    format: OpenAI
+    sku: GlobalStandard
+    capacity: 150
+    guard: true
+    retires: "2027-11-17"
+  - name: gpt-6.1-sol
+    model: gpt-6.1-sol
+    version: "2026-09-29"
+    format: OpenAI
+    sku: GlobalStandard
+    capacity: 150
+    guard: true
+    retires: "2028-03-11"
+  - name: gpt-6.1-terra
+    model: gpt-6.1-terra
+    version: "2026-10-26"
+    format: OpenAI
+    sku: GlobalStandard
+    capacity: 150
+    guard: true
+    retires: "2027-10-26"
+  # Data Zone, not Global: another app in the first subscription used all the Global quota.
+  - name: gpt-6-luna
+    model: gpt-6-luna
+    version: "2026-09-22"
+    format: OpenAI
+    sku: DataZoneStandard
+    capacity: 200
+    guard: true
+    retires: "2028-03-11"
+  # The name can't include "Microsoft": Azure reserves that word.
+  - name: decision
+    model: Microsoft-Decision-1.1
+    version: "1"
+    format: Microsoft
+    sku: GlobalStandard
+    capacity: 500
+    guard: false
+    retires: ""
+  - name: text-embedding-3-small
+    model: text-embedding-3-small
+    version: "1"
+    format: OpenAI
+    sku: GlobalStandard
+    capacity: 120
+    guard: false
+    retires: "2028-02-09"
+  - name: gpt-live
+    model: gpt-live-1.2
+    version: "2026-12-18"
+    format: OpenAI
+    sku: GlobalStandard
+    capacity: 3
+    guard: false
+    retires: "2027-06-22"
+  - name: gpt-transcribe
+    model: gpt-transcribe
+    version: "2026-07-28"
+    format: OpenAI
+    sku: GlobalStandard
+    capacity: 10
+    guard: false
+    retires: "2028-02-01"
+
+jobs:
+  tag: { use: gpt-6-luna, backup: gpt-6.1-terra, effort: low }
+  # In a side-by-side on 23 December, Terra cost half as much a search (2 cents, not 4) but missed
+  # stories about China's labs that Sol found. Luna found almost nothing.
+  search: { use: gpt-6.1-sol, backup: gpt-6.1-terra, effort: low }
+  answer: { use: gpt-6.1-sol, backup: gpt-6.1-terra, effort: low }
+  write: { use: gpt-6.2-sol, backup: gpt-6.1-sol, effort: medium }
+  script: { use: gpt-6.2-sol, backup: gpt-6.1-sol, effort: low }
+  check: { use: decision, backup: gpt-6-luna }
+  second_reader: { use: gpt-6.1-terra, backup: gpt-6-luna, effort: low }
+  taste: { use: gpt-6.1-terra, backup: gpt-6.1-sol, effort: low }
+  setup: { use: gpt-6.1-sol, backup: gpt-6.1-terra, effort: low }
+  compare: { use: text-embedding-3-small, backup: "" }
+  talk: { use: gpt-live, backup: "" }
+  transcribe: { use: gpt-transcribe, backup: "" }
+
+voices:
+  # Used until the reader picks a pair in Settings.
+  # The Azure HD pair speaks at 187 words a minute, closest to the sample episode at 195.
+  default: hd-us
+  backup: mai-us
+  # Voices aren't in Azure's model list, so these come from Microsoft's voice pages.
+  regions:
+    mai: [swedencentral, francecentral, centralindia, southeastasia, eastasia, japaneast, canadacentral, eastus, eastus2, westus, westus2, westus3, westeurope, northeurope]
+    hd: [swedencentral, francecentral, centralindia, southeastasia, canadacentral, eastus, eastus2, westus2, westeurope]
+  pairs:
+    mai-us:
+      label: American, MAI-Voice
+      family: mai
+      host: en-US-Harper:MAI-Voice-2.1
+      guest: en-US-Grant:MAI-Voice-2.1
+    mai-in:
+      label: Indian, MAI-Voice
+      family: mai
+      host: en-IN-Priya:MAI-Voice-2.1
+      guest: en-IN-Dhruv:MAI-Voice-2.1
+    hd-us:
+      label: American, Azure HD
+      family: hd
+      host: en-US-Ava:DragonHDLatestNeural
+      guest: en-US-Andrew:DragonHDLatestNeural

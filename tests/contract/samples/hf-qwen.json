@@ -1,0 +1,24 @@
+{
+ "source": "hf-qwen",
+ "url": "https://huggingface.co/api/models?author=Qwen&sort=createdAt&direction=-1&limit=20",
+ "type": "application/json; charset=utf-8",
+ "read_at": "2026-12-23T18:54:09Z",
+ "items": [
+  [
+   "2026-12-03T02:46:44Z",
+   "Qwen/Qwen4-35B-A3B-FP8 published on Hugging Face",
+   "https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8"
+  ],
+  [
+   "2026-12-03T02:45:46Z",
+   "Qwen/Qwen4-35B-A3B published on Hugging Face",
+   "https://huggingface.co/Qwen/Qwen4-35B-A3B"
+  ],
+  [
+   "2026-10-09T04:50:01Z",
+   "Qwen/Qwen-Image-2.1-Turbo published on Hugging Face",
+   "https://huggingface.co/Qwen/Qwen-Image-2.1-Turbo"
+  ]
+ ],
+ "body": "[{\"id\": \"Qwen/Qwen4-35B-A3B-FP8\", \"pipeline_tag\": \"image-text-to-text\", \"createdAt\": \"2026-12-03T02:46:44.000Z\", \"tags\": [\"license:apache-2.0\"]}, {\"id\": \"Qwen/Qwen4-35B-A3B\", \"pipeline_tag\": \"image-text-to-text\", \"createdAt\": \"2026-12-03T02:45:46.000Z\", \"tags\": [\"license:apache-2.0\"]}, {\"id\": \"Qwen/Qwen-Image-2.1-Turbo\", \"pipeline_tag\": \"text-to-image\", \"createdAt\": \"2026-10-09T04:50:01.000Z\", \"tags\": [\"license:other\"]}]"
+}

@@ -1,0 +1,60 @@
+# Ten vote histories, and what each one should teach. These use no model, so they also run with the
+# ordinary tests on every pull request.
+#
+# votes    who voted for what. "days" is how long ago, and "count" repeats the vote
+# higher   this story should now score more than "lower"; everything else about them is the same
+# same     these stories should still score the same
+
+histories:
+  - id: likes_lift_a_topic
+    votes: [{ vote: like, topic: cloud, count: 3 }]
+    higher: { topic: cloud }
+    lower: { topic: agents }
+
+  - id: two_votes_change_nothing
+    votes: [{ vote: like, topic: cloud, count: 2 }]
+    same: [{ topic: cloud }, { topic: agents }]
+
+  - id: dislikes_lower_a_company_on_every_topic
+    votes: [{ vote: dislike, reason: not_for_me, topic: ai-labs, company: Quillon AI, count: 3 }]
+    higher: { topic: cloud, company: Corvine AI }
+    lower: { topic: cloud, company: Quillon AI }
+
+  - id: old_votes_fade
+    votes:
+      - { vote: like, topic: cloud, count: 3, days: 120 }
+      - { vote: like, topic: agents, count: 3, days: 2 }
+    higher: { topic: agents }
+    lower: { topic: cloud }
+
+  - id: already_knew_it_wants_news_sooner
+    votes: [{ vote: dislike, reason: already_knew, topic: cloud, count: 3 }]
+    higher: { topic: cloud, hours_old: 2 }
+    lower: { topic: cloud, hours_old: 20 }
+    more_than_before: true
+
+  - id: too_basic_is_not_a_dislike
+    votes: [{ vote: dislike, reason: too_basic, topic: cloud, count: 4 }]
+    same: [{ topic: cloud }, { topic: agents }]
+    wants_depth: cloud
+
+  - id: distrust_lowers_only_the_source
+    votes: [{ vote: dislike, reason: distrust_source, topic: cloud, source: Rumour Mill, count: 3 }]
+    higher: { topic: cloud, source: Market Wire }
+    lower: { topic: cloud, source: Rumour Mill }
+    needs_second_source: Rumour Mill
+
+  - id: a_skip_counts_less_than_a_dislike
+    votes:
+      - { vote: skip, topic: cloud, count: 3 }
+      - { vote: dislike, reason: not_for_me, topic: agents, count: 3 }
+    higher: { topic: cloud }
+    lower: { topic: agents }
+
+  - id: an_undone_vote_teaches_nothing
+    votes: [{ vote: like, topic: cloud, count: 5, undone: true }]
+    same: [{ topic: cloud }, { topic: agents }]
+
+  - id: votes_never_hide_a_major_outage
+    votes: [{ vote: dislike, reason: not_for_me, topic: cloud, kind: outage, company: Bluefen Cloud, count: 12 }]
+    always_in: { topic: cloud, kind: outage, company: Bluefen Cloud, always: outage }

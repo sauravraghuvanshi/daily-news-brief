@@ -1,0 +1,24 @@
+{
+ "source": "bs-tech",
+ "url": "https://www.business-standard.com/rss/technology-108.rss",
+ "type": "application/rss+xml",
+ "read_at": "2026-12-23T18:54:09Z",
+ "items": [
+  [
+   "2026-12-23T14:51:15Z",
+   "India's tech funding stays flat at $11.9 bn in 2026, deal count falls 38%",
+   "https://www.business-standard.com/technology/tech-news/india-s-tech-funding-stays-flat-at-11-9-bn-in-2026-deal-count-falls-38-126122301244_1.html"
+  ],
+  [
+   "2026-12-23T14:05:52Z",
+   "Spate of cyber incidents puts spotlight on PSU banks' digital readiness",
+   "https://www.business-standard.com/industry/banking/spate-of-cyber-incidents-puts-spotlight-on-psu-banks-digital-readiness-126122301160_1.html"
+  ],
+  [
+   "2026-12-23T13:25:18Z",
+   "International patent applications filed in India decline 14% in FY26",
+   "https://www.business-standard.com/technology/tech-news/international-patent-applications-filed-in-india-decline-14-in-fy26-126122300990_1.html"
+  ]
+ ],
+ "body": "<rss xmlns:media=\"http://search.yahoo.com/mrss/\" xmlns:atom=\"http://www.w3.org/2005/Atom\" xmlns:dc=\"http://purl.org/dc/elements/1.1/\" xmlns:bs=\"https://www.business-standard.com/rss/\" version=\"2.0\">\n  <channel>\n    <title>Technology News</title>\n    <link>https://www.business-standard.com/technology</link>\n    <atom:link href=\"https://www.business-standard.com/rss/technology-108.rss\" rel=\"self\" type=\"application/rss+xml\"/>\n    <item>\n      <title>India's tech funding stays flat at $11.9 bn in 2026, deal count falls 38%</title>\n      <link>https://www.business-standard.com/technology/tech-news/india-s-tech-funding-stays-flat-at-11-9-bn-in-2026-deal-count-falls-38-126122301244_1.html</link>\n      <guid>https://www.business-standard.com/technology/tech-news/india-s-tech-funding-stays-flat-at-11-9-bn-in-2026-deal-count-falls-38-126122301244_1.html</guid>\n      <description>Early-stage funding rose 15 per cent to $5.5 billion in 2026, while late-stage and seed-stage funding declined amid a slowdown in funding rounds, IPOs and acqui</description>\n      <media:content>IT Sector, tax disputes</media:content>\n      <pubDate>Wed, 23 Dec 2026 20:21:15 +0530</pubDate>\n      </item>\n    <item>\n      <title>Spate of cyber incidents puts spotlight on PSU banks' digital readiness</title>\n      <link>https://www.business-standard.com/industry/banking/spate-of-cyber-incidents-puts-spotlight-on-psu-banks-digital-readiness-126122301160_1.html</link>\n      <guid>https://www.business-standard.com/industry/banking/spate-of-cyber-incidents-puts-spotlight-on-psu-banks-digital-readiness-126122301160_1.html</guid>\n      <description>Legacy technology infrastructure, rigid recruitment practices, talent shortages and lengthy procurement processes compound cybersecurity challenges for public s</description>\n      <media:content></media:content>\n      <pubDate>Wed, 23 Dec 2026 19:35:52 +0530</pubDate>\n      </item>\n    <item>\n      <title>International patent applications filed in India decline 14% in FY26</title>\n      <link>https://www.business-standard.com/technology/tech-news/international-patent-applications-filed-in-india-decline-14-in-fy26-126122300990_1.html</link>\n      <guid>https://www.business-standard.com/technology/tech-news/international-patent-applications-filed-in-india-decline-14-in-fy26-126122300990_1.html</guid>\n      <description>International patent applications filed in India fell to 3,091 in FY26 from a five-year high of 3,598 in FY25, amid concerns over indigenous intellectual proper</description>\n      <media:content>patent</media:content>\n      <pubDate>Wed, 23 Dec 2026 18:55:18 +0530</pubDate>\n      </item>\n    </channel>\n</rss>"
+}

@@ -1,0 +1,44 @@
+{
+  "type": "object",
+  "properties": {
+    "found": {
+      "type": "boolean"
+    },
+    "day": {
+      "type": "string"
+    },
+    "indices": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "level": {
+            "type": "string"
+          },
+          "change": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "level",
+          "change"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "source": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "found",
+    "day",
+    "indices",
+    "source"
+  ],
+  "additionalProperties": false
+}

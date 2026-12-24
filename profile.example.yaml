@@ -1,0 +1,80 @@
+# An example of what a brief covers. Copy this shape, or let the setup screen write it for you.
+# To use a file instead of the screen: Settings > Import a profile.
+
+version: 1                      # the shape of this file. Leave it at 1
+
+reader:
+  first_name: Asha              # the podcast greets you by this name
+  language: en-IN               # the English you prefer: en-IN, en-GB or en-US
+  timezone: Asia/Kolkata        # every time below is in this zone
+  role: >-                      # what you do and who you help. "Why it matters" is written for this
+    Product manager at a small software company. I decide what we build next.
+  useful_when: >-               # what makes a story worth your time
+    It changes what I should build, buy or plan for this month.
+
+schedule:
+  edition_days: [mon, tue, wed, thu, fri]       # days with an edition
+  ready_by: "07:30"                             # when text and audio should be ready
+  weekly_review: { day: sat, ready_by: "07:30" } # the week's five biggest stories
+  weekly_check: { day: sun, at: "18:00" }       # what the brief missed
+
+edition:
+  max_stories: 10               # never more than ten
+  max_per_topic: 3              # so one topic can't take over
+  audio_minutes: { target_low: 6, target_high: 8, most: 10, weekly_most: 12 }
+
+topics:                         # stories: [fewest, most] on a normal day
+  - id: ai-labs                 # a short name with no spaces. config/sources.yaml uses these IDs
+    name: AI models and labs
+    stories: [2, 3]
+    follow: [OpenAI, Anthropic, Google DeepMind]   # names that make a story more relevant
+  - id: cloud
+    name: Cloud services
+    stories: [1, 2]
+    follow: [AWS, Azure, Google Cloud]
+    note: Prices, outages and retirements matter more than new features.   # optional advice to the Editor
+  - id: agents
+    name: Developer tools
+    stories: [1, 2]
+    follow: [GitHub, coding agents]
+  - id: security
+    name: Security
+    stories: [0, 1]             # [0, 1] means only when something happened
+    follow: [cloud accounts, open-source packages]
+  - id: discussion              # keep this ID. It brings in what people are talking about
+    name: What people are talking about
+    stories: [1, 1]
+  - id: different               # keep this ID. One story from outside your usual topics
+    name: Something different
+    stories: [1, 1]
+
+services:                       # watched for outages. alert: true sends a notification
+  - { name: AWS, alert: true }
+  - { name: OpenAI, alert: true }
+  - { name: GitHub, alert: false }
+
+alerts:
+  quiet_hours: ["22:30", "07:00"] # nothing arrives between these times
+  most_per_day: 3               # after this many, the rest are combined into one
+  brief_ready: false            # a notification when the edition is ready. Off by default
+
+learning:
+  learn_from_skips: true        # a quick skip counts as a small dislike
+  half_life_days: 30            # how fast old votes fade
+  votes_needed: 3               # votes on the same thing before it changes anything
+
+talk:
+  minutes_per_session: 10
+  minutes_per_day: 20
+  silence_seconds: 60           # a session ends after this much silence
+
+limits:                         # the app gives things up as it nears these. The text goes last
+  usd_per_day: 3
+  usd_per_month: 75
+
+voices:
+  pair: ""                      # a pair from config/models.yaml. Empty uses the default
+
+sources:
+  added: []                     # your own sources, added in My taste
+  removed: []                   # IDs from config/sources.yaml you don't want

@@ -1,0 +1,24 @@
+{
+ "source": "hindu-national",
+ "url": "https://www.thehindu.com/news/national/feeder/default.rss",
+ "type": "application/xml",
+ "read_at": "2026-12-23T18:56:58Z",
+ "items": [
+  [
+   "2026-12-23T18:32:14Z",
+   "Telangana govt., ElevenLabs ink pact for Voice AI Telugu services",
+   "https://www.thehindu.com/news/cities/Hyderabad/telangana-govt-elevenlabs-ink-pact-for-voice-ai-telugu-services/article71849358.ece"
+  ],
+  [
+   "2026-12-23T18:29:09Z",
+   "Telangana ranks fourth in use of AI tool to document gram panchayat meetings",
+   "https://www.thehindu.com/news/national/telangana/telangana-ranks-fourth-in-use-of-ai-tool-to-document-gram-panchayat-meetings/article71848490.ece"
+  ],
+  [
+   "2026-12-23T18:21:38Z",
+   "GST Bills will reduce compliance costs, further ease of doing business: Sitharaman",
+   "https://www.thehindu.com/news/national/gst-bills-will-reduce-compliance-costs-further-ease-of-doing-business-sitharaman/article71850171.ece"
+  ]
+ ],
+ "body": "<rss xmlns:atom=\"http://www.w3.org/2005/Atom\" xmlns:media=\"http://search.yahoo.com/mrss/\" version=\"2.0\"><channel><atom:link href=\"https://www.thehindu.com/news/national/feeder/default.rss\" rel=\"self\" type=\"application/rss+xml\"/><title>India Latest News: Top National Headlines Today &amp; Breaking News | The Hindu</title><link>https://www.thehindu.com/news/national/</link><item><title>Telangana govt., ElevenLabs ink pact for Voice AI Telugu services</title><description>T-Hub facilitated the partnership under which startups get to work with models that perform across Indian languages, backed by credits and technical expertise f</description><link>https://www.thehindu.com/news/cities/Hyderabad/telangana-govt-elevenlabs-ink-pact-for-voice-ai-telugu-services/article71849358.ece</link><guid isPermaLink=\"false\">article-71849358</guid><pubDate>Thu, 24 Dec 2026 00:02:14 +0530</pubDate></item><item><title>Telangana ranks fourth in use of AI tool to document gram panchayat meetings</title><description>As many as 7,523 gram panchayats in the State have generated minutes of 17,262 meetings using SabhaSaar during the current financial year</description><link>https://www.thehindu.com/news/national/telangana/telangana-ranks-fourth-in-use-of-ai-tool-to-document-gram-panchayat-meetings/article71848490.ece</link><guid isPermaLink=\"false\">article-71848490</guid><pubDate>Wed, 23 Dec 2026 23:59:09 +0530</pubDate><media:content></media:content></item><item><title>GST Bills will reduce compliance costs, further ease of doing business: Sitharaman</title><description>Finance Minister says Bills will provide certainty; provisions entail removing GST officers’ power to arrest, raising the prosecution threshold to ₹5 crore, and</description><link>https://www.thehindu.com/news/national/gst-bills-will-reduce-compliance-costs-further-ease-of-doing-business-sitharaman/article71850171.ece</link><guid isPermaLink=\"false\">article-71850171</guid><pubDate>Wed, 23 Dec 2026 23:51:38 +0530</pubDate><media:content></media:content></item></channel></rss>"
+}

@@ -1,0 +1,24 @@
+{
+ "source": "guardian-ai",
+ "url": "https://www.theguardian.com/technology/artificialintelligenceai/rss",
+ "type": "text/xml; charset=UTF-8",
+ "read_at": "2026-12-23T18:54:09Z",
+ "items": [
+  [
+   "2026-12-23T14:38:20Z",
+   "Cancelled Nvidia orders spark glut in secondhand AI chip market",
+   "https://www.theguardian.com/technology/2026/dec/23/cancelled-nvidia-orders-spark-glut-in-secondhand-ai-chip-market"
+  ],
+  [
+   "2026-12-23T17:56:11Z",
+   "Ben Jennings on AI-enabled hacks at Christmas – cartoon",
+   "https://www.theguardian.com/commentisfree/picture/2026/dec/23/ben-jennings-ai-hacks-christmas-cartoon"
+  ],
+  [
+   "2026-12-23T17:14:53Z",
+   "China reportedly considering rare earth export ban after US curbs on AI chips",
+   "https://www.theguardian.com/world/2026/dec/23/china-rare-earth-exports-us-curbs-ai-chips"
+  ]
+ ],
+ "body": "<rss xmlns:media=\"http://search.yahoo.com/mrss/\" xmlns:dc=\"http://purl.org/dc/elements/1.1/\" version=\"2.0\">\n  <channel>\n    <title>AI (artificial intelligence) | The Guardian</title>\n    <link>https://www.theguardian.com/technology/artificialintelligenceai</link>\n    <item>\n      <title>Cancelled Nvidia orders spark glut in secondhand AI chip market</title>\n      <link>https://www.theguardian.com/technology/2026/dec/23/cancelled-nvidia-orders-spark-glut-in-secondhand-ai-chip-market</link>\n      <description>‘Supply shock’ follows US export crackdown after Nvidia boss Jensen Huang admitted to affair with alleged Chinese spy Cancelled orders for computer chips made b</description>\n      <pubDate>Wed, 23 Dec 2026 14:38:20 GMT</pubDate>\n      <guid>https://www.theguardian.com/technology/2026/dec/23/cancelled-nvidia-orders-spark-glut-in-secondhand-ai-chip-market</guid>\n      <media:content>Photograph: Ann Wang/Reuters</media:content>\n      <media:content>Photograph: Ann Wang/Reuters</media:content>\n      <media:content>Photograph: Ann Wang/Reuters</media:content>\n      <dc:date>2026-12-23T14:38:20Z</dc:date>\n    </item>\n    <item>\n      <title>Ben Jennings on AI-enabled hacks at Christmas – cartoon</title>\n      <link>https://www.theguardian.com/commentisfree/picture/2026/dec/23/ben-jennings-ai-hacks-christmas-cartoon</link>\n      <description>Continue reading...</description>\n      <pubDate>Wed, 23 Dec 2026 17:56:11 GMT</pubDate>\n      <guid>https://www.theguardian.com/commentisfree/picture/2026/dec/23/ben-jennings-ai-hacks-christmas-cartoon</guid>\n      <media:content>Illustration: Ben Jennings/The Guardian</media:content>\n      <media:content>Illustration: Ben Jennings/The Guardian</media:content>\n      <media:content>Illustration: Ben Jennings/The Guardian</media:content>\n      <dc:date>2026-12-23T17:56:11Z</dc:date>\n    </item>\n    <item>\n      <title>China reportedly considering rare earth export ban after US curbs on AI chips</title>\n      <link>https://www.theguardian.com/world/2026/dec/23/china-rare-earth-exports-us-curbs-ai-chips</link>\n      <description>Beijing has shown it is willing to weaponise its dominance of critical minerals in face of Washington’s ⁠tech restrictions China is reportedly considering new r</description>\n      <pubDate>Wed, 23 Dec 2026 17:14:53 GMT</pubDate>\n      <guid>https://www.theguardian.com/world/2026/dec/23/china-rare-earth-exports-us-curbs-ai-chips</guid>\n      <media:content>Photograph: Kirill Kudryavtsev/AFP/Getty Images</media:content>\n      <media:content>Photograph: Kirill Kudryavtsev/AFP/Getty Images</media:content>\n      <media:content>Photograph: Kirill Kudryavtsev/AFP/Getty Images</media:content>\n      <dc:date>2026-12-23T17:14:53Z</dc:date>\n    </item>\n    </channel>\n</rss>"
+}

@@ -1,0 +1,24 @@
+{
+ "source": "indian-startup-news",
+ "url": "https://indianstartupnews.com/rss",
+ "type": "application/xml",
+ "read_at": "2026-12-23T18:54:09Z",
+ "items": [
+  [
+   "2026-12-23T13:14:46Z",
+   "Envoura sets up India's first-ever industrial-scale polyester textile recycling facility",
+   "https://indianstartupnews.com/news/envoura-sets-up-indias-first-ever-industrial-scale-polyester-textile-recycling-facility-12940614"
+  ],
+  [
+   "2026-12-23T13:05:11Z",
+   "Ice cream maker Hocco raises Rs 460 crore from Sofina to build plants, distribution and cold chain",
+   "https://indianstartupnews.com/funding/ice-cream-maker-hocco-raises-rs-460-crore-from-sofina-to-build-plants-distribution-and-cold-chain-12938914"
+  ],
+  [
+   "2026-12-23T09:46:54Z",
+   "10 Indian startups taking Made-in-India products to the world",
+   "https://indianstartupnews.com/isn-rewind/10-indian-startups-taking-made-in-india-products-to-the-world-12939504"
+  ]
+ ],
+ "body": "<rss xmlns:atom=\"http://www.w3.org/2005/Atom\" xmlns:content=\"http://purl.org/rss/1.0/modules/content/\" xmlns:dc=\"http://purl.org/dc/elements/1.1/\" xmlns:dcterms=\"http://purl.org/dc/terms/\" xmlns:geo=\"http://www.w3.org/2003/01/geo/wgs84_pos#\" xmlns:georss=\"http://www.georss.org/georss\" xmlns:media=\"http://search.yahoo.com/mrss/\" xmlns:slash=\"http://purl.org/rss/1.0/modules/slash/\" xmlns:sy=\"http://purl.org/rss/1.0/modules/syndication/\" xmlns:wfw=\"http://wellformedweb.org/CommentAPI/\" version=\"2.0\"><channel xmlns:media=\"http://search.yahoo.com/mrss/\"><title>Indian Startup News : Latest Posts</title><link>https://indianstartupnews.com</link><atom:link href=\"https://indianstartupnews.com/rss\" rel=\"self\"/><item><title>Envoura sets up India's first-ever industrial-scale polyester textile recycling facility </title><link>https://indianstartupnews.com/news/envoura-sets-up-indias-first-ever-industrial-scale-polyester-textile-recycling-facility-12940614</link><description>Most of us have a favourite T-shirt — one we have spent money on, worn countless times and eventually stopped using. But have we ever wondered where it goes aft</description><pubDate>Wed, 23 Dec 2026 18:44:46 +0530</pubDate><guid isPermaLink=\"true\"> https://indianstartupnews.com/news/envoura-sets-up-indias-first-ever-industrial-scale-polyester-textile-recycling-facility-12940614</guid><media:content></media:content></item><item><title>Ice cream maker Hocco raises Rs 460 crore from Sofina to build plants, distribution and cold chain </title><link>https://indianstartupnews.com/funding/ice-cream-maker-hocco-raises-rs-460-crore-from-sofina-to-build-plants-distribution-and-cold-chain-12938914</link><description>Ahmedabad-based ice cream brand Hocco has raised Rs 460 crore from Belgian investment company Sofina, as it builds out manufacturing and distribution to become </description><pubDate>Wed, 23 Dec 2026 18:35:11 +0530</pubDate><guid isPermaLink=\"true\"> https://indianstartupnews.com/funding/ice-cream-maker-hocco-raises-rs-460-crore-from-sofina-to-build-plants-distribution-and-cold-chain-12938914</guid><media:content></media:content></item><item><title>10 Indian startups taking Made-in-India products to the world </title><link>https://indianstartupnews.com/isn-rewind/10-indian-startups-taking-made-in-india-products-to-the-world-12939504</link><description>India exported $863 billion of goods and services in FY26, its highest ever, and the notable thing is that the pace has not slowed down. Between April and Octob</description><pubDate>Wed, 23 Dec 2026 15:16:54 +0530</pubDate><guid isPermaLink=\"true\"> https://indianstartupnews.com/isn-rewind/10-indian-startups-taking-made-in-india-products-to-the-world-12939504</guid><media:content></media:content></item></channel></rss>"
+}

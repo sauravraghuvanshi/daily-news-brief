@@ -1,0 +1,53 @@
+{
+  "type": "object",
+  "properties": {
+    "role": {"type": "string"},
+    "useful_when": {"type": "string"},
+    "topics": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {"type": "string"},
+          "fewest": {"type": "integer"},
+          "most": {"type": "integer"},
+          "follow": {"type": "array", "items": {"type": "string"}},
+          "note": {"type": "string"}
+        },
+        "required": ["name", "fewest", "most", "follow", "note"],
+        "additionalProperties": false
+      }
+    },
+    "services": {"type": "array", "items": {"type": "string"}},
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "topic": {"type": "string"},
+          "name": {"type": "string"},
+          "url": {"type": "string"},
+          "layer": {"type": "string", "enum": ["official", "reporting", "discussion"]}
+        },
+        "required": ["topic", "name", "url", "layer"],
+        "additionalProperties": false
+      }
+    },
+    "people": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {"type": "string"},
+          "result": {"type": "string", "enum": ["found", "covered", "social_only"]},
+          "url": {"type": "string"},
+          "by": {"type": "string"}
+        },
+        "required": ["name", "result", "url", "by"],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": ["role", "useful_when", "topics", "services", "sources", "people"],
+  "additionalProperties": false
+}

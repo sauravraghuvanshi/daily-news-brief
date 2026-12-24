@@ -1,0 +1,24 @@
+{
+ "source": "cloudflare",
+ "url": "https://developers.cloudflare.com/changelog/rss/index.xml",
+ "type": "application/xml",
+ "read_at": "2026-12-23T18:54:09Z",
+ "items": [
+  [
+   "2026-12-22T19:46:17Z",
+   "Durable Objects - Export a Durable Objects SQLite database for debugging",
+   "https://developers.cloudflare.com/changelog/post/2026-12-22-durable-objects-export/"
+  ],
+  [
+   "2026-12-22T18:07:22Z",
+   "Cloudflare Observability, Workers - Faster queries, fewer timeouts, and quicker telemetry ingestion in Cloudflare Observability",
+   "https://developers.cloudflare.com/changelog/post/2026-12-22-faster-observability-queries/"
+  ],
+  [
+   "2026-12-22T17:24:54Z",
+   "Workers VPC - TLS for connect() over Workers VPC",
+   "https://developers.cloudflare.com/changelog/post/2026-12-22-tls-connect/"
+  ]
+ ],
+ "body": "<rss xmlns:atom=\"http://www.w3.org/2005/Atom\" version=\"2.0\"><channel><title>Cloudflare changelogs</title><link>https://developers.cloudflare.com/changelog/</link><atom:link href=\"https://developers.cloudflare.com/changelog/rss/index.xml\" rel=\"self\" type=\"application/rss+xml\"/><item><title>Durable Objects - Export a Durable Objects SQLite database for debugging</title><link>https://developers.cloudflare.com/changelog/post/2026-12-22-durable-objects-export/</link><guid isPermaLink=\"true\">https://developers.cloudflare.com/changelog/post/2026-12-22-durable-objects-export/</guid><description>You can now debug a single SQLite-backed Durable Object by exporting its database and inspecting it locally. The export does not wake the object or run its appl</description><pubDate>Tue, 22 Dec 2026 19:46:17 GMT</pubDate></item><item><title>Cloudflare Observability, Workers - Faster queries, fewer timeouts, and quicker telemetry ingestion in Cloudflare Observability</title><link>https://developers.cloudflare.com/changelog/post/2026-12-22-faster-observability-queries/</link><guid isPermaLink=\"true\">https://developers.cloudflare.com/changelog/post/2026-12-22-faster-observability-queries/</guid><description>Cloudflare Observability is now significantly faster at ingesting and querying your telemetry — meaning new logs and traces are available to query faster in the</description><pubDate>Tue, 22 Dec 2026 18:07:22 GMT</pubDate></item><item><title>Workers VPC - TLS for connect() over Workers VPC</title><link>https://developers.cloudflare.com/changelog/post/2026-12-22-tls-connect/</link><guid isPermaLink=\"true\">https://developers.cloudflare.com/changelog/post/2026-12-22-tls-connect/</guid><description>Workers can now open TLS connections to private services with connect() through Workers VPC. Previously, connect() over VPC Networks carried plaintext TCP only,</description><pubDate>Tue, 22 Dec 2026 17:24:54 GMT</pubDate></item></channel></rss>"
+}

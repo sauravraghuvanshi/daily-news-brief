@@ -1,0 +1,24 @@
+{
+ "source": "et-markets",
+ "url": "https://economictimes.indiatimes.com/markets/rssfeeds/1977021501.cms",
+ "type": "text/xml;charset=UTF-8",
+ "read_at": "2026-12-23T18:54:09Z",
+ "items": [
+  [
+   "2026-12-23T16:22:09Z",
+   "Market Trading Guide: Paytm, Medanta among 3 stocks to buy on Thursday for solid returns",
+   "https://economictimes.indiatimes.com/markets/stocks/news/market-trading-guide-paytm-medanta-among-3-stocks-to-buy-on-thursday-for-solid-returns/slideshow/136990469.cms"
+  ],
+  [
+   "2026-12-23T15:22:34Z",
+   "Sebi approves removal of additional disclosure framework for FPIs. Here the key changes investors should know",
+   "https://economictimes.indiatimes.com/markets/stocks/news/sebi-approves-removal-of-additional-disclosure-framework-for-fpis-here-the-key-changes-investors-should-know/slideshow/136989090.cms"
+  ],
+  [
+   "2026-12-23T14:37:42Z",
+   "US stocks seesaw as megacaps decline, defensive stocks gain; rate-hike bets remain intact",
+   "https://economictimes.indiatimes.com/markets/us-stocks/wall-street-guide/us-stocks-open-subdued-after-inflation-data-ai-worries-linger/articleshow/136987580.cms"
+  ]
+ ],
+ "body": "<rss xmlns:atom=\"http://www.w3.org/2005/Atom\" version=\"2.0\"><channel><title>Markets-Economic Times</title><link>https://economictimes.indiatimes.com/markets</link><atom:link type=\"application/rss+xml\" rel=\"self\" href=\"https://economictimes.indiatimes.com/rssfeeds/1977021501.cms\"/><item><title>Market Trading Guide: Paytm, Medanta among 3 stocks to buy on Thursday for solid returns </title><description>Choice Equity Broking's Sachin Gupta recommends buying ASK Automotive, Paytm and Medanta for Thursday, citing improving technical indicators, key support levels</description><link>https://economictimes.indiatimes.com/markets/stocks/news/market-trading-guide-paytm-medanta-among-3-stocks-to-buy-on-thursday-for-solid-returns/slideshow/136990469.cms</link><guid>https://economictimes.indiatimes.com/markets/stocks/news/market-trading-guide-paytm-medanta-among-3-stocks-to-buy-on-thursday-for-solid-returns/slideshow/136990469.cms</guid><pubDate>Wed, 23 Dec 2026 21:52:09 +0530</pubDate></item><item><title>Sebi approves removal of additional disclosure framework for FPIs. Here the key changes investors should know </title><description>Sebi has approved scrapping additional disclosure requirements for FPIs and eased SME IPO norms, while introducing changes to market infrastructure institutions</description><link>https://economictimes.indiatimes.com/markets/stocks/news/sebi-approves-removal-of-additional-disclosure-framework-for-fpis-here-the-key-changes-investors-should-know/slideshow/136989090.cms</link><guid>https://economictimes.indiatimes.com/markets/stocks/news/sebi-approves-removal-of-additional-disclosure-framework-for-fpis-here-the-key-changes-investors-should-know/slideshow/136989090.cms</guid><pubDate>Wed, 23 Dec 2026 20:52:34 +0530</pubDate></item><item><title>US stocks seesaw as megacaps decline, defensive stocks gain; rate-hike bets remain intact </title><description>Wall Street indexes traded unevenly Wednesday as technology losses offset gains across the market sectors. November inflation and economic growth reinforced exp</description><link>https://economictimes.indiatimes.com/markets/us-stocks/wall-street-guide/us-stocks-open-subdued-after-inflation-data-ai-worries-linger/articleshow/136987580.cms</link><guid>https://economictimes.indiatimes.com/markets/us-stocks/wall-street-guide/us-stocks-open-subdued-after-inflation-data-ai-worries-linger/articleshow/136987580.cms</guid><pubDate>Wed, 23 Dec 2026 20:07:42 +0530</pubDate></item></channel></rss>"
+}

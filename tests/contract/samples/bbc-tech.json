@@ -1,0 +1,24 @@
+{
+ "source": "bbc-tech",
+ "url": "https://feeds.bbci.co.uk/news/technology/rss.xml",
+ "type": "text/xml; charset=utf-8",
+ "read_at": "2026-12-23T18:54:09Z",
+ "items": [
+  [
+   "2026-12-23T12:36:17Z",
+   "Anthropic's internal AI agents could cheat safety controls, report says",
+   "https://www.bbc.co.uk/news/articles/cq622mjrxxrdo?at_medium=RSS&at_campaign=rss"
+  ],
+  [
+   "2026-12-23T09:57:01Z",
+   "Why new US chip controls will be all but impossible to enforce",
+   "https://www.bbc.co.uk/news/articles/cm200p74pq3eo?at_medium=RSS&at_campaign=rss"
+  ],
+  [
+   "2026-12-23T00:01:37Z",
+   "Why TV prices are beating inflation",
+   "https://www.bbc.co.uk/news/articles/cw0740mk59ydo?at_medium=RSS&at_campaign=rss"
+  ]
+ ],
+ "body": "<rss xmlns:dc=\"http://purl.org/dc/elements/1.1/\" xmlns:content=\"http://purl.org/rss/1.0/modules/content/\" xmlns:atom=\"http://www.w3.org/2005/Atom\" xmlns:media=\"http://search.yahoo.com/mrss/\" version=\"2.0\">\n    <channel>\n        <title>BBC News</title>\n        <link>https://www.bbc.co.uk/news/technology</link>\n        <atom:link href=\"https://feeds.bbci.co.uk/news/technology/rss.xml\" rel=\"self\" type=\"application/rss+xml\"/>\n        <item>\n            <title>Anthropic's internal AI agents could cheat safety controls, report says</title>\n            <description>Independent researchers say the vulnerability is theoretical - but if acted on could increase potential future \"catastrophic\" AI risks.</description>\n            <link>https://www.bbc.co.uk/news/articles/cq622mjrxxrdo?at_medium=RSS&amp;at_campaign=rss</link>\n            <guid isPermaLink=\"false\">https://www.bbc.co.uk/news/articles/cq622mjrxxrdo#0</guid>\n            <pubDate>Wed, 23 Dec 2026 12:36:17 GMT</pubDate>\n            </item>\n        <item>\n            <title>Why new US chip controls will be all but impossible to enforce</title>\n            <description>Experts have warned existing loopholes and customs challenges will undermine the US drive to restrict chip sales to China.</description>\n            <link>https://www.bbc.co.uk/news/articles/cm200p74pq3eo?at_medium=RSS&amp;at_campaign=rss</link>\n            <guid isPermaLink=\"false\">https://www.bbc.co.uk/news/articles/cm200p74pq3eo#0</guid>\n            <pubDate>Wed, 23 Dec 2026 09:57:01 GMT</pubDate>\n            </item>\n        <item>\n            <title>Why TV prices are beating inflation</title>\n            <description>When most things are getting more expensive, televisions have become better value. Why is that?</description>\n            <link>https://www.bbc.co.uk/news/articles/cw0740mk59ydo?at_medium=RSS&amp;at_campaign=rss</link>\n            <guid isPermaLink=\"false\">https://www.bbc.co.uk/news/articles/cw0740mk59ydo#0</guid>\n            <pubDate>Wed, 23 Dec 2026 00:01:37 GMT</pubDate>\n            </item>\n        </channel>\n</rss>"
+}

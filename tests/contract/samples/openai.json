@@ -1,0 +1,24 @@
+{
+ "source": "openai",
+ "url": "https://openai.com/news/rss.xml",
+ "type": "text/xml; charset=utf-8",
+ "read_at": "2026-12-23T18:54:09Z",
+ "items": [
+  [
+   "2026-12-23T00:00:00Z",
+   "Animating worlds",
+   "https://openai.com/index/animating-worlds"
+  ],
+  [
+   "2026-12-22T19:00:00Z",
+   "The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra",
+   "https://openai.com/index/chatgpt-financial-services-updates"
+  ],
+  [
+   "2026-12-22T12:00:00Z",
+   "An update on OpenAI’s approach to safety cases",
+   "https://openai.com/index/openai-safety-cases-update"
+  ]
+ ],
+ "body": "<rss xmlns:dc=\"http://purl.org/dc/elements/1.1/\" xmlns:content=\"http://purl.org/rss/1.0/modules/content/\" xmlns:atom=\"http://www.w3.org/2005/Atom\" version=\"2.0\">\n    <channel>\n        <title>OpenAI News</title>\n        <link>https://openai.com/news</link>\n        <atom:link href=\"https://openai.com/news/rss.xml\" rel=\"self\" type=\"application/rss+xml\"/>\n        <item>\n            <title>Animating worlds</title>\n            <description>A deeper preview of how artists can use AI to create and refine fully editable animations.</description>\n            <link>https://openai.com/index/animating-worlds</link>\n            <guid isPermaLink=\"true\">https://openai.com/index/animating-worlds</guid>\n            <pubDate>Wed, 23 Dec 2026 00:00:00 GMT</pubDate>\n        </item>\n        <item>\n            <title>The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra</title>\n            <description>Explore the new ChatGPT for Financial Services with GPT-6.3 Astra: stronger financial reasoning, improved financial search, company screening tools, and expande</description>\n            <link>https://openai.com/index/chatgpt-financial-services-updates</link>\n            <guid isPermaLink=\"true\">https://openai.com/index/chatgpt-financial-services-updates</guid>\n            <pubDate>Tue, 22 Dec 2026 19:00:00 GMT</pubDate>\n        </item>\n        <item>\n            <title>An update on OpenAI’s approach to safety cases</title>\n            <description>OpenAI uses safety cases to decide when to start or pause a training run. We explain how teams assess alignment, containment, and monitoring.</description>\n            <link>https://openai.com/index/openai-safety-cases-update</link>\n            <guid isPermaLink=\"true\">https://openai.com/index/openai-safety-cases-update</guid>\n            <pubDate>Tue, 22 Dec 2026 12:00:00 GMT</pubDate>\n        </item>\n        </channel>\n</rss>"
+}

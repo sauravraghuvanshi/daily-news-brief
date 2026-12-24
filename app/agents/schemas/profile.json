@@ -1,0 +1,195 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "A reader's profile",
+  "type": "object",
+  "properties": {
+    "version": {"type": "integer", "minimum": 1, "maximum": 1},
+    "reader": {
+      "type": "object",
+      "properties": {
+        "first_name": {"type": "string", "minLength": 1, "maxLength": 40},
+        "language": {"type": "string", "pattern": "^[a-z]{2}(-[A-Z]{2})?$"},
+        "timezone": {"type": "string", "minLength": 1, "maxLength": 120},
+        "role": {"type": "string", "minLength": 1, "maxLength": 600},
+        "useful_when": {"type": "string", "minLength": 1, "maxLength": 600}
+      },
+      "required": ["first_name", "language", "timezone", "role", "useful_when"],
+      "additionalProperties": false
+    },
+    "schedule": {
+      "type": "object",
+      "properties": {
+        "edition_days": {
+          "type": "array",
+          "items": {"enum": ["mon", "tue", "wed", "thu", "fri", "sat", "sun"]},
+          "uniqueItems": true
+        },
+        "ready_by": {"type": "string", "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$"},
+        "weekly_review": {
+          "type": "object",
+          "properties": {
+            "day": {"enum": ["mon", "tue", "wed", "thu", "fri", "sat", "sun"]},
+            "ready_by": {"type": "string", "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$"}
+          },
+          "required": ["day", "ready_by"],
+          "additionalProperties": false
+        },
+        "weekly_check": {
+          "type": "object",
+          "properties": {
+            "day": {"enum": ["mon", "tue", "wed", "thu", "fri", "sat", "sun"]},
+            "at": {"type": "string", "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$"}
+          },
+          "required": ["day", "at"],
+          "additionalProperties": false
+        }
+      },
+      "required": ["edition_days", "ready_by", "weekly_review", "weekly_check"],
+      "additionalProperties": false
+    },
+    "edition": {
+      "type": "object",
+      "properties": {
+        "max_stories": {"type": "integer", "minimum": 3, "maximum": 10},
+        "max_per_topic": {"type": "integer", "minimum": 1, "maximum": 5},
+        "audio_minutes": {
+          "type": "object",
+          "properties": {
+            "target_low": {"type": "number", "minimum": 2, "maximum": 10},
+            "target_high": {"type": "number", "minimum": 2, "maximum": 10},
+            "most": {"type": "number", "minimum": 3, "maximum": 10},
+            "weekly_most": {"type": "number", "minimum": 3, "maximum": 12}
+          },
+          "required": ["target_low", "target_high", "most", "weekly_most"],
+          "additionalProperties": false
+        }
+      },
+      "required": ["max_stories", "max_per_topic", "audio_minutes"],
+      "additionalProperties": false
+    },
+    "topics": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 14,
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {"type": "string", "pattern": "^[a-z0-9-]{2,40}$"},
+          "name": {"type": "string", "minLength": 1, "maxLength": 120},
+          "stories": {
+            "type": "array",
+            "items": {"type": "integer", "minimum": 0, "maximum": 5},
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "follow": {"type": "array", "maxItems": 40, "items": {"type": "string", "minLength": 1, "maxLength": 120}},
+          "note": {"type": "string", "maxLength": 400}
+        },
+        "required": ["id", "name", "stories"],
+        "additionalProperties": false
+      }
+    },
+    "services": {
+      "type": "array",
+      "maxItems": 30,
+      "items": {
+        "type": "object",
+        "properties": {"name": {"type": "string", "minLength": 1, "maxLength": 120}, "alert": {"type": "boolean"}},
+        "required": ["name", "alert"],
+        "additionalProperties": false
+      }
+    },
+    "alerts": {
+      "type": "object",
+      "properties": {
+        "quiet_hours": {
+          "type": "array",
+          "items": {"type": "string", "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$"},
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "most_per_day": {"type": "integer", "minimum": 1, "maximum": 10},
+        "brief_ready": {"type": "boolean"}
+      },
+      "required": ["quiet_hours", "most_per_day", "brief_ready"],
+      "additionalProperties": false
+    },
+    "learning": {
+      "type": "object",
+      "properties": {
+        "learn_from_skips": {"type": "boolean"},
+        "half_life_days": {"type": "integer", "minimum": 3, "maximum": 365},
+        "votes_needed": {"type": "integer", "minimum": 1, "maximum": 10}
+      },
+      "required": ["learn_from_skips", "half_life_days", "votes_needed"],
+      "additionalProperties": false
+    },
+    "talk": {
+      "type": "object",
+      "properties": {
+        "minutes_per_session": {"type": "integer", "minimum": 1, "maximum": 30},
+        "minutes_per_day": {"type": "integer", "minimum": 0, "maximum": 120},
+        "silence_seconds": {"type": "integer", "minimum": 15, "maximum": 300}
+      },
+      "required": ["minutes_per_session", "minutes_per_day", "silence_seconds"],
+      "additionalProperties": false
+    },
+    "limits": {
+      "type": "object",
+      "properties": {
+        "usd_per_day": {"type": "number", "minimum": 0.2, "maximum": 50},
+        "usd_per_month": {"type": "number", "minimum": 5, "maximum": 1000}
+      },
+      "required": ["usd_per_day", "usd_per_month"],
+      "additionalProperties": false
+    },
+    "voices": {
+      "type": "object",
+      "properties": {"pair": {"type": "string", "maxLength": 40}},
+      "required": ["pair"],
+      "additionalProperties": false
+    },
+    "sources": {
+      "type": "object",
+      "properties": {
+        "added": {
+          "type": "array",
+          "maxItems": 60,
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {"type": "string", "minLength": 1, "maxLength": 120},
+              "name": {"type": "string", "minLength": 1, "maxLength": 120},
+              "kind": {"enum": ["feed", "links", "changelog", "huggingface"]},
+              "match": {"type": "string", "maxLength": 200},
+              "layer": {"enum": ["official", "reporting", "discussion"]},
+              "topic": {"type": "string", "minLength": 1, "maxLength": 120},
+              "owner": {"type": "string", "minLength": 1, "maxLength": 120},
+              "url": {"type": "string", "pattern": "^https?://", "maxLength": 600}
+            },
+            "required": ["id", "name", "kind", "layer", "topic", "url"],
+            "additionalProperties": false
+          }
+        },
+        "removed": {"type": "array", "maxItems": 200, "items": {"type": "string", "minLength": 1, "maxLength": 120}}
+      },
+      "required": ["added", "removed"],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "version",
+    "reader",
+    "schedule",
+    "edition",
+    "topics",
+    "services",
+    "alerts",
+    "learning",
+    "talk",
+    "limits",
+    "voices",
+    "sources"
+  ],
+  "additionalProperties": false
+}

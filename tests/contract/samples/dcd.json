@@ -1,0 +1,24 @@
+{
+ "source": "dcd",
+ "url": "https://www.datacenterdynamics.com/en/rss/",
+ "type": "application/rss+xml; charset=utf-8",
+ "read_at": "2026-12-23T18:54:09Z",
+ "items": [
+  [
+   "2026-12-23T16:42:25Z",
+   "The 100-hour threshold",
+   "https://www.datacenterdynamics.com/en/analysis/the-100-hour-threshold/"
+  ],
+  [
+   "2026-12-23T16:00:00Z",
+   "Sponsored: Why investors are rethinking data center deals – and what they want to see in 2027",
+   "https://www.datacenterdynamics.com/en/opinions/why-investors-are-rethinking-data-center-deals-and-what-they-want-to-see-in-2027/"
+  ],
+  [
+   "2026-12-23T15:30:47Z",
+   "Data center contractors aren’t short on work, they’re short on visibility",
+   "https://www.datacenterdynamics.com/en/opinions/data-center-contractors-arent-short-on-work-theyre-short-on-visibility/"
+  ]
+ ],
+ "body": "<rss xmlns:atom=\"http://www.w3.org/2005/Atom\" version=\"2.0\"><channel><title>DCD</title><link>https://www.datacenterdynamics.com/en/</link><atom:link href=\"https://www.datacenterdynamics.com/en/rss/\" rel=\"self\"/><item><title>The 100-hour threshold</title><link>https://www.datacenterdynamics.com/en/analysis/the-100-hour-threshold/</link><description>With data centers pushing grids to their limits, a 100-hour battery could hold the solution</description><pubDate>Wed, 23 Dec 2026 16:42:25 +0000</pubDate><guid>https://www.datacenterdynamics.com/en/analysis/the-100-hour-threshold/</guid></item><item><title>Sponsored: Why investors are rethinking data center deals – and what they want to see in 2027</title><link>https://www.datacenterdynamics.com/en/opinions/why-investors-are-rethinking-data-center-deals-and-what-they-want-to-see-in-2027/</link><description>As we move into 2027, the industry needs to broaden its definition of what makes digital infrastructure a financeable asset</description><pubDate>Wed, 23 Dec 2026 16:00:00 +0000</pubDate><guid>https://www.datacenterdynamics.com/en/opinions/why-investors-are-rethinking-data-center-deals-and-what-they-want-to-see-in-2027/</guid></item><item><title>Data center contractors aren’t short on work, they’re short on visibility</title><link>https://www.datacenterdynamics.com/en/opinions/data-center-contractors-arent-short-on-work-theyre-short-on-visibility/</link><description>Remote sites, compressed schedules, and ever-larger prefab assemblies are testing how contractors plan, coordinate, and track the work</description><pubDate>Wed, 23 Dec 2026 15:30:47 +0000</pubDate><guid>https://www.datacenterdynamics.com/en/opinions/data-center-contractors-arent-short-on-work-theyre-short-on-visibility/</guid></item></channel></rss>"
+}

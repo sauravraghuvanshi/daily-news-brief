@@ -1,0 +1,24 @@
+{
+ "source": "technode",
+ "url": "https://technode.com/feed/",
+ "type": "application/rss+xml; charset=UTF-8",
+ "read_at": "2026-12-23T18:54:09Z",
+ "items": [
+  [
+   "2026-12-23T08:27:37Z",
+   "Hisense and TCL bet on rival Mini LED technologies ahead of CES 2027",
+   "https://technode.com/2026/12/23/hisense-and-tcl-bet-on-rival-mini-led-technologies-ahead-of-ces-2027/"
+  ],
+  [
+   "2026-12-23T08:27:01Z",
+   "DJI captures 73% of global handheld smart camera market, IDC says",
+   "https://technode.com/2026/12/23/dji-captures-73-of-global-handheld-smart-camera-market-idc-says/"
+  ],
+  [
+   "2026-12-23T08:25:59Z",
+   "ByteDance’s Doubao takes control of in-car features in AIVA’s $36,000 electric SUV",
+   "https://technode.com/2026/12/23/bytedances-doubao-takes-control-of-in-car-features-in-aivas-36000-electric-suv/"
+  ]
+ ],
+ "body": "<rss xmlns:content=\"http://purl.org/rss/1.0/modules/content/\" xmlns:wfw=\"http://wellformedweb.org/CommentAPI/\" xmlns:dc=\"http://purl.org/dc/elements/1.1/\" xmlns:atom=\"http://www.w3.org/2005/Atom\" xmlns:sy=\"http://purl.org/rss/1.0/modules/syndication/\" xmlns:slash=\"http://purl.org/rss/1.0/modules/slash/\" version=\"2.0\">\n\n<channel>\n\t<title>TechNode</title>\n\t<atom:link href=\"https://technode.com/feed/\" rel=\"self\" type=\"application/rss+xml\"/>\n\t<link>https://technode.com/</link>\n\t<item>\n\t\t<title>Hisense and TCL bet on rival Mini LED technologies ahead of CES 2027</title>\n\t\t<link>https://technode.com/2026/12/23/hisense-and-tcl-bet-on-rival-mini-led-technologies-ahead-of-ces-2027/</link>\n\t\t\n\t\t<pubDate>Wed, 23 Dec 2026 08:27:37 +0000</pubDate>\n\t\t\t\t<guid isPermaLink=\"false\">https://technode.com/?p=201288</guid>\n\n\t\t\t\t\t<description>Hisense and TCL are preparing to showcase competing approaches to Mini LED displays at CES 2027, with Hisense introducing four-color television panels and TCL b</description>\n\t\t\t\t\t\t\t\t\t\t<content:encoded>Hisense and TCL are preparing to showcase competing approaches to Mini LED displays at CES 2027, with Hisense introducing four-color television panels and TCL b</content:encoded>\n\t\t\t\t\t\n\t\t\n\t\t\n\t\t</item>\n\t\t<item>\n\t\t<title>DJI captures 73% of global handheld smart camera market, IDC says</title>\n\t\t<link>https://technode.com/2026/12/23/dji-captures-73-of-global-handheld-smart-camera-market-idc-says/</link>\n\t\t\n\t\t<pubDate>Wed, 23 Dec 2026 08:27:01 +0000</pubDate>\n\t\t\t\t<guid isPermaLink=\"false\">https://technode.com/?p=201287</guid>\n\n\t\t\t\t\t<description>DJI shipped more than 4.9 million handheld smart cameras in the third quarter of 2026, capturing 73% of the global market, up 14 percentage points from a year e</description>\n\t\t\t\t\t\t\t\t\t\t<content:encoded>DJI shipped more than 4.9 million handheld smart cameras in the third quarter of 2026, capturing 73% of the global market, up 14 percentage points from a year e</content:encoded>\n\t\t\t\t\t\n\t\t\n\t\t\n\t\t</item>\n\t\t<item>\n\t\t<title>ByteDance’s Doubao takes control of in-car features in AIVA’s $36,000 electric SUV</title>\n\t\t<link>https://technode.com/2026/12/23/bytedances-doubao-takes-control-of-in-car-features-in-aivas-36000-electric-suv/</link>\n\t\t\n\t\t<pubDate>Wed, 23 Dec 2026 08:25:59 +0000</pubDate>\n\t\t\t\t<guid isPermaLink=\"false\">https://technode.com/?p=201286</guid>\n\n\t\t\t\t\t<description>AIVA has opened reservations for its ME7 electric SUV, featuring deep integration with ByteDance’s Doubao AI assistant that allows it to control vehicle hardwar</description>\n\t\t\t\t\t\t\t\t\t\t<content:encoded>AIVA has opened reservations for its ME7 electric SUV, featuring deep integration with ByteDance’s Doubao AI assistant that allows it to control vehicle hardwar</content:encoded>\n\t\t\t\t\t\n\t\t\n\t\t\n\t\t</item>\n\t\t</channel></rss>"
+}

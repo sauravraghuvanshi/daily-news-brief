@@ -1,0 +1,24 @@
+{
+ "source": "ernie",
+ "url": "https://ernie.baidu.com/blog/",
+ "type": "text/html; charset=utf-8",
+ "read_at": "2026-12-24T06:48:26Z",
+ "items": [
+  [
+   "2026-11-11T00:00:00Z",
+   "ERNIE 5.5 Flash Preview",
+   "https://ernie.baidu.com/release/ernie-5-5-flash-preview/"
+  ],
+  [
+   "2026-11-09T00:00:00Z",
+   "ERNIE Evolve: Toward Automated Research for Real-World AI R&D",
+   "https://ernie.baidu.com/research/posts/ernie-evolve/"
+  ],
+  [
+   "2026-11-05T00:00:00Z",
+   "Introducing ERNIE 5.5 Flash Base",
+   "https://ernie.baidu.com/release/ernie-5-5-flash-base/"
+  ]
+ ],
+ "body": "<meta charset=\"utf-8\"><html> <body> <header> <div> <nav> <div> <div id=\"models-menu\"> <div> <a href=\"https://ernie.baidu.com/release/ernie-5-5-flash-preview/\">ERNIE 5.5 Flash Preview</a><a href=\"https://ernie.baidu.com/release/ernie-5-5-flash-base/\">ERNIE 5.5 Flash Base</a></div> </div> </div> </nav> </div> </header> <main> <section> <div> <div> <div> <canvas></canvas> </div> </div> <div> <div> <h1> <span><span> <span>ERNIE</span> <span>ERNIE</span> </span></span><span><span> <span>5.5</span> <span>5.5</span> </span></span><em><span> <span>Flash</span> <span>Flash</span> </span></em><span><span> <span>Preview</span> <span>Preview</span> </span></span> </h1> <div> <div> <a href=\"https://ernie.baidu.com/release/ernie-5-5-flash-preview/\"> <span> Learn More </span> </a> </div><div> <a href=\"https://console.bce.baidu.com/qianfan/modelcenter/model/buildIn/detail/am-abe18d298d70\"> <span> <span> </span> Baidu Qianfan </span> </a> </div><div> <a href=\"https://openrouter.ai/baidu/ernie-5.5-flash-preview:free\"> <span> <span> </span> OpenRouter </span> </a> </div> </div> </div> </div> </div> </section> <section id=\"latest-news\"> <div> <div> <a href=\"https://ernie.baidu.com/release/ernie-5-5-flash-preview/\"> <div> <h3>ERNIE 5.5 Flash Preview</h3> <div><span>Product updates</span><time datetime=\"2026-11-11\">Nov 11, 2026</time></div> </div> <div></div> </a><a href=\"https://ernie.baidu.com/research/posts/ernie-evolve/\"> <div> <h3>ERNIE Evolve: Toward Automated Research for Real-World AI R&amp;D</h3> <div><span>Research</span><time datetime=\"2026-11-09\">Nov 9, 2026</time></div> </div> <div></div> </a><a href=\"https://ernie.baidu.com/release/ernie-5-5-flash-base/\"> <div> <h3>Introducing ERNIE 5.5 Flash Base</h3> <div><span>Product updates</span><time datetime=\"2026-11-05\">Nov 5, 2026</time></div> </div> <div></div> </a></div> </div> </section></main> <footer> <div> <div> <nav> <div> <a href=\"https://ernie.baidu.com/release/ernie-5-5-flash-preview/\">ERNIE 5.5 Flash Preview</a><a href=\"https://ernie.baidu.com/release/ernie-5-5-flash-base/\">ERNIE 5.5 Flash Base</a></div> </nav> </div> </div> </footer> </body> </html>"
+}

@@ -1,0 +1,24 @@
+{
+ "source": "hf-papers",
+ "url": "https://huggingface.co/api/daily_papers",
+ "type": "application/json; charset=utf-8",
+ "read_at": "2026-12-23T18:54:09Z",
+ "items": [
+  [
+   "2026-12-21T19:00:00Z",
+   "RwR: Reconstructing High-Resolution Features without Reconstruction Loss",
+   "https://huggingface.co/papers/2612.36271"
+  ],
+  [
+   "2026-12-17T19:00:00Z",
+   "AuroRUA: Training VLMs into Open-Source Robot-Use Agents with Reflective Fine-Tuning",
+   "https://huggingface.co/papers/2612.31345"
+  ],
+  [
+   "2026-12-20T19:00:00Z",
+   "BeyondDRC: Stress-Testing LLM Agents Against Human Experts in Analog IC Layout",
+   "https://huggingface.co/papers/2612.35410"
+  ]
+ ],
+ "body": "[{\"publishedAt\": \"2026-12-21T19:00:00.000Z\", \"paper\": {\"id\": \"2612.36271\", \"title\": \"RwR: Reconstructing High-Resolution Features without Reconstruction Loss\", \"upvotes\": 25, \"summary\": \"Universal feature upsamplers recover high-resolution (HR) features from arbitrary vision foundation models (VFMs), which is done by aggregating low-resolution (\"}}, {\"publishedAt\": \"2026-12-17T19:00:00.000Z\", \"paper\": {\"id\": \"2612.31345\", \"title\": \"AuroRUA: Training VLMs into Open-Source Robot-Use Agents with Reflective Fine-Tuning\", \"upvotes\": 22, \"summary\": \"While proprietary vision-language models (VLMs) have demonstrated remarkable performance in robot manipulation, the recipe for training a corresponding open-sou\"}}, {\"publishedAt\": \"2026-12-20T19:00:00.000Z\", \"paper\": {\"id\": \"2612.35410\", \"title\": \"BeyondDRC: Stress-Testing LLM Agents Against Human Experts in Analog IC Layout\", \"upvotes\": 34, \"summary\": \"Passing basic verification covering DRC, LVS, parasitic extraction, and post-layout SPICE simulation is the standard success criterion for LLM-generated analog \"}}]"
+}

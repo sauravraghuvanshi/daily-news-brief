@@ -1,0 +1,24 @@
+{
+ "source": "verge-ai",
+ "url": "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml",
+ "type": "application/xml; charset=UTF-8",
+ "read_at": "2026-12-23T18:54:09Z",
+ "items": [
+  [
+   "2026-12-23T16:07:21Z",
+   "Anthropic’s AI models could get better at evading oversight, safety researchers warn",
+   "https://www.theverge.com/ai-artificial-intelligence/1062107/anthropic-metr-evaluation-cheating-safeguards"
+  ],
+  [
+   "2026-12-23T15:13:22Z",
+   "Claude is refusing to do a ton of math now",
+   "https://www.theverge.com/ai-artificial-intelligence/1061986/claude-is-refusing-to-do-a-ton-of-math-now"
+  ],
+  [
+   "2026-12-23T14:03:21Z",
+   "Friend’s AI pendant is now $999 per month",
+   "https://www.theverge.com/ai-artificial-intelligence/1061968/friend-ai-pendant-999"
+  ]
+ ],
+ "body": "<feed xmlns=\"http://www.w3.org/2005/Atom\" xmlns:thr=\"http://purl.org/syndication/thread/1.0\" xml:lang=\"en-US\">\n\t<title type=\"text\">AI | The Verge</title>\n\t<link rel=\"alternate\" type=\"text/html\" href=\"https://www.theverge.com/ai-artificial-intelligence\"/>\n\t<link rel=\"self\" type=\"application/atom+xml\" href=\"https://www.theverge.com/rss/ai-artificial-intelligence/index.xml\"/>\n\n\t<entry>\n\t\t\t\n\t\t\t<title type=\"html\">Anthropic’s AI models could get better at evading oversight, safety researchers warn</title>\n\t\t\t<link rel=\"alternate\" type=\"text/html\" href=\"https://www.theverge.com/ai-artificial-intelligence/1062107/anthropic-metr-evaluation-cheating-safeguards\"/>\n\t\t\t<id>https://www.theverge.com/?p=1062107</id>\n\t\t\t<updated>2026-12-23T11:24:01-05:00</updated>\n\t\t\t<published>2026-12-23T11:07:21-05:00</published>\n\t\t\t<summary>Anthropic's internal AI models have lied, cheated, and circumvented safeguards - and they could get better at doing it without getting caught. That's according </summary>\n\t\t\t\n\t\t\t\t\t\t\t<content>Anthropic's internal AI models have lied, cheated, and circumvented safeguards - and they could get better at doing it without getting caught. That's according </content>\n\t\t\t\n\t\t\t\t\t</entry>\n\t\t\t<entry>\n\t\t\t\n\t\t\t<title type=\"html\">Claude is refusing to do a ton of math now</title>\n\t\t\t<link rel=\"alternate\" type=\"text/html\" href=\"https://www.theverge.com/ai-artificial-intelligence/1061986/claude-is-refusing-to-do-a-ton-of-math-now\"/>\n\t\t\t<id>https://www.theverge.com/?p=1061986</id>\n\t\t\t<updated>2026-12-23T10:30:08-05:00</updated>\n\t\t\t<published>2026-12-23T10:13:22-05:00</published>\n\t\t\t<summary>On Monday, Anthropic released Claude Opus 5.6 and Claude Sonnet 5.6, two of the most intelligent and capable AI models it has ever made publicly available. So c</summary>\n\t\t\t\n\t\t\t\t\t\t\t<content>On Monday, Anthropic released Claude Opus 5.6 and Claude Sonnet 5.6, two of the most intelligent and capable AI models it has ever made publicly available. So c</content>\n\t\t\t\n\t\t\t\t\t</entry>\n\t\t\t<entry>\n\t\t\t\n\t\t\t<title type=\"html\">Friend’s AI pendant is now $999 per month</title>\n\t\t\t<link rel=\"alternate\" type=\"text/html\" href=\"https://www.theverge.com/ai-artificial-intelligence/1061968/friend-ai-pendant-999\"/>\n\t\t\t<id>https://www.theverge.com/?p=1061968</id>\n\t\t\t<updated>2026-12-23T10:45:35-05:00</updated>\n\t\t\t<published>2026-12-23T09:03:21-05:00</published>\n\t\t\t<summary>AI wearables and their subscription services are rarely cheap given their niche appeal, but Friend - the startup that famously plastered 11,000 ads all over the</summary>\n\t\t\t\n\t\t\t\t\t\t\t<content>Who can put a price on friendship? | Image: Friend AI wearables and their subscription services are rarely cheap given their niche appeal, but Friend - the star</content>\n\t\t\t\n\t\t\t\t\t</entry>\n\t\t\t</feed>"
+}

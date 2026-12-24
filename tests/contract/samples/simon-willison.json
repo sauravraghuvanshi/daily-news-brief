@@ -1,0 +1,24 @@
+{
+ "source": "simon-willison",
+ "url": "https://simonwillison.net/atom/everything/",
+ "type": "application/xml; charset=utf-8",
+ "read_at": "2026-12-23T18:54:09Z",
+ "items": [
+  [
+   "2026-12-23T10:29:47Z",
+   "Quoting Boris Cherny",
+   "https://simonwillison.net/2026/Dec/23/boris-cherny/"
+  ],
+  [
+   "2026-12-22T23:58:27Z",
+   "Using OpenTelemetry Traces in Datasette to fix slow SQL (Datasette Advent Day 22)",
+   "https://simonwillison.net/2026/Dec/22/opentelemetry-traces/"
+  ],
+  [
+   "2026-12-22T23:57:20Z",
+   "datasette-export-database 0.3a3",
+   "https://simonwillison.net/2026/Dec/22/datasette-export-database/"
+  ]
+ ],
+ "body": "<feed xmlns=\"http://www.w3.org/2005/Atom\" xml:lang=\"en-us\"><title>Simon Willison's Weblog</title><link href=\"http://simonwillison.net/\" rel=\"alternate\"/><link href=\"http://simonwillison.net/atom/everything/\" rel=\"self\"/><entry><title>Quoting Boris Cherny</title><link href=\"https://simonwillison.net/2026/Dec/23/boris-cherny/\" rel=\"alternate\"/><published>2026-12-23T10:29:47+00:00</published><updated>2026-12-23T10:29:47+00:00</updated><id>https://simonwillison.net/2026/Dec/23/boris-cherny/</id><summary>When Claude Code launched in February 2025, Claude wrote a low single-digit percentage of the code merged at Anthropic. Fifteen months later, it wrote more than</summary></entry><entry><title>Using OpenTelemetry Traces in Datasette to fix slow SQL (Datasette Advent Day 22)</title><link href=\"https://simonwillison.net/2026/Dec/22/opentelemetry-traces/\" rel=\"alternate\"/><published>2026-12-22T23:58:27+00:00</published><updated>2026-12-22T23:58:27+00:00</updated><id>https://simonwillison.net/2026/Dec/22/opentelemetry-traces/</id><summary>Using OpenTelemetry Traces in Datasette to fix slow SQL (Datasette Advent Day 22) Alex Garcia added OpenTelemetry support to Datasette earlier this year. In tod</summary></entry><entry><title>datasette-export-database 0.3a3</title><link href=\"https://simonwillison.net/2026/Dec/22/datasette-export-database/\" rel=\"alternate\"/><published>2026-12-22T23:57:20+00:00</published><updated>2026-12-22T23:57:20+00:00</updated><id>https://simonwillison.net/2026/Dec/22/datasette-export-database/</id><summary>Release: datasette-export-database 0.3a3 Fixed a bug where exporting a database with a malicious filename could trigger code execution. #8 Spotted by Claude Opu</summary></entry></feed>"
+}

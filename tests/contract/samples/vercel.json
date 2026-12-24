@@ -1,0 +1,24 @@
+{
+ "source": "vercel",
+ "url": "https://vercel.com/atom",
+ "type": "application/atom+xml",
+ "read_at": "2026-12-23T18:54:09Z",
+ "items": [
+  [
+   "2026-12-23T14:47:31Z",
+   "How we built Vercel Racing Club",
+   "https://vercel.com/blog/how-we-built-vercel-racing-club"
+  ],
+  [
+   "2026-12-23T00:00:00Z",
+   "Vercel Daemons now run in custom environments",
+   "https://vercel.com/changelog/vercel-daemons-now-run-in-custom-environments"
+  ],
+  [
+   "2026-12-22T22:00:00Z",
+   "Updates to Vercel Agent Investigations in Observability Plus",
+   "https://vercel.com/changelog/updates-to-vercel-agent-investigations-in-observability-plus"
+  ]
+ ],
+ "body": "<feed xmlns=\"http://www.w3.org/2005/Atom\">\n    <title>Vercel News</title>\n    <link href=\"https://vercel.com/atom\" rel=\"self\" type=\"application/rss+xml\"/>\n    <link href=\"https://vercel.com/\"/>\n    <entry>\n      <id>https://vercel.com/blog/how-we-built-vercel-racing-club</id>\n      <title>How we built Vercel Racing Club</title>\n      <link href=\"https://vercel.com/blog/how-we-built-vercel-racing-club\"/>\n      <updated>2026-12-23T14:47:31.424Z</updated>\n      <content>Vercel Racing Club (VRC) is a racing game you play in your browser. Pick a circuit, pick a rival, and race. The drivers you compete against are the unusual part</content>\n      </entry>\n    <entry>\n      <id>https://vercel.com/changelog/vercel-daemons-now-run-in-custom-environments</id>\n      <title>Vercel Daemons now run in custom environments</title>\n      <link href=\"https://vercel.com/changelog/vercel-daemons-now-run-in-custom-environments\"/>\n      <updated>2026-12-23T00:00:00.000Z</updated>\n      <content>Vercel Daemons can now run in custom environments , letting you run the same background workloads in staging or QA as in you do in production. In a custom envir</content>\n      </entry>\n    <entry>\n      <id>https://vercel.com/changelog/updates-to-vercel-agent-investigations-in-observability-plus</id>\n      <title>Updates to Vercel Agent Investigations in Observability Plus</title>\n      <link href=\"https://vercel.com/changelog/updates-to-vercel-agent-investigations-in-observability-plus\"/>\n      <updated>2026-12-22T22:00:00.000Z</updated>\n      <content>For teams created on or after December 22, Observability Plus will no longer include 10 Vercel Agent Investigations per billing cycle. Existing teams keep their</content>\n      </entry>\n    </feed>"
+}

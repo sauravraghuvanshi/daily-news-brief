@@ -1,0 +1,24 @@
+{
+ "source": "techmeme",
+ "url": "https://www.techmeme.com/feed.xml",
+ "type": "text/xml",
+ "read_at": "2026-12-23T18:54:09Z",
+ "items": [
+  [
+   "2026-12-23T17:25:01Z",
+   "SpaceX says it found extensive unauthorized drone use on Starlink in Ukraine, much of it via retail units rather than military terminals allowed by its contract (Akash Sriram/Reuters)",
+   "https://www.techmeme.com/261223/p27#a261223p27"
+  ],
+  [
+   "2026-12-23T17:05:13Z",
+   "An Anthropic researcher describes a \"shadow company\" of AI agents inside Anthropic, 10x larger than its staff, that does most work with its own jargon and rules (Samuel Marks/@saprmarks)",
+   "https://www.techmeme.com/261223/p26#a261223p26"
+  ],
+  [
+   "2026-12-23T16:40:01Z",
+   "METR's alignment assessment shows Model 7 is strong at no-CoT reasoning and Anthropic walked back key claims about how it detects and mitigates misalignment (Buck Shlegeris/Redwood Research)",
+   "https://www.techmeme.com/261223/p25#a261223p25"
+  ]
+ ],
+ "body": "<rss version=\"2.0\">\n<channel>\n<title>Techmeme</title>\n<link>https://www.techmeme.com/</link>\n<item>\n  <title>SpaceX says it found extensive unauthorized drone use on Starlink in Ukraine, much of it via retail units rather than military terminals allowed by its contract (Akash Sriram/Reuters)</title>\n  <link>https://www.techmeme.com/261223/p27#a261223p27</link>\n  <description>Akash Sriram / Reuters : SpaceX says it found extensive unauthorized drone use on Starlink in Ukraine, much of it via retail units rather than military terminal</description>\n  <pubDate>Wed, 23 Dec 2026 12:25:01 -0500</pubDate>\n  <guid>https://www.techmeme.com/261223/p27#a261223p27</guid>\n</item>\n<item>\n  <title>An Anthropic researcher describes a \"shadow company\" of AI agents inside Anthropic, 10x larger than its staff, that does most work with its own jargon and rules (Samuel Marks/@saprmarks)</title>\n  <link>https://www.techmeme.com/261223/p26#a261223p26</link>\n  <description>Samuel Marks / @saprmarks : An Anthropic researcher describes a “shadow company” of AI agents inside Anthropic, 10x larger than its staff, that does most work w</description>\n  <pubDate>Wed, 23 Dec 2026 12:05:13 -0500</pubDate>\n  <guid>https://www.techmeme.com/261223/p26#a261223p26</guid>\n</item>\n<item>\n  <title>METR's alignment assessment shows Model 7 is strong at no-CoT reasoning and Anthropic walked back key claims about how it detects and mitigates misalignment (Buck Shlegeris/Redwood Research)</title>\n  <link>https://www.techmeme.com/261223/p25#a261223p25</link>\n  <description>Buck Shlegeris / Redwood Research : METR's alignment assessment shows Model 7 is strong at no-CoT reasoning and Anthropic walked back key claims about how it de</description>\n  <pubDate>Wed, 23 Dec 2026 11:40:01 -0500</pubDate>\n  <guid>https://www.techmeme.com/261223/p25#a261223p25</guid>\n</item>\n</channel>\n</rss>"
+}

@@ -1,0 +1,24 @@
+{
+ "source": "hello-china-tech",
+ "url": "https://hellochinatech.com/feed",
+ "type": "application/xml; charset=utf-8",
+ "read_at": "2026-12-23T18:54:09Z",
+ "items": [
+  [
+   "2026-12-21T14:08:31Z",
+   "China Tech 2026: A Year in the Filings",
+   "https://hellochinatech.com/p/china-tech-2026-review"
+  ],
+  [
+   "2026-12-20T06:30:30Z",
+   "China's AI squeeze: $30 chips and bring-your-own memory",
+   "https://hellochinatech.com/p/weekly-recap-2026-12-20"
+  ],
+  [
+   "2026-12-18T08:53:38Z",
+   "DeepSeek Puts Ascend Kernel Skills in Open Weights",
+   "https://hellochinatech.com/p/deepseek-huawei-ascend-kernels"
+  ]
+ ],
+ "body": "<rss xmlns:dc=\"http://purl.org/dc/elements/1.1/\" xmlns:content=\"http://purl.org/rss/1.0/modules/content/\" xmlns:atom=\"http://www.w3.org/2005/Atom\" xmlns:itunes=\"http://www.itunes.com/dtds/podcast-1.0.dtd\" xmlns:googleplay=\"http://www.google.com/schemas/play-podcasts/1.0\" version=\"2.0\"><channel><title>Hello China Tech</title><link>https://hellochinatech.com</link><atom:link href=\"https://hellochinatech.com/feed\" rel=\"self\" type=\"application/rss+xml\"/><item><title>China Tech 2026: A Year in the Filings</title><description>Chip allocation, payment terms and ownership rules shaped how much Chinese technology companies earned and who carried the costs.</description><link>https://hellochinatech.com/p/china-tech-2026-review</link><guid isPermaLink=\"false\">https://hellochinatech.com/p/china-tech-2026-review</guid><pubDate>Mon, 21 Dec 2026 14:08:31 GMT</pubDate><content:encoded>On October 20, CATL, China's largest EV battery maker, reported Rmb 21.2bn in Q3 attributable profit against roughly Rmb 1.4bn in derived operating cash flow. O</content:encoded></item><item><title>China's AI squeeze: $30 chips and bring-your-own memory</title><description>Huawei eyes over 2 million AI chips; Beijing's readout cites employment 12 times. 10% off your first year to Dec 31.</description><link>https://hellochinatech.com/p/weekly-recap-2026-12-20</link><guid isPermaLink=\"false\">https://hellochinatech.com/p/weekly-recap-2026-12-20</guid><pubDate>Sun, 20 Dec 2026 06:30:30 GMT</pubDate><content:encoded>Year-end offer, December 20 to 31: 10% off your first year: $135 instead of $150, renewing at $150. It comes with my newest research report, Who Gets Out , at n</content:encoded></item><item><title>DeepSeek Puts Ascend Kernel Skills in Open Weights</title><description>DeepSeek's open weights let rival AI labs write and test training code for Huawei's Ascend chips on their own systems.</description><link>https://hellochinatech.com/p/deepseek-huawei-ascend-kernels</link><guid isPermaLink=\"false\">https://hellochinatech.com/p/deepseek-huawei-ascend-kernels</guid><pubDate>Fri, 18 Dec 2026 08:53:38 GMT</pubDate><content:encoded>Bloomberg focused on US export controls in its coverage of the December 14 update from DeepSeek, a Hangzhou-based Chinese AI lab. DeepSeek led with faster paral</content:encoded></item></channel></rss>"
+}

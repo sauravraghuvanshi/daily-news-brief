@@ -1,0 +1,24 @@
+{
+ "source": "nvidia-press",
+ "url": "https://nvidianews.nvidia.com/releases.xml",
+ "type": "text/xml",
+ "read_at": "2026-12-23T18:54:09Z",
+ "items": [
+  [
+   "2026-12-14T17:00:57Z",
+   "What Should Companies Invest in When AI Models Keep Getting Better?",
+   "https://blogs.nvidia.com/blog/investing-when-models-keep-getting-better/"
+  ],
+  [
+   "2026-12-08T16:12:03Z",
+   "Perplexity Computer Runs on NVIDIA Accelerated Computing, Speeding Productivity at NVIDIA",
+   "https://blogs.nvidia.com/blog/perplexity-computer-accelerated-computing-productivity/"
+  ],
+  [
+   "2026-12-07T23:05:46Z",
+   "American Manufacturing Needs You, NVIDIA’s Suppliers Say",
+   "https://blogs.nvidia.com/blog/reindustrializing-america-advanced-semiconductors-supply-chains/"
+  ]
+ ],
+ "body": "<rss xmlns:media=\"http://search.yahoo.com/mrss/\" version=\"2.0\"><channel><title>News Releases - NVIDIA Newsroom</title><link>https://nvidianews.nvidia.com</link><item><title>What Should Companies Invest in When AI Models Keep Getting Better?</title><link>https://blogs.nvidia.com/blog/investing-when-models-keep-getting-better/</link><media:content></media:content><description>Editor’s note: This post is part of the Nemotron Labs blog series, which explores how the latest open models, datasets and training techniques help businesses b</description><guid isPermaLink=\"true\">https://blogs.nvidia.com/blog/investing-when-models-keep-getting-better/</guid><pubDate>Mon, 14 Dec 2026 17:00:57 GMT</pubDate></item><item><title>Perplexity Computer Runs on NVIDIA Accelerated Computing, Speeding Productivity at NVIDIA</title><link>https://blogs.nvidia.com/blog/perplexity-computer-accelerated-computing-productivity/</link><media:content></media:content><description>Perplexity is extending agents from the cloud to users’ local machines with Perplexity Computer, running NVIDIA accelerated computing and NVIDIA Nemotron open m</description><guid isPermaLink=\"true\">https://blogs.nvidia.com/blog/perplexity-computer-accelerated-computing-productivity/</guid><pubDate>Tue, 08 Dec 2026 16:12:03 GMT</pubDate></item><item><title>American Manufacturing Needs You, NVIDIA’s Suppliers Say</title><link>https://blogs.nvidia.com/blog/reindustrializing-america-advanced-semiconductors-supply-chains/</link><media:content></media:content><description>In many ways, the new industrial revolution underway can seem like something from a distant future. Detailed simulations show how to build and operate a factory</description><guid isPermaLink=\"true\">https://blogs.nvidia.com/blog/reindustrializing-america-advanced-semiconductors-supply-chains/</guid><pubDate>Mon, 07 Dec 2026 23:05:46 GMT</pubDate></item></channel></rss>"
+}

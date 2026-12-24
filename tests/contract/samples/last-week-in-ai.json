@@ -1,0 +1,24 @@
+{
+ "source": "last-week-in-ai",
+ "url": "https://lastweekin.ai/feed",
+ "type": "application/xml; charset=utf-8",
+ "read_at": "2026-12-23T18:54:09Z",
+ "items": [
+  [
+   "2026-12-01T09:59:52Z",
+   "Last Week in AI #349 - Jensen’s Back, AI solves Maths, Market Swings",
+   "https://lastweekin.ai/p/last-week-in-ai-349-jensens-back"
+  ],
+  [
+   "2026-11-21T08:41:43Z",
+   "Last Week in AI #348 - IPO->Correction, new GPTs and Geminis, Nvidia’s Fate",
+   "https://lastweekin.ai/p/last-week-in-ai-348-ipo-correction"
+  ],
+  [
+   "2026-11-11T14:21:42Z",
+   "Last Week (Month) in AI #347 - Nvidia's spy, Anthropic's $1.4T IPO, AI's blue wave",
+   "https://lastweekin.ai/p/last-week-month-in-ai-347-nvidias"
+  ]
+ ],
+ "body": "<rss xmlns:dc=\"http://purl.org/dc/elements/1.1/\" xmlns:content=\"http://purl.org/rss/1.0/modules/content/\" xmlns:atom=\"http://www.w3.org/2005/Atom\" xmlns:itunes=\"http://www.itunes.com/dtds/podcast-1.0.dtd\" xmlns:googleplay=\"http://www.google.com/schemas/play-podcasts/1.0\" version=\"2.0\"><channel><title>Last Week in AI</title><link>https://lastweekin.ai</link><atom:link href=\"https://lastweekin.ai/feed\" rel=\"self\" type=\"application/rss+xml\"/><item><title>Last Week in AI #349 - Jensen’s Back, AI solves Maths, Market Swings</title><description>Nvidia reinstates Jensen Huang as CEO after Trump intervenes in ouster, Claude-assisted Riemann hypothesis proof sparks verification scramble and crypto fears, </description><link>https://lastweekin.ai/p/last-week-in-ai-349-jensens-back</link><guid isPermaLink=\"false\">https://lastweekin.ai/p/last-week-in-ai-349-jensens-back</guid><pubDate>Tue, 01 Dec 2026 09:59:52 GMT</pubDate><content:encoded>Top News Nvidia reinstates Jensen Huang as CEO after Trump intervenes in ouster Sources: Jensen Huang Is Back as Nvidia CEO White House brags that Trump was ‘to</content:encoded></item><item><title>Last Week in AI #348 - IPO-&gt;Correction, new GPTs and Geminis, Nvidia’s Fate</title><description>Anthropic's $81B IPO, AI stocks enter a correction, Huang resigns from Nvidia, Trump and Xi agree on military AI</description><link>https://lastweekin.ai/p/last-week-in-ai-348-ipo-correction</link><guid isPermaLink=\"false\">https://lastweekin.ai/p/last-week-in-ai-348-ipo-correction</guid><pubDate>Sat, 21 Nov 2026 08:41:43 GMT</pubDate><content:encoded>Top News Anthropic’s record IPO lands well as the market around it falls into a correction Sources: Anthropic Debuts on Wall Street as a $2 Trillion Company Nvi</content:encoded></item><item><title>Last Week (Month) in AI #347 - Nvidia's spy, Anthropic's $1.4T IPO, AI's blue wave</title><description>Catching up on five weeks: Huang under investigation, Anthropic and OpenAI priced at $1.4T and $1.25T as spending stalls, Anthropic warns it may be nearing recu</description><link>https://lastweekin.ai/p/last-week-month-in-ai-347-nvidias</link><guid isPermaLink=\"false\">https://lastweekin.ai/p/last-week-month-in-ai-347-nvidias</guid><pubDate>Wed, 11 Nov 2026 14:21:42 GMT</pubDate><content:encoded>Note from Andrey: yes, once gain i’ve gone on a surprise hiatus… as usual, apologies, expect this newsletter to for real resume weekly cadence for the forseeabl</content:encoded></item></channel></rss>"
+}

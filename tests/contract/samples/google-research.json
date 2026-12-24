@@ -1,0 +1,24 @@
+{
+ "source": "google-research",
+ "url": "https://research.google/blog/rss/",
+ "type": "application/rss+xml; charset=utf-8",
+ "read_at": "2026-12-23T18:54:09Z",
+ "items": [
+  [
+   "2026-12-23T15:21:10Z",
+   "Transforming raw NMR spectra into precise molecular structures",
+   "https://research.google/blog/transforming-raw-nmr-spectra-into-precise-molecular-structures/"
+  ],
+  [
+   "2026-12-22T15:57:40Z",
+   "Embedding-free topic discovery in Google Shopping",
+   "https://research.google/blog/embedding-free-topic-discovery-in-google-shopping/"
+  ],
+  [
+   "2026-12-18T22:05:00Z",
+   "Why Europe’s search data sharing mandate puts users’ privacy at risk",
+   "https://research.google/blog/why-europes-search-data-sharing-mandate-puts-users-privacy-at-risk/"
+  ]
+ ],
+ "body": "<rss xmlns:atom=\"http://www.w3.org/2005/Atom\" xmlns:media=\"http://search.yahoo.com/mrss/\" version=\"2.0\"><channel><title>The latest research from Google</title><link>https://research.google/blog/</link><atom:link href=\"https://research.google/blog/rss/\" rel=\"self\"/><item><title>Transforming raw NMR spectra into precise molecular structures</title><link>https://research.google/blog/transforming-raw-nmr-spectra-into-precise-molecular-structures/</link><description>General Science</description><pubDate>Wed, 23 Dec 2026 15:21:10 +0000</pubDate><guid>https://research.google/blog/transforming-raw-nmr-spectra-into-precise-molecular-structures/</guid><media:content></media:content></item><item><title>Embedding-free topic discovery in Google Shopping</title><link>https://research.google/blog/embedding-free-topic-discovery-in-google-shopping/</link><description>Machine Intelligence</description><pubDate>Tue, 22 Dec 2026 15:57:40 +0000</pubDate><guid>https://research.google/blog/embedding-free-topic-discovery-in-google-shopping/</guid><media:content></media:content></item><item><title>Why Europe’s search data sharing mandate puts users’ privacy at risk</title><link>https://research.google/blog/why-europes-search-data-sharing-mandate-puts-users-privacy-at-risk/</link><description>Machine Intelligence</description><pubDate>Fri, 18 Dec 2026 22:05:00 +0000</pubDate><guid>https://research.google/blog/why-europes-search-data-sharing-mandate-puts-users-privacy-at-risk/</guid><media:content></media:content></item></channel></rss>"
+}

@@ -1,0 +1,24 @@
+{
+ "source": "azure-updates",
+ "url": "https://www.microsoft.com/releasecommunications/api/v2/azure/rss",
+ "type": "application/rss+xml",
+ "read_at": "2026-12-23T18:54:09Z",
+ "items": [
+  [
+   "2026-12-21T17:59:04Z",
+   "[Launched] Generally Available: Vector data type support in mssql-python",
+   "https://azure.microsoft.com/updates?id=583697"
+  ],
+  [
+   "2026-12-21T17:58:24Z",
+   "[Launched] Generally Available: Vector data type support in tedious for Node.js",
+   "https://azure.microsoft.com/updates?id=583702"
+  ],
+  [
+   "2026-12-18T18:22:05Z",
+   "[Launched] Generally Available: Azure Databricks Private network gateway",
+   "https://azure.microsoft.com/updates?id=583590"
+  ]
+ ],
+ "body": "<rss xmlns:a10=\"http://www.w3.org/2005/Atom\" version=\"2.0\"><channel><title>Azure service updates</title><link>https://www.microsoft.com/releasecommunications/api/v2/Azure/rss</link><item><guid isPermaLink=\"false\">583697</guid><link>https://azure.microsoft.com/updates?id=583697</link><title>[Launched] Generally Available: Vector data type support in mssql-python</title><description>mssql-python 1.20.0 adds native support for the SQL Server vector data type, including float32 and float16 vectors, bulk copy, and Arrow. Python applications ca</description><pubDate>Mon, 21 Dec 2026 17:59:04 Z</pubDate><a10:updated>2026-12-21T17:59:04Z</a10:updated></item><item><guid isPermaLink=\"false\">583702</guid><link>https://azure.microsoft.com/updates?id=583702</link><title>[Launched] Generally Available: Vector data type support in tedious for Node.js</title><description>The tedious driver for Node.js now supports the SQL Server vector data type. Applications can send vector parameters and read vector columns natively, giving No</description><pubDate>Mon, 21 Dec 2026 17:58:24 Z</pubDate><a10:updated>2026-12-21T17:58:24Z</a10:updated></item><item><guid isPermaLink=\"false\">583590</guid><link>https://azure.microsoft.com/updates?id=583590</link><title>[Launched] Generally Available: Azure Databricks Private network gateway</title><description>Private network gateway for Azure Databricks is now generally available. It connects Azure Databricks serverless compute to resources in a customer's virtual ne</description><pubDate>Fri, 18 Dec 2026 18:22:05 Z</pubDate><a10:updated>2026-12-18T18:22:05Z</a10:updated></item></channel></rss>"
+}

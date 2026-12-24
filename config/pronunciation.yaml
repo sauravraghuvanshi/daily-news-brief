@@ -1,0 +1,21 @@
+# How the podcast voices should say names they get wrong. The text on screen never changes.
+# Add a name when you hear it said badly: the name as written, then how it sounds in plain
+# English letters. Listen to it before you keep it: python scripts/say.py "Qwen and Hunyuan"
+
+checked: "2026-12-23"
+
+names:
+  Qwen: Chwen
+  Hunyuan: Hwun-ywen
+  Zhipu: Jir-poo
+  Z.ai: Zee A.I.
+  MiMo: Mee-moh
+  ERNIE: Ernie
+  Sebi: Seh-bee
+  SEBI: Seh-bee
+  RBI: R.B.I.
+  Sarvam: Sar-vum
+  IndiaAI: India A.I.
+  xAI: X A.I.
+  GLM: G.L.M.
+  MCP: M.C.P.

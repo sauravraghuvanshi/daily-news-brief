@@ -1,0 +1,71 @@
+"""The private podcast feed, as podcast apps expect it."""
+
+from __future__ import annotations
+
+from email.utils import format_datetime
+from typing import Any
+from xml.sax.saxutils import escape, quoteattr
+
+from ..news.dates import parse_stamp
+
+EPISODES = 30
+
+
+def _notes(edition: dict[str, Any]) -> str:
+    """Show notes: every story with its first source."""
+    rows = []
+    for story in edition["stories"]:
+        source = story["sources"][0]
+        link = f"<a href={quoteattr(source['url'])}>{escape(source['publisher'])}</a>"
+        rows.append(f"<li>{escape(story['headline'])}. {link}</li>")
+    return f"<p>{escape(edition['status']['text'])}</p><ol>{''.join(rows)}</ol>"
+
+
+def _clock(seconds: float) -> str:
+    whole = round(seconds)
+    return f"{whole // 60}:{whole % 60:02d}"
+
+
+def feed(base: str, name: str, editions: list[dict[str, Any]], language: str) -> str:
+    """`base` is the secret link without its last part. Every address in the feed starts with it."""
+    items = []
+    for edition in editions[:EPISODES]:
+        audio = edition["audio"]
+        when = parse_stamp(audio["ready_at"])
+        day = parse_stamp(edition["date"])
+        if when is None or day is None:
+            continue
+        kind = "Weekly review" if edition["kind"] == "weekly" else f"{day:%A}, {day.day} {day:%B}"
+        title = f"{kind}: {edition['stories'][0]['headline']}"
+        link = f"{base}/{edition['id']}"
+        items.append(
+            f"""  <item>
+    <title>{escape(title)}</title>
+    <guid isPermaLink="false">daily-news-brief-{edition["id"]}</guid>
+    <pubDate>{format_datetime(when, usegmt=True)}</pubDate>
+    <description><![CDATA[{_notes(edition).replace("]]>", "]]&gt;")}]]></description>
+    <enclosure url={quoteattr(link + ".mp3")} length="{audio["bytes"]}" type="audio/mpeg"/>
+    <itunes:duration>{_clock(audio["seconds"])}</itunes:duration>
+    <itunes:explicit>false</itunes:explicit>
+    <podcast:chapters url={quoteattr(link + ".json")} type="application/json+chapters"/>
+    <podcast:transcript url={quoteattr(link + ".vtt")} type="text/vtt" language="{language}"/>
+  </item>"""
+        )
+    return f"""<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:podcast="https://podcastindex.org/namespace/1.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>Daily News Brief</title>
+  <link>{escape(base.rsplit("/podcast/", 1)[0])}</link>
+  <atom:link href={quoteattr(base + "/feed.xml")} rel="self" type="application/rss+xml"/>
+  <description>{escape(name)}'s private news brief. About ten checked stories, and then it ends.</description>
+  <language>{language}</language>
+  <itunes:author>Daily News Brief</itunes:author>
+  <itunes:image href={quoteattr(base + "/cover.png")}/>
+  <itunes:category text="News"><itunes:category text="Daily News"/></itunes:category>
+  <itunes:explicit>false</itunes:explicit>
+  <itunes:block>Yes</itunes:block>
+  <podcast:locked>yes</podcast:locked>
+{chr(10).join(items)}
+</channel>
+</rss>
+"""

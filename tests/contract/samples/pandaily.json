@@ -1,0 +1,24 @@
+{
+ "source": "pandaily",
+ "url": "https://pandaily.com/feed/",
+ "type": "application/xml; charset=utf-8",
+ "read_at": "2026-12-23T18:54:09Z",
+ "items": [
+  [
+   "2026-12-23T06:58:06Z",
+   "Nayuta Space Completes Long-Duration and High-Low Condition Tests of Xuanniao R Main Engine",
+   "https://pandaily.com/nayuta-space-xuanniao-r-reusable-rocket-main-engine-long-duration-test"
+  ],
+  [
+   "2026-12-23T06:58:05Z",
+   "DeepRoute.ai Starts Shenzhen Demonstration Operations for New-Generation Production-Vehicle Robotaxi",
+   "https://pandaily.com/deeproute-ai-next-generation-robotaxi-shenzhen-demonstration-operations"
+  ],
+  [
+   "2026-12-23T06:58:04Z",
+   "Booster Robotics Opens Presale for BOOSTER 1 Home Companion Humanoid Robot",
+   "https://pandaily.com/booster-robotics-booster-1-home-companion-humanoid-robot-presale"
+  ]
+ ],
+ "body": "<rss xmlns:dc=\"http://purl.org/dc/elements/1.1/\" xmlns:content=\"http://purl.org/rss/1.0/modules/content/\" version=\"2.0\">\n    <channel>\n        <title>Pandaily - China Tech News, AI &amp; Electric Vehicle Insights</title>\n        <link>https://pandaily.com</link>\n        <item>\n            <title>Nayuta Space Completes Long-Duration and High-Low Condition Tests of Xuanniao R Main Engine</title>\n            <link>https://pandaily.com/nayuta-space-xuanniao-r-reusable-rocket-main-engine-long-duration-test</link>\n            <guid isPermaLink=\"false\">https://pandaily.com/nayuta-space-xuanniao-r-reusable-rocket-main-engine-long-duration-test</guid>\n            <pubDate>Wed, 23 Dec 2026 06:58:06 GMT</pubDate>\n            <description>Nayuta Space completed long-duration steady-state and high and low operating-condition tests of the main engine for its Xuanniao R reusable rocket.</description>\n            <content:encoded>Nayuta Space said on December 22 that it had recently completed long-duration and high and low operating-condition test firings of the main engine for its Xuann</content:encoded>\n            </item>\n        <item>\n            <title>DeepRoute.ai Starts Shenzhen Demonstration Operations for New-Generation Production-Vehicle Robotaxi</title>\n            <link>https://pandaily.com/deeproute-ai-next-generation-robotaxi-shenzhen-demonstration-operations</link>\n            <guid isPermaLink=\"false\">https://pandaily.com/deeproute-ai-next-generation-robotaxi-shenzhen-demonstration-operations</guid>\n            <pubDate>Wed, 23 Dec 2026 06:58:05 GMT</pubDate>\n            <description>DeepRoute.ai has started demonstration operations in Shenzhen for a next-generation Robotaxi built on production vehicles, as its assisted driving systems pass </description>\n            <content:encoded>DeepRoute.ai has started demonstration operations in Shenzhen for its next-generation Robotaxi, which is built on production vehicles, according to a company st</content:encoded>\n            </item>\n        <item>\n            <title>Booster Robotics Opens Presale for BOOSTER 1 Home Companion Humanoid Robot</title>\n            <link>https://pandaily.com/booster-robotics-booster-1-home-companion-humanoid-robot-presale</link>\n            <guid isPermaLink=\"false\">https://pandaily.com/booster-robotics-booster-1-home-companion-humanoid-robot-presale</guid>\n            <pubDate>Wed, 23 Dec 2026 06:58:04 GMT</pubDate>\n            <description>Booster Robotics opened presales for BOOSTER 1, a 95 cm, 15 kg home companion humanoid with 23 degrees of freedom. A RMB 99 deposit counts as RMB 4,099, and pri</description>\n            <content:encoded>Booster Robotics announced on December 23 that presales have opened for BOOSTER 1, a humanoid robot designed for home companionship and everyday interaction, IT</content:encoded>\n            </item>\n        </channel>\n</rss>"
+}

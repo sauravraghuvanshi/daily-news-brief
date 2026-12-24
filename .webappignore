@@ -1,0 +1,18 @@
+# What stays out of the package that goes to App Service. Same rules as .gitignore. A slash at the
+# start means the top folder only: app/agents/prompts holds .md files the app needs.
+/.*
+/web/
+/infra/
+/docs/
+/evals/
+/scripts/
+/tests/
+/voices/
+/*.md
+/azure.yaml
+/pyproject.toml
+/requirements-dev.*
+/requirements.in
+/LICENSE
+__pycache__/
+*.pyc

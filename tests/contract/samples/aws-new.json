@@ -1,0 +1,24 @@
+{
+ "source": "aws-new",
+ "url": "https://aws.amazon.com/about-aws/whats-new/recent/feed/",
+ "type": "application/rss+xml;charset=UTF-8",
+ "read_at": "2026-12-23T18:54:09Z",
+ "items": [
+  [
+   "2026-12-23T16:36:00Z",
+   "Amazon EC2 M9g instances are now available in additional regions",
+   "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-ec2-m9g-instances-additional-regions/"
+  ],
+  [
+   "2026-12-23T16:26:00Z",
+   "Amazon EC2 C9g instances are now available in additional regions",
+   "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-ec2-c9g-instances-additional-regions/"
+  ],
+  [
+   "2026-12-23T08:00:06Z",
+   "AWS Systems Manager Quick Setup is now available in 15 additional AWS Regions",
+   "https://aws.amazon.com/about-aws/whats-new/2026/12/systems-manager-quick-setup-15-regions/"
+  ]
+ ],
+ "body": "<rss version=\"2.0\"><channel><link>https://aws.amazon.com/about-aws/whats-new/recent/</link><title>Recent Announcements</title><item><guid isPermaLink=\"false\">cbc3ad4aa61d0980e22dd0417ee9062853271c7c</guid><title>Amazon EC2 M9g instances are now available in additional regions</title><description>Starting today, Amazon Elastic Compute Cloud (Amazon EC2) M9g, powered by AWS Graviton5 processors, are available in Europe (Stockholm. London, Paris). AWS Grav</description><pubDate>Wed, 23 Dec 2026 16:36:00 GMT</pubDate><link>https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-ec2-m9g-instances-additional-regions/</link></item><item><guid isPermaLink=\"false\">7ad82912e67951a9b03ff7fa72aaeb70f6d46176</guid><title>Amazon EC2 C9g instances are now available in additional regions</title><description>Starting today, Amazon Elastic Compute Cloud (Amazon EC2) C9g instances are available in the Europe (Stockholm. London), US West (N. California) regions. These </description><pubDate>Wed, 23 Dec 2026 16:26:00 GMT</pubDate><link>https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-ec2-c9g-instances-additional-regions/</link></item><item><guid isPermaLink=\"false\">77d7cfa955e45e67ca3829992a5eb6e43a7806b0</guid><title>AWS Systems Manager Quick Setup is now available in 15 additional AWS Regions</title><description>AWS Systems Manager Quick Setup is now available in 15 additional AWS Regions: Africa (Cape Town), Asia Pacific (Hong Kong), Asia Pacific (Taipei), Asia Pacific</description><pubDate>Wed, 23 Dec 2026 08:00:06 GMT</pubDate><link>https://aws.amazon.com/about-aws/whats-new/2026/12/systems-manager-quick-setup-15-regions/</link></item></channel></rss>"
+}

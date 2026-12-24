@@ -1,0 +1,24 @@
+{
+ "source": "ars",
+ "url": "https://feeds.arstechnica.com/arstechnica/index",
+ "type": "application/rss+xml; charset=UTF-8",
+ "read_at": "2026-12-23T18:54:09Z",
+ "items": [
+  [
+   "2026-12-23T18:30:32Z",
+   "\"Avoid Americanisms\": Drowning in AI complaints, UK judge suggests better prompts",
+   "https://arstechnica.com/ai/2026/12/avoid-americanisms-drowning-in-ai-complaints-uk-judge-suggests-better-prompts/"
+  ],
+  [
+   "2026-12-23T17:50:51Z",
+   "Hundreds of papers include randomly generated data",
+   "https://arstechnica.com/science/2026/12/researchers-find-many-papers-have-randomly-generated-data/"
+  ],
+  [
+   "2026-12-23T17:22:03Z",
+   "Chip crunch expected to worsen in 2027 as Trump warns of “large-scale trade war”",
+   "https://arstechnica.com/tech-policy/2026/12/chip-crunch-expected-to-worsen-in-2027-as-trump-warns-of-large-scale-trade-war/"
+  ]
+ ],
+ "body": "<rss xmlns:content=\"http://purl.org/rss/1.0/modules/content/\" xmlns:dc=\"http://purl.org/dc/elements/1.1/\" xmlns:atom=\"http://www.w3.org/2005/Atom\" xmlns:sy=\"http://purl.org/rss/1.0/modules/syndication/\" xmlns:slash=\"http://purl.org/rss/1.0/modules/slash/\" xmlns:media=\"http://search.yahoo.com/mrss/\" version=\"2.0\">\n    <channel>\n        <title>Ars Technica</title>\n        <atom:link href=\"https://arstechnica.com/feed/\" rel=\"self\" type=\"application/rss+xml\"/>\n        <link>https://arstechnica.com</link>\n        <item>\n                <title>\"Avoid Americanisms\": Drowning in AI complaints, UK judge suggests better prompts</title>\n                <link>https://arstechnica.com/ai/2026/12/avoid-americanisms-drowning-in-ai-complaints-uk-judge-suggests-better-prompts/</link>\n                \n                <pubDate>Wed, 23 Dec 2026 18:30:32 +0000</pubDate>\n                \t\t<guid isPermaLink=\"true\">https://arstechnica.com/ai/2026/12/avoid-americanisms-drowning-in-ai-complaints-uk-judge-suggests-better-prompts/</guid>\n\n                                    <description>Without good prompts, AI writes too many words too quickly.</description>\n                                                                <content:encoded>AI-powered complaints to the Employment Tribunals in England and Wales have surged so dramatically that Judge Barry Clarke, President of the Tribunals, said thi</content:encoded>\n                                    \n                \n                \n                <media:content>Getty Images</media:content>\n            </item>\n                    <item>\n                <title>Hundreds of papers include randomly generated data</title>\n                <link>https://arstechnica.com/science/2026/12/researchers-find-many-papers-have-randomly-generated-data/</link>\n                                    <pubDate>Wed, 23 Dec 2026 17:50:51 +0000</pubDate>\n                \t\t<guid isPermaLink=\"true\">https://arstechnica.com/science/2026/12/researchers-find-many-papers-have-randomly-generated-data/</guid>\n\n                                    <description>Only a subset of cases present the random data as genuine, though.</description>\n                                                                <content:encoded>The polymath and computer pioneer John von Neumann once wrote, “Anyone who considers arithmetical methods of producing random digits is, of course, in the state</content:encoded>\n                                    \n                                    <media:content>Oliver Helbig</media:content>\n            </item>\n                    <item>\n                <title>Chip crunch expected to worsen in 2027 as Trump warns of “large-scale trade war”</title>\n                <link>https://arstechnica.com/tech-policy/2026/12/chip-crunch-expected-to-worsen-in-2027-as-trump-warns-of-large-scale-trade-war/</link>\n                                    <pubDate>Wed, 23 Dec 2026 17:22:03 +0000</pubDate>\n                \t\t<guid isPermaLink=\"true\">https://arstechnica.com/tech-policy/2026/12/chip-crunch-expected-to-worsen-in-2027-as-trump-warns-of-large-scale-trade-war/</guid>\n\n                                    <description>Feared China crackdown on rare earths could slow chip production globally.</description>\n                                                                <content:encoded>After the US passed sweeping export controls to crack down on Chinese chip smuggling , China may retaliate with an outright export ban that cuts the US off from</content:encoded>\n                                    \n                                    <media:content>Pla2na | iStock / Getty Images Plus</media:content>\n            </item>\n                    </channel>\n</rss>"
+}

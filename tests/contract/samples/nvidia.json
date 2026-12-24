@@ -1,0 +1,24 @@
+{
+ "source": "nvidia",
+ "url": "https://blogs.nvidia.com/feed/",
+ "type": "application/rss+xml; charset=UTF-8",
+ "read_at": "2026-12-23T18:54:09Z",
+ "items": [
+  [
+   "2026-12-17T17:00:35Z",
+   "Into the Omniverse: How Developers Turn Ideas Into Simulations With Frontier AI Agents",
+   "https://blogs.nvidia.com/blog/developers-simulation-frontier-ai-agents/"
+  ],
+  [
+   "2026-12-14T17:00:57Z",
+   "What Should Companies Invest in When AI Models Keep Getting Better?",
+   "https://blogs.nvidia.com/blog/investing-when-models-keep-getting-better/"
+  ],
+  [
+   "2026-12-08T16:12:03Z",
+   "Perplexity Computer Runs on NVIDIA Accelerated Computing, Speeding Productivity at NVIDIA",
+   "https://blogs.nvidia.com/blog/perplexity-computer-accelerated-computing-productivity/"
+  ]
+ ],
+ "body": "<rss xmlns:content=\"http://purl.org/rss/1.0/modules/content/\" xmlns:wfw=\"http://wellformedweb.org/CommentAPI/\" xmlns:dc=\"http://purl.org/dc/elements/1.1/\" xmlns:atom=\"http://www.w3.org/2005/Atom\" xmlns:sy=\"http://purl.org/rss/1.0/modules/syndication/\" xmlns:slash=\"http://purl.org/rss/1.0/modules/slash/\" xmlns:media=\"http://search.yahoo.com/mrss/\" version=\"2.0\">\n\n<channel>\n\t<title>NVIDIA Blog</title>\n\t<atom:link href=\"https://blogs.nvidia.com/feed/\" rel=\"self\" type=\"application/rss+xml\"/>\n\t<link>https://blogs.nvidia.com/</link>\n\t<item>\n\t\t<title>Into the Omniverse: How Developers Turn Ideas Into Simulations With Frontier AI Agents</title>\n\t\t<link>https://blogs.nvidia.com/blog/developers-simulation-frontier-ai-agents/</link>\n\t\t\n\t\t<pubDate>Thu, 17 Dec 2026 17:00:35 +0000</pubDate>\n\t\t\t\t<guid isPermaLink=\"false\">https://blogs.nvidia.com/?p=98677</guid>\n\n\t\t\t\t\t<description>Turning a simulation idea into a working application means assembling assets, connecting physics and rendering, and checking that the scene behaves as intended.</description>\n\t\t\t\t\t\t\t\t\t\t<content:encoded>Turning a simulation idea into a working application means assembling assets, connecting physics and rendering, and checking that the scene behaves as intended.</content:encoded>\n\t\t\t\t\t\n\t\t\n\t\t<media:content>Into the Omniverse: How Developers Turn Ideas Into Simulations With Frontier AI Agents</media:content>\n\t</item>\n\t\t<item>\n\t\t<title>What Should Companies Invest in When AI Models Keep Getting Better?</title>\n\t\t<link>https://blogs.nvidia.com/blog/investing-when-models-keep-getting-better/</link>\n\t\t\n\t\t<pubDate>Mon, 14 Dec 2026 17:00:57 +0000</pubDate>\n\t\t\t\t<guid isPermaLink=\"false\">https://blogs.nvidia.com/?p=100562</guid>\n\n\t\t\t\t\t<description>Editor’s note: This post is part of the Nemotron Labs blog series, which explores how the latest open models, datasets and training techniques help businesses b</description>\n\t\t\t\t\t\t\t\t\t\t<content:encoded>Editor’s note: This post is part of the Nemotron Labs blog series, which explores how the latest open models, datasets and training techniques help businesses b</content:encoded>\n\t\t\t\t\t\n\t\t\n\t\t\n\t\t\t</item>\n\t\t<item>\n\t\t<title>Perplexity Computer Runs on NVIDIA Accelerated Computing, Speeding Productivity at NVIDIA</title>\n\t\t<link>https://blogs.nvidia.com/blog/perplexity-computer-accelerated-computing-productivity/</link>\n\t\t\n\t\t<pubDate>Tue, 08 Dec 2026 16:12:03 +0000</pubDate>\n\t\t\t\t<guid isPermaLink=\"false\">https://blogs.nvidia.com/?p=100538</guid>\n\n\t\t\t\t\t<description>Perplexity is extending agents from the cloud to users’ local machines with Perplexity Computer, running NVIDIA accelerated computing and NVIDIA Nemotron open m</description>\n\t\t\t\t\t\t\t\t\t\t<content:encoded>Perplexity is extending agents from the cloud to users’ local machines with Perplexity Computer, running NVIDIA accelerated computing and NVIDIA Nemotron open m</content:encoded>\n\t\t\t\t\t\n\t\t\n\t\t\n\t\t\t\t<media:content>Perplexity Computer Runs on NVIDIA Accelerated Computing, Speeding Productivity at NVIDIA</media:content>\n\t</item>\n\t\t</channel>\n</rss>"
+}

@@ -1,0 +1,24 @@
+{
+ "source": "google-ai",
+ "url": "https://blog.google/innovation-and-ai/rss/",
+ "type": "application/xml; charset=utf-8",
+ "read_at": "2026-12-23T18:54:09Z",
+ "items": [
+  [
+   "2026-12-18T16:00:00Z",
+   "Google’s 2026 year in review: Research breakthroughs for the agentic era",
+   "https://blog.google/innovation-and-ai/technology/ai/2026-google-year-in-review/"
+  ],
+  [
+   "2026-12-17T17:00:00Z",
+   "Here’s how we help cities time traffic lights to cut emissions.",
+   "https://blog.google/innovation-and-ai/models-and-research/google-research/green-light-ask-a-scientist-video/"
+  ],
+  [
+   "2026-12-17T17:00:00Z",
+   "Inside our project to curb stop-and-go traffic",
+   "https://blog.google/innovation-and-ai/models-and-research/google-research/green-light-traffic-reduction/"
+  ]
+ ],
+ "body": "<rss xmlns:atom=\"http://www.w3.org/2005/Atom\" xmlns:content=\"http://purl.org/rss/1.0/modules/content/\" xmlns:dc=\"http://purl.org/dc/elements/1.1/\" xmlns:media=\"http://search.yahoo.com/mrss/\" version=\"2.0\"><channel><title>Innovation &amp; AI</title><link>https://blog.google/innovation-and-ai/</link><atom:link href=\"https://blog.google/innovation-and-ai/rss/\" rel=\"self\"/><item><title>Google’s 2026 year in review: Research breakthroughs for the agentic era</title><link>https://blog.google/innovation-and-ai/technology/ai/2026-google-year-in-review/</link><media:content></media:content><media:description>Collage of 2026 research visuals, including a robot in a kitchen, a hummingbird, and tiles for Gemini Neon and Gemma 4.</media:description><description>Look back on a year of progress at Google that transformed how people work, create, and solve problems.</description><pubDate>Fri, 18 Dec 2026 16:00:00 +0000</pubDate><guid>https://blog.google/innovation-and-ai/technology/ai/2026-google-year-in-review/</guid></item><item><title>Here’s how we help cities time traffic lights to cut emissions.</title><link>https://blog.google/innovation-and-ai/models-and-research/google-research/green-light-ask-a-scientist-video/</link><media:content></media:content><description>In a new episode of our “Ask a Scientist” video series, Google Research software engineer Shai Ferster explains how our Green Light initiative helps cities time</description><pubDate>Thu, 17 Dec 2026 17:00:00 +0000</pubDate><guid>https://blog.google/innovation-and-ai/models-and-research/google-research/green-light-ask-a-scientist-video/</guid></item><item><title>Inside our project to curb stop-and-go traffic</title><link>https://blog.google/innovation-and-ai/models-and-research/google-research/green-light-traffic-reduction/</link><media:content></media:content><media:description>Animated illustration of cars driving along a city street under a row of glowing traffic lights</media:description><description>Google’s Green Light research project helps more than 100 cities reduce stop-and-go traffic and the emissions that come with it.</description><pubDate>Thu, 17 Dec 2026 17:00:00 +0000</pubDate><guid>https://blog.google/innovation-and-ai/models-and-research/google-research/green-light-traffic-reduction/</guid></item></channel></rss>"
+}
