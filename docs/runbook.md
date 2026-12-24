@@ -100,7 +100,8 @@ put the last good version back.
 | `Check the live app` | The new version was faulty. Fix it and push again |
 | Any step on a pull request from Dependabot | The newer package doesn't work here yet. Close the pull request |
 
-**To stop these emails:** on GitHub, open **Settings**, then **Notifications**, then **Actions**.
+**To stop these emails:** open your [notification settings](https://github.com/settings/notifications) on GitHub, and find
+**Actions**.
 
 ## Jobs you may need to do
 
