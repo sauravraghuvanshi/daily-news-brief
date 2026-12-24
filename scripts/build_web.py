@@ -32,7 +32,7 @@ def npm(*args: str) -> None:
 def needed() -> list[str]:
     found = [p for folder in ("app", "config") for p in (ROOT / folder).rglob("*") if p.is_file()]
     names = [p.relative_to(ROOT).as_posix() for p in found if "__pycache__" not in p.parts]
-    return sorted([*names, "profile.example.yaml", "app/a-file-that-is-missing-for-the-drill.txt"])
+    return sorted([*names, "profile.example.yaml"])
 
 
 def main() -> None:
