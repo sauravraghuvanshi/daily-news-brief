@@ -137,7 +137,7 @@ def views(room, ai, *found, follow=None, earlier=(), pages=None):
     made = room(pages or {"https://news1.example/1": page(VIEW)})
     topic(made.profile, "markets")["follow"] += follow or []
     listed = [item(1, "Example Securities raises target price for Example Motors")]
-    return asyncio.run(markets.calls(made, listed, set(), list(earlier)))
+    return asyncio.run(markets.calls(made, listed, list(earlier)))
 
 
 def test_a_named_view_with_a_reason_is_reported_with_its_source(room, ai):
@@ -157,7 +157,7 @@ def test_a_named_view_with_a_reason_is_reported_with_its_source(room, ai):
         {"said": "The broker rates Example Motors a buy, with a target of ₹2,050."},
         {"said": "Example Securities raised its target to ₹2,050 yesterday."},
         {"stock": "Example Steel"},
-        {"why": ""},
+        {"why": "", "said": "Example Securities keeps its buy rating on Example Motors."},
         {"said_on": "2026-12-10"},
         {"place": "other"},
     ],
@@ -168,7 +168,7 @@ def test_a_named_view_with_a_reason_is_reported_with_its_source(room, ai):
         "unclear",
         "yesterday",
         "company",
-        "no reason",
+        "no reason or target",
         "old",
         "elsewhere",
     ],
@@ -194,10 +194,20 @@ def test_the_same_view_is_told_once(room, ai):
 
 
 def test_the_readers_own_shares_come_first_and_each_market_gets_room():
-    found = [{"stock": f"India {n}", "place": "India", "by": "A", "side": "buy"} for n in range(6)]
-    found += [{"stock": f"US {n}", "place": "US", "by": "A", "side": "buy"} for n in range(6)]
+    def held(place, n, why="A reason."):
+        return {"stock": f"{place} {n}", "place": place, "by": "A", "side": "buy", "why": why}
+
+    found = [held(place, n) for place in ("India", "US") for n in range(6)]
     kept = [c["stock"] for c in markets.choose(found, ["US 5", "Nifty"], [])]
     assert kept == ["US 5", "India 0", "India 1", "India 2", "US 0", "US 1"]
+    bare = [held("US", n, why="") for n in range(3)]
+    kept = [c["stock"] for c in markets.choose([*bare, *found[8:]], [], [])]
+    assert kept[:3] == ["US 2", "US 3", "US 4"], "a view with a reason beats a bare target price"
+
+
+def test_a_target_price_without_a_reason_is_still_worth_telling(room, ai):
+    found = views(room, ai, call(why=""))
+    assert found[0]["why"] == "" and "₹2,050" in found[0]["said"]
 
 
 def test_only_reports_about_shares_are_opened():
@@ -205,10 +215,10 @@ def test_only_reports_about_shares_are_opened():
         item(1, "Three stocks to buy for intraday gains"),
         item(2, "Example Bank upgrades Example Chips to buy"),
         item(3, "Example City opens a park"),
-        item(4, "A fund manager on the year ahead", source="views"),
+        item(4, "Example Bank maintains Example Foods at Equal-Weight"),
         item(2, "Example Bank upgrades Example Chips to buy"),
     ]
-    assert [i.title[:12] for i in markets.about_shares(listed, {"views"})] == ["Example Bank", "A fund manag"]
+    assert [i.title[13:21] for i in markets.about_shares(listed)] == ["upgrades", "maintain"]
 
 
 # --- In the brief ------------------------------------------------------------------------------------
@@ -236,7 +246,7 @@ def test_trouble_with_the_markets_never_stops_the_brief(profile, ai, monkeypatch
 def test_last_weeks_views_are_remembered(profile, ai, monkeypatch):
     seen = []
 
-    async def note(room, items, calls_only, earlier):
+    async def note(room, items, earlier):
         seen.extend(earlier)
         return []
 
@@ -341,20 +351,28 @@ def test_podcast_notes_carry_each_view_with_its_link():
 
 
 def test_what_a_page_keeps_for_subscribers_is_not_read():
-    marked = '{"isAccessibleForFree": false, "hasPart": {"@type": "WebPageElement", "isAccessibleForFree": %s, "cssSelector": ".rest"}}'
-    body = (
-        '<html><head><script type="application/ld+json">' + marked + "</script></head><body><article><h1>News</h1><p>"
-        + "Example Bank named its new chief on Thursday. " * 8
-        + '</p><div class="more rest"><p>' + "Subscribers learn that the pay is secret. " * 8 + "</p></div></article></body></html>"
-    )  # fmt: skip
+    marked = (
+        '{"isAccessibleForFree": false, "hasPart": {"@type": "WebPageElement",'
+        ' "isAccessibleForFree": %s, "cssSelector": ".rest"}}'
+    )
+    free, paid = (
+        "Example Bank named its new chief on Thursday. ",
+        "Subscribers learn that the pay is secret. ",
+    )
 
-    def text(free):
+    def text(open_to_all, opening=12, rest=8):
+        body = (
+            f'<html><head><script type="application/ld+json">{marked % open_to_all}</script></head><body><article>'
+            f'<h1>News</h1><p>{free * opening}</p><div class="more rest"><p>{paid * rest}</p></div></article></body></html>'
+        )
         return clean.article(
-            Page("https://news.example/a", 200, {"content-type": "text/html"}, (body % free).encode())
+            Page("https://news.example/a", 200, {"content-type": "text/html"}, body.encode())
         ).text
 
     assert "new chief" in text("false") and "secret" not in text("false")
     assert "secret" in text("true")
+    with pytest.raises(ValueError, match="for subscribers"):
+        text("false", opening=1, rest=40)
 
 
 def test_letters_survive_a_page_that_names_its_encoding_only_in_the_reply():
@@ -364,23 +382,20 @@ def test_letters_survive_a_page_that_names_its_encoding_only_in_the_reply():
     assert read(source, reply, MORNING)[0].title == "L’Oréal’s target price raised to €450 by Example Bank"
 
 
-def test_a_busy_list_is_read_back_to_the_last_edition():
-    def listed(*rows):
-        links = "".join(
-            f'<li><time datetime="{iso(when)}"></time><a href="/news/{n}">Example Bank rates Example {n} a buy</a></li>'
-            for n, when in rows
-        )
-        return f"<html><body><ul>{links}</ul></body></html>"
+def list_of(*rows):
+    links = "".join(
+        f'<li><a href="/news/{n}">{ago} ago Example Wire Example Bank rates Example {n} a buy</a></li>'
+        for n, ago in rows
+    )
+    return f"<html><body><ul>{links}</ul></body></html>"
 
-    pages = {
-        "https://news.example/list": listed((1, MORNING), (2, MORNING - timedelta(hours=9))),
-        "https://news.example/list/2": listed(
-            (3, MORNING - timedelta(hours=12)), (4, MORNING - timedelta(hours=30))
-        ),
-        "https://news.example/list/3": listed((5, MORNING - timedelta(hours=40))),
-    }
-    source = {"id": "x", "name": "X", "kind": "links", "layer": "reporting", "topic": "markets", "pages": 6,
+
+def test_what_scrolls_off_a_busy_list_is_kept_until_morning():
+    source = {"id": "x", "name": "Example Wire", "kind": "links", "layer": "reporting", "topic": "markets", "often": True,
               "match": "^/news/", "url": "https://news.example/list"}  # fmt: skip
-    collector = Collector(fetcher(pages), store.blobs(), store.tables())
-    found = asyncio.run(collector.one(source, MORNING - timedelta(days=1), MORNING))
-    assert sorted(i.url[-1] for i in found) == ["1", "2", "3", "4"], "page 3 is older than the last edition"
+    now = datetime.now(UTC)
+    for shown in (list_of((1, "2 hours"), (2, "50m")), list_of((3, "10 minutes"))):
+        reader = Collector(fetcher({source["url"]: shown}), store.blobs(), store.tables())
+        found = asyncio.run(reader.one(source, now - timedelta(days=1), now))
+    assert [i.title for i in found] == [f"Example Bank rates Example {n} a buy" for n in (3, 2, 1)]
+    assert all(i.published for i in found), "50m ago is a time too"

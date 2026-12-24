@@ -75,6 +75,7 @@ def read_feed(source: Source, page: Page, now: datetime) -> list[Item]:
 
 
 _TITLE_TAGS = ".//h1|.//h2|.//h3|.//h4|.//h5"
+_AGE = re.compile(r"^(?:\d{1,2}|an?|one)\s*(?:m|min|minute|h|hr|hour|d|day)s?\s+ago\s+", re.I)
 
 
 def _address(link: Any) -> str:
@@ -131,6 +132,8 @@ def read_links(source: Source, page: Page, now: datetime) -> list[Item]:
         title = words if len(words) >= 25 and not link.xpath(_TITLE_TAGS) else ""
         if not title and headings:
             title = tidy(" ".join(headings[0].itertext()))
+        if aged := _AGE.match(title):  # "2 hours ago ExampleWire A headline"
+            title = title[aged.end() :].removeprefix(source["name"]).strip()
         if len(title) < 6:
             continue
         around = tidy(" ".join(boxes[-1].itertext()))

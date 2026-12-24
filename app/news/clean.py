@@ -72,8 +72,9 @@ def article(page: Page) -> Article:
             raise ValueError("this isn't a page of text")
         return Article("", page.text[:60_000], "", "")
     tree = lxml_html.fromstring(page.body)
-    whole = page.text
+    whole, held_back = page.text, 0
     if closed := _for_subscribers(tree):
+        held_back = max(len(tidy(part.text_content())) for part in closed)
         for part in closed:
             if part.getparent() is not None:
                 part.drop_tree()
@@ -88,6 +89,8 @@ def article(page: Page) -> Article:
         text = "\n".join(
             filter(None, (tidy(p.text_content()) for p in tree.xpath("//p|//li|//h2|//h3|//td")))
         )
+    if held_back > len(text) or (held_back and len(text) < 300):
+        raise ValueError("most of this page is for subscribers")
     title = tidy(getattr(found, "title", "") or tree.findtext(".//title") or "")
     published = _published(tree)
     if not published and (day := getattr(found, "date", None)):

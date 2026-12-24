@@ -1,0 +1,24 @@
+{
+ "source": "yahoo-markets",
+ "url": "https://finance.yahoo.com/topic/stock-market-news/",
+ "type": "text/html; charset=utf-8",
+ "read_at": "2026-12-24T16:20:32Z",
+ "items": [
+  [
+   "2026-12-23T18:20:32Z",
+   "SpaceX stock pops after unprecedented Starship 'double catch,' reported Nvidia chip plan",
+   "https://finance.yahoo.com/markets/stocks/article/spacex-stock-pops-after-unprecedented-starship-double-catch-reported-nvidia-chip-plan-172203851.html"
+  ],
+  [
+   "2026-12-23T16:20:32Z",
+   "Wall St opens subdued after inflation data; AI worries linger",
+   "https://finance.yahoo.com/markets/articles/wall-st-opens-subdued-inflation-143356107.html"
+  ],
+  [
+   "2026-12-23T16:20:32Z",
+   "Why Sandisk Stock Plunged Today",
+   "https://finance.yahoo.com/markets/stocks/articles/why-sandisk-stock-plunged-today-000005369.html"
+  ]
+ ],
+ "body": "<meta charset=\"utf-8\"><html> <body id=\"atomic\"> <div id=\"svelte\"> <div id=\"nimbus-app\"><main><section> <section><section> <section id=\"main-content-wrapper\"> <div> <div> <section id=\"modular-block-ai-topstories-stock-market-news\"> <div> <div><div><div><div> <a href=\"https://finance.yahoo.com/markets/stocks/article/spacex-stock-pops-after-unprecedented-starship-double-catch-reported-nvidia-chip-plan-172203851.html\"> </a></div> <div> <section> <a href=\"https://finance.yahoo.com/markets/stocks/article/spacex-stock-pops-after-unprecedented-starship-double-catch-reported-nvidia-chip-plan-172203851.html\"><div> <h3>SpaceX stock pops after unprecedented Starship 'double catch,' reported Nvidia chip plan </h3></div> </a> <p>SpaceX (SPCX) stock jumped on Wednesday as the company reached a major launch milestone </p> <div> <div> <span><span>Yahoo Finance</span> <span>•</span> <span>22h ago</span> </span> <div> <span><a href=\"https://finance.yahoo.com/quote/SPCX/\"><span>SPCX</span> <span> </span></a> </span></div> </div></div> </section></div> </div></div> <div><ul> <li><div> <div> <section> <a href=\"https://finance.yahoo.com/markets/articles/wall-st-opens-subdued-inflation-143356107.html\"> </a> <div> <div> <a href=\"https://finance.yahoo.com/markets/articles/wall-st-opens-subdued-inflation-143356107.html\"> <h3>Wall St opens subdued after inflation data; AI worries linger </h3> </a></div> <div> <span><span>Reuters</span> <span>•</span> <span>1d ago</span> </span> </div> </div> </section></div></div> </li> <li><div> <div> <section> <a href=\"https://finance.yahoo.com/markets/stocks/articles/why-sandisk-stock-plunged-today-000005369.html\"> </a> <div> <div> <a href=\"https://finance.yahoo.com/markets/stocks/articles/why-sandisk-stock-plunged-today-000005369.html\"> <h3>Why Sandisk Stock Plunged Today </h3> </a></div> <div> <span><span>Motley Fool</span> <span>•</span> <span>1d ago</span> </span> </div> </div> </section></div></div> </li> </ul></div> </div></div></section> </div> </div> </section> </section></section></section> </main> </div> </div> </body> </html>"
+}

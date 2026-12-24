@@ -74,11 +74,16 @@ def last_close(exchange: Found, until: datetime) -> datetime:
 
 def on_the_close(items: list[Item], exchange: Found, close: datetime) -> list[Item]:
     """Reports on this session, the most useful first: about the close, and soon after it."""
-    names = re.compile(exchange["titles"], re.I)
+    names, others = re.compile(exchange["titles"], re.I), re.compile(exchange["not_titles"], re.I)
     found = []
     for item in items:
         when = parse_stamp(item.published)
-        if item.topic != "markets" or when is None or not names.search(item.title):
+        if (
+            item.topic != "markets"
+            or when is None
+            or not names.search(item.title)
+            or others.search(item.title)
+        ):
             continue
         closed, moved = bool(CLOSED.search(item.title)), bool(MOVED.search(item.title))
         in_time = when.date() >= close.date() if item.day_only else when >= close - SHORT_DAY
@@ -168,38 +173,37 @@ async def _checked_indices(
 
 async def _holds(room: Newsroom, claims: dict[str, str], source: Source) -> bool:
     """True when code and the claim check both find everything in the source."""
-    if any(in_sources(text, [source]) or VAGUE_DAY.search(text) for text in claims.values()):
-        return False
+    for text in claims.values():
+        if (found := in_sources(text, [source])) or VAGUE_DAY.search(text):
+            log.info("MARKET_CLAIM dropped: %s", (found or ["it gives no date"])[0][:120])
+            return False
     mark = config("scoring")["checks"]["support_pass_mark"]
     chances = await supported(room.ai, claims, [source], REPORTED, NOT_REPORTED)
+    log.info("MARKET_CLAIM chances=%s", [round(c, 2) for c in chances.values()])
     return all(chance >= mark for chance in chances.values())
 
 
 # --- Views on shares -----------------------------------------------------------------------------
 
 
-def about_shares(items: list[Item], calls_only: set[str]) -> list[Item]:
-    """Items that may carry a named analyst's view. The titles of ordinary market news say so."""
+def about_shares(items: list[Item]) -> list[Item]:
+    """Items whose title says they carry a view on a share."""
     rules = config("markets")["calls"]
     words, skip = re.compile(rules["words"], re.I), re.compile(rules["skip"], re.I)
     found = {
-        i.id: i
-        for i in items
-        if (i.source in calls_only or (i.topic == "markets" and words.search(i.title)))
-        and not skip.search(i.title)
+        i.id: i for i in items if i.topic == "markets" and words.search(i.title) and not skip.search(i.title)
     }
     return list(found.values())
 
 
-async def calls(room: Newsroom, items: list[Item], calls_only: set[str], earlier: list[Found]) -> list[Found]:
+async def calls(room: Newsroom, items: list[Item], earlier: list[Found]) -> list[Found]:
     """What named brokers, banks and analysts said about shares since the last edition."""
     markets = [e["place"] for e in followed(room)]
-    likely = about_shares(items, calls_only)
+    likely = about_shares(items)
     if not markets or not likely:
         return []
-    rules = config("markets")["calls"]
     with step("calls", items=len(likely)) as span:
-        picked = await _pick(room, likely, rules["read"])
+        picked = await _pick(room, likely, config("markets")["calls"]["read"])
         opened = await asyncio.gather(*(room.open_reports([i], [], 1) for i in picked))
         read = await asyncio.gather(*(_read(room, s) for one in opened for s in one))
         # One view from each article before a second from any, so one broker's list doesn't fill the day.
@@ -245,17 +249,12 @@ async def _checked(room: Newsroom, call: Found, source: Source) -> Found | None:
         return None  # a small company is worth the time only when the reader asked for it
     problem = wrong_with(call, source, room.until)
     if not problem:
-        side = SIDES[call["side"]].format(by=call["by"], stock=call["stock"])
-        chances = await supported(
-            room.ai,
-            {"said": call["said"], "why": call["why"], "side": side},
-            [source],
-            REPORTED,
-            NOT_REPORTED,
-        )
+        asked = {"said": call["said"], "side": SIDES[call["side"]].format(by=call["by"], stock=call["stock"])}
+        asked |= {"why": call["why"]} if call["why"] else {}
+        chances = await supported(room.ai, asked, [source], REPORTED, NOT_REPORTED)
         mark = config("scoring")["checks"]["support_pass_mark"]
         # The reason is put in fresh words, so it may score a little lower without being wrong.
-        if chances["said"] < mark or min(chances["why"], chances["side"]) < mark - 0.15:
+        if chances["said"] < mark or min(chances["side"], chances.get("why", 1.0)) < mark - 0.15:
             problem = (
                 f"the source may not support it ({', '.join(f'{k} {v:.2f}' for k, v in chances.items())})"
             )
@@ -273,8 +272,9 @@ async def _checked(room: Newsroom, call: Found, source: Source) -> Found | None:
 
 def wrong_with(call: Found, source: Source, until: datetime) -> str:
     """What code alone can find wrong with a view, or nothing."""
-    if not call["stock"] or not call["said"] or not call["why"]:
-        return "it gives no reason"
+    aims = "target" in call["said"].lower() and any(a.unit for a in facts.amounts(call["said"]))
+    if not call["stock"] or not (call["why"] or aims):
+        return "it gives neither a reason nor a target price"
     who = [w for w in re.findall(r"[^\W\d_][\w.&'’-]*", call["by"]) if w[0].isupper()]
     if not who or NOBODY.fullmatch(call["by"]):
         return "nobody is named"
@@ -300,11 +300,11 @@ def share(name: str) -> str:
 
 
 def choose(found: list[Found], follow: list[str], earlier: list[Found]) -> list[Found]:
-    """Shares the reader names come first, then a fair share for each market."""
+    """Shares the reader names come first, then a fair share for each market. A reason beats a bare target."""
     rules = config("markets")["calls"]
     told = {(share(c["stock"]), share(c["by"]), c["side"]) for c in earlier}
     fresh: dict[str, Found] = {}
-    for call in found:
+    for call in sorted(found, key=lambda c: not c["why"]):
         if (share(call["stock"]), share(call["by"]), call["side"]) not in told:
             fresh.setdefault(share(call["stock"]), call)
     named = [c for c in fresh.values() if any(_names(f, c["stock"]) for f in follow)]
@@ -359,8 +359,14 @@ def as_text(edition: Found) -> str:
     """Everything the brief says about the markets, for the podcast script and for Ask."""
     lines = [f"{m['place']}. {m['as_of']}. {close_text(m)}" for m in edition.get("markets") or []]
     lines += [
-        f"{c['stock']} ({c['place']}). {LABEL[c['side']]}, says {c['by']}, {c['said_on']}. {c['said']} {c['why']} "
-        f"Reported by {c['publisher']}."
+        " ".join(
+            [
+                f"{c['stock']} ({c['place']}). {LABEL[c['side']]}, says {c['by']}, {c['said_on']}.",
+                c["said"],
+                c["why"],
+                f"Reported by {c['publisher']}.",
+            ]
+        )
         for c in edition.get("calls") or []
     ]
     return "\n".join(lines)

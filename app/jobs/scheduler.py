@@ -18,6 +18,7 @@ from ..agents.client import Foundry, ModelFailed
 from ..news.dates import iso, parse_stamp
 from ..news.score import Taste
 from ..profile import DAYS, Profile, at, edition_days, load, zone
+from ..profile import sources as active_sources
 from ..security.fetch_guard import Fetcher
 from ..settings import ROOT
 from ..store import library
@@ -33,6 +34,7 @@ from .status_check import StatusDesk
 ACTIVE = "runs/active.json"
 STATUS_EVERY = 180
 REPORTS_EVERY = 900
+LISTS_EVERY = 1800
 KEEP_TRYING = timedelta(minutes=60)  # after an edition is due
 LATE_AFTER = timedelta(minutes=15)
 
@@ -99,6 +101,10 @@ class Scheduler:
         self._last[name] = time.monotonic()
         return True
 
+    def _idle(self) -> bool:
+        """No edition is being built."""
+        return self._child is None or self._child.returncode is not None
+
     def _start(self, work: Any) -> None:
         task = asyncio.create_task(work)
         self._tasks.add(task)
@@ -112,6 +118,8 @@ class Scheduler:
             return
         if self._due("status", STATUS_EVERY):
             self._start(self._status(profile, now))
+        if self._idle() and self._due("lists", LISTS_EVERY):
+            self._start(self._busy_lists(profile, now))
         await self._editions(profile, now)
         local = now.astimezone(zone(profile))
         check = profile["schedule"]["weekly_check"]
@@ -133,6 +141,15 @@ class Scheduler:
                 await desk.people_reports()
         except Exception as problem:
             log.exception("STATUS_CHECK_FAILED %s", type(problem).__name__)
+
+    async def _busy_lists(self, profile: Profile, now: datetime) -> None:
+        """Some lists show only their last few hours. Read them now, so nothing is gone by morning."""
+        from ..news.collect import Collector
+
+        collector = Collector(self.fetcher, self.blobs, self.tables)
+        for source in active_sources(profile):
+            if source.get("often"):
+                await collector.one(source, now, now)
 
     # --- Editions ----------------------------------------------------------------------------
 
@@ -157,8 +174,7 @@ class Scheduler:
             if json.dumps(active) != before:
                 await asyncio.to_thread(write_json, self.blobs, ACTIVE, active)
             waiting = [a for a in active if not a.get("over")]
-            idle = self._child is None or self._child.returncode is not None
-            if waiting and idle:
+            if waiting and self._idle():
                 path = f"runs/{waiting[0]['id']}/state.json"
                 state = await asyncio.to_thread(read_json, self.blobs, path) or {}
                 if self._due("launch", try_again_after(state.get("tries", 0))):

@@ -38,6 +38,9 @@ step. A run is named after its date, so running it twice gives one edition.
 | Record | Record each story, turn it back into text, and compare. Record again if a word or number differs | Voices, code |
 | Mix | Join the stories, set the loudness, and add chapters | Code |
 
+Every half hour the app also reads the lists marked `often` in `config/sources.yaml`, because what they show in the
+evening is gone by morning.
+
 A run starts 90 minutes before the edition is due. After ten runs, it starts three times as early as the slowest one,
 and never less than 45 minutes.
 

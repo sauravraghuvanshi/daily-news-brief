@@ -9,7 +9,7 @@ reason, the day and a link. The app never gives a view of its own, on the page, 
 **Rules.** A view gets in only when all of these are true:
 
 1. An article names the broker, bank, fund manager or analyst. "Analysts say" isn't enough.
-2. It gives a reason.
+2. It gives a reason or a target price. Views with a reason come first.
 3. Every number, name and date is in the article, and the decision model agrees that the article supports the
    view, the reason and the label.
 4. It's from the last four days, and the brief hasn't told the same view this week.
@@ -17,6 +17,12 @@ reason, the day and a link. The app never gives a view of its own, on the page, 
 
 Day trades, options, very cheap shares, commodities and crypto are never used. The words that decide this are in
 [config/markets.yaml](../../config/markets.yaml).
+
+**Sources.** They have to open from Azure, and be free to read. TradingView lists each change of rating or target
+price. Yahoo Finance, Economic Times, Mint, Business Standard, BusinessLine and Moneycontrol give the reasoning.
+TradingView's list shows only the latest 30, and most US ratings come out hours before an Indian morning, so the
+app reads it every half hour. Investing.com and Benzinga refuse Azure's addresses, and CNBC Pro is for
+subscribers.
 
 **Order.** Shares the reader follows by name come first. Then each market gets up to three.
 

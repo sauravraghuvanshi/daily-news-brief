@@ -11,9 +11,9 @@
 # owner   who owns it, when that isn't the name. Two brands of one owner count as one outlet.
 # page    the address to show people, when "url" is a version made for machines.
 # covers  the names in a profile's "follow" lists that this source reports on directly.
-# pages   how many pages of a list to read, when one page holds only a few hours.
-# calls   true when it carries only what brokers say about shares. Its items go to "Stocks to watch"
-#         and never become stories.
+# often   true for a busy list that shows only its last few hours. The app reads it every half hour.
+# calls   true when it's used only for the markets part: how a market closed, and what analysts say.
+#         Its items never become stories.
 #
 # After a change, run: python scripts/test_sources.py
 
@@ -105,7 +105,12 @@ sources:
   - { id: cnbc-earnings, name: CNBC, owner: Versant, kind: feed, layer: reporting, topic: markets, url: "https://www.cnbc.com/id/15839135/device/rss/rss.html", covers: [global technology earnings] }
   - { id: marketwatch, name: MarketWatch, owner: News Corp, kind: feed, layer: reporting, topic: markets, url: "https://feeds.content.dowjones.io/public/rss/mw_topstories", covers: [US market, S&P 500] }
   - { id: wsj-markets, name: The Wall Street Journal, owner: News Corp, kind: feed, layer: reporting, topic: markets, url: "https://feeds.content.dowjones.io/public/rss/RSSMarketsMain", covers: [US market, S&P 500] }
-  - { id: investing-ratings, name: Investing.com, kind: links, match: "^/news/analyst-ratings/.+-\\d+$", pages: 6, layer: reporting, topic: markets, calls: true, url: "https://www.investing.com/news/analyst-ratings", covers: [US technology shares] }
+  - { id: tradingview-ratings, name: TradingView, kind: links, match: "^/news/.+", often: true, layer: reporting, topic: markets, calls: true, url: "https://www.tradingview.com/news/top-providers/tradingview/", covers: [US technology shares] }
+  - { id: yahoo-markets, name: Yahoo Finance, owner: Yahoo, kind: links, match: "^/(?!personal-finance|video|quote)[a-z-]+/.+\\.html$", layer: reporting, topic: markets, calls: true, url: "https://finance.yahoo.com/topic/stock-market-news/", covers: [US market, US technology shares] }
+  - { id: yahoo-tech, name: Yahoo Finance, owner: Yahoo, kind: links, match: "^/(?!personal-finance|video|quote)[a-z-]+/.+\\.html$", layer: reporting, topic: markets, calls: true, url: "https://finance.yahoo.com/topic/tech/", covers: [US technology shares] }
+  - { id: yahoo-earnings, name: Yahoo Finance, owner: Yahoo, kind: links, match: "^/(?!personal-finance|video|quote)[a-z-]+/.+\\.html$", layer: reporting, topic: markets, calls: true, url: "https://finance.yahoo.com/topic/earnings/", covers: [global technology earnings] }
+  - { id: thestreet, name: TheStreet, owner: Arena Group, kind: feed, layer: reporting, topic: markets, calls: true, url: "https://www.thestreet.com/.rss/full/", covers: [US technology shares] }
+  - { id: kiplinger, name: Kiplinger, owner: Future, kind: feed, layer: reporting, topic: markets, calls: true, url: "https://www.kiplinger.com/feed/all", covers: [US market] }
   - { id: digitimes, name: DIGITIMES, kind: feed, layer: reporting, topic: markets, url: "https://www.digitimes.com/rss/daily.xml", covers: [semiconductors] }
   - { id: trendforce, name: TrendForce, kind: links, match: "^/news/20\\d\\d/.+", layer: reporting, topic: markets, url: "https://www.trendforce.com/news/", covers: [semiconductors, storage] }
   - { id: trendforce-research, name: TrendForce, kind: links, match: "^/presscenter/news/20\\d+-\\d+\\.html", layer: reporting, topic: markets, url: "https://www.trendforce.com/presscenter/news", covers: [semiconductors, storage] }

@@ -11,7 +11,8 @@ app leaves that part out.
 | Left out or changed | Why |
 |---|---|
 | The Register, Lobsters, MediaNama, Blocks and Files, CNBC-TV18 | Their rules don't allow this use |
-| CNBC Pro's daily list of analysts' calls | It's for subscribers only. Investing.com's free list covers the same banks |
+| CNBC Pro's daily list of analysts' calls | It's for subscribers only. TradingView's free list covers the same banks |
+| Investing.com, Benzinga, MarketScreener | They refuse Azure's addresses |
 | MarketWatch and The Wall Street Journal | Their feeds may be read but their pages may not, so the app uses the summaries |
 | The Indian Express, ChinAI, VentureBeat, Scroll | They open from a home connection but refuse cloud addresses such as Azure's |
 | Hacker News | Read through its search service, which gives points and dates in one request |

@@ -1,0 +1,24 @@
+{
+ "source": "thestreet",
+ "url": "https://www.thestreet.com/.rss/feed/an-id.xml",
+ "type": "text/xml; charset=utf-8",
+ "read_at": "2026-12-24T16:22:16Z",
+ "items": [
+  [
+   "2026-12-24T16:17:00Z",
+   "Universal Orlando delivers a pricey verdict to Epic Universe fans",
+   "https://www.thestreet.com/entertainment/universal-orlando-delivers-a-pricey-verdict-to-epic-universe-fans"
+  ],
+  [
+   "2026-12-24T16:07:00Z",
+   "Costco makes major change that reshapes the member experience",
+   "https://www.thestreet.com/retail/costco-adds-doordash-uber-eats-partners-reshapes-member-experience"
+  ],
+  [
+   "2026-12-24T16:05:10Z",
+   "A hidden Turks and Caicos getaway is the top private island resort for the fourth year in a row",
+   "https://www.thestreet.com/travel/a-hidden-turks-and-caicos-getaway-is-the-top-private-island-resort-for-the-fourth-year-in-a-row"
+  ]
+ ],
+ "body": "<rss xmlns:dc=\"http://purl.org/dc/elements/1.1/\" xmlns:content=\"http://purl.org/rss/1.0/modules/content/\" xmlns:atom=\"http://www.w3.org/2005/Atom\" xmlns:media=\"http://search.yahoo.com/mrss/\" version=\"2.0\"><channel><title>TST (Full) - (Official Feed)</title><link>https://www.thestreet.com</link><atom:link href=\"https://www.thestreet.com/.rss/feed/an-id.xml\" rel=\"self\" type=\"application/rss+xml\"/><atom:link href=\"https://pubsubhubbub.appspot.com/\" rel=\"hub\"/><item><title>Universal Orlando delivers a pricey verdict to Epic Universe fans</title><description>Annual passholders can finally get into Universal’s newest park, but there's a major catch.</description><link>https://www.thestreet.com/entertainment/universal-orlando-delivers-a-pricey-verdict-to-epic-universe-fans</link><guid isPermaLink=\"true\">https://www.thestreet.com/entertainment/universal-orlando-delivers-a-pricey-verdict-to-epic-universe-fans</guid><pubDate>Thu, 24 Dec 2026 16:17:00 GMT</pubDate><content:encoded>Loyal customers usually get the best deals. They also tend to be the first ones asked to pay for something new. That tension has followed Universal Epic Univers</content:encoded><media:content>universal-orlando Orlando Sentinel / Getty Images A security guard is posted at the parking turnstile to Universal Orlando, Tuesday, March 17, 2020, in Orlando,</media:content><media:content>trv-ust-epic-universe-previews-os Universal Orlando adds Epic Universe to annual passes, raising Florida resident prices by $120 to $370 as park revenue falls 4</media:content></item><item><title>Costco makes major change that reshapes the member experience</title><description>Costco has made shopping easier for members, but its latest move delivers something even better.</description><link>https://www.thestreet.com/retail/costco-adds-doordash-uber-eats-partners-reshapes-member-experience</link><guid isPermaLink=\"true\">https://www.thestreet.com/retail/costco-adds-doordash-uber-eats-partners-reshapes-member-experience</guid><pubDate>Thu, 24 Dec 2026 16:07:00 GMT</pubDate><content:encoded>When I first joined Costco, it had a website, but you couldn’t actually buy anything there. For most of the chain’s existence, the company’s business model revo</content:encoded><media:content>costco-card-lead Shutterstock A person pushes a shopping cart while holding a Costco membership card.</media:content><media:content>uber-eats_3 Costco has partnered with Uber Eats. Shutterstock A person is delivering food for Uber Eats. Lead</media:content></item><item><title>A hidden Turks and Caicos getaway is the top private island resort for the fourth year in a row</title><description>Ambergris Cay nabbed a 2026 World Travel Awards title for a leading private island resort.</description><link>https://www.thestreet.com/travel/a-hidden-turks-and-caicos-getaway-is-the-top-private-island-resort-for-the-fourth-year-in-a-row</link><guid isPermaLink=\"true\">https://www.thestreet.com/travel/a-hidden-turks-and-caicos-getaway-is-the-top-private-island-resort-for-the-fourth-year-in-a-row</guid><pubDate>Thu, 24 Dec 2026 16:05:10 GMT</pubDate><content:encoded>While there is no shortage of hotels and resorts in Turks and Caicos, the concept of “escaping it all” on a beautiful island in the middle of the endless turquo</content:encoded><media:content>ambergris-cay Ambergris Cay Ambergris Cay</media:content><media:content>ambergris-cay Ambergris Cay is a private island with 31 villas and bungalows. Ambergris Cay Ambergris Cay</media:content></item></channel></rss>"
+}

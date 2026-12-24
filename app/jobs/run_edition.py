@@ -283,7 +283,7 @@ class Run:
         earlier = [c for i in past for c in (library.edition(self.blobs, i) or {}).get("calls", [])]
         try:
             closes, calls = await asyncio.gather(
-                markets.closes(room, room.seen), markets.calls(room, room.seen, self.calls_only, earlier)
+                markets.closes(room, room.seen), markets.calls(room, room.seen, earlier)
             )
         except (ModelFailed, KeyError, ValueError) as problem:
             log.warning("MARKETS_FAILED %s: %s", type(problem).__name__, problem)

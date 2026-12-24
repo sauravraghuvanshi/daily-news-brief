@@ -1,0 +1,24 @@
+{
+ "source": "tradingview-ratings",
+ "url": "https://www.tradingview.com/news/top-providers/tradingview/",
+ "type": "text/html; charset=utf-8",
+ "read_at": "2026-12-24T16:20:32Z",
+ "items": [
+  [
+   "2026-12-24T16:00:00Z",
+   "Casino, Guichard-Perrachon S.A. (CO) Agrees to €390M Injection and c. €1,140M Net Debt Reduction",
+   "https://www.tradingview.com/news/tradingview:fb0a191cc8aae:0-casino-guichard-perrachon-s-a-co-agrees-to-390m-injection-and-c-1-140m-net-debt-reduction/"
+  ],
+  [
+   "2026-12-24T16:00:00Z",
+   "Casino, Guichard-Perrachon S.A. (CO) Warns Restructuring Delay Could Leave Q2 2027 Unfunded",
+   "https://www.tradingview.com/news/tradingview:c36a83f5d10dd:0-casino-guichard-perrachon-s-a-co-warns-restructuring-delay-could-leave-q2-2027-unfunded/"
+  ],
+  [
+   "2026-12-24T16:00:00Z",
+   "Moderna, Inc. (MRNA) Reports 54% Fewer Metabolic Events in Study",
+   "https://www.tradingview.com/news/tradingview:8202189521216:0-moderna-inc-mrna-reports-54-fewer-metabolic-events-in-study/"
+  ]
+ ],
+ "body": "<meta charset=\"utf-8\"><html> <body><div> <main id=\"tv-content\"> <div id=\"js-category-content\"> <div><div><div><div><div><div><div><a href=\"https://www.tradingview.com/news/tradingview:fb0a191cc8aae:0-casino-guichard-perrachon-s-a-co-agrees-to-390m-injection-and-c-1-140m-net-debt-reduction/\"><article><div><div><div><ul><li></ul></div><span><relative-time><time datetime=\"Thu, 24 Dec 2026 16:00:00 GMT\">20 minutes ago</time></relative-time></span><span><span>TradingView</span></span></div><div>Casino, Guichard-Perrachon S.A. (CO) Agrees to €390M Injection and c. €1,140M Net Debt Reduction</div></div></article></a><a href=\"https://www.tradingview.com/news/tradingview:c36a83f5d10dd:0-casino-guichard-perrachon-s-a-co-warns-restructuring-delay-could-leave-q2-2027-unfunded/\"><article><div><div><div><ul><li></ul></div><span><relative-time><time datetime=\"Thu, 24 Dec 2026 16:00:00 GMT\">20 minutes ago</time></relative-time></span><span><span>TradingView</span></span></div><div>Casino, Guichard-Perrachon S.A. (CO) Warns Restructuring Delay Could Leave Q2 2027 Unfunded</div></div></article></a><a href=\"https://www.tradingview.com/news/tradingview:8202189521216:0-moderna-inc-mrna-reports-54-fewer-metabolic-events-in-study/\"><article><div><div><div><ul><li></ul></div><span><relative-time><time datetime=\"Thu, 24 Dec 2026 16:00:00 GMT\">20 minutes ago</time></relative-time></span><span><span>TradingView</span></span></div><div>Moderna, Inc. (MRNA) Reports 54% Fewer Metabolic Events in Study</div></div></article></a></div></div></div></div></div></div></div></div> </main> </div> </body> </html>"
+}

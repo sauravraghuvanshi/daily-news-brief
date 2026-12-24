@@ -151,3 +151,9 @@ def test_a_quote_must_be_word_for_word():
     assert made_up_quotes('She wrote: "We got this wrong ... we\'re sorry."', source) == []
     assert made_up_quotes('The "Help desk" opens in May.', source) == []
     assert made_up_quotes('She wrote: "Nobody was ever at risk."', source) == ["Nobody was ever at risk."]
+
+
+def test_the_fed_and_the_federal_reserve_are_one_name():
+    assert all(name_known(word, "The US Fed may raise rates.") for word in ("Federal", "Reserve"))
+    assert name_known("Fed", "The Federal Reserve may raise rates.")
+    assert not name_known("Federal", "FedEx raised its prices.")

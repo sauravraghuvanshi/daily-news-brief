@@ -182,7 +182,7 @@ def keep(source: dict, page: Page, every: list, now: datetime) -> str:
         small = Page(page.url, 200, {"content-type": page.headers.get("content-type", "")}, body.encode())
         again = read(source, small, now)[: len(items)]
         if shown(again) == shown(items) and len(body) < 40_000:
-            sample = {"source": source["id"], "url": page.url, "type": page.headers.get("content-type", ""),
+            sample = {"source": source["id"], "url": LONG_ID.sub("an-id", page.url), "type": page.headers.get("content-type", ""),
                       "read_at": iso(now), "items": shown(items), "body": body}  # fmt: skip
             SAMPLES.mkdir(parents=True, exist_ok=True)
             text = json.dumps(sample, ensure_ascii=False, indent=1) + "\n"

@@ -23,7 +23,7 @@ _PATTERNS = [
     (re.compile(rf"\b{_MONTH}\s+(\d{{1,2}})(?:st|nd|rd|th)?\b(?!\s*,?\s*20\d\d)", re.I), ("b", "d")),
     (re.compile(rf"\b(\d{{1,2}})\s+{_MONTH}(?!\s*,?\s*20\d\d)\b", re.I), ("d", "b")),
 ]
-_AGO = re.compile(r"\b(\d{1,2}|an?|one)\s+(minute|min|hour|hr|day)s?\s+ago\b", re.I)
+_AGO = re.compile(r"\b(\d{1,2}|an?|one)\s*(minute|min|m|hour|hr|h|day|d)s?\s+ago\b", re.I)
 
 
 def find_date(text: str, now: datetime) -> datetime | None:
