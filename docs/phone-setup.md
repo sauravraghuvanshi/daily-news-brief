@@ -22,6 +22,8 @@ Open the app's address on your phone and sign in before you start.
 4. Open the show, tap **More**, then **Settings**, and turn on automatic downloads. The episode is then on
    your phone before you leave.
 
+To use YouTube Music instead, see [below](#youtube-music-spotify-and-audible).
+
 **3. Optional: play it when you get in the car**
 
 On iOS 27:
@@ -62,6 +64,8 @@ these:
 
 Turn on automatic downloads for the show, so the episode is ready before you leave.
 
+To use YouTube Music instead, see [below](#youtube-music-spotify-and-audible).
+
 **3. Optional: play it when you get in the car**
 
 With Android Auto, open Pocket Casts or AntennaPod once from the car's screen. After that, press play on the
@@ -73,12 +77,24 @@ steering wheel. To start it without a tap, some phones have a routine for this: 
 1. Open **Settings**, then **Digital Wellbeing**.
 2. In **App timers**, give each social app a few minutes a day. Or in **Focus mode**, pause them for the morning.
 
+## YouTube Music, Spotify and Audible
+
+**YouTube Music** works, on iPhone and Android:
+
+1. Copy your podcast link from the app's **Settings**, under **Podcast**.
+2. In YouTube Music, tap **Library**, then **Podcast** at the top.
+3. Tap **Add podcast** at the bottom right, then **Add a podcast by RSS feed**, and accept the notice.
+4. Paste the link and tap **Add**. The show can take a few minutes to appear. Your link goes through Google's servers.
+
+**Spotify and Audible** don't let a listener add a show by its link, so your private podcast can't go there.
+
 ## If something doesn't work
 
 | Problem | Try |
 |---|---|
 | There's no button to turn on alerts | On an iPhone, open the app from the Home Screen icon, not from Safari |
+| "This browser's alert service isn't answering" | Close the browser fully, open it again and try once more. If it still fails, turn alerts on from your phone |
 | You said no to alerts by mistake | Allow notifications for the app in your phone's settings, then try again |
 | The podcast app can't find the show | Copy the whole link again, including `https://` |
 | The link got out | In **Settings**, under **Podcast**, tap **Create a new link**. The old one stops at once, so follow the new one |
-| You're asked to sign in again | Sign-in lasts up to 30 days. The podcast and alerts carry on without it |
+| You're asked to sign in again | Closing the browser can end your sign-in, and it lasts 30 days at most. Say yes when Microsoft asks whether to stay signed in. The podcast and alerts carry on without it |
