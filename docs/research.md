@@ -46,6 +46,16 @@ Done on 23 and 24 December 2026, from a live Azure subscription in India.
   minutes after the deployment says it's finished. So the pipeline waits until the live app reports the new commit.
 - A Basic B1 starved when it opened 106 sources at once, and good sites timed out. It now opens ten at a time.
 
+**azd and GitHub Actions**
+
+- `azd up` packs the app before it creates Azure's resources, unless `azure.yaml` says otherwise. Our package needs the
+  agents, so the order is set there.
+- azd reads `.webappignore` more loosely than Git. The rule `/*.md` left every `.md` file out, in every folder, and with
+  them the AI prompts. So the app now checks that every file in its package arrived.
+- GitHub's proof of identity lasts five minutes, and updating a Foundry resource once took twelve. The pipeline fetches the
+  token it needs later while the proof is still good.
+- After a force push that replaces the first commit, GitHub starts no push workflows. An ordinary push does.
+
 **Foundry**
 
 - A call to an agent can't set its own answer format or reasoning effort. Both belong to the agent's version.

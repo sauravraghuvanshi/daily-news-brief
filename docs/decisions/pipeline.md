@@ -10,8 +10,9 @@ identity has rights on one resource group, and can give out only the five roles 
 the repo by its permanent ID, so someone who later takes the same name gets nothing. The trust is tied to
 `main` rather than a GitHub environment, because environments need a paid plan on private repos.
 
-**If a deployment is bad.** The pipeline checks the live app for the exact commit, storage, one small model
-call and the sign-in wall. If any of them fails, it puts the last good version back and marks the run as failed.
-Basic B1 has no staging slots, so the app is unavailable for a minute or so while it restarts.
+**If a deployment is bad.** The pipeline checks the live app for the exact commit, every file in its package,
+storage, one small model call and the sign-in wall. If any of them fails, it puts the last good version back
+and marks the run as failed. Basic B1 has no staging slots, but the old version keeps answering until the new
+one is ready.
 
 **What would change it.** `azd` learning to use narrower rights.
