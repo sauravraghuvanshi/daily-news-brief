@@ -24,7 +24,7 @@ jobs:
     needs: checks
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 80 # long enough to put the last good version back on a slow day
     permissions:
       contents: read
       id-token: write # to sign in to Azure with a short-lived token
@@ -64,6 +64,9 @@ jobs:
           client-id: ${{ vars.AZURE_CLIENT_ID }}
           tenant-id: ${{ vars.AZURE_TENANT_ID }}
           subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      # GitHub's proof of identity lasts five minutes, and updating Azure can take longer. A token
+      # fetched now lasts an hour, so publishing the agents still works at the end of a slow update.
+      - run: az account get-access-token --resource https://ai.azure.com --output none
       - run: azd config set auth.useAzCliAuth true
       - name: Update Azure and publish the agents
         run: azd provision --no-prompt
@@ -71,6 +74,13 @@ jobs:
         run: azd deploy --no-prompt
       - name: Check the live app
         run: python scripts/smoke.py --expect-commit "$GITHUB_SHA"
+      - name: Sign in again
+        if: failure()
+        uses: azure/login@dd104cccd42cbd608de2c6d3d0c5822097a29b4e # v3.1.1
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
       - name: Put the last good version back
         if: failure()
         env:

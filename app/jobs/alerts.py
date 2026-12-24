@@ -15,6 +15,8 @@ from ..telemetry import log
 
 def send(tables: Tables, message: dict[str, Any]) -> int:
     """Returns how many devices accepted it. A device that has gone is forgotten."""
+    # Push services want a way to reach the sender, and it must be https.
+    contact = settings().base_url if settings().base_url.startswith("https:") else "https://localhost"
     sent = 0
     for device in tables.rows("devices", "device"):
         try:
@@ -22,8 +24,7 @@ def send(tables: Tables, message: dict[str, Any]) -> int:
                 subscription_info=device["subscription"],
                 data=json.dumps(message),
                 vapid_private_key=secret(ALERT_KEY),
-                # Push services want a way to reach the sender. The app's address is enough.
-                vapid_claims={"sub": settings().base_url},
+                vapid_claims={"sub": contact},
                 ttl=3600,
                 timeout=15,
             )

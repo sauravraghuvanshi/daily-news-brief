@@ -118,7 +118,7 @@ FINE = {
     "Hugging Face": [json.dumps({"included": [{**HF_REPORT, "attributes": {**HF_REPORT["attributes"], "ends_at": "2027-01-04T05:50:00Z"}}]})],
 }  # fmt: skip
 TROUBLE = {
-    "OpenAI": [json.dumps({"components": [{"name": "Chat", "status": "major_outage"}]}), json.dumps({"incidents": [INCIDENT, OVER]})],
+    "OpenAI": [json.dumps({"components": [{"name": "Chat", "status": "major_outage"}], "incidents": [INCIDENT]}), json.dumps({"incidents": [INCIDENT, OVER]})],
     "Claude": [CLAUDE_PAGE.format(part="major_outage", incident=CLAUDE_BOX)],
     "Azure": [AZURE_FEED.format(AZURE_ITEM)],
     "Microsoft 365": [json.dumps(M365_POST), json.dumps([])],

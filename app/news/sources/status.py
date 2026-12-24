@@ -295,6 +295,8 @@ def read_status(service: dict, pages: list[Page], now: datetime) -> Reading:
             raise ValueError(f"the status page answered {page.status}")
     reading = STATUS_READERS[service["kind"]](service, pages)
     reading.checked = iso(now)
+    # Some services list an open incident on two pages.
+    reading.incidents = list({i.id: i for i in reading.incidents}.values())
     for incident in reading.incidents:
         when = parse_stamp(incident.started) or find_date(incident.started, now)
         incident.started = iso(when) if when and when.year > 2000 else ""
