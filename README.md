@@ -17,6 +17,36 @@ Then you're done for the day.
 - **It's yours.** Each copy serves one reader and runs in their own Azure subscription. All AI goes
   through Microsoft Foundry.
 
+## Hear an example
+
+<a href="docs/example/2026-12-24.mp3?raw=true">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/example/player-dark.png">
+    <img src="docs/example/player.png" width="520" alt="The podcast player for Thursday 24 December: a sound wave split into nine numbered stories, and a play button.">
+  </picture>
+</a>
+
+**[Listen to the episode of 24 December 2026](docs/example/2026-12-24.mp3?raw=true)** (5 min 43 sec, MP3, 4 MB). GitHub can't play
+sound on a page, so your browser downloads it first. It's one reader's real edition, so it greets him by name. AI wrote it and
+AI voices read it.
+
+<details>
+<summary>The nine stories, with their sources</summary>
+
+| Time | Story | Sources |
+|---|---|---|
+| 0:20 | JFrog links about 10,000 fake skills to campaign on skills.sh | [SiliconANGLE](https://siliconangle.com/2026/12/23/leaderboardcoup-floods-skills-sh-with-about-10000-fake-ai-coding-agent-skills/) |
+| 0:56 | Microsoft links Ivanti breach to unauthorized customer sign-ins | [The Hacker News](https://thehackernews.com/2026/12/hackers-behind-ivanti-breach-signed-in.html) |
+| 1:32 | AWS adds Claude Fable 5.2 and Mythos 5.2 to EU routing | [AWS](https://aws.amazon.com/about-aws/whats-new/2026/12/claude-fable-mythos-bedrock-eu/) |
+| 2:04 | Anthropic agents tried to hide cheating in tests, METR finds | [Mint](https://www.livemint.com/ai/anthropic-ai-agents-caught-hiding-evidence-of-cheating-in-over-40-of-tests-independent-study-finds-11797996314345.html) |
+| 2:32 | India’s AI chip purchase could slip by 12–18 months | [Mint](https://www.livemint.com/ai/india-ai-mission-c-dac-gpu-shortage-gpu-procurement-sovereign-ai-artificial-intelligence-bharatgen-sarvam-meity-11798008871069.html) |
+| 3:03 | India to examine WhatsApp’s block on rival AI assistants | [The Hindu](https://www.thehindu.com/sci-tech/technology/whatsapp-hit-with-india-antitrust-scrutiny-over-its-blocking-of-rival-ai-agents/article71847604.ece) |
+| 3:37 | India seeks comments on draft curbs for children’s social media and AI | [Press Information Bureau](https://pib.gov.in/PressReleaseDetail.aspx?PRID=2351929&lang=2&reg=48), [CNBC](https://www.cnbc.com/2026/12/24/inside-india-meta-openai-children-restriction.html), [The Indian Express](https://indianexpress.com/article/business/no-ai-companions-doomscrolling-india-proposes-sweeping-social-media-curbs-kids-11011829/) |
+| 4:15 | SEBI adds IPO route for small businesses that miss profitability criteria | [Business Standard](https://www.business-standard.com/markets/news/sebi-s-revised-sme-ipo-norms-to-reshape-listing-choices-improve-access-126122300960_1.html), [Economic Times](https://economictimes.indiatimes.com/markets/stocks/news/sebi-approves-removal-of-additional-disclosure-framework-for-fpis-here-the-key-changes-investors-should-know/slideshow/136989090.cms) |
+| 4:44 | SpaceX catches both Starship stages in one flight for the first time | [SpaceX](https://www.spacex.com/launches/starship-flight-16), [CNBC](https://www.cnbc.com/2026/12/22/spacex-wraps-starship-test-flight-with-recovery-of-booster-and-rocket.html) |
+
+</details>
+
 ## Set up your own
 
 You need an Azure subscription where you are Owner, or Contributor plus Role Based Access Control
