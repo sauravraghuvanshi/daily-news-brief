@@ -75,7 +75,7 @@ cryptography==51.0.1
     #   pywebpush
 dateparser==1.5.1
     # via htmldate
-fastapi==0.168.3
+fastapi==0.168.4
     # via -r requirements.in
 feedparser==6.0.14
     # via -r requirements.in
