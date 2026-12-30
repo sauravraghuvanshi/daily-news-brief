@@ -8,7 +8,11 @@ Then you're done for the day.
   <img src="docs/screenshots/today-phone.png" width="240" alt="Today's edition on a phone: the date, a sound wave split into numbered stories, and large play controls.">
   <img src="docs/screenshots/story-phone-dark.png" width="240" alt="A story in dark mode: headline, summary, why it matters, its sources, and buttons to like, dislike and save.">
   <img src="docs/screenshots/end-phone.png" width="240" alt="The end of the edition: one thing to remember, and the words You're done for today.">
+</p>
+<p>
   <img src="docs/screenshots/reads-phone.png" width="240" alt="Weekly reads on a phone, with made-up names: links to its four groups, then an essay by a chief technology officer, what it argues and why to read it.">
+  <img src="docs/screenshots/status-phone.png" width="240" alt="Is anything down, on a phone, with made-up names: one service with a major problem, one with a smaller one, and what each company says about it.">
+  <img src="docs/screenshots/taste-phone.png" width="240" alt="My taste on a phone: what the app has learned from votes, in plain sentences such as You like Cloud services, each with a way to pause or delete it.">
 </p>
 
 - **One edition a day**, ready before you leave home. No feed, no streaks, no unread counts.
