@@ -16,11 +16,15 @@ test('shows the list in its groups, each read with its author, source and a way 
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Weekly reads');
   await expect(page.getByRole('heading', { level: 2 })).toHaveText([
     'People running tech and AI',
-    'Banks and markets',
     'Engineering and startups',
+    'Outlooks and predictions',
+    'Banks and markets',
     'Other lists',
   ]);
-  await expect(page.getByText('Saturday 2 January. 4 reads.')).toBeVisible();
+  await expect(page.getByText('Saturday 2 January. 5 reads.')).toBeVisible();
+  await expect(page.getByRole('region', { name: 'Outlooks and predictions' })).toContainText(
+    'Forecasts are often wrong.',
+  );
   const first = card(page, 'What our worst launch taught us');
   await expect(first).toContainText('Meera Rao, CTO of Example Cloud');
   await expect(first).toContainText('Example Cloud, 29 December 2026. 6 min read.');
@@ -30,6 +34,14 @@ test('shows the list in its groups, each read with its author, source and a way 
   await expect(away).toHaveAttribute('rel', 'noopener noreferrer');
   // Some publishers give only a month.
   await expect(card(page, 'Credit after the rate rises')).toContainText('Example Bank, December 2026');
+});
+
+test('each group is one tap away', async ({ page, open }) => {
+  await open('/reads');
+  await page.getByRole('navigation', { name: 'Go to' }).getByRole('link', { name: 'Outlooks' }).click();
+  const heading = page.getByRole('heading', { name: 'Outlooks and predictions' });
+  await expect(heading).toBeFocused();
+  await expect(heading).toBeInViewport();
 });
 
 test('a like is sent at once, and the read is then in its own list', async ({ page, open }) => {

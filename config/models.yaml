@@ -87,8 +87,11 @@ jobs:
   write: { use: gpt-6.2-sol, backup: gpt-6.1-sol, effort: medium }
   script: { use: gpt-6.2-sol, backup: gpt-6.1-sol, effort: low }
   check: { use: decision, backup: gpt-6-luna }
-  # Choosing and summing up weekly reads. One long article each, so a smaller model does it well.
+  # Choosing weekly reads and writing their podcasts.
   reads: { use: gpt-6.1-sol, backup: gpt-6.1-terra, effort: low }
+  # Summing them up. In a side-by-side on 30 December, Terra did 19 long articles as well as Sol, at
+  # 1 cent each instead of 2.
+  sum_up: { use: gpt-6.1-terra, backup: gpt-6.1-sol, effort: low }
   second_reader: { use: gpt-6.1-terra, backup: gpt-6-luna, effort: low }
   taste: { use: gpt-6.1-terra, backup: gpt-6.1-sol, effort: low }
   setup: { use: gpt-6.1-sol, backup: gpt-6.1-terra, effort: low }

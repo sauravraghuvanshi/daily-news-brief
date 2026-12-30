@@ -2,7 +2,7 @@
 
 ```mermaid
 flowchart LR
-  sources["About 140 news sources<br/>73 blogs for weekly reads<br/>11 status pages"] --> app
+  sources["About 140 news sources<br/>120 blogs for weekly reads<br/>11 status pages"] --> app
   subgraph group["One resource group in your subscription"]
     app["App Service<br/>pages, API, clock, runs"]
     storage["Storage<br/>editions, audio, votes"]
@@ -73,12 +73,14 @@ new law. One story always comes from outside your topics. If the Editor forgets 
 
 A list of its own, apart from the brief. `app/jobs/reads.py` makes it early on Saturday, before the weekly review.
 
-1. **Look.** Read the blogs in `config/reads.yaml`, and search the web for letters, speeches and op-eds that no blog
-   carries. Keep the last 30 days, without anything an earlier list had.
-2. **Choose.** gpt-6.1-sol picks the best of each group: people running tech, banks and markets, engineering and
-   startups. Code takes four from each, and two at most from one publisher.
-3. **Read and check.** Open each piece in full and sum it up. The first two checks above apply. A piece that's too short,
-   for subscribers or fails twice makes way for the next one.
+1. **Look.** Read the blogs in `config/reads.yaml`, ten at a time, and search the web for letters, speeches and outlooks
+   that no blog carries. Keep the last 60 days, without anything an earlier list had.
+2. **Choose.** gpt-6.1-sol picks the best for each group, and puts a piece where it fits best. Code gives each group its
+   number of places, sites marked `always` theirs first, and takes two at most from one site.
+3. **Read and check.** Open each piece in full, or read it in the site's own feed when the page refuses. gpt-6.1-terra
+   sums it up, and the first two checks above apply. A piece that's too short, for subscribers or fails twice makes way
+   for the next one.
+4. **Fill the gaps.** Running it again on the same day adds only what's missing. The clock does that at 10:00.
 
 A read you like is copied to its own row, which nothing deletes. A podcast of a read is made only when you press the
 button: the piece is opened again, turned into a conversation, checked line by line, recorded, and listened to, just like

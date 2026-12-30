@@ -43,7 +43,7 @@ def tidy(text: str | None) -> str:
 
 
 def make_item(source: Source, url: str, title: str, text: str = "", when: datetime | None = None) -> Item:
-    most = WHOLE if source.get("feed_only") or source.get("digest") else SNIPPET
+    most = source.get("keep") or (WHOLE if source.get("feed_only") or source.get("digest") else SNIPPET)
     return Item(
         source=source["id"],
         publisher=source["name"],

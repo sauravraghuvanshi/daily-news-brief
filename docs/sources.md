@@ -213,9 +213,10 @@ The app never builds an edition from these. Sunday's check compares the week wit
 
 ## Weekly reads
 
-[Weekly reads](decisions/reads.md) have a list of their own in [config/reads.yaml](../config/reads.yaml): 73 blogs and pages
-by the people who run tech companies, AI labs and banks, by investors, and by engineering teams. On 30 December all of
-them opened from the live app. To test them, run `python scripts/test_sources.py --reads`.
+[Weekly reads](decisions/reads.md) have a list of their own in [config/reads.yaml](../config/reads.yaml): 120 blogs and
+pages by the people who run tech companies, AI labs and banks, by engineering teams, and by the analysts and investors who
+study them. On 30 December the live app could read all of them. A few keep programs out of their pages, and are read from
+their own feeds instead. To test them, run `python scripts/test_sources.py --reads`.
 
 ## Tried and left out
 
@@ -226,6 +227,8 @@ them opened from the live app. To test them, run `python scripts/test_sources.py
 | Tencent Hunyuan's research page | It's empty until JavaScript fills it in, so the app reads the list behind it |
 | Investing.com, Benzinga, MarketScreener | They refuse cloud addresses. TradingView and Yahoo Finance carry the same ratings |
 | CNBC Pro | It's for subscribers only |
+| Gartner, Counterpoint, McKinsey, LPL Research and DoorDash, for Weekly reads | They refuse cloud addresses. TrendForce, Deloitte, Epoch AI, SemiAnalysis and IEEE Spectrum cover chips, memory and AI |
+| Blogs at substack.com itself, such as Clouded Judgement | It refuses cloud addresses. Substack blogs with an address of their own open |
 | YourStory's newsletter pages | They give the live app a bot check. The brief reads YourStory's own feed, which has its stories |
 | Microsoft AI's news page, DBS | They give the live app a bot check. For Weekly reads, Mustafa Suleyman's own site and a web search stand in |
 | INDmoney | It gives cloud addresses a bot check. Economic Times, Mint, Moneycontrol and Vested carry the same news |

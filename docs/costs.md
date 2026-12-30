@@ -50,10 +50,10 @@ cost about 20 cents more. The news test set, which runs when a prompt or model c
 
 | Step | Model | Cost |
 |---|---|---|
-| Look for letters, speeches and op-eds, three searches a week | gpt-6.1-sol | $0.22 |
-| Read about 16 pieces, and sum up a dozen | gpt-6.1-sol | $0.17 |
-| Choose from about 200 | gpt-6.1-sol | $0.05 |
-| **A week's list** | | **about $0.45** |
+| Look for letters, speeches and outlooks, three searches a week | gpt-6.1-sol | $0.21 |
+| Read about 30 pieces, and sum up twenty | gpt-6.1-terra | $0.17 |
+| Choose from about 550 | gpt-6.1-sol | $0.12 |
+| **A week's list** | | **about $0.50** |
 | **A podcast of one read**, only when you ask for it | gpt-6.2-sol, Azure HD voices, gpt-transcribe | **about $0.12** |
 
 ## Talk mode, questions and podcasts of reads

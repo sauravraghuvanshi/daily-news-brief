@@ -503,15 +503,17 @@ export const reads = (change: Partial<Reads> = {}): Reads => {
         },
       },
     ),
+    read('2027-01-02-00000005', 'outlook', 'Where memory prices may go in 2027', 'Ana Silva', 'Example Research'),
   ];
   return {
     week: LISTS[0] ?? '',
     weeks: LISTS,
     day: 'Saturday',
     groups: [
-      { id: 'leaders', name: 'People running tech and AI' },
-      { id: 'banks', name: 'Banks and markets' },
-      { id: 'builders', name: 'Engineering and startups' },
+      { id: 'leaders', name: 'People running tech and AI', short: 'People', note: '' },
+      { id: 'builders', name: 'Engineering and startups', short: 'Engineering', note: '' },
+      { id: 'outlook', name: 'Outlooks and predictions', short: 'Outlooks', note: 'Forecasts are often wrong.' },
+      { id: 'banks', name: 'Banks and markets', short: 'Banks', note: '' },
     ],
     reads: listed,
     page: 1,

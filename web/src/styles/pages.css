@@ -230,6 +230,16 @@ p + .buttons,
   margin-top: 1rem;
 }
 
+.jumps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.25rem;
+}
+
+.jumps a {
+  padding-block: 0.625rem;
+}
+
 .reads,
 .older {
   margin-top: 2.25rem;

@@ -33,7 +33,7 @@ export default function ReadsPage() {
   return (
     <Page
       title="Weekly reads"
-      lead={`What leaders in tech and banking write themselves, and how good systems get built. A new list every ${from.data?.day ?? 'Saturday'}.`}
+      lead={`What leaders in tech and banking write themselves, how good systems get built, and where markets, AI and chips may go next. A new list every ${from.data?.day ?? 'Saturday'}.`}
     >
       <nav className="views" aria-label="What to show">
         <Link to="/reads" aria-current={liked ? undefined : 'page'}>
@@ -64,23 +64,35 @@ function List({ found, path }: ListProps) {
 
   if (!found.reads.length) return <NothingYet found={found} path={path} />;
   const older = found.weeks.filter((week) => week !== found.week);
+  const groups = found.groups.filter(({ id }) => found.reads.some((read) => read.group === id));
+  const here = found.week === found.weeks[0] ? '/reads' : `/reads?week=${found.week}`;
   return (
     <>
       <p className="small reads-when">
         {longDay(found.week)}. {found.reads.length === 1 ? 'One read' : `${found.reads.length} reads`}.
       </p>
-      {found.groups.map(({ id, name }) => {
-        const reads = found.reads.filter((read) => read.group === id);
-        if (!reads.length) return null;
-        return (
-          <section key={id} className="reads" aria-labelledby={`group-${id}`}>
-            <h2 id={`group-${id}`}>{name}</h2>
-            {reads.map((read) => (
+      {groups.length > 1 && (
+        <nav className="jumps" aria-label="Go to">
+          {groups.map(({ id, name, short }) => (
+            <Link key={id} to={`${here}#group-${id}`}>
+              {short || name}
+            </Link>
+          ))}
+        </nav>
+      )}
+      {groups.map(({ id, name, note }) => (
+        <section key={id} className="reads" aria-labelledby={`group-${id}`}>
+          <h2 id={`group-${id}`} tabIndex={-1}>
+            {name}
+          </h2>
+          {note && <p className="small">{note}</p>}
+          {found.reads
+            .filter((read) => read.group === id)
+            .map((read) => (
               <Card key={read.id} read={read} path={path} />
             ))}
-          </section>
-        );
-      })}
+        </section>
+      ))}
       {older.length > 0 && (
         <nav className="older" aria-labelledby="older">
           <h2 id="older">Other lists</h2>

@@ -131,7 +131,7 @@ class Scheduler:
             await self._once(f"weekly-check-{local.date()}", "app.jobs.weekly")
         plan = config("reads")
         if DAYS[local.weekday()] == plan["day"] and edition_days(profile):
-            # The second time does nothing when the first one made a list.
+            # The second time only fills the places that the first one left empty.
             for name in ("at", "again"):
                 if local >= at(profile, local.date(), plan[name]):
                     await self._once(f"weekly-reads-{local.date()}-{name}", "app.jobs.reads")

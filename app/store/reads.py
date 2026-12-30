@@ -8,6 +8,7 @@ list's day, so either can be found from the ID alone.
 from __future__ import annotations
 
 import re
+from collections import Counter
 from datetime import UTC, date, datetime, timedelta
 from typing import Any
 
@@ -47,6 +48,23 @@ def publish(blobs: Blobs, day: date, reads: list[Read]) -> None:
     weeks = sorted({*known["weeks"], day.isoformat()}, reverse=True)
     seen = [*known["seen"], *(short_id(clean_url(r["url"])) for r in reads)]
     write_json(blobs, INDEX, {"weeks": weeks, "seen": list(dict.fromkeys(seen))[-SEEN:]})
+
+
+def site(source: dict[str, Any]) -> str:
+    """Whose site a source is. Blogs with one owner count as one site."""
+    return str(source.get("owner", source["name"]))
+
+
+def gaps(have: list[Read]) -> tuple[dict[str, int], set[str]]:
+    """What a list still lacks: empty places by group, and sites that always get one but have none."""
+    groups = config("reads")["groups"]
+    sources = [s for g in groups for s in g["sources"]]
+    whose = {s["name"]: site(s) for s in sources}
+    missing = {site(s) for s in sources if s.get("always")} - {whose.get(r["publisher"], "") for r in have}
+    if len(have) >= sum(g["places"] for g in groups):
+        return {}, missing
+    taken = Counter(r["group"] for r in have)
+    return {g["id"]: g["places"] - taken[g["id"]] for g in groups if g["places"] > taken[g["id"]]}, missing
 
 
 def find(blobs: Blobs, tables: Tables, wanted: str) -> Read | None:

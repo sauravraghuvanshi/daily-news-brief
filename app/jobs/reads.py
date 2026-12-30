@@ -3,7 +3,8 @@
     python -m app.jobs.reads                     find this week's reads, and save the list
     python -m app.jobs.reads --podcast <a read>  make a podcast of one
 
-None of this touches the daily brief. A day has one list, so running it twice does nothing more.
+None of this touches the daily brief. A day has one list, so running it again only fills the places
+that are still empty.
 """
 
 from __future__ import annotations
@@ -38,7 +39,8 @@ from ..store.tables import Tables
 from ..telemetry import log, step
 from ..usage import Usage
 
-LETTERS = 90_000  # of one piece, for the models: about 15,000 words
+LETTERS = 90_000  # of one piece, for its podcast: about 15,000 words
+SUM_UP = 60_000  # and to sum it up
 UNDATED = 3  # pieces without a day to open, for each source
 TRIES = 3
 # What newsletters show in place of the rest of a paid piece. They don't always mark it for machines.
@@ -46,6 +48,10 @@ PAID = re.compile(
     r"this post is for paid subscribers|already a paid subscriber|7-day free trial|"
     r"subscribe to (?:continue|keep) reading|upgrade to paid to",
     re.I,
+)
+# How a feed ends an article that it doesn't carry in full.
+CUT = re.compile(
+    r"(?:read more|continue reading|read the (?:full|rest)\b.{0,30}|…|\.\.\.)(?: on .{2,40})?\W*$", re.I
 )
 _MONTH_YEAR = re.compile(r"\b(" + "|".join(MONTHS) + r")[a-z]*\.?\s+(20\d\d)\b", re.I)
 
@@ -62,10 +68,15 @@ class Piece:
     about: str
     published: str = ""  # a day, or only a month, such as "2026-12"
     owner: str = ""  # who runs the site, when that isn't the publisher's name
+    body: str = ""  # the whole text, when the site's feed carries it
 
     @property
     def key(self) -> str:
         return short_id(clean_url(self.url))
+
+    @property
+    def site(self) -> str:
+        return self.owner or self.publisher
 
 
 @dataclass
@@ -86,11 +97,17 @@ class CannotRead(Exception):
     """This piece can't be used. The message says why."""
 
 
+class Closed(CannotRead):
+    """The page didn't open. The site's own feed may still carry the text."""
+
+
+_COLUMN = re.compile(r"^[^|]{3,30}\s\|\s(?=.{30})")  # "Smart Talk | " before the title itself
 _SPEECH = re.compile(r"\s+[-–—|]\s+(?=(?:\w+\s){0,2}(?:address|speech|remarks|keynote|lecture)\b)", re.I)
 
 
 def short_title(title: str) -> str:
-    """Central banks put the speaker and the event in the title too. The page shows those elsewhere."""
+    """Leave out a column's name, and the speaker and event that central banks add to a title."""
+    title = _COLUMN.sub("", title)
     first = _SPEECH.split(title, maxsplit=1)[0].strip()
     return first if len(first.split()) >= 3 else title
 
@@ -115,10 +132,34 @@ async def open_piece(fetcher: Fetcher, url: str) -> Text:
         page = await fetcher.get(url)
         found = await asyncio.to_thread(clean.article, page)
     except (Blocked, FetchFailed, ValueError) as problem:
-        raise CannotRead(str(problem)) from None
+        raise Closed(str(problem)) from None
     if PAID.search(found.text) or (len(found.text) < 6000 and PAID.search(page.text)):
         raise CannotRead("the rest of it is for paying subscribers")
     return Text(found.title, found.text, found.published, found.author)
+
+
+def whole(text: str) -> str:
+    """The text of an article in a feed, or nothing when the feed holds only its opening."""
+    enough = len(text.split()) >= config("reads")["least_words"]
+    return text if enough and not CUT.search(text[-160:]) and not PAID.search(text) else ""
+
+
+async def open_in_feed(fetcher: Fetcher, read_: shelf.Read) -> Text | None:
+    """The same article from its publisher's own feed, for a page that keeps programs out."""
+    sources = [s for g in config("reads")["groups"] for s in g["sources"]]
+    now = datetime.now(UTC)
+    for source in sources:
+        if source["name"] != read_["publisher"] or source["kind"] != "feed":
+            continue
+        try:
+            page = await open_source(fetcher, source, now)
+            items = await asyncio.to_thread(read, {**source, "layer": "official", "keep": LETTERS}, page, now)
+        except (Blocked, FetchFailed, ValueError):
+            continue
+        for item in items:
+            if without_tracking(item.url) == read_["url"] and whole(item.text):
+                return Text(item.title, item.text, item.published)
+    return None
 
 
 class Finder:
@@ -131,28 +172,46 @@ class Finder:
         self.now = datetime.now(UTC)
         self.since = self.now - timedelta(days=self.rules["days"])
         self.seen = set(shelf.index(blobs)["seen"])
+        self.have: list[shelf.Read] = []
+        self.picked: list[Piece] = []  # best first, before any limit on one site
+        self.short, self.missing = shelf.gaps([])
 
     async def run(self, day: date) -> list[shelf.Read]:
+        """Make the day's list. If there is one already, only fill the places in it that are empty."""
+        self.have = shelf.week(self.blobs, day.isoformat())
+        self.short, self.missing = shelf.gaps(self.have)
+        if not self.short and not self.missing:
+            shelf.set_finding(self.blobs, "", "done")
+            log.info("The list for %s is full already.", day)
+            return []
         with step("weekly_reads"):
             shelf.set_finding(self.blobs, "Looking through the blogs")
             pieces = await self.collect()
-            shelf.set_finding(self.blobs, "Searching for letters, speeches and interviews")
+            shelf.set_finding(self.blobs, "Searching for letters, speeches and outlooks")
             pieces += await self.search(pieces)
             shelf.set_finding(self.blobs, f"Choosing from {len(pieces)} pieces")
             queues = await self.choose(pieces)
             shelf.set_finding(self.blobs, "Reading and checking each one")
-            reads = await self.fill(queues, day)
+            reads = await self.fill(queues, pieces, day)
+        listed = [*self.have, *reads]
         if reads:
-            shelf.publish(self.blobs, day, reads)
-        shelf.set_finding(self.blobs, "", "done" if reads else "failed")
-        log.info("WEEKLY_READS day=%s looked_at=%d listed=%d", day, len(pieces), len(reads))
+            shelf.publish(self.blobs, day, listed)
+        shelf.set_finding(self.blobs, "", "done" if listed else "failed")
+        log.info(
+            "WEEKLY_READS day=%s looked_at=%d added=%d listed=%d", day, len(pieces), len(reads), len(listed)
+        )
         return reads
 
     # --- What there is -----------------------------------------------------------------------------
 
     async def collect(self) -> list[Piece]:
-        """The newest pieces from every source, without the ones an earlier list had."""
-        asked = [(g["id"], s) for g in self.rules["groups"] for s in g["sources"]]
+        """The newest pieces from every source that can fill a place, without the ones an earlier list had."""
+        asked = [
+            (g["id"], s)
+            for g in self.rules["groups"]
+            for s in g["sources"]
+            if self.short or shelf.site(s) in self.missing
+        ]
         slots = asyncio.Semaphore(AT_ONCE)
 
         async def ask(group: str, source: dict[str, Any]) -> list[Piece] | None:
@@ -189,7 +248,8 @@ class Finder:
                 # The address stays the same while the text changes, so the day tells them apart.
                 return [Piece(group, name, who, f"{source['url']}#{day}", text.title, text.body[:200], day)]
             page = await open_source(self.fetcher, source, self.since)
-            items = await asyncio.to_thread(read, {**source, "layer": "official"}, page, self.now)
+            kept = {**source, "layer": "official", "keep": LETTERS}
+            items = await asyncio.to_thread(read, kept, page, self.now)
         except (Blocked, FetchFailed, CannotRead, ValueError) as problem:
             log.warning("READS_SOURCE_FAILED %s: %s", source["id"], problem)
             return None
@@ -203,11 +263,12 @@ class Finder:
                 i.url,
                 i.title,
                 i.text[:200],
-                i.published[:10] or month_in(i.text),
+                i.published[:10] or month_in(i.text[:500]),
                 source.get("owner", ""),
+                whole(i.text),
             )
             for i in reversed(fresh.values())
-            if len(i.title) > 3
+            if len(i.title) > 3 and not is_social(i.url)
         ]
         for piece in [p for p in pieces if not p.published][:UNDATED]:
             try:  # the page itself knows when it was written
@@ -216,15 +277,15 @@ class Finder:
                 log.info("READ_NOT_OPENED %s: %s", source["id"], problem)
         dated = [p for p in pieces if p.published]
         dated.sort(key=lambda p: latest(p.published, self.now) or self.since, reverse=True)
-        return dated[: self.rules["look_at"]]
+        return dated[: source.get("look_at", self.rules["look_at"])]
 
     async def search(self, have: list[Piece]) -> list[Piece]:
-        """Letters, speeches and op-eds that no blog on the list carries."""
+        """Letters, speeches, op-eds and outlooks that no blog on the list carries."""
 
-        async def one(group: str, whose: str) -> list[Piece]:
+        async def one(group: str, wanted: str) -> list[Piece]:
             titles = [p.title for p in have if p.group == group][:40]
             message = (
-                f"Dates: {self.since:%Y-%m-%d} to {self.now:%Y-%m-%d}\nWhose words: {whose}\n"
+                f"Dates: {self.since:%Y-%m-%d} to {self.now:%Y-%m-%d}\nLook for: {wanted}\n"
                 f"Already have: {json.dumps(titles, ensure_ascii=False)}"
             )
             try:
@@ -239,8 +300,10 @@ class Finder:
                 if x["url"].startswith("http") and not is_social(x["url"]) and not self._copied(x["url"])
             ]  # fmt: skip
 
-        asked = [(g["id"], whose) for g in self.rules["groups"] for whose in g.get("search", [])]
-        found = await asyncio.gather(*(one(group, whose) for group, whose in asked))
+        groups = [g for g in self.rules["groups"] if g["id"] in self.short]
+        found = await asyncio.gather(
+            *(one(g["id"], wanted) for g in groups for wanted in g.get("search", []))
+        )
         known = {p.key for p in have}
         return [p for p in self._fresh([p for part in found for p in part]) if p.key not in known]
 
@@ -261,30 +324,52 @@ class Finder:
         if not pieces:
             return queues
         names = {g["id"]: g["name"] for g in self.rules["groups"]}
-        listed = [
-            {"n": n, "group": names[p.group], "by": p.who, "publisher": p.publisher, "day": p.published,
-             "title": p.title, "about": p.about}
+        rows = [
+            {"n": n, "group": names[p.group], "asked": p.site if p.site in self.missing else "", "by": p.who,
+             "publisher": p.publisher, "day": p.published, "title": p.title, "about": p.about[:120]}
             for n, p in enumerate(pieces)
         ]  # fmt: skip
+        listed = [{k: v for k, v in row.items() if v != ""} for row in rows]
         liked = [f"{r['title']} ({r['publisher']})" for r in shelf.liked(self.tables)[:30]]
-        wanted = "\n".join(f"- {g['name']}: {g['wanted']}" for g in self.rules["groups"])
+        wanted = "\n".join(
+            f"- {g['name']} ({self.short.get(g['id'], 0) or 'no'} places): {g['wanted']}"
+            for g in self.rules["groups"]
+        )
         told = f"{self.about_reader()}\nGroups, and what to look for in each:\n{wanted}\n"
         told += f"Liked before: {json.dumps(liked, ensure_ascii=False)}"
         answer = await self.ai.ask("reads-picks", f"{told}\n\n{documents(listed)}")
-        from_one: Counter[str] = Counter()
-        for number in dict.fromkeys(answer["picks"]):
-            if not 0 <= number < len(pieces):
+        whose = {s["name"]: shelf.site(s) for g in self.rules["groups"] for s in g["sources"]}
+        from_one = Counter(whose.get(r["publisher"], r["publisher"]) for r in self.have)
+        by_name = {name: group for group, name in names.items()}
+        for pick in answer["picks"]:
+            piece = pieces[pick["n"]] if 0 <= pick["n"] < len(pieces) else None
+            if piece is None or piece in self.picked:
                 continue
-            piece = pieces[number]
-            owner = piece.owner or piece.publisher
-            from_one[owner] += 1
-            if from_one[owner] <= self.rules["most_from_one"]:
+            piece.group = by_name.get(pick["group"], piece.group)
+            self.picked.append(piece)
+            from_one[piece.site] += 1
+            if from_one[piece.site] <= self.rules["most_from_one"]:
                 queues[piece.group].append(piece)
         return queues
 
-    async def fill(self, queues: dict[str, list[Piece]], day: date) -> list[shelf.Read]:
-        """Take an equal number from each group. Where one runs short, the others fill the gap."""
+    async def fill(self, queues: dict[str, list[Piece]], pieces: list[Piece], day: date) -> list[shelf.Read]:
+        """A place for each site that always gets one, then the best of each group.
+
+        Where one group runs short, the others fill the gap.
+        """
         done: dict[str, list[shelf.Read]] = {name: [] for name in queues}
+
+        async def place(site: str) -> None:
+            """The first of its pieces that passes: the picks, best first, and then its newest."""
+            picked = [p for p in self.picked if p.site == site]
+            rest = [p for p in pieces if p.site == site and p not in picked]
+            rest.sort(key=lambda p: p.published, reverse=True)
+            for piece in [*picked, *rest][: 2 * TRIES]:
+                if piece in queues[piece.group]:
+                    queues[piece.group].remove(piece)
+                if read := await self.write(piece, day):
+                    done[piece.group].append(read)
+                    return
 
         async def take(name: str, wanted: int) -> None:
             while wanted > 0 and queues[name]:
@@ -293,9 +378,10 @@ class Finder:
                 done[name] += found
                 wanted -= len(found)
 
-        await asyncio.gather(*(take(name, self.rules["most"] // len(queues)) for name in queues))
-        for name in queues:
-            await take(name, self.rules["most"] - sum(map(len, done.values())))
+        await asyncio.gather(*(place(site) for site in sorted(self.missing)))
+        await asyncio.gather(*(take(name, places - len(done[name])) for name, places in self.short.items()))
+        for name in self.short:
+            await take(name, sum(self.short.values()) - sum(map(len, done.values())))
         return [r for name in queues for r in done[name]]
 
     # --- One read ----------------------------------------------------------------------------------
@@ -303,17 +389,24 @@ class Finder:
     async def write(self, piece: Piece, day: date) -> shelf.Read | None:
         """Read one piece in full, sum it up, and check the summary against it."""
         try:
-            text = await open_piece(self.fetcher, piece.url)
+            try:
+                text = await open_piece(self.fetcher, piece.url)
+            except Closed:
+                if not piece.body:
+                    raise
+                text = Text(piece.title, piece.body, piece.published)
             if not self.rules["least_words"] <= text.words <= self.rules["most_words"]:
                 raise CannotRead(f"{text.words} words")
             answer = await self._sum_up(piece, text)
         except (CannotRead, ModelFailed) as problem:
             log.info("READ_LEFT_OUT %s: %s", piece.url, problem)
             return None
+        # Some pages make a whole card the link, so its words hold a date and a teaser as well.
+        title = text.title if len(text.title) >= 8 and text.title in piece.title else piece.title
         return {
             "id": shelf.read_id(day, piece.url),
             "group": piece.group,
-            "title": short_title(piece.title),
+            "title": short_title(title),
             "by": answer["by"] or piece.who,
             "publisher": piece.publisher,
             "url": without_tracking(piece.url),
@@ -326,8 +419,10 @@ class Finder:
         source = as_source(piece, text)
         details = {"title": piece.title, "publisher": piece.publisher, "published": piece.published,
                    "usual author": piece.who, "byline": text.author}  # fmt: skip
-        message = f"{self.about_reader()}\nThe piece: {json.dumps(details, ensure_ascii=False)}\n\n"
-        message += documents([{"title": text.title, "text": text.body[:LETTERS]}])
+        group = next(g for g in self.rules["groups"] if g["id"] == piece.group)
+        message = f"{self.about_reader()}\nPicked for: {group['name']}: {group['wanted']}\n"
+        message += f"The piece: {json.dumps(details, ensure_ascii=False)}\n\n"
+        message += documents([{"title": text.title, "text": text.body[:SUM_UP]}])
         problems: list[str] = []
         for _ in range(2):
             fix = "\n\nfix:\n- " + "\n- ".join(problems[:12]) if problems else ""
@@ -388,7 +483,13 @@ class Narrator:
     async def run(self, read: shelf.Read) -> None:
         with step("read_podcast", read=read["id"]):
             self.say(read["id"], "Opening the piece")
-            text = await open_piece(self.fetcher, read["url"])
+            try:
+                text = await open_piece(self.fetcher, read["url"])
+            except Closed:
+                in_feed = await open_in_feed(self.fetcher, read)
+                if in_feed is None:
+                    raise
+                text = in_feed
             self.say(read["id"], "Writing the script")
             voices = voice.pair(self.profile["voices"]["pair"])
             lines, titles = await self.write_script(read, text, voice.PACE[voices["family"]])
@@ -547,9 +648,6 @@ async def find_reads(day: date | None = None) -> list[shelf.Read]:
     if profile is None:
         return []
     day = day or datetime.now(zone(profile)).date()
-    if shelf.week(blobs, day.isoformat()):
-        log.info("There is a list for %s already.", day)
-        return []
     fetcher = Fetcher()
     ai = Foundry(Usage(tables, profile, "weekly-reads"))
     try:

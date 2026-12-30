@@ -78,7 +78,7 @@ def reads(
         "week": "" if liked else day,
         "weeks": weeks,
         "day": DAYS[rules["day"]],
-        "groups": [{"id": g["id"], "name": g["name"]} for g in rules["groups"]],
+        "groups": [{k: g.get(k, "") for k in ("id", "name", "short", "note")} for g in rules["groups"]],
         "reads": _shown(listed, {r["id"] for r in mine}, _clock(request)),
         "page": page,
         "pages": pages,
@@ -89,9 +89,13 @@ def reads(
 
 @router.post("/find")
 async def find(request: Request, who: Owner) -> dict[str, bool]:
-    """Make today's list now, instead of waiting for its day. The page offers it while there is none."""
+    """Make today's list now, instead of waiting for its day. The page offers it while there is none.
+
+    When there is one, this fills any place in it that's still empty.
+    """
     today = datetime.now(zone(_profile())).date()
-    if shelf.week(blobs(), today.isoformat()):
+    have = shelf.week(blobs(), today.isoformat())
+    if have and not any(shelf.gaps(have)):
         raise HTTPException(409, "Today's list is here already.")
     if not shelf.finding(blobs()):
         shelf.set_finding(blobs(), "Getting started")

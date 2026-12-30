@@ -182,7 +182,7 @@ export interface Reads {
   weeks: string[];
   /** The weekday that brings a new list. */
   day: string;
-  groups: { id: string; name: string }[];
+  groups: { id: string; name: string; short: string; note: string }[];
   reads: Read[];
   page: number;
   pages: number;

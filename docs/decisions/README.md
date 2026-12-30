@@ -19,7 +19,7 @@ it. They were made from 23 to 30 December 2026, from live tests in an Azure subs
 | [Pipeline](pipeline.md) | GitHub Actions with a short-lived token |
 | [News sources](news-sources.md) | About 140 feeds and pages, within each site's rules |
 | [Stocks to watch](markets.md) | What named analysts say, never advice |
-| [Weekly reads](reads.md) | A dozen a week in a place of their own, and a podcast only when asked for |
+| [Weekly reads](reads.md) | About twenty a week in a place of their own, and a podcast only when asked for |
 | [Spending limits](spending.md) | The app gives things up in order, and the brief goes last |
 
 ## Where the app differs from the spec

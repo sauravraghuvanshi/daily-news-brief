@@ -1,0 +1,28 @@
+{
+  "type": "object",
+  "properties": {
+    "picks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "n": {
+            "type": "integer"
+          },
+          "group": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "n",
+          "group"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "picks"
+  ],
+  "additionalProperties": false
+}

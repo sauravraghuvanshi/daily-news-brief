@@ -1,6 +1,8 @@
 """Weekly reads: what gets on a list, what is kept, and podcasts that are made only when asked for."""
 
 import asyncio
+import json
+import re
 from datetime import UTC, date, datetime, timedelta
 from types import SimpleNamespace
 
@@ -80,13 +82,12 @@ def feed(site: str, *titles: str, days: int = 3) -> str:
 def world(monkeypatch):
     """Two groups with one blog each. The first belongs to one person."""
     groups = [
-        {"id": "leaders", "name": "Leaders", "wanted": "their own words", "search": ["chief executives"],
+        {"id": "leaders", "name": "Leaders", "places": 2, "wanted": "their own words", "search": ["chief executives"],
          "sources": [{"id": "rao", "name": "Meera's blog", "who": "Meera Rao, CTO of ExampleCloud", "kind": "feed", "url": "https://rao.example/feed"}]},
-        {"id": "builders", "name": "Builders", "wanted": "how it was built",
+        {"id": "builders", "name": "Builders", "places": 2, "wanted": "how it was built",
          "sources": [{"id": "lab", "name": "ExampleLab", "kind": "feed", "url": "https://lab.example/feed"}]},
     ]  # fmt: skip
     monkeypatch.setitem(config("reads"), "groups", groups)
-    monkeypatch.setitem(config("reads"), "most", 4)
     pages = {
         "https://rao.example/feed": feed("rao.example", "Launch week", "On queues", "Third thoughts"),
         "https://lab.example/feed": feed("lab.example", "How we built it"),
@@ -100,7 +101,9 @@ def world(monkeypatch):
 def editor(ai):
     ai.replies = {
         "reads-scout": {"links": []},
-        "reads-picks": lambda message, _: {"picks": list(range(message.count('"n":')))},
+        "reads-picks": lambda message, _: {
+            "picks": [{"n": n, "group": ""} for n in range(message.count('"n":'))]
+        },
         "reads-writer": lambda message, _: dict(GOOD),
         "reads-script": SCRIPT,
     }
@@ -167,10 +170,107 @@ def test_a_summary_that_says_more_than_the_piece_never_appears(profile, editor, 
     assert find(profile, editor, world) == [] and shelf.index(store.blobs())["weeks"] == []
 
 
-def test_when_a_piece_cannot_be_read_the_next_best_takes_its_place(profile, editor, world, monkeypatch):
-    monkeypatch.setitem(config("reads"), "most", 2)
+def test_when_a_piece_cannot_be_read_the_next_best_takes_its_place(profile, editor, world):
+    for group in config("reads")["groups"]:
+        group["places"] = 1
     world["https://rao.example/launch-week?utm_source=rss"] = (403, "no")
     assert [r["title"] for r in find(profile, editor, world)] == ["On queues", "How we built it"]
+
+
+@pytest.fixture
+def digest(editor, world):
+    """A site that always gets a place. It publishes every day, and the picks never include it."""
+    titles = [f"Digest number {n}" for n in range(1, 9)]
+    builders = config("reads")["groups"][1]
+    builders["sources"].append({"id": "digest", "name": "ExampleDigest", "always": True, "kind": "feed", "url": "https://digest.example/feed"})  # fmt: skip
+    world["https://digest.example/feed"] = feed("digest.example", *titles)
+    for title in titles:
+        world[f"https://digest.example/{title.lower().replace(' ', '-')}?utm_source=rss"] = page(title)
+    seen = []
+
+    def picks(message, _):
+        seen[:] = [json.loads(row) for row in re.findall(r'\{"n":[^{}]*\}', message)]
+        return {
+            "picks": [{"n": p["n"], "group": p["group"]} for p in seen if p["publisher"] != "ExampleDigest"]
+        }
+
+    editor.replies["reads-picks"] = picks
+    return SimpleNamespace(source=builders["sources"][-1], seen=seen)
+
+
+def test_a_site_that_always_gets_a_place_gets_one_whatever_is_picked(profile, editor, world, digest):
+    found = find(profile, editor, world)
+    assert [r["publisher"] for r in found] == ["Meera's blog", "Meera's blog", "ExampleDigest", "ExampleLab"]
+    assert {p.get("asked", "") for p in digest.seen} == {"", "ExampleDigest"}
+
+
+def test_its_next_piece_gets_the_place_when_the_first_cannot_be_read(profile, editor, world, digest):
+    world["https://digest.example/digest-number-1?utm_source=rss"] = (403, "no")
+    assert "Digest number 2" in [r["title"] for r in find(profile, editor, world)]
+
+
+def test_more_of_a_busy_site_can_be_looked_at(profile, editor, world, digest):
+    def pieces():
+        finder = job.Finder(profile, store.blobs(), store.tables(), fetcher(world), editor)
+        return [p.title for p in asyncio.run(finder.collect()) if p.publisher == "ExampleDigest"]
+
+    assert len(pieces()) == config("reads")["look_at"] == 6
+    digest.source["look_at"] = 20
+    assert len(pieces()) == 8
+
+
+def test_a_piece_goes_in_the_group_it_fits_best(profile, editor, world):
+    editor.replies["reads-picks"] = {"picks": [{"n": 0, "group": "Builders"}, {"n": 1, "group": "Leaders"}, {"n": 1, "group": "Builders"}, {"n": 99, "group": "Leaders"}]}  # fmt: skip
+    assert [(r["group"], r["title"]) for r in find(profile, editor, world)] == [
+        ("leaders", "On queues"), ("builders", "Launch week"),
+    ]  # fmt: skip
+
+
+def test_running_again_only_fills_the_places_that_are_empty(profile, editor, world, digest):
+    feed_page, world["https://digest.example/feed"] = world["https://digest.example/feed"], (503, "busy")
+    first = find(profile, editor, world)
+    assert [r["title"] for r in first] == ["Launch week", "On queues", "How we built it"]
+
+    world["https://digest.example/feed"] = feed_page
+    added = find(profile, editor, world)
+    assert [r["title"] for r in added] == ["Digest number 1"]
+    assert shelf.week(store.blobs(), DAY.isoformat()) == [*first, *added]
+
+    calls = len(editor.calls)
+    assert find(profile, editor, world) == [] and len(editor.calls) == calls
+
+
+def test_a_card_that_is_all_link_gets_the_title_of_its_page(profile, editor, world):
+    lab = config("reads")["groups"][1]["sources"][0]
+    lab |= {"kind": "links", "match": "^/how-.+", "url": "https://lab.example/news"}
+    when = f"{NOW - timedelta(days=3):%d %B %Y}"
+    world["https://lab.example/news"] = (
+        f'<html><body><a href="/how-we-built-it">3/7 {when} How we built it A story of queues and retries</a></body></html>'
+    )
+    world["https://lab.example/how-we-built-it"] = page("How we built it")
+    assert "How we built it" in [r["title"] for r in find(profile, editor, world)]
+
+
+def in_full(world, site, title, text=ESSAY * 8):
+    """Make a site's feed carry the whole article, while its page keeps programs out."""
+    address = f"https://{site}/{title.lower().replace(' ', '-')}?utm_source=rss"
+    world[f"https://{site}/feed"] = feed(site, title).replace(f"About {title}.", text)
+    world[address] = world[address.split("?")[0]] = (403, "Just a moment...")
+
+
+def test_a_closed_page_is_read_from_its_own_feed(profile, editor, world):
+    in_full(world, "lab.example", "How we built it")
+    found = next(r for r in find(profile, editor, world) if r["title"] == "How we built it")
+    made = narrate(profile, editor, world, found)
+    assert found["minutes"] == 2 and made["state"] == "ready"
+
+
+@pytest.mark.parametrize(
+    "end", ["Continue reading on Medium »", "Read more", "This post is for paid subscribers"]
+)
+def test_the_opening_of_an_article_in_a_feed_is_not_enough(profile, editor, world, end):
+    in_full(world, "lab.example", "How we built it", ESSAY * 8 + end)
+    assert "How we built it" not in [r["title"] for r in find(profile, editor, world)]
 
 
 def test_a_source_that_fails_costs_only_its_own_reads(profile, editor, world):
@@ -218,6 +318,10 @@ def test_dates_titles_and_links_are_tidied():
         job.short_title("Address - 12th meeting of the committee")
         == "Address - 12th meeting of the committee"
     )
+    assert (
+        job.short_title("Smart Talk | Profits may grow 15% in 2027: Asha Nair")
+        == "Profits may grow 15% in 2027: Asha Nair"
+    )
     assert without_tracking("https://a.example/p?id=7&utm_source=rss#two") == "https://a.example/p?id=7#two"
     assert without_tracking("https://a.example/p?plain") == "https://a.example/p?plain"
 
@@ -227,7 +331,7 @@ def test_the_shipped_list_is_complete():
     ids = [s["id"] for g in rules["groups"] for s in g["sources"]]
     assert len(ids) == len(set(ids)) and rules["day"] in scheduler.DAYS
     for group in rules["groups"]:
-        assert group["name"] and group["wanted"] and len(group["sources"]) >= 10
+        assert group["name"] and group["wanted"] and group["places"] and len(group["sources"]) >= 10
         assert all(s["kind"] == "page" or s["kind"] == "feed" or s["match"] for s in group["sources"])
 
 
@@ -343,6 +447,15 @@ def test_the_first_list_can_be_asked_for(client, profile, clock):
     assert client.post("/api/reads/find").status_code == 200
     assert client.post("/api/reads/find").status_code == 200
     assert clock.asked == [""] and client.get("/api/reads").json()["finding"] == "Getting started"
+
+
+def test_asking_again_fills_what_is_empty_and_is_refused_when_nothing_is(client, profile, listed, clock):
+    today = datetime.now(scheduler.zone(profile)).date()
+    shelf.publish(store.blobs(), today, listed)
+    assert client.post("/api/reads/find").status_code == 200 and clock.asked == [""]
+    shelf.set_finding(store.blobs(), "", "done")
+    config("reads")["groups"][1]["places"] = 1
+    assert client.post("/api/reads/find").status_code == 409 and clock.asked == [""]
 
 
 @pytest.mark.parametrize("wrong", ["../profile", "2026-12-30", "2026-12-30-zzzzzzzz", "x" * 40])

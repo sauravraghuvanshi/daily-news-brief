@@ -8,7 +8,7 @@ Then you're done for the day.
   <img src="docs/screenshots/today-phone.png" width="240" alt="Today's edition on a phone: the date, a sound wave split into numbered stories, and large play controls.">
   <img src="docs/screenshots/story-phone-dark.png" width="240" alt="A story in dark mode: headline, summary, why it matters, its sources, and buttons to like, dislike and save.">
   <img src="docs/screenshots/end-phone.png" width="240" alt="The end of the edition: one thing to remember, and the words You're done for today.">
-  <img src="docs/screenshots/reads-phone.png" width="240" alt="Weekly reads on a phone, with made-up names: an essay by a chief technology officer, what it argues, why to read it, and buttons to open it, like it or make a podcast.">
+  <img src="docs/screenshots/reads-phone.png" width="240" alt="Weekly reads on a phone, with made-up names: links to its four groups, then an essay by a chief technology officer, what it argues and why to read it.">
 </p>
 
 - **One edition a day**, ready before you leave home. No feed, no streaks, no unread counts.
@@ -16,9 +16,9 @@ Then you're done for the day.
 - **"Is anything down?"** answered every morning, and an alert when a service you follow breaks.
 - **The markets**, if you follow one: how India and the US closed, and what named analysts said about
   shares. It's always their view, with a link, and never advice.
-- **Weekly reads**, in a place of their own: every Saturday, a dozen essays, letters and speeches by the
-  people who run tech, banks and good engineering teams. A read you like stays for good, and one tap turns
-  any of them into a short podcast.
+- **Weekly reads**, in a place of their own: every Saturday, about twenty essays, engineering stories,
+  outlooks and speeches by the people who run tech, banks and good engineering teams. A read you like
+  stays for good, and one tap turns any of them into a short podcast.
 - **It learns** from likes and dislikes. Every Sunday it tells you what it missed.
 - **It's yours.** Each copy serves one reader and runs in their own Azure subscription. All AI goes
   through Microsoft Foundry.
