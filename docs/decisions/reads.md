@@ -7,7 +7,7 @@
 **Pick.** About twenty each Saturday, on a page of their own. The brief is for news and has to end in ten minutes. A feed
 of every post never ends. A short list that's been read and checked respects both.
 
-**Where they come from.** 120 blogs and pages in [config/reads.yaml](../../config/reads.yaml), in four groups: people
+**Where they come from.** 141 blogs and pages in [config/reads.yaml](../../config/reads.yaml), in four groups: people
 running tech and AI, engineering and startups, outlooks and predictions, and banks and markets. Three web searches a
 week look for letters, speeches, op-eds and banks' outlooks that no blog carries. Nothing here enters the brief.
 
@@ -42,7 +42,11 @@ podcast. The article itself stays with its publisher, so a page that's taken dow
 plays would cost far more than finding them. The script is checked line by line against the piece, and a line that
 still fails is cut. Finished ones also appear in your podcast app, named "Read:".
 
-**Not possible.** Posts on LinkedIn and X. Those sites don't allow apps, and this app never reads social networks.
+**Posts on X and LinkedIn.** Those sites don't allow apps, and this app never reads social networks. But many leaders
+publish the same text on a site of their own, so the app follows more than forty people there. Mustafa Suleyman's
+"15 Predictions for AI in 2027" was a post on X, and reached the list from his own site a day later. Those who write only
+on X are out of reach for free. X does sell posts one by one, with the full text of long ones: half a cent each on
+30 December. That needs a developer account in the reader's name, so it isn't built.
 
 **How good is it?** On 30 December, three lists in a row were made in a rehearsal, each from about 550 pieces. None
 repeated a read, and the third was still worth an evening: predictions for 2027 by the CEO of Microsoft AI, how Uber

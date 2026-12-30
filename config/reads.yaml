@@ -17,9 +17,9 @@
 # always   true for a site that gets a place every week, if it has something new that passes the checks
 # look_at  how many of its newest pieces to consider, for a site that publishes most days
 #
-# The app reads what anyone can open. LinkedIn and X don't allow apps, and pieces for paying
-# subscribers are left out. So are blogs at substack.com itself, which refuses cloud servers. Those with
-# an address of their own open.
+# The app reads what anyone can open. LinkedIn and X don't allow apps, so follow their authors where they
+# publish the same elsewhere. Pieces for paying subscribers are left out. So are blogs at substack.com
+# itself, which refuses cloud servers. Those with an address of their own open.
 #
 # After a change, run: python scripts/test_sources.py --reads
 checked: "2026-12-30"
@@ -32,7 +32,7 @@ again: "10:00"
 
 most_from_one: 2     # from one site in one list
 days: 60             # how far back to look. A read that was listed once never comes back
-look_at: 6           # how many of each site's newest pieces to consider
+look_at: 5           # how many of each site's newest pieces to consider
 least_words: 250     # anything shorter is a note, not a read
 most_words: 16000    # and anything longer is a book. A long one is where a podcast helps most
 kept_days: 365       # how long a list stays. Reads the reader likes stay for good
@@ -44,12 +44,14 @@ groups:
   - id: leaders
     name: People running tech and AI
     short: People
-    places: 4
+    places: 5
     wanted: what a chief executive, a chief technology officer or a founder thinks, in their own words
     search:
       - >-
         chief executives, chief technology officers and founders of Microsoft, Amazon, Google, Meta,
-        NVIDIA, Oracle, IBM, OpenAI, Anthropic, xAI, Mistral, Databricks, Infosys, TCS and Reliance Jio
+        NVIDIA, Oracle, IBM, OpenAI, Anthropic, xAI, Mistral, Databricks, Infosys, TCS and Reliance Jio. Many
+        of them post on X or LinkedIn first. Look for the same text on their own site, their company's blog or
+        a newspaper's opinion page
     sources:
       - { id: nadella, name: "Satya Nadella's blog", who: "Satya Nadella, chairman and CEO of Microsoft", kind: links, match: "^/posts/.+", url: "https://snscratchpad.com/" }
       - { id: suleyman, name: "Mustafa Suleyman's site", who: "Mustafa Suleyman, CEO of Microsoft AI", always: true, kind: links, match: "^/(?!about|contact|sign|log-?in|account|search|privacy|terms|the-coming)[a-z0-9-]{10,}$", url: "https://mustafa-suleyman.ai/" }
@@ -68,6 +70,13 @@ groups:
       - { id: prince, name: Cloudflare, who: "Matthew Prince, co-founder and CEO of Cloudflare", kind: feed, url: "https://blog.cloudflare.com/author/matthew-prince/rss/" }
       - { id: nadh, name: "Kailash Nadh's blog", who: "Kailash Nadh, CTO of Zerodha", kind: feed, url: "https://nadh.in/index.xml" }
       - { id: dwarkesh, name: Dwarkesh Podcast, kind: feed, url: "https://www.dwarkesh.com/feed" }
+      - { id: microsoft-official, name: Official Microsoft Blog, kind: feed, url: "https://blogs.microsoft.com/feed/" }
+      - { id: clark, name: Import AI, who: "Jack Clark, co-founder of Anthropic", kind: feed, url: "https://jack-clark.net/feed/" }
+      - { id: bengio, name: "Yoshua Bengio's site", who: "Yoshua Bengio, AI researcher", kind: feed, url: "https://yoshuabengio.org/feed/" }
+      - { id: graham, name: "Paul Graham's essays", who: "Paul Graham, co-founder of Y Combinator", kind: feed, url: "https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_paulgraham.xml" }
+      - { id: meta-newsroom, name: Meta, kind: feed, url: "https://about.fb.com/news/feed/" }
+      - { id: nvidia, name: NVIDIA, kind: feed, url: "https://blogs.nvidia.com/feed/" }
+      - { id: google-cloud, name: Google Cloud, kind: feed, url: "https://cloudblog.withgoogle.com/rss/" }
 
   - id: builders
     name: Engineering and startups
@@ -140,6 +149,19 @@ groups:
       - { id: mollick, name: One Useful Thing, who: "Ethan Mollick, professor at Wharton", kind: feed, url: "https://www.oneusefulthing.org/feed" }
       - { id: infoq, name: InfoQ, kind: feed, url: "https://feed.infoq.com/articles/" }
       - { id: chips-and-cheese, name: Chips and Cheese, kind: feed, url: "https://chipsandcheese.com/feed" }
+      - { id: lossfunk, name: Lossfunk, owner: Paras Chopra, who: "Paras Chopra, founder of Lossfunk", kind: feed, url: "https://letters.lossfunk.com/feed" }
+      - { id: chopra, name: Inverted Passion, owner: Paras Chopra, who: "Paras Chopra, founder of Lossfunk", kind: feed, url: "https://invertedpassion.com/feed/" }
+      - { id: sarvam, name: Sarvam, kind: links, match: "^/blogs/.+", url: "https://www.sarvam.ai/blogs" }
+      - { id: sajith-pai, name: "Sajith Pai's blog", who: "Sajith Pai of Blume Ventures", kind: feed, url: "https://sajithpai.com/feed/" }
+      - { id: thinking-machines, name: Thinking Machines, kind: links, match: "^/blog/.+", url: "https://thinkingmachines.ai/blog/" }
+      - { id: arc-prize, name: ARC Prize, kind: feed, url: "https://arcprize.org/feed.xml" }
+      - { id: wei, name: "Jason Wei's blog", who: "Jason Wei, AI researcher", kind: feed, url: "https://www.jasonwei.net/blog?format=rss" }
+      - { id: schmid, name: "Philipp Schmid's blog", who: "Philipp Schmid, AI engineer", kind: feed, url: "https://www.philschmid.de/rss" }
+      - { id: larson, name: Irrational Exuberance, who: "Will Larson, engineering leader and author", kind: feed, url: "https://lethain.com/feeds/" }
+      - { id: breunig, name: "Drew Breunig's blog", who: Drew Breunig, kind: feed, url: "https://www.dbreunig.com/feed.xml" }
+      - { id: goedecke, name: "Sean Goedecke's blog", who: "Sean Goedecke, software engineer", kind: feed, url: "https://www.seangoedecke.com/rss.xml" }
+      - { id: ronacher, name: "Armin Ronacher's blog", who: "Armin Ronacher, creator of Flask", kind: feed, url: "https://lucumr.pocoo.org/feed.atom" }
+      - { id: oreilly, name: O'Reilly Radar, kind: feed, url: "https://www.oreilly.com/radar/feed/" }
 
   - id: outlook
     name: Outlooks and predictions
@@ -166,6 +188,7 @@ groups:
       - { id: ing, name: ING Think, kind: links, match: "^/opinions/.+", url: "https://think.ing.com/" }
       - { id: damodaran, name: Musings on Markets, who: "Aswath Damodaran, professor of finance at NYU", kind: feed, url: "https://aswathdamodaran.blogspot.com/feeds/posts/default?alt=rss" }
       - { id: carlson, name: A Wealth of Common Sense, who: Ben Carlson, kind: feed, url: "https://awealthofcommonsense.com/feed/" }
+      - { id: ritholtz, name: The Big Picture, who: "Barry Ritholtz of Ritholtz Wealth Management", kind: feed, url: "https://ritholtz.com/feed/" }
       - { id: noahpinion, name: Noahpinion, who: "Noah Smith, economist", kind: feed, url: "https://www.noahpinion.blog/feed" }
       - { id: epoch, name: Epoch AI, kind: feed, url: "https://epoch.ai/atom.xml" }
       - { id: semianalysis, name: SemiAnalysis, kind: feed, url: "https://newsletter.semianalysis.com/feed" }

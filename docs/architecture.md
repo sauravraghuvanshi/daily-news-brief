@@ -2,7 +2,7 @@
 
 ```mermaid
 flowchart LR
-  sources["About 140 news sources<br/>120 blogs for weekly reads<br/>11 status pages"] --> app
+  sources["About 140 news sources<br/>141 blogs for weekly reads<br/>11 status pages"] --> app
   subgraph group["One resource group in your subscription"]
     app["App Service<br/>pages, API, clock, runs"]
     storage["Storage<br/>editions, audio, votes"]

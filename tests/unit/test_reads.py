@@ -213,7 +213,7 @@ def test_more_of_a_busy_site_can_be_looked_at(profile, editor, world, digest):
         finder = job.Finder(profile, store.blobs(), store.tables(), fetcher(world), editor)
         return [p.title for p in asyncio.run(finder.collect()) if p.publisher == "ExampleDigest"]
 
-    assert len(pieces()) == config("reads")["look_at"] == 6
+    assert len(pieces()) == config("reads")["look_at"] < 8
     digest.source["look_at"] = 20
     assert len(pieces()) == 8
 
