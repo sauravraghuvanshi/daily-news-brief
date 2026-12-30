@@ -102,7 +102,7 @@ def editor(ai):
     ai.replies = {
         "reads-scout": {"links": []},
         "reads-picks": lambda message, _: {
-            "picks": [{"n": n, "group": ""} for n in range(message.count('"n":'))]
+            "picks": [{"n": n, "group": "", "part": ""} for n in range(message.count('"n":'))]
         },
         "reads-writer": lambda message, _: dict(GOOD),
         "reads-script": SCRIPT,
@@ -190,9 +190,8 @@ def digest(editor, world):
 
     def picks(message, _):
         seen[:] = [json.loads(row) for row in re.findall(r'\{"n":[^{}]*\}', message)]
-        return {
-            "picks": [{"n": p["n"], "group": p["group"]} for p in seen if p["publisher"] != "ExampleDigest"]
-        }
+        chosen = [p for p in seen if p["publisher"] != "ExampleDigest"]
+        return {"picks": [{"n": p["n"], "group": p["group"], "part": ""} for p in chosen]}
 
     editor.replies["reads-picks"] = picks
     return SimpleNamespace(source=builders["sources"][-1], seen=seen)
@@ -220,10 +219,31 @@ def test_more_of_a_busy_site_can_be_looked_at(profile, editor, world, digest):
 
 
 def test_a_piece_goes_in_the_group_it_fits_best(profile, editor, world):
-    editor.replies["reads-picks"] = {"picks": [{"n": 0, "group": "Builders"}, {"n": 1, "group": "Leaders"}, {"n": 1, "group": "Builders"}, {"n": 99, "group": "Leaders"}]}  # fmt: skip
+    wanted = ((0, "Builders"), (1, "Leaders"), (1, "Builders"), (99, "Leaders"))
+    editor.replies["reads-picks"] = {"picks": [{"n": n, "group": g, "part": ""} for n, g in wanted]}
     assert [(r["group"], r["title"]) for r in find(profile, editor, world)] == [
         ("leaders", "On queues"), ("builders", "Launch week"),
     ]  # fmt: skip
+
+
+def test_each_part_of_a_group_keeps_its_own_place(profile, editor, world, digest):
+    """When the first piece on a subject can't be opened, the next on that subject takes over."""
+    digest.source["always"] = False
+    best_first = (
+        ("Digest number 1", "India"),
+        ("Digest number 2", "Memory"),
+        ("Launch week", "Memory"),
+        ("How we built it", "India"),
+    )
+
+    def picks(message, _):
+        rows = {p["title"]: p["n"] for p in map(json.loads, re.findall(r'\{"n":[^{}]*\}', message))}
+        return {"picks": [{"n": rows[t], "group": "Builders", "part": part} for t, part in best_first]}
+
+    editor.replies["reads-picks"] = picks
+    world["https://digest.example/digest-number-1?utm_source=rss"] = (403, "no")
+    built = {r["title"] for r in find(profile, editor, world)[:2]}
+    assert built == {"Digest number 2", "How we built it"}
 
 
 def test_running_again_only_fills_the_places_that_are_empty(profile, editor, world, digest):
@@ -447,6 +467,16 @@ def test_the_first_list_can_be_asked_for(client, profile, clock):
     assert client.post("/api/reads/find").status_code == 200
     assert client.post("/api/reads/find").status_code == 200
     assert clock.asked == [""] and client.get("/api/reads").json()["finding"] == "Getting started"
+
+
+def test_the_page_never_misses_a_list_that_is_saved_as_it_looks(client, listed, monkeypatch):
+    def ends_now(blobs):
+        shelf.publish(blobs, DAY + timedelta(days=7), listed[:1])
+        return ""
+
+    monkeypatch.setattr(shelf, "finding", ends_now)
+    shown = client.get("/api/reads").json()
+    assert shown["finding"] == "" and shown["week"] == (DAY + timedelta(days=7)).isoformat()
 
 
 def test_asking_again_fills_what_is_empty_and_is_refused_when_nothing_is(client, profile, listed, clock):

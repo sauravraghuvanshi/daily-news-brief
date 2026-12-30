@@ -69,6 +69,7 @@ class Piece:
     published: str = ""  # a day, or only a month, such as "2026-12"
     owner: str = ""  # who runs the site, when that isn't the publisher's name
     body: str = ""  # the whole text, when the site's feed carries it
+    part: str = ""  # what it's about, in a group that asks for different ground
 
     @property
     def key(self) -> str:
@@ -346,6 +347,7 @@ class Finder:
             if piece is None or piece in self.picked:
                 continue
             piece.group = by_name.get(pick["group"], piece.group)
+            piece.part = tidy(pick["part"]).lower()
             self.picked.append(piece)
             from_one[piece.site] += 1
             if from_one[piece.site] <= self.rules["most_from_one"]:
@@ -353,23 +355,35 @@ class Finder:
         return queues
 
     async def fill(self, queues: dict[str, list[Piece]], pieces: list[Piece], day: date) -> list[shelf.Read]:
-        """A place for each site that always gets one, then the best of each group.
+        """A place for each site that always gets one, then for each part of a group, then for the best.
 
         Where one group runs short, the others fill the gap.
         """
         done: dict[str, list[shelf.Read]] = {name: [] for name in queues}
 
-        async def place(site: str) -> None:
-            """The first of its pieces that passes: the picks, best first, and then its newest."""
-            picked = [p for p in self.picked if p.site == site]
-            rest = [p for p in pieces if p.site == site and p not in picked]
-            rest.sort(key=lambda p: p.published, reverse=True)
-            for piece in [*picked, *rest][: 2 * TRIES]:
+        covered: set[str] = set()
+
+        async def first(wanted: list[Piece]) -> None:
+            """One place, for the first of these that passes."""
+            for piece in wanted[: 2 * TRIES]:
                 if piece in queues[piece.group]:
                     queues[piece.group].remove(piece)
                 if read := await self.write(piece, day):
                     done[piece.group].append(read)
+                    covered.add(piece.part)
                     return
+
+        async def site(name: str) -> None:
+            """The picks from this site, best first, and then its newest."""
+            picked = [p for p in self.picked if p.site == name]
+            rest = [p for p in pieces if p.site == name and p not in picked]
+            await first([*picked, *sorted(rest, key=lambda p: p.published, reverse=True)])
+
+        async def parts(name: str) -> None:
+            left = dict.fromkeys(p.part for p in queues[name] if p.part and p.part not in covered)
+            room = max(0, self.short[name] - len(done[name]))
+            each = [[p for p in queues[name] if p.part == part] for part in list(left)[:room]]
+            await asyncio.gather(*(first(wanted) for wanted in each))
 
         async def take(name: str, wanted: int) -> None:
             while wanted > 0 and queues[name]:
@@ -378,7 +392,8 @@ class Finder:
                 done[name] += found
                 wanted -= len(found)
 
-        await asyncio.gather(*(place(site) for site in sorted(self.missing)))
+        await asyncio.gather(*(site(name) for name in sorted(self.missing)))
+        await asyncio.gather(*(parts(name) for name in self.short))
         await asyncio.gather(*(take(name, places - len(done[name])) for name, places in self.short.items()))
         for name in self.short:
             await take(name, sum(self.short.values()) - sum(map(len, done.values())))

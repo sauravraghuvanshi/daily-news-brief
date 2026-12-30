@@ -14,8 +14,8 @@ has already. Search up to three times.
 - For outlooks, look for the forecaster's own page first: what they expect, by when and why. A newspaper's
   article will do when it gives a named firm's reasons and numbers at length. Cover every market or
   subject the input names before giving a second page on one.
-- Leave out results, press releases, product launches, adverts, videos without their text, and anything on
-  the "already have" list.
+- Leave out results, press releases, product launches, adverts, PDF files, podcasts and videos without
+  their text, and anything on the "already have" list.
 - Leave out LinkedIn, X, Instagram, Reddit, Facebook, YouTube and forums.
 - Return only pages you found in this search. Never write an address from memory.
 - Give the page of whoever published it first, not a site that copies or transcribes other people's

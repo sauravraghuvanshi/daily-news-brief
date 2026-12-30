@@ -15,7 +15,8 @@ week look for letters, speeches, op-eds and banks' outlooks that no blog carries
 checks. The first version picked on merit alone, and left out every site its reader had asked for by name.
 
 **Where a piece goes.** In the group it fits best, whichever group its site belongs to. A chief executive's predictions
-for next year are an outlook.
+for next year are an outlook. Outlooks cover eight subjects, from India's stock market to memory chips, and each subject
+keeps its own place: when one piece can't be opened, the next on that subject takes over.
 
 **Outlooks are views.** Each is given as its author's: who expects what, by when, and what it rests on or what would
 prove it wrong. The page says that forecasts are often wrong, and never advice.

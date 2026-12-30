@@ -68,6 +68,8 @@ def reads(
     request: Request, who: Reader, week: str = "", liked: bool = False, page: int = 1
 ) -> dict[str, Any]:
     """One week's list, the latest unless another is asked for, or the reads the reader likes."""
+    # Asked first. A list is saved before its search ends, so when this is empty the list is complete.
+    finding = shelf.finding(blobs())
     rules, weeks = config("reads"), shelf.index(blobs())["weeks"]
     mine = shelf.liked(tables())
     pages = max(1, -(-len(mine) // PAGE)) if liked else 1
@@ -83,7 +85,7 @@ def reads(
         "page": page,
         "pages": pages,
         "total": len(mine) if liked else len(listed),
-        "finding": shelf.finding(blobs()),
+        "finding": finding,
     }
 
 

@@ -76,7 +76,8 @@ A list of its own, apart from the brief. `app/jobs/reads.py` makes it early on S
 1. **Look.** Read the blogs in `config/reads.yaml`, ten at a time, and search the web for letters, speeches and outlooks
    that no blog carries. Keep the last 60 days, without anything an earlier list had.
 2. **Choose.** gpt-6.1-sol picks the best for each group, and puts a piece where it fits best. Code gives each group its
-   number of places, sites marked `always` theirs first, and takes two at most from one site.
+   number of places, sites marked `always` theirs first, and takes two at most from one site. Each of the eight subjects
+   in the outlooks keeps a place of its own.
 3. **Read and check.** Open each piece in full, or read it in the site's own feed when the page refuses. gpt-6.1-terra
    sums it up, and the first two checks above apply. A piece that's too short, for subscribers or fails twice makes way
    for the next one.
