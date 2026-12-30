@@ -4,19 +4,22 @@
 
 **Options.** Add long reads to the daily brief, show every new post from a list of blogs, or pick a few each week.
 
-**Pick.** About twenty each Saturday, on a page of their own. The brief is for news and has to end in ten minutes. A feed
+**Pick.** About 25 each Saturday, on a page of their own. The brief is for news and has to end in ten minutes. A feed
 of every post never ends. A short list that's been read and checked respects both.
 
-**Where they come from.** 141 blogs and pages in [config/reads.yaml](../../config/reads.yaml), in four groups: people
+**Where they come from.** 144 blogs and pages in [config/reads.yaml](../../config/reads.yaml), in four groups: people
 running tech and AI, engineering and startups, outlooks and predictions, and banks and markets. Three web searches a
 week look for letters, speeches, op-eds and banks' outlooks that no blog carries. Nothing here enters the brief.
 
 **Sites that always get a place.** One marked `always` is on every list, as long as it has something new that passes the
 checks. The first version picked on merit alone, and left out every site its reader had asked for by name.
 
-**Where a piece goes.** In the group it fits best, whichever group its site belongs to. A chief executive's predictions
-for next year are an outlook. Outlooks cover eight subjects, from India's stock market to memory chips, and each subject
-keeps its own place: when one piece can't be opened, the next on that subject takes over.
+**Where a piece goes.** In the group it fits best, whichever group its site belongs to. Outlooks cover nine subjects,
+from India's stock market to memory chips, and each keeps its own place: when one piece can't be opened, the next on that
+subject takes over. What technology leaders predict is the ninth. Without a place of its own, "Tech predictions for 2027
+and beyond" by Amazon's chief technology officer was passed over, though the app follows his blog.
+
+**Many voices.** Two at most from one site, and nobody's second piece comes before someone else's first.
 
 **Outlooks are views.** Each is given as its author's: who expects what, by when, and what it rests on or what would
 prove it wrong. The page says that forecasts are often wrong, and never advice.
@@ -38,8 +41,8 @@ feed. The app reads it there. It never tries to get past a bot check.
 **Liked means kept.** A list goes after a year. A read you like stays for good, with our summary, its link and its
 podcast. The article itself stays with its publisher, so a page that's taken down is gone.
 
-**Podcasts only when asked for.** Each costs about 12 cents and takes about four minutes. Making twenty that nobody
-plays would cost far more than finding them. The script is checked line by line against the piece, and a line that
+**Podcasts only when asked for.** Each costs about 12 cents and takes about four minutes. Making one of
+every read would cost far more than finding them. The script is checked line by line against the piece, and a line that
 still fails is cut. Finished ones also appear in your podcast app, named "Read:".
 
 **Posts on X and LinkedIn.** Those sites don't allow apps, and this app never reads social networks. But many leaders
@@ -51,6 +54,6 @@ on X are out of reach for free. X does sell posts one by one, with the full text
 **How good is it?** On 30 December, three lists in a row were made in a rehearsal, each from about 550 pieces. None
 repeated a read, and the third was still worth an evening: predictions for 2027 by the CEO of Microsoft AI, how Uber
 tests a million calls by its agents, a forecast for AI servers, and the case for Indian shares in 2027. Each took about
-five minutes and 50 cents.
+five minutes and 55 cents.
 
 **What would change it.** Too few liked reads. Change what each group looks for in `config/reads.yaml`.

@@ -213,7 +213,7 @@ The app never builds an edition from these. Sunday's check compares the week wit
 
 ## Weekly reads
 
-[Weekly reads](decisions/reads.md) have a list of their own in [config/reads.yaml](../config/reads.yaml): 141 blogs and
+[Weekly reads](decisions/reads.md) have a list of their own in [config/reads.yaml](../config/reads.yaml): 144 blogs and
 pages by the people who run tech companies, AI labs and banks, by engineering teams, and by the analysts and investors who
 study them. On 30 December the live app could read all of them. A few keep programs out of their pages, and are read from
 their own feeds instead. To test them, run `python scripts/test_sources.py --reads`.

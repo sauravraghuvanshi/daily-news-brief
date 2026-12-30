@@ -45,6 +45,10 @@ def _published(tree: lxml_html.HtmlElement) -> str:
     return iso(when) if when else ""
 
 
+def _with_class(tree: lxml_html.HtmlElement, name: str) -> list[lxml_html.HtmlElement]:
+    return tree.xpath("//*[contains(concat(' ', normalize-space(@class), ' '), $c)]", c=f" {name} ")
+
+
 def _for_subscribers(tree: lxml_html.HtmlElement) -> list[lxml_html.HtmlElement]:
     """The parts a page marks as closed to people without a subscription.
 
@@ -55,14 +59,15 @@ def _for_subscribers(tree: lxml_html.HtmlElement) -> list[lxml_html.HtmlElement]
         for part in re.findall(r'\{[^{}]*"cssSelector"[^{}]*\}', block):
             if re.search(r'"isAccessibleForFree"\s*:\s*"?false', part, re.I):
                 for name in re.findall(r"\.([\w-]+)", part[part.index('"cssSelector"') :]):
-                    closed += tree.xpath(
-                        "//*[contains(concat(' ', normalize-space(@class), ' '), $c)]", c=f" {name} "
-                    )
+                    closed += _with_class(tree, name)
     return closed
 
 
-def article(page: Page) -> Article:
-    """Read the main text of a page. Raises ValueError when there isn't any."""
+def article(page: Page, inside: str = "") -> Article:
+    """Read the main text of a page. Raises ValueError when there isn't any.
+
+    A page can carry other pieces beside its own. "inside" is the class that marks its own text.
+    """
     if page.status != 200:
         raise ValueError(f"the page answered {page.status}")
     kind = page.headers.get("content-type", "")
@@ -84,6 +89,8 @@ def article(page: Page) -> Article:
 
     found = trafilatura.bare_extraction(whole, url=page.url, with_metadata=True, include_tables=True)
     text = (getattr(found, "text", "") or "").strip()
+    if inside and (own := _with_class(tree, inside)):
+        text = "\n".join(filter(None, (tidy(p.text_content()) for p in own[0].xpath(".//p")))) or text
     if not text:
         for junk in tree.xpath("//script|//style|//nav|//footer|//header|//noscript|//form"):
             junk.drop_tree()

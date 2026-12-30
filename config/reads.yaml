@@ -7,6 +7,7 @@
 # wanted   what makes a good read in it
 # places   how many reads it gets. Where one group runs short, the others fill the gap
 # note     a line for the page to show under its name
+# parts    subjects that each keep a place of their own. The first ones win when there isn't room for all
 # search   what to look for beyond its sites. Each line is one web search, 4 to 10 cents
 #
 # A site
@@ -16,6 +17,7 @@
 # who      the usual author and their job, when it's one person's site. Check these now and then: jobs change
 # always   true for a site that gets a place every week, if it has something new that passes the checks
 # look_at  how many of its newest pieces to consider, for a site that publishes most days
+# inside   the class of the part that holds a page's own text, when the page carries other pieces too
 #
 # The app reads what anyone can open. LinkedIn and X don't allow apps, so follow their authors where they
 # publish the same elsewhere. Pieces for paying subscribers are left out. So are blogs at substack.com
@@ -51,7 +53,7 @@ groups:
         chief executives, chief technology officers and founders of Microsoft, Amazon, Google, Meta,
         NVIDIA, Oracle, IBM, OpenAI, Anthropic, xAI, Mistral, Databricks, Infosys, TCS and Reliance Jio. Many
         of them post on X or LinkedIn first. Look for the same text on their own site, their company's blog or
-        a newspaper's opinion page
+        a newspaper's opinion page. What they predict for the coming year matters most
     sources:
       - { id: nadella, name: "Satya Nadella's blog", who: "Satya Nadella, chairman and CEO of Microsoft", kind: links, match: "^/posts/.+", url: "https://snscratchpad.com/" }
       - { id: suleyman, name: "Mustafa Suleyman's site", who: "Mustafa Suleyman, CEO of Microsoft AI", always: true, kind: links, match: "^/(?!about|contact|sign|log-?in|account|search|privacy|terms|the-coming)[a-z0-9-]{10,}$", url: "https://mustafa-suleyman.ai/" }
@@ -166,14 +168,23 @@ groups:
   - id: outlook
     name: Outlooks and predictions
     short: Outlooks
-    places: 8
+    places: 9
     note: Forecasts are often wrong. These are their authors' views, and never advice.
     wanted: >-
-      what may happen in the next year or longer, from people who give their reasons and numbers. It asks for
-      different ground, in eight parts: India's stock market; the US stock market; world markets; what AI
-      will be able to do, and the labs behind it; the business of AI, its spending and its sales; chips;
-      memory and storage; data centres and their power. Leave out a price target without reasons, a forecast
-      for one small company, and comment on one day's trading
+      what may happen in the next year or longer, from people who give their reasons and numbers. Leave out a
+      price target without reasons, a forecast for one small company, and comment on one day's trading
+    parts:
+      leaders: >-
+        predictions for the coming years by the leaders of technology companies and AI labs, in their own
+        words. A list of predictions they wrote beats an interview
+      memory: memory chips and storage
+      chips: other chips, and the machines that make them
+      data centres: data centres and their power
+      ai: what AI will be able to do, and the labs behind it
+      ai business: what is spent on AI, and what it earns
+      india: India's stock market
+      us: the US stock market
+      world: markets elsewhere, or across the world
     # Its sites cover AI, chips and data centres well. Large banks' outlooks are harder to find, so search for those.
     search:
       - >-
@@ -183,6 +194,9 @@ groups:
       - { id: et-expert-view, name: Economic Times, look_at: 20, kind: feed, url: "https://economictimes.indiatimes.com/markets/expert-view/rssfeeds/50649960.cms" }
       - { id: capitalmind, name: Capitalmind, kind: feed, url: "https://www.capitalmind.in/feed/" }
       - { id: schwab, name: Charles Schwab, look_at: 12, kind: links, match: "^/learn/story/.+", url: "https://www.schwab.com/learn/market-commentary" }
+      - { id: schwab-us, name: Charles Schwab, kind: page, url: "https://www.schwab.com/learn/story/us-stock-market-outlook" }
+      # The year is in this address, so change it each December.
+      - { id: goldman-outlooks, name: Goldman Sachs, look_at: 12, kind: links, match: "^/insights/articles/.+", url: "https://www.goldmansachs.com/insights/outlooks/2027-outlooks" }
       - { id: apollo, name: Apollo, who: "Torsten Slok of Apollo", kind: links, match: "^/wealth/insights-news/insights/(?:outlook/)?\\d{4}/.+", url: "https://www.apollo.com/wealth/insights-news/insights/daily-spark" }
       - { id: capital-economics, name: Capital Economics, kind: links, match: "^/blog/.+", url: "https://www.capitaleconomics.com/chief-economists-note" }
       - { id: ing, name: ING Think, kind: links, match: "^/opinions/.+", url: "https://think.ing.com/" }
@@ -225,10 +239,11 @@ groups:
       - { id: cembalest, name: J.P. Morgan Eye on the Market, who: "Michael Cembalest of J.P. Morgan", kind: links, match: "/insights/latest-and-featured/eotm/.+", url: "https://privatebank.jpmorgan.com/nam/en/insights/markets-and-investing/eye-on-the-market" }
       - { id: jpmorgan-insights, name: J.P. Morgan, kind: links, match: "^/insights/[\\w-]+/.+", url: "https://www.jpmorgan.com/insights" }
       - { id: bofa-institute, name: Bank of America Institute, kind: links, match: "^/(?:economic-insights|transformation|sustainability)/.+\\.html$", url: "https://institute.bankofamerica.com/" }
-      - { id: blackrock-institute, name: BlackRock Investment Institute, kind: links, match: "^/corporate/insights/blackrock-investment-institute/(?!archives|global-weekly|publications/weekly).+", url: "https://www.blackrock.com/corporate/insights/blackrock-investment-institute" }
+      - { id: blackrock-institute, name: BlackRock Investment Institute, kind: links, match: "^/corporate/insights/blackrock-investment-institute/publications/global-insights", url: "https://www.blackrock.com/corporate/insights/blackrock-investment-institute" }
+      - { id: blackrock-us, name: BlackRock Investment Institute, kind: links, match: "^/us/individual/insights/(?!.*weekly-commentary).+", url: "https://www.blackrock.com/us/individual/insights/blackrock-investment-institute" }
       - { id: blackrock-weekly, name: BlackRock Investment Institute, kind: page, url: "https://www.blackrock.com/corporate/insights/blackrock-investment-institute/publications/weekly-commentary" }
       - { id: fink, name: BlackRock, who: "Larry Fink, chairman and CEO of BlackRock", kind: page, url: "https://www.blackrock.com/corporate/investor-relations/larry-fink-annual-chairmans-letter" }
-      - { id: morgan-stanley-podcast, name: Morgan Stanley, kind: links, match: "^/insights/podcasts/thoughts-on-the-market/.+", url: "https://www.morganstanley.com/insights/podcasts/thoughts-on-the-market" }
+      - { id: morgan-stanley-podcast, name: Morgan Stanley, inside: transcript_text, look_at: 30, kind: links, match: "^/insights/podcasts/thoughts-on-the-market/.+", url: "https://www.morganstanley.com/insights/podcasts/thoughts-on-the-market" }
       - { id: morgan-stanley, name: Morgan Stanley, kind: links, match: "^/insights/articles/.+", url: "https://www.morganstanley.com/insights" }
       - { id: goldman, name: Goldman Sachs, kind: links, match: "^/insights/articles/.+", url: "https://www.goldmansachs.com/insights" }
       - { id: citi, name: Citi, kind: links, match: "^/global/insights/.+", url: "https://www.citigroup.com/global/insights" }

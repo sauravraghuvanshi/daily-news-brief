@@ -41,7 +41,7 @@ from ..usage import Usage
 
 LETTERS = 90_000  # of one piece, for its podcast: about 15,000 words
 SUM_UP = 60_000  # and to sum it up
-UNDATED = 3  # pieces without a day to open, for each source
+UNDATED = 3  # pieces without a day to open, for a source that doesn't set "look_at"
 TRIES = 3
 # What newsletters show in place of the rest of a paid piece. They don't always mark it for machines.
 PAID = re.compile(
@@ -69,7 +69,7 @@ class Piece:
     published: str = ""  # a day, or only a month, such as "2026-12"
     owner: str = ""  # who runs the site, when that isn't the publisher's name
     body: str = ""  # the whole text, when the site's feed carries it
-    part: str = ""  # what it's about, in a group that asks for different ground
+    part: str = ""  # which of its group's subjects it's about, when the group has any
 
     @property
     def key(self) -> str:
@@ -103,12 +103,13 @@ class Closed(CannotRead):
 
 
 _COLUMN = re.compile(r"^[^|]{3,30}\s\|\s(?=.{30})")  # "Smart Talk | " before the title itself
+_CARD = re.compile(r"^\d/\d\s+(?=[A-Z])")  # "3/7 " on the third of seven cards
 _SPEECH = re.compile(r"\s+[-–—|]\s+(?=(?:\w+\s){0,2}(?:address|speech|remarks|keynote|lecture)\b)", re.I)
 
 
 def short_title(title: str) -> str:
-    """Leave out a column's name, and the speaker and event that central banks add to a title."""
-    title = _COLUMN.sub("", title)
+    """Leave out a column's name, a card's number, and the speaker and event that central banks add."""
+    title = _CARD.sub("", _COLUMN.sub("", title))
     first = _SPEECH.split(title, maxsplit=1)[0].strip()
     return first if len(first.split()) >= 3 else title
 
@@ -128,10 +129,19 @@ def latest(published: str, now: datetime) -> datetime | None:
     return parse_stamp(published)
 
 
+def own_part(url: str) -> str:
+    """The class that marks a page's own text, on a site that puts other pieces beside it."""
+    where = urlsplit(url)
+    for source in (s for g in config("reads")["groups"] for s in g["sources"] if "inside" in s):
+        if urlsplit(source["url"]).netloc == where.netloc and re.search(source.get("match", ""), where.path):
+            return str(source["inside"])
+    return ""
+
+
 async def open_piece(fetcher: Fetcher, url: str) -> Text:
     try:
         page = await fetcher.get(url)
-        found = await asyncio.to_thread(clean.article, page)
+        found = await asyncio.to_thread(clean.article, page, own_part(url))
     except (Blocked, FetchFailed, ValueError) as problem:
         raise Closed(str(problem)) from None
     if PAID.search(found.text) or (len(found.text) < 6000 and PAID.search(page.text)):
@@ -271,7 +281,7 @@ class Finder:
             for i in reversed(fresh.values())
             if len(i.title) > 3 and not is_social(i.url)
         ]
-        for piece in [p for p in pieces if not p.published][:UNDATED]:
+        for piece in [p for p in pieces if not p.published][: source.get("look_at", UNDATED)]:
             try:  # the page itself knows when it was written
                 piece.published = (await open_piece(self.fetcher, piece.url)).published[:10]
             except CannotRead as problem:
@@ -334,6 +344,7 @@ class Finder:
         liked = [f"{r['title']} ({r['publisher']})" for r in shelf.liked(self.tables)[:30]]
         wanted = "\n".join(
             f"- {g['name']} ({self.short.get(g['id'], 0) or 'no'} places): {g['wanted']}"
+            + "".join(f'\n  - part "{part}": {what}' for part, what in g.get("parts", {}).items())
             for g in self.rules["groups"]
         )
         told = f"{self.about_reader()}\nGroups, and what to look for in each:\n{wanted}\n"
@@ -342,6 +353,7 @@ class Finder:
         whose = {s["name"]: shelf.site(s) for g in self.rules["groups"] for s in g["sources"]}
         from_one = Counter(whose.get(r["publisher"], r["publisher"]) for r in self.have)
         by_name = {name: group for group, name in names.items()}
+        turn: dict[str, int] = {}
         for pick in answer["picks"]:
             piece = pieces[pick["n"]] if 0 <= pick["n"] < len(pieces) else None
             if piece is None or piece in self.picked:
@@ -352,6 +364,10 @@ class Finder:
             from_one[piece.site] += 1
             if from_one[piece.site] <= self.rules["most_from_one"]:
                 queues[piece.group].append(piece)
+                turn[piece.key] = from_one[piece.site]
+        # A second piece from one site waits until every other site has had a first.
+        for queue in queues.values():
+            queue.sort(key=lambda p: turn[p.key])
         return queues
 
     async def fill(self, queues: dict[str, list[Piece]], pieces: list[Piece], day: date) -> list[shelf.Read]:
@@ -360,8 +376,7 @@ class Finder:
         Where one group runs short, the others fill the gap.
         """
         done: dict[str, list[shelf.Read]] = {name: [] for name in queues}
-
-        covered: set[str] = set()
+        covered = {r.get("subject", "") for r in self.have}
 
         async def first(wanted: list[Piece]) -> None:
             """One place, for the first of these that passes."""
@@ -380,10 +395,10 @@ class Finder:
             await first([*picked, *sorted(rest, key=lambda p: p.published, reverse=True)])
 
         async def parts(name: str) -> None:
-            left = dict.fromkeys(p.part for p in queues[name] if p.part and p.part not in covered)
+            subjects = next(g.get("parts", {}) for g in self.rules["groups"] if g["id"] == name)
+            each = [[p for p in queues[name] if p.part == s] for s in subjects if s not in covered]
             room = max(0, self.short[name] - len(done[name]))
-            each = [[p for p in queues[name] if p.part == part] for part in list(left)[:room]]
-            await asyncio.gather(*(first(wanted) for wanted in each))
+            await asyncio.gather(*(first(wanted) for wanted in [e for e in each if e][:room]))
 
         async def take(name: str, wanted: int) -> None:
             while wanted > 0 and queues[name]:
@@ -421,6 +436,7 @@ class Finder:
         return {
             "id": shelf.read_id(day, piece.url),
             "group": piece.group,
+            "subject": piece.part,
             "title": short_title(title),
             "by": answer["by"] or piece.who,
             "publisher": piece.publisher,

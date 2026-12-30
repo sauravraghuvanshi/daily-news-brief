@@ -155,6 +155,22 @@ def test_a_piece_that_cannot_be_read_in_full_is_left_out(profile, editor, world,
     assert "How we built it" not in [r["title"] for r in find(profile, editor, world)], why
 
 
+def test_only_a_pages_own_text_is_read_when_it_carries_other_pieces(profile, editor, world):
+    """An episode's page folds its own transcript away, and shows the next episode's."""
+    config("reads")["groups"][1]["sources"][0]["inside"] = "said"
+    own, other = "The queue held for a day. " * 60, "The next guest talks about cricket. " * 300
+    world["https://lab.example/how-we-built-it?utm_source=rss"] = (
+        f"<html><head><title>How we built it</title></head><body><h1>How we built it</h1>"
+        f'<div class="audio player"><div class="said"><p>{own}</p></div></div>'
+        f'<article><h2>Up next</h2><div class="said next"><p>{other}</p></div></article></body></html>'
+    )
+    told = []
+    editor.replies["reads-writer"] = lambda message, _: told.append(message) or dict(GOOD)
+    find(profile, editor, world)
+    built = next(message for message in told if "ExampleLab" in message)
+    assert "The queue held for a day." in built and "cricket" not in built
+
+
 @pytest.mark.parametrize(
     "change",
     [
@@ -218,6 +234,26 @@ def test_more_of_a_busy_site_can_be_looked_at(profile, editor, world, digest):
     assert len(pieces()) == 8
 
 
+def test_more_pieces_without_a_day_can_be_opened(profile, editor, world):
+    """An index can hold a dozen links with no day beside them. Only the pages know when they were written."""
+    day = f'<head><meta property="article:published_time" content="{NOW - timedelta(days=3):%Y-%m-%d}">'
+    essays = {f"essay-number-{n}": f"What essay number {n} says about long queues" for n in range(1, 7)}
+    links = "".join(f'<li><a href="/{path}">{title}</a></li>' for path, title in essays.items())
+    world["https://essays.example/all"] = f"<html><body><main><ul>{links}</ul></main></body></html>"
+    for path, title in essays.items():
+        world[f"https://essays.example/{path}"] = page(title).replace("<head>", day)
+    source = {"id": "essays", "name": "Essays", "kind": "links", "match": "^/essay.+", "url": "https://essays.example/all"}  # fmt: skip
+    config("reads")["groups"][1]["sources"] = [source]
+
+    def pieces():
+        finder = job.Finder(profile, store.blobs(), store.tables(), fetcher(world), editor)
+        return [p.title for p in asyncio.run(finder.collect()) if p.publisher == "Essays"]
+
+    assert len(pieces()) == job.UNDATED
+    source["look_at"] = 6
+    assert len(pieces()) == 6
+
+
 def test_a_piece_goes_in_the_group_it_fits_best(profile, editor, world):
     wanted = ((0, "Builders"), (1, "Leaders"), (1, "Builders"), (99, "Leaders"))
     editor.replies["reads-picks"] = {"picks": [{"n": n, "group": g, "part": ""} for n, g in wanted]}
@@ -226,24 +262,47 @@ def test_a_piece_goes_in_the_group_it_fits_best(profile, editor, world):
     ]  # fmt: skip
 
 
-def test_each_part_of_a_group_keeps_its_own_place(profile, editor, world, digest):
-    """When the first piece on a subject can't be opened, the next on that subject takes over."""
+@pytest.fixture
+def pick(editor, digest):
+    """Choose what gets picked for the second group, best first. The group asks for two subjects."""
     digest.source["always"] = False
-    best_first = (
-        ("Digest number 1", "India"),
-        ("Digest number 2", "Memory"),
-        ("Launch week", "Memory"),
-        ("How we built it", "India"),
+    config("reads")["groups"][1]["parts"] = {"india": "India's market", "memory": "memory chips"}
+
+    def choose(*best_first):
+        def picks(message, _):
+            rows = {p["title"]: p["n"] for p in map(json.loads, re.findall(r'\{"n":[^{}]*\}', message))}
+            return {"picks": [{"n": rows[t], "group": "Builders", "part": part} for t, part in best_first]}
+
+        editor.replies["reads-picks"] = picks
+
+    return choose
+
+
+def test_each_part_of_a_group_keeps_its_own_place(profile, editor, world, pick):
+    """When the first piece on a subject can't be opened, the next on that subject takes over."""
+    pick(
+        ("Digest number 1", "india"),
+        ("Launch week", "memory"),
+        ("How we built it", "memory"),
+        ("On queues", "india"),
     )
-
-    def picks(message, _):
-        rows = {p["title"]: p["n"] for p in map(json.loads, re.findall(r'\{"n":[^{}]*\}', message))}
-        return {"picks": [{"n": rows[t], "group": "Builders", "part": part} for t, part in best_first]}
-
-    editor.replies["reads-picks"] = picks
     world["https://digest.example/digest-number-1?utm_source=rss"] = (403, "no")
-    built = {r["title"] for r in find(profile, editor, world)[:2]}
-    assert built == {"Digest number 2", "How we built it"}
+    built = {r["title"]: r["subject"] for r in find(profile, editor, world)[:2]}
+    assert built == {"Launch week": "memory", "On queues": "india"}
+
+
+def test_a_second_run_takes_the_subject_the_list_lacks(profile, editor, world, pick):
+    config("reads")["groups"][0]["places"] = 0
+    pick(("Digest number 1", "india"))
+    assert [r["subject"] for r in find(profile, editor, world)] == ["india"]
+    pick(("Digest number 2", "india"), ("How we built it", "memory"))
+    assert [r["title"] for r in find(profile, editor, world)] == ["How we built it"]
+
+
+def test_a_second_piece_waits_until_every_other_site_has_had_one(profile, editor, world, pick):
+    pick(("Launch week", ""), ("On queues", ""), ("How we built it", ""))
+    found = [r["title"] for r in find(profile, editor, world)]
+    assert found == ["Launch week", "How we built it", "On queues"]
 
 
 def test_running_again_only_fills_the_places_that_are_empty(profile, editor, world, digest):
@@ -342,6 +401,8 @@ def test_dates_titles_and_links_are_tidied():
         job.short_title("Smart Talk | Profits may grow 15% in 2027: Asha Nair")
         == "Profits may grow 15% in 2027: Asha Nair"
     )
+    assert job.short_title("3/7 AI chip crunch pushes prices up") == "AI chip crunch pushes prices up"
+    assert job.short_title("24/7 Support Is Over") == "24/7 Support Is Over"
     assert without_tracking("https://a.example/p?id=7&utm_source=rss#two") == "https://a.example/p?id=7#two"
     assert without_tracking("https://a.example/p?plain") == "https://a.example/p?plain"
 
@@ -353,6 +414,7 @@ def test_the_shipped_list_is_complete():
     for group in rules["groups"]:
         assert group["name"] and group["wanted"] and group["places"] and len(group["sources"]) >= 10
         assert all(s["kind"] == "page" or s["kind"] == "feed" or s["match"] for s in group["sources"])
+        assert len(group.get("parts", {})) <= group["places"], "each subject needs a place"
 
 
 # --- Podcasts -----------------------------------------------------------------------------------------

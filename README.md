@@ -16,7 +16,7 @@ Then you're done for the day.
 - **"Is anything down?"** answered every morning, and an alert when a service you follow breaks.
 - **The markets**, if you follow one: how India and the US closed, and what named analysts said about
   shares. It's always their view, with a link, and never advice.
-- **Weekly reads**, in a place of their own: every Saturday, about twenty essays, engineering stories,
+- **Weekly reads**, in a place of their own: every Saturday, about 25 essays, engineering stories,
   outlooks and speeches by the people who run tech, banks and good engineering teams. A read you like
   stays for good, and one tap turns any of them into a short podcast.
 - **It learns** from likes and dislikes. Every Sunday it tells you what it missed.

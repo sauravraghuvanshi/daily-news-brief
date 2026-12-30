@@ -263,7 +263,7 @@ def test_talk_and_questions_leave_enough_for_the_editions_to_come(profile, ai, m
     monkeypatch.setattr("app.usage.Usage.today", lambda self: "2027-01-04")
     profile["limits"] |= {"usd_per_day": 100, "usd_per_month": 60}
     # In January, 19 more briefs, 4 Saturdays with a review and a list of reads, and $15.64 of fixed costs.
-    left = 60 - 15.64 - 19 * 0.95 - 4 * (0.65 + 0.50)
+    left = 60 - 15.64 - 19 * 0.95 - 4 * (0.65 + 0.55)
     assert ai.usage.left_this_month() == pytest.approx(left)
     assert ai.usage.refusal("talk") == ai.usage.refusal("reads") == ""
     every_day = {**profile["schedule"], "edition_days": list(scheduler.DAYS)}

@@ -27,7 +27,7 @@ per_talk_minute: 0.05        # live voice, before the answers behind it
 # paid for.
 an_edition: 0.95
 a_weekly_review: 0.65
-weekly_reads: 0.50
+weekly_reads: 0.55
 
 # What the app costs before it does anything, per month.
 fixed:
