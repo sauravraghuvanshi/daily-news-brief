@@ -1,0 +1,24 @@
+{
+ "source": "et-ciso",
+ "url": "https://ciso.economictimes.indiatimes.com/rss/recentstories",
+ "type": "text/xml;charset=UTF-8",
+ "read_at": "2026-12-30T05:49:30Z",
+ "items": [
+  [
+   "2026-12-30T03:43:26Z",
+   "Endowus says vendor breach exposed client data, no sign of account access",
+   "https://ciso.economictimes.indiatimes.com/news/data-breaches/endowus-says-vendor-breach-exposed-client-data-no-sign-of-account-access/137157494"
+  ],
+  [
+   "2026-12-30T03:40:41Z",
+   "South Korea data breach exposes personal information of nearly 4 lakh foreign nationals",
+   "https://ciso.economictimes.indiatimes.com/news/data-breaches/south-korea-data-breach-exposes-personal-information-of-nearly-4-lakh-foreign-nationals/137157469"
+  ],
+  [
+   "2026-12-30T03:36:57Z",
+   "788 mule bank accounts linked to 833 cybercrime complaints unearthed in NTR district",
+   "https://ciso.economictimes.indiatimes.com/news/cybercrime-fraud/788-mule-bank-accounts-linked-to-833-cybercrime-complaints-unearthed-in-ntr-district/137157346"
+  ]
+ ],
+ "body": "<rss xmlns:media=\"http://search.yahoo.com/mrss/\" version=\"2.0\">\n<channel>\n<link rel=\"hub\" href=\"http://pubsubhubbub.appspot.com\"/><link rel=\"self\" href=\"https://ciso.economictimes.indiatimes.com/rss/recentstories\"/>\n<title>Latest IT Security News | Latest IT Security Sector Information and Updates: ET CISO : ETCISO.in</title>\n\n<item>\n<title>Endowus says vendor breach exposed client data, no sign of account access</title>\n<link>https://ciso.economictimes.indiatimes.com/news/data-breaches/endowus-says-vendor-breach-exposed-client-data-no-sign-of-account-access/137157494</link>\n<description>Following a security incident, Endowus said an unauthorised party used Nightfall access to download files holding clients’ personal details. The files were kept</description>\n<guid>https://ciso.economictimes.indiatimes.com/news/data-breaches/endowus-says-vendor-breach-exposed-client-data-no-sign-of-account-access/137157494</guid>\n<media:content></media:content>\n<pubDate>Wed, 30 Dec 2026 09:13:26 +0530</pubDate>\n</item>\n<item>\n<title>South Korea data breach exposes personal information of nearly 4 lakh foreign nationals</title>\n<link>https://ciso.economictimes.indiatimes.com/news/data-breaches/south-korea-data-breach-exposes-personal-information-of-nearly-4-lakh-foreign-nationals/137157469</link>\n<description>South Korea’s justice ministry said cyberattacks may have exposed personal information tied to 398,000 foreign nationals. The records were linked to the Korea V</description>\n<guid>https://ciso.economictimes.indiatimes.com/news/data-breaches/south-korea-data-breach-exposes-personal-information-of-nearly-4-lakh-foreign-nationals/137157469</guid>\n<media:content></media:content>\n<pubDate>Wed, 30 Dec 2026 09:10:41 +0530</pubDate>\n</item>\n<item>\n<title>788 mule bank accounts linked to 833 cybercrime complaints unearthed in NTR district</title>\n<link>https://ciso.economictimes.indiatimes.com/news/cybercrime-fraud/788-mule-bank-accounts-linked-to-833-cybercrime-complaints-unearthed-in-ntr-district/137157346</link>\n<description>Vijayawada cybercrime police identified 788 suspected mule accounts linked to 833 complaints registered across India. Data from January to September 2026 showed</description>\n<guid>https://ciso.economictimes.indiatimes.com/news/cybercrime-fraud/788-mule-bank-accounts-linked-to-833-cybercrime-complaints-unearthed-in-ntr-district/137157346</guid>\n<media:content></media:content>\n<pubDate>Wed, 30 Dec 2026 09:06:57 +0530</pubDate>\n</item>\n</channel>\n</rss>"
+}

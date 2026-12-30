@@ -6,15 +6,16 @@ from datetime import UTC, date, datetime, timedelta
 
 import pytest
 
+from app.agents.client import ModelFailed
 from app.jobs.scheduler import due_editions, lead_time
 from app.news.clean import group, relevant
-from app.news.collect import in_window, is_social, publisher_of
+from app.news.collect import in_window, is_social, pages_closed, publisher_of
 from app.news.dates import find_date, iso
 from app.news.score import Taste, reason, score
 from app.news.write import Newsroom, which_to_keep
 from app.profile import at, last_edition_day
 from app.store.models import Event, Item, clean_url
-from tests.conftest import a_story
+from tests.conftest import a_story, fetcher
 
 NOW = datetime(2027, 1, 4, 1, 0, tzinfo=UTC)
 
@@ -379,3 +380,49 @@ def test_two_searches_are_kept_for_stories_that_need_the_original_most(profile, 
     assert not news._may_search(small) and news._may_search(must)
     small.kind = "release"
     assert news._may_search(small)
+
+
+# --- Newsletters -------------------------------------------------------------------------------------
+
+
+def newsroom(profile, ai, pages=None):
+    taste = Taste([], {}, profile, NOW)
+    return Newsroom(ai, fetcher(pages or {}), profile, taste, NOW - timedelta(days=1), NOW)
+
+
+def issue():
+    text = "ExampleLab opened its models. CloudCo raised its storage prices by 12 percent. Goodbye."
+    return Item(
+        "generative-ai", "Generative AI", "discussion", "https://letters.example/p/1", "A big day", text
+    )
+
+
+def test_a_newsletter_becomes_the_stories_it_tells(profile, ai):
+    told = [{"what": "ExampleLab opened its models"}, {"what": "CloudCo raised storage prices"}]
+    ai.replies = {"digest": {"events": told}}
+    found = asyncio.run(newsroom(profile, ai).unfold([issue(), item()]))
+    assert [i.title for i in found] == [
+        "Title 1",
+        "ExampleLab opened its models",
+        "CloudCo raised storage prices",
+    ]
+    assert len({i.id for i in found}) == 3 and found[1].layer == "discussion"
+    assert "12 percent" in found[2].text
+
+
+def test_a_newsletter_that_cannot_be_split_stays_whole(profile, ai):
+    ai.replies = {"digest": ModelFailed("busy")}
+    assert [i.title for i in asyncio.run(newsroom(profile, ai).unfold([issue()]))] == ["A big day"]
+
+
+def test_a_paid_site_is_read_from_its_public_feed_alone(profile, ai):
+    """Its pages open, but hold only an invitation to subscribe. That must never pass for the article."""
+    url = "https://www.theinformation.com/articles/example"
+    invitation = "Follow the conversation with people who are serious about technology and business. " * 6
+    pages = {url: f"<html><body><article><p>{invitation}</p></article></body></html>"}
+    paid = Item("the-information", "The Information", "reporting", url, "ExampleLab files to list", "ExampleLab filed to list its shares. " * 5, iso(NOW))  # fmt: skip
+    opened = asyncio.run(newsroom(profile, ai, pages).open_reports([paid], [], 1))
+    assert "filed to list its shares" in opened[0].text and "serious about" not in opened[0].text
+    assert (
+        opened[0].partial and pages_closed(url) and not pages_closed("https://example.com/articles/example")
+    )

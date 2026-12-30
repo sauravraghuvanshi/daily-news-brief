@@ -1,0 +1,24 @@
+{
+ "source": "generative-ai",
+ "url": "https://rss.beehiiv.com/feeds/w7rllUy4cj.xml",
+ "type": "application/xml; charset=utf-8",
+ "read_at": "2026-12-30T06:06:24Z",
+ "items": [
+  [
+   "2026-12-29T09:30:00Z",
+   "📱 ChatGPT's unexpected move into iOS",
+   "https://newsletter.genai.works/p/chatgpt-s-unexpected-move-into-ios"
+  ],
+  [
+   "2026-12-28T09:30:00Z",
+   "👀 Claude’s smartest model is too paranoid",
+   "https://newsletter.genai.works/p/claude-s-smartest-model-is-too-paranoid"
+  ],
+  [
+   "2026-12-26T09:30:00Z",
+   "🚫 Claude just shut a door on its fans",
+   "https://newsletter.genai.works/p/claude-just-shut-a-door-on-its-fans"
+  ]
+ ],
+ "body": "<rss xmlns:content=\"http://purl.org/rss/1.0/modules/content/\" xmlns:dc=\"http://purl.org/dc/elements/1.1/\" xmlns:atom=\"http://www.w3.org/2005/Atom\" version=\"2.0\">\n  <channel>\n    <title>Generative AI Newsletter</title>\n    <link>https://newsletter.genai.works/</link>\n    <atom:link href=\"https://rss.beehiiv.com/feeds/w7rllUy4cj.xml\" rel=\"self\"/>\n    \n    <item>\n  <title>📱 ChatGPT's unexpected move into iOS</title>\n  <description>Plus: How to give ChatGPT and Claude the same memory</description>\n      <link>https://newsletter.genai.works/p/chatgpt-s-unexpected-move-into-ios</link>\n  <guid isPermaLink=\"true\">https://newsletter.genai.works/p/chatgpt-s-unexpected-move-into-ios</guid>\n  <pubDate>Tue, 29 Dec 2026 09:30:00 +0000</pubDate>\n  <atom:published>2026-12-29T09:30:00Z</atom:published>\n    <content:encoded>.bh__table, .bh__table_header, .bh__table_cell { border: 1px solid #B2B2B2; } .bh__table_cell { padding: 5px; background-color: #B1E882; } .bh__table_cell p { c</content:encoded>\n</item>\n\n      <item>\n  <title>👀 Claude’s smartest model is too paranoid</title>\n  <description>Plus: How to design like an expert in minutes, for free</description>\n      <link>https://newsletter.genai.works/p/claude-s-smartest-model-is-too-paranoid</link>\n  <guid isPermaLink=\"true\">https://newsletter.genai.works/p/claude-s-smartest-model-is-too-paranoid</guid>\n  <pubDate>Mon, 28 Dec 2026 09:30:00 +0000</pubDate>\n  <atom:published>2026-12-28T09:30:00Z</atom:published>\n    <content:encoded>.bh__table, .bh__table_header, .bh__table_cell { border: 1px solid #B2B2B2; } .bh__table_cell { padding: 5px; background-color: #B1E882; } .bh__table_cell p { c</content:encoded>\n</item>\n\n      <item>\n  <title>🚫 Claude just shut a door on its fans</title>\n  <description>Plus: 4 free ways to use AI this weekend</description>\n      <link>https://newsletter.genai.works/p/claude-just-shut-a-door-on-its-fans</link>\n  <guid isPermaLink=\"true\">https://newsletter.genai.works/p/claude-just-shut-a-door-on-its-fans</guid>\n  <pubDate>Sat, 26 Dec 2026 09:30:00 +0000</pubDate>\n  <atom:published>2026-12-26T09:30:00Z</atom:published>\n    <content:encoded>.bh__table, .bh__table_header, .bh__table_cell { border: 1px solid #B2B2B2; } .bh__table_cell { padding: 5px; background-color: #B1E882; } .bh__table_cell p { c</content:encoded>\n</item>\n\n      </channel>\n</rss>"
+}

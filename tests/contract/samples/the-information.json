@@ -1,0 +1,24 @@
+{
+ "source": "the-information",
+ "url": "https://www.theinformation.com/feed",
+ "type": "application/atom+xml; charset=utf-8",
+ "read_at": "2026-12-30T06:06:24Z",
+ "items": [
+  [
+   "2026-12-30T02:39:19Z",
+   "Oracle Borrowing Up To $16 Billion to Buy OpenAI’s Jalapeño Chips",
+   "https://www.theinformation.com/articles/oracle-borrowing-16-billion-buy-openais-jalapeno-chips"
+  ],
+  [
+   "2026-12-30T02:27:13Z",
+   "SpaceX Seeks FCC Approval for 605-Satellite Moon Network",
+   "https://www.theinformation.com/briefings/spacex-seeks-fcc-approval-605-satellite-moon-network"
+  ],
+  [
+   "2026-12-30T01:30:03Z",
+   "Will OpenAI’s IPO Be a Tax Windfall for California?",
+   "https://www.theinformation.com/articles/will-openais-ipo-tax-windfall-california"
+  ]
+ ],
+ "body": "<feed xmlns=\"http://www.w3.org/2005/Atom\" xml:lang=\"en-US\">\n  <link rel=\"alternate\" type=\"text/html\" href=\"https://www.theinformation.com\"/>\n  <link rel=\"self\" type=\"application/atom+xml\" href=\"https://www.theinformation.com/feed\"/>\n  <link rel=\"hub\" href=\"https://theinformation.superfeedr.com/\"/>\n  <title>The Information</title>\n  <entry>\n    <id>tag:www.theinformation.com,2005:Article/18449</id>\n    <published>2026-12-30T02:39:19Z</published>\n    <updated>2026-12-30T03:09:56Z</updated>\n    <link rel=\"alternate\" type=\"text/html\" href=\"https://www.theinformation.com/articles/oracle-borrowing-16-billion-buy-openais-jalapeno-chips\"/>\n    <title>Oracle Borrowing Up To $16 Billion to Buy OpenAI’s Jalapeño Chips</title>\n    <content>Oracle has arranged to borrow nearly $16 billion for the purchase of OpenAI ’s custom-designed data center chips in the first such financing arrangement for the</content>\n    </entry>\n  <entry>\n    <id>tag:www.theinformation.com,2005:Briefing/18618</id>\n    <published>2026-12-30T02:27:13Z</published>\n    <updated>2026-12-30T02:27:17Z</updated>\n    <link rel=\"alternate\" type=\"text/html\" href=\"https://www.theinformation.com/briefings/spacex-seeks-fcc-approval-605-satellite-moon-network\"/>\n    <title>SpaceX Seeks FCC Approval for 605-Satellite Moon Network</title>\n    <content>SpaceX has asked the Federal Communications Commission for permission to launch and operate Lunarlink, a network of 605 satellites meant to serve as what it cal</content>\n    </entry>\n  <entry>\n    <id>tag:www.theinformation.com,2005:Article/18447</id>\n    <published>2026-12-30T01:30:03Z</published>\n    <updated>2026-12-30T04:23:55Z</updated>\n    <link rel=\"alternate\" type=\"text/html\" href=\"https://www.theinformation.com/articles/will-openais-ipo-tax-windfall-california\"/>\n    <title>Will OpenAI’s IPO Be a Tax Windfall for California?</title>\n    <content>Anthropic’s blockbuster initial public offering last month was a homerun for Anthropic’s investors and minted many millionaires among its employees. California </content>\n    </entry>\n  </feed>"
+}

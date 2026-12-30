@@ -14,6 +14,10 @@
 # often   true for a busy list that shows only its last few hours. The app reads it every half hour.
 # calls   true when it's used only for the markets part: how a market closed, and what analysts say.
 #         Its items never become stories.
+# feed_only  true for a site whose pages are for subscribers. The app reads what its public feed holds,
+#         and doesn't try the pages.
+# digest  true for a newsletter that tells several stories in one issue. The app lists them, so each one
+#         joins the other reports of the same news.
 #
 # After a change, run: python scripts/test_sources.py
 
@@ -94,10 +98,12 @@ sources:
   - { id: dcd, name: Data Center Dynamics, kind: feed, layer: reporting, topic: cloud, url: "https://www.datacenterdynamics.com/en/rss/", covers: [Azure, AWS, Google Cloud] }
   - { id: ars, name: Ars Technica, owner: Conde Nast, kind: feed, layer: reporting, topic: ai-labs, url: "https://feeds.arstechnica.com/arstechnica/index" }
   - { id: guardian-ai, name: The Guardian, owner: Guardian Media Group, kind: feed, layer: reporting, topic: ai-labs, url: "https://www.theguardian.com/technology/artificialintelligenceai/rss" }
+  - { id: the-information, name: The Information, kind: feed, feed_only: true, layer: reporting, topic: ai-labs, url: "https://www.theinformation.com/feed", covers: [OpenAI, Anthropic, Google, Meta, US technology shares] }
   - { id: bbc-tech, name: BBC News, owner: BBC, kind: feed, layer: reporting, topic: ai-labs, url: "https://feeds.bbci.co.uk/news/technology/rss.xml" }
   - { id: cnbc-tech, name: CNBC, owner: Versant, kind: feed, layer: reporting, topic: markets, url: "https://www.cnbc.com/id/19854910/device/rss/rss.html", covers: [global technology earnings] }
   - { id: bleeping, name: BleepingComputer, kind: feed, layer: reporting, topic: security, url: "https://www.bleepingcomputer.com/feed/", covers: [cloud accounts, open-source packages] }
   - { id: hacker-news-security, name: The Hacker News, kind: feed, layer: reporting, topic: security, url: "https://feeds.feedburner.com/TheHackersNews", covers: [AI apps, coding agents, cloud accounts] }
+  - { id: et-ciso, name: ET CISO, owner: Times Group, kind: feed, layer: reporting, topic: security, url: "https://ciso.economictimes.indiatimes.com/rss/recentstories", covers: [cloud accounts, AI apps] }
 
   # --- Markets: US and Indian shares, chips and storage, US startups, and what analysts say
   - { id: cnbc-markets, name: CNBC, owner: Versant, kind: feed, layer: reporting, topic: markets, url: "https://www.cnbc.com/id/20910258/device/rss/rss.html", covers: [US market, S&P 500, US technology shares] }
@@ -126,12 +132,14 @@ sources:
   - { id: businessline-stocks, name: BusinessLine, owner: THG Publishing, kind: feed, layer: reporting, topic: markets, url: "https://www.thehindubusinessline.com/markets/stock-markets/feeder/default.rss", covers: [Sensex, Nifty] }
   - { id: businessline-portfolio, name: BusinessLine, owner: THG Publishing, kind: feed, layer: reporting, topic: markets, calls: true, url: "https://www.thehindubusinessline.com/portfolio/feeder/default.rss", covers: [Nifty] }
   - { id: ndtv-profit, name: NDTV Profit, owner: AMG Media Networks, kind: feed, layer: reporting, topic: markets, url: "https://feeds.feedburner.com/ndtvprofit-latest", covers: [Sensex, Nifty] }
+  - { id: vested, name: Vested, owner: Vested Finance, kind: links, match: "^/blog/us-stocks/.+", layer: reporting, topic: markets, url: "https://vestedfinance.com/blog/", covers: [US market, US technology shares] }
 
   # --- Discussion
   - { id: ainews, name: AINews, owner: Latent Space, kind: feed, layer: discussion, topic: discussion, url: "https://latent.space/feeds/news.xml" }
   - { id: techmeme, name: Techmeme, kind: feed, layer: discussion, topic: discussion, url: "https://www.techmeme.com/feed.xml" }
   - { id: hn, name: Hacker News, owner: Y Combinator, kind: hackernews, layer: discussion, topic: discussion, url: "https://hn.algolia.com/api/v1/search_by_date?tags=story&numericFilters=points%3E120,created_at_i%3E{since}&hitsPerPage=60" }
   - { id: tldr-ai, name: TLDR AI, owner: TLDR, kind: feed, layer: discussion, topic: discussion, url: "https://tldr.tech/api/rss/ai" }
+  - { id: generative-ai, name: Generative AI, owner: GenAI.works, kind: feed, digest: true, layer: discussion, topic: discussion, url: "https://rss.beehiiv.com/feeds/w7rllUy4cj.xml", page: "https://newsletter.genai.works/" }
   - { id: hf-papers, name: Hugging Face papers, owner: Hugging Face, kind: papers, layer: discussion, topic: discussion, url: "https://huggingface.co/api/daily_papers" }
 
   # --- India
@@ -180,6 +188,7 @@ check_sources:
   - { id: import-ai, name: Import AI, kind: feed, layer: check, url: "https://jack-clark.net/feed/" }
   - { id: recode-china-ai, name: Recode China AI, kind: feed, layer: check, url: "https://www.recodechinaai.com/feed" }
   - { id: ctc-decoded, name: CTC Decoded, kind: links, match: "^/(?!about|privacy|terms|contact|tag|category|author)[a-z0-9-]+/.+|^/[a-z0-9-]{20,}/?$", layer: check, url: "https://ctcdecoded.com/" }
+  - { id: ys-daily-capsule, name: YourStory Daily Capsule, kind: links, match: "^/20\\d\\d/\\d\\d/.+", layer: check, url: "https://yourstory.com/category/daily-capsule" }
 
 # Where "Is anything down?" gets its answer, checked every three minutes.
 #

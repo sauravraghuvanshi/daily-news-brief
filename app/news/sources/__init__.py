@@ -31,6 +31,7 @@ from ..dates import find_date, iso, only_a_day, parse_stamp
 
 Source = dict[str, Any]
 SNIPPET = 500
+WHOLE = 9000  # letters to keep when the feed is all the app will read
 FEED_LIMIT = 1_500_000
 CHINA = timezone(timedelta(hours=8))
 
@@ -42,13 +43,14 @@ def tidy(text: str | None) -> str:
 
 
 def make_item(source: Source, url: str, title: str, text: str = "", when: datetime | None = None) -> Item:
+    most = WHOLE if source.get("feed_only") or source.get("digest") else SNIPPET
     return Item(
         source=source["id"],
         publisher=source["name"],
         layer=source["layer"],
         url=url,
         title=tidy(title)[:240],
-        text=tidy(text)[:SNIPPET],
+        text=tidy(text)[:most],
         published=iso(when) if when else "",
         day_only=bool(when and only_a_day(when)),
         topic=source.get("topic", ""),

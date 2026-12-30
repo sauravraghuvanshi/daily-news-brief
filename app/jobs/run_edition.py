@@ -163,7 +163,7 @@ class Run:
             items = [i for i in room.seen if i.source not in self.calls_only]
 
             async def sort_items() -> list[dict[str, Any]]:
-                tagged = await room.tag(items)
+                tagged = await room.tag(await room.unfold(items))
                 gaps = await room.find_gaps(tagged) if self.ai.usage.allows("extra_searches") else []
                 from ..news.clean import group
 

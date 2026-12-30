@@ -8,6 +8,7 @@ from __future__ import annotations
 import asyncio
 import re
 from collections import Counter
+from dataclasses import replace
 from datetime import datetime, timedelta
 from typing import Any
 
@@ -19,12 +20,14 @@ from ..store.models import Event, Item, clean_url
 from ..telemetry import log, step
 from . import clean, score
 from .check import Source, check_story
-from .collect import is_social, publisher_of
+from .collect import is_social, pages_closed, publisher_of
 from .dates import iso, parse_stamp
 
 BATCH = 40
 # Pages that list or discuss a story, rather than report it.
-NOT_A_SOURCE = re.compile(r"news\.ycombinator\.com|techmeme\.com|latent\.space/news|tldr\.tech|youtube\.com")
+NOT_A_SOURCE = re.compile(
+    r"news\.ycombinator\.com|techmeme\.com|latent\.space/news|tldr\.tech|newsletter\.genai\.works|youtube\.com"
+)
 
 
 # A cloud's own feed says when a model starts running there.
@@ -67,6 +70,34 @@ class Newsroom:
         self.doubts: list[dict[str, Any]] = []  # newer reports that may show we were wrong
 
     # --- Finding -----------------------------------------------------------------------------
+
+    async def unfold(self, items: list[Item]) -> list[Item]:
+        """A newsletter tells several stories in one issue. Make each story an item of its own."""
+        digests = {s["id"] for s in config("sources")["sources"] if s.get("digest")}
+        issues = [i for i in items if i.source in digests]
+        found = await asyncio.gather(*(self._stories_in(i) for i in issues))
+        return [i for i in items if i.source not in digests] + [i for part in found for i in part]
+
+    async def _stories_in(self, issue: Item) -> list[Item]:
+        since = self.since - timedelta(days=config("scoring")["old_after_days"])
+        window = f"{since:%Y-%m-%d} to {self.until:%Y-%m-%d}. Published {issue.published[:10]}."
+        try:
+            answer = await self.ai.ask(
+                "digest", f"Window: {window}\n{documents([{'title': issue.title, 'text': issue.text}])}"
+            )
+        except ModelFailed as problem:
+            log.warning("DIGEST_FAILED %s: %s", issue.source, problem)
+            return [issue]
+        return [
+            replace(
+                issue,
+                id="",
+                url=f"{issue.url}#{number}",
+                title=event["what"],
+                text=clean.relevant(issue.text, event["what"], 480, lead=0),
+            )
+            for number, event in enumerate(answer["events"][:8], 1)
+        ]
 
     async def tag(self, items: list[Item]) -> list[Event]:
         """Sort items with a small, cheap model. Keep the ones worth considering."""
@@ -333,6 +364,8 @@ class Newsroom:
                 continue
             text, title, published, partial = "", item.title, item.published, False
             try:
+                if pages_closed(item.url):
+                    raise Blocked("its pages are for subscribers")
                 page = await self.fetcher.get(item.url, timeout=20)
                 found = await asyncio.to_thread(clean.article, page)
                 text, title = found.text, found.title or item.title

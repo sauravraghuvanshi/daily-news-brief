@@ -176,6 +176,13 @@ def publisher_of(url: str) -> tuple[str, str, str]:
     return host, host, "reporting"
 
 
+def pages_closed(url: str) -> bool:
+    """Is this a page for subscribers, from a source whose public feed is all the app reads?"""
+    host = urlsplit(url).netloc.lower().removeprefix("www.")
+    closed = (s for s in config("sources")["sources"] if s.get("feed_only"))
+    return any(host == urlsplit(s["url"]).netloc.lower().removeprefix("www.") for s in closed)
+
+
 NEVER = ("linkedin.com", "x.com", "twitter.com", "instagram.com", "reddit.com", "facebook.com", "threads.net")
 
 
