@@ -1,0 +1,142 @@
+# Where Weekly reads come from: what the people who run technology companies, AI labs and banks write
+# and say themselves, and engineering blogs worth an evening. Change this to add, remove or fix one
+# for everyone who copies the app. Nothing here ever enters the daily brief.
+#
+# kind    feed or links, as in sources.yaml. "page" is one address whose text is replaced each time.
+# name    the publisher, as people know it
+# owner   who runs it, when that isn't the name. Two blogs of one owner share the limit in most_from_one
+# who     the usual author and their job, when it's one person's site. Check these now and then: jobs change
+# wanted  what makes a good read in this group
+# search  whose words to look for beyond the sites in the list. Each line is one web search, about 8 cents
+#
+# The app reads what anyone can open. LinkedIn and X don't allow apps, and pieces for paying
+# subscribers are left out.
+#
+# After a change, run: python scripts/test_sources.py --reads
+checked: "2026-12-30"
+
+# A new list each week on this day, in the reader's time zone. It's early, so it never meets the
+# weekly review. "again" is a second chance, used only when the first one brought nothing.
+day: sat
+at: "04:30"
+again: "10:00"
+
+most: 12             # reads in one list, shared out over the groups below
+most_from_one: 2     # from one publisher, or one owner
+days: 30             # how far back to look. A read that was listed once never comes back
+look_at: 6           # how many of each source's newest pieces to consider
+least_words: 300     # anything shorter is a note, not a read
+most_words: 16000    # and anything longer is a book. A long one is where a podcast helps most
+kept_days: 365       # how long a list stays. Reads the reader likes stay for good
+
+# Sites that copy other people's work. A search can bring them up.
+never: [podscripts.co, happyscribe.com, podscribe.com, podwise.ai, glasp.co, scribd.com, slideshare.net]
+
+groups:
+  - id: leaders
+    name: People running tech and AI
+    wanted: what a chief executive, a chief technology officer or a founder thinks, in their own words
+    search:
+      - >-
+        chief executives, chief technology officers and founders of Microsoft, Amazon, Google, Meta,
+        NVIDIA, Oracle, IBM, OpenAI, Anthropic, xAI, Mistral, Databricks, Infosys, TCS and Reliance Jio
+    sources:
+      - { id: nadella, name: "Satya Nadella's blog", who: "Satya Nadella, chairman and CEO of Microsoft", kind: links, match: "^/posts/.+", url: "https://snscratchpad.com/" }
+      - { id: suleyman, name: "Mustafa Suleyman's site", who: "Mustafa Suleyman, CEO of Microsoft AI", kind: links, match: "^/(?!about|contact|sign|log-?in|account|search|privacy|terms|the-coming)[a-z0-9-]{10,}$", url: "https://mustafa-suleyman.ai/" }
+      - { id: russinovich, name: Azure blog, who: "Mark Russinovich, CTO of Microsoft Azure", kind: feed, url: "https://azure.microsoft.com/en-us/blog/author/mark-russinovich/feed/" }
+      - { id: guthrie, name: Azure blog, who: "Scott Guthrie, executive vice president of Cloud + AI at Microsoft", kind: feed, url: "https://azure.microsoft.com/en-us/blog/author/scott-guthrie/feed/" }
+      - { id: microsoft-issues, name: Microsoft On the Issues, kind: feed, url: "https://blogs.microsoft.com/on-the-issues/feed/" }
+      - { id: microsoft-ai-news, name: Microsoft AI, kind: links, match: "^/news/.+", url: "https://microsoft.ai/news/" }
+      - { id: pichai, name: Google, who: "Sundar Pichai, CEO of Google and Alphabet", kind: feed, url: "https://blog.google/inside-google/message-ceo/rss/" }
+      - { id: google-blog, name: Google, kind: feed, url: "https://blog.google/rss/" }
+      - { id: jassy, name: Amazon, kind: links, match: "^/news/[\\w-]+/.+", url: "https://www.aboutamazon.com/news/tag/andy-jassy" }
+      - { id: vogels, name: All Things Distributed, who: "Werner Vogels, CTO of Amazon", kind: feed, url: "https://www.allthingsdistributed.com/atom.xml" }
+      - { id: bosworth, name: "Andrew Bosworth's blog", who: "Andrew Bosworth, CTO of Meta", kind: feed, url: "https://boz.com/rss.xml" }
+      - { id: altman, name: "Sam Altman's blog", who: "Sam Altman, CEO of OpenAI", kind: feed, url: "https://blog.samaltman.com/posts.atom" }
+      - { id: brockman, name: "Greg Brockman's blog", who: "Greg Brockman, president of OpenAI", kind: feed, url: "https://blog.gregbrockman.com/feed" }
+      - { id: amodei, name: "Dario Amodei's site", who: "Dario Amodei, CEO of Anthropic", kind: links, match: "^/(?:post|essay)/.+", url: "https://www.darioamodei.com/" }
+      - { id: karpathy, name: "Andrej Karpathy's blog", who: "Andrej Karpathy, a founding member of OpenAI", kind: feed, url: "https://karpathy.bearblog.dev/feed/" }
+      - { id: prince, name: Cloudflare, who: "Matthew Prince, co-founder and CEO of Cloudflare", kind: feed, url: "https://blog.cloudflare.com/author/matthew-prince/rss/" }
+      - { id: nadh, name: "Kailash Nadh's blog", who: "Kailash Nadh, CTO of Zerodha", kind: feed, url: "https://nadh.in/index.xml" }
+
+  - id: banks
+    name: Banks and markets
+    wanted: >-
+      what the leaders and researchers of large banks and fund houses say about the economy, markets,
+      interest rates, credit, payments and regulation. First JPMorgan, Bank of America, BlackRock, Morgan
+      Stanley, Goldman Sachs, HDFC Bank and SBI, then central banks such as the RBI and the Federal
+      Reserve, then other investors. Take each institution once before any twice
+    search:
+      - >-
+        chief executives, chairs, chief investment officers and chief economists of JPMorgan Chase, Bank
+        of America, BlackRock, Goldman Sachs, Citi, UBS, Vanguard and Berkshire Hathaway
+      - >-
+        the chairman of State Bank of India, the chief executives and chief economists of SBI, HDFC Bank,
+        ICICI Bank, Kotak Mahindra Bank and Axis Bank, heads of large Indian fund houses, and the governor
+        and deputy governors of the RBI. Look for op-eds and long interviews in Indian newspapers too
+    sources:
+      - { id: cembalest, name: J.P. Morgan Eye on the Market, who: "Michael Cembalest of J.P. Morgan", kind: links, match: "/insights/latest-and-featured/eotm/.+", url: "https://privatebank.jpmorgan.com/nam/en/insights/markets-and-investing/eye-on-the-market" }
+      - { id: jpmorgan-insights, name: J.P. Morgan, kind: links, match: "^/insights/[\\w-]+/.+", url: "https://www.jpmorgan.com/insights" }
+      - { id: bofa-institute, name: Bank of America Institute, kind: links, match: "^/(?:economic-insights|transformation|sustainability)/.+\\.html$", url: "https://institute.bankofamerica.com/" }
+      - { id: blackrock-institute, name: BlackRock Investment Institute, kind: links, match: "^/corporate/insights/blackrock-investment-institute/(?!archives|global-weekly|publications/weekly).+", url: "https://www.blackrock.com/corporate/insights/blackrock-investment-institute" }
+      - { id: blackrock-weekly, name: BlackRock Investment Institute, kind: page, url: "https://www.blackrock.com/corporate/insights/blackrock-investment-institute/publications/weekly-commentary" }
+      - { id: fink, name: BlackRock, who: "Larry Fink, chairman and CEO of BlackRock", kind: page, url: "https://www.blackrock.com/corporate/investor-relations/larry-fink-annual-chairmans-letter" }
+      - { id: morgan-stanley-podcast, name: Morgan Stanley, kind: links, match: "^/insights/podcasts/thoughts-on-the-market/.+", url: "https://www.morganstanley.com/insights/podcasts/thoughts-on-the-market" }
+      - { id: morgan-stanley, name: Morgan Stanley, kind: links, match: "^/insights/articles/.+", url: "https://www.morganstanley.com/insights" }
+      - { id: goldman, name: Goldman Sachs, kind: links, match: "^/insights/articles/.+", url: "https://www.goldmansachs.com/insights" }
+      - { id: citi, name: Citi, kind: links, match: "^/global/insights/.+", url: "https://www.citigroup.com/global/insights" }
+      - { id: hsbc, name: HSBC, kind: links, match: "^/news-and-views/views/hsbc-views/.+", url: "https://www.hsbc.com/news-and-views/views" }
+      - { id: dbs, name: DBS, kind: links, match: "^/sites/gsmc-grp/media/features/.+", url: "https://www.dbs.com/newsroom/default.page" }
+      - { id: marks, name: Oaktree Capital, who: "Howard Marks, co-chairman of Oaktree Capital", kind: links, match: "^/insights/memo/.+", url: "https://www.oaktreecapital.com/insights/memos" }
+      - { id: bridgewater, name: Bridgewater Associates, kind: links, match: "^/research-and-insights/.+", url: "https://www.bridgewater.com/research-and-insights" }
+      - { id: bis-speeches, name: Bank for International Settlements, kind: feed, url: "https://www.bis.org/doclist/cbspeeches.rss" }
+      - { id: fed-speeches, name: Federal Reserve, kind: feed, url: "https://www.federalreserve.gov/feeds/speeches.xml" }
+      - { id: rbi-speeches, name: Reserve Bank of India, kind: feed, url: "https://www.rbi.org.in/speeches_rss.xml" }
+      - { id: kamath, name: "Nithin Kamath's blog", who: "Nithin Kamath, founder and CEO of Zerodha", kind: feed, url: "https://nithinkamath.me/index.xml" }
+      - { id: zerodha-daily, name: The Daily Brief by Zerodha, kind: feed, url: "https://thedailybrief.zerodha.com/feed" }
+      - { id: marcellus, name: Marcellus Investment Managers, kind: feed, url: "https://marcellus.in/blogs/feed/" }
+
+  - id: builders
+    name: Engineering and startups
+    wanted: >-
+      how a real system was built or fixed, with numbers and lessons, and what good investors say about
+      building a company
+    sources:
+      - { id: bytebytego, name: ByteByteGo, kind: feed, url: "https://blog.bytebytego.com/feed" }
+      - { id: a16z, name: a16z, kind: feed, url: "https://www.a16z.news/feed" }
+      - { id: sequoia, name: Sequoia Capital, kind: feed, url: "https://www.sequoiacap.com/feed/" }
+      - { id: gil, name: "Elad Gil's blog", who: "Elad Gil, technology investor", kind: feed, url: "https://blog.eladgil.com/feed" }
+      - { id: tunguz, name: "Tomasz Tunguz's blog", who: "Tomasz Tunguz, technology investor", kind: feed, url: "https://tomtunguz.com/index.xml" }
+      - { id: startups-at-microsoft, name: Startups at Microsoft, owner: Microsoft Community Hub, kind: feed, url: "https://techcommunity.microsoft.com/t5/s/gxcuf89792/rss/board?board.id=StartupsatMicrosoftBlog" }
+      - { id: azure-architecture, name: Azure Architecture Blog, owner: Microsoft Community Hub, kind: feed, url: "https://techcommunity.microsoft.com/t5/s/gxcuf89792/rss/board?board.id=AzureArchitectureBlog" }
+      - { id: foundry, name: Microsoft Foundry Blog, owner: Microsoft Community Hub, kind: feed, url: "https://techcommunity.microsoft.com/t5/s/gxcuf89792/rss/board?board.id=Azure-AI-Foundry-Blog" }
+      - { id: apps-on-azure, name: Apps on Azure Blog, owner: Microsoft Community Hub, kind: feed, url: "https://techcommunity.microsoft.com/t5/s/gxcuf89792/rss/board?board.id=AppsonAzureBlog" }
+      - { id: microsoft-developers, name: Microsoft Developer Community, owner: Microsoft Community Hub, kind: feed, url: "https://techcommunity.microsoft.com/t5/s/gxcuf89792/rss/board?board.id=AzureDevCommunityBlog" }
+      - { id: azure-infrastructure, name: Azure Infrastructure Blog, owner: Microsoft Community Hub, kind: feed, url: "https://techcommunity.microsoft.com/t5/s/gxcuf89792/rss/board?board.id=AzureInfrastructureBlog" }
+      - { id: azure-linux, name: Linux and Open Source Blog, owner: Microsoft Community Hub, kind: feed, url: "https://techcommunity.microsoft.com/t5/s/gxcuf89792/rss/board?board.id=LinuxandOpenSourceBlog" }
+      - { id: finops, name: FinOps Blog, owner: Microsoft Community Hub, kind: feed, url: "https://techcommunity.microsoft.com/t5/s/gxcuf89792/rss/board?board.id=FinOpsBlog" }
+      - { id: azure-networking, name: Azure Networking Blog, owner: Microsoft Community Hub, kind: feed, url: "https://techcommunity.microsoft.com/t5/s/gxcuf89792/rss/board?board.id=AzureNetworkingBlog" }
+      - { id: all-things-azure, name: All things Azure, kind: feed, url: "https://devblogs.microsoft.com/all-things-azure/feed/" }
+      - { id: aws-architecture, name: AWS Architecture Blog, kind: feed, url: "https://aws.amazon.com/blogs/architecture/feed/" }
+      - { id: anthropic-engineering, name: Anthropic, kind: links, match: "^/(?:engineering|research)/(?!team).+", url: "https://www.anthropic.com/engineering" }
+      - { id: openai-engineering, name: OpenAI, kind: feed, url: "https://openai.com/news/engineering/rss.xml" }
+      - { id: deepmind, name: Google DeepMind, owner: Google, kind: feed, url: "https://blog.google/technology/google-deepmind/rss/" }
+      - { id: meta-engineering, name: Engineering at Meta, kind: feed, url: "https://engineering.fb.com/feed/" }
+      - { id: netflix, name: Netflix TechBlog, kind: feed, url: "https://netflixtechblog.com/feed" }
+      - { id: uber, name: Uber, kind: links, match: "^/[a-z]{2}/[a-z]{2}/blog/(?!engineering|page)[\\w-]{8,}/?$", url: "https://www.uber.com/en-IN/blog/engineering/" }
+      - { id: stripe, name: Stripe, kind: feed, url: "https://stripe.com/blog/feed.rss" }
+      - { id: github-engineering, name: GitHub, kind: feed, url: "https://github.blog/engineering/feed/" }
+      - { id: shopify, name: Shopify Engineering, kind: feed, url: "https://shopify.engineering/blog.atom" }
+      - { id: dropbox, name: Dropbox, kind: feed, url: "https://dropbox.tech/feed" }
+      - { id: slack, name: Slack Engineering, kind: feed, url: "https://slack.engineering/feed/" }
+      - { id: razorpay, name: Razorpay Engineering, kind: feed, url: "https://engineering.razorpay.com/feed" }
+      - { id: flipkart, name: Flipkart Tech, kind: feed, url: "https://blog.flipkart.tech/feed" }
+      - { id: zerodha-tech, name: Zerodha Tech, kind: feed, url: "https://zerodha.tech/index.xml" }
+      - { id: pragmatic-engineer, name: The Pragmatic Engineer, kind: feed, url: "https://newsletter.pragmaticengineer.com/feed" }
+      - { id: fowler, name: martinfowler.com, kind: feed, url: "https://martinfowler.com/feed.atom" }
+      - { id: yan, name: "Eugene Yan's blog", who: "Eugene Yan, AI engineer", kind: feed, url: "https://eugeneyan.com/rss/" }
+      - { id: weng, name: Lil'Log, who: "Lilian Weng, AI researcher", kind: feed, url: "https://lilianweng.github.io/index.xml" }
+      - { id: huyen, name: "Chip Huyen's blog", who: "Chip Huyen, AI engineer and author", kind: feed, url: "https://huyenchip.com/feed.xml" }
+      - { id: latent-space, name: Latent Space, kind: feed, url: "https://www.latent.space/feed" }
+      - { id: genai-academy, name: GenAI.works Academy, kind: links, match: "^/p/.+", url: "https://academynews.genai.works/" }
+      - { id: system-design, name: System Design Newsletter, kind: feed, url: "https://newsletter.systemdesign.one/feed" }

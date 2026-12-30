@@ -234,7 +234,7 @@ function Cost({ cost }: Pick<About, 'cost'>) {
             <td>{dollars(cost.month_limit)}</td>
           </tr>
           <tr>
-            <th scope="row">Left for talk and questions this month</th>
+            <th scope="row">Left for talk, questions and podcasts of reads this month</th>
             <td>{dollars(cost.left_to_talk)}</td>
           </tr>
           <tr>

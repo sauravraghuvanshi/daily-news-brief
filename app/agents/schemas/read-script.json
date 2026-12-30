@@ -1,0 +1,30 @@
+{
+  "type": "object",
+  "properties": {
+    "parts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "title": {"type": "string"},
+          "lines": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "speaker": {"type": "string", "enum": ["host", "guest"]},
+                "text": {"type": "string"}
+              },
+              "required": ["speaker", "text"],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": ["title", "lines"],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": ["parts"],
+  "additionalProperties": false
+}

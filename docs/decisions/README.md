@@ -1,7 +1,7 @@
 # Decisions
 
 One short record for each choice that matters: the options, the pick, the reason, and what would change
-it. All were made on 23 and 24 December 2026, from live tests in an Azure subscription in India.
+it. They were made from 23 to 30 December 2026, from live tests in an Azure subscription in India.
 
 | Choice | Pick |
 |---|---|
@@ -17,8 +17,9 @@ it. All were made on 23 and 24 December 2026, from live tests in an Azure subscr
 | [Talk mode](talk.md) | GPT-Live-1.2, with our app doing the work |
 | [Sign-in](sign-in.md) | Microsoft Entra ID with no client secret |
 | [Pipeline](pipeline.md) | GitHub Actions with a short-lived token |
-| [News sources](news-sources.md) | About 130 feeds and pages, within each site's rules |
+| [News sources](news-sources.md) | About 140 feeds and pages, within each site's rules |
 | [Stocks to watch](markets.md) | What named analysts say, never advice |
+| [Weekly reads](reads.md) | A dozen a week in a place of their own, and a podcast only when asked for |
 | [Spending limits](spending.md) | The app gives things up in order, and the brief goes last |
 
 ## Where the app differs from the spec
@@ -31,4 +32,5 @@ it. All were made on 23 and 24 December 2026, from live tests in an Azure subscr
 - Browser tests live in `web/tests`, next to the pages they test.
 - For a reader who follows a stock market, the brief also reports what named analysts say about shares. The spec had only
   the market close. See [Stocks to watch](markets.md).
+- Weekly reads are new. The spec had no reading list. See [Weekly reads](reads.md).
 - `scripts/preflight.py --table` prints the region table, so there's no separate script for it.

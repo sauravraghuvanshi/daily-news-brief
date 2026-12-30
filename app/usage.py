@@ -82,17 +82,25 @@ class Usage:
         return spent < limit * config("scoring")["give_up_at"][what]
 
     def left_this_month(self) -> float:
-        """What talk and questions may still use, once the app and the editions to come are paid for."""
+        """What the extras may still use, once the app and everything on the schedule are paid for."""
         today = date.fromisoformat(self.today())
-        days = {*self._schedule["edition_days"], self._schedule["weekly_review"]["day"]}
         last = calendar.monthrange(today.year, today.month)[1]
         weekdays = [today.replace(day=n).strftime("%a").lower() for n in range(today.day + 1, last + 1)]
-        to_come = sum(name in days for name in weekdays) * config("prices")["an_edition"]
+        to_come = sum(self._a_day(name) for name in weekdays)
         return float(self._limits["usd_per_month"]) - fixed_costs() - self.spent_this_month() - to_come
 
+    def _a_day(self, name: str) -> float:
+        """What the schedule makes on one day of the week, and what it costs. A paused brief makes nothing."""
+        days, prices = self._schedule["edition_days"], config("prices")
+        if not days:
+            return 0.0
+        cost = prices["an_edition"] * (name in days)
+        cost += prices["a_weekly_review"] * (name == self._schedule["weekly_review"]["day"])
+        return float(cost + prices["weekly_reads"] * (name == config("reads")["day"]))
+
     def refusal(self, what: str) -> str:
-        """Why talk or questions are off right now, in words for the reader. Empty when they're on."""
-        name = {"talk": "Talk is", "questions": "Questions are"}[what]
+        """Why one of the extras is off right now, in words for the reader. Empty when it's on."""
+        name = {"talk": "Talk is", "questions": "Questions are", "reads": "New podcasts of reads are"}[what]
         if not self.allows(what):
             return (
                 f"{name} off until tomorrow, to keep within today's spending limit. You can raise it in "

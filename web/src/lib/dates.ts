@@ -50,6 +50,14 @@ export function dayMonth(day: string, now = new Date()): string {
   return short === day || day.startsWith(String(now.getFullYear())) ? short : `${short} ${day.slice(0, 4)}`;
 }
 
+/** "6 January", or "January 2027" when only the month is known. */
+export function dayOrMonth(day: string, now = new Date()): string {
+  const when = /^\d{4}-\d\d$/.test(day) ? read(`${day}-15`) : null;
+  if (!when) return dayMonth(day, now);
+  const p = parts(when, 'UTC', { month: 'long', year: 'numeric' });
+  return `${p.month} ${p.year}`;
+}
+
 /** "Wednesday". */
 export function weekday(day: string): string {
   const when = read(day.slice(0, 10));

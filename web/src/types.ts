@@ -147,6 +147,50 @@ export interface Edition {
   audio_note: string;
 }
 
+/** What the player needs. An edition is one, and so is the podcast of a weekly read. */
+export interface Episode {
+  id: string;
+  stories: Story[];
+  audio: EditionAudio | null;
+  /** Only for a read: its title, its sound and the page it's on. */
+  read?: { title: string; sound: string; page: string };
+}
+
+export type ReadPodcast =
+  { state: 'making'; now: string } | { state: 'failed'; problem: string } | ({ state: 'ready' } & EditionAudio);
+
+export interface Read {
+  id: string;
+  group: string;
+  title: string;
+  by: string;
+  publisher: string;
+  url: string;
+  /** A day, or only a month such as 2026-12. */
+  published: string;
+  minutes: number;
+  summary: string;
+  points: string[];
+  why: string;
+  liked: boolean;
+  podcast: ReadPodcast | null;
+}
+
+export interface Reads {
+  week: string;
+  /** Every day that has a list, newest first. */
+  weeks: string[];
+  /** The weekday that brings a new list. */
+  day: string;
+  groups: { id: string; name: string }[];
+  reads: Read[];
+  page: number;
+  pages: number;
+  total: number;
+  /** What the search for a new list is doing now, or nothing. */
+  finding: string;
+}
+
 export interface Marks {
   votes: Record<string, { vote: VoteValue; reason: Reason }>;
   saved: string[];

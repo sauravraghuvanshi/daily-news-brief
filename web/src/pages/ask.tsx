@@ -6,7 +6,7 @@ import { useKept, useLoad } from '../lib/load.ts';
 import { useMe } from '../lib/me.ts';
 import { place } from '../lib/router.tsx';
 import { store, useStore } from '../lib/store.ts';
-import { player } from '../player/player.ts';
+import { editionNow } from '../player/player.ts';
 import type { TalkSession } from '../talk/session.ts';
 import type { Answer, Profile, Today } from '../types.ts';
 import { AnswerLinks } from '../ui/answer-links.tsx';
@@ -34,7 +34,7 @@ export default function AskPage() {
   /** Only ever runs from a tap on "Talk instead". */
   async function talk() {
     const { startTalk } = await import('../talk/session.ts');
-    setSession(startTalk(player.get().edition ?? today?.edition ?? null));
+    setSession(startTalk(editionNow() ?? today?.edition ?? null));
   }
 
   if (!owner) {

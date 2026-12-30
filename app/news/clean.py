@@ -23,6 +23,7 @@ class Article:
     text: str
     published: str
     publisher: str
+    author: str = ""
 
 
 def _published(tree: lxml_html.HtmlElement) -> str:
@@ -96,7 +97,8 @@ def article(page: Page) -> Article:
     if not published and (day := getattr(found, "date", None)):
         when = parse_stamp(day)
         published = iso(when) if when else ""
-    return Article(title, text, published, tidy(getattr(found, "sitename", "") or ""))
+    site, author = tidy(getattr(found, "sitename", "") or ""), tidy(getattr(found, "author", "") or "")
+    return Article(title, text, published, site, author)
 
 
 # --- The part of a source that matters ----------------------------------------------------------

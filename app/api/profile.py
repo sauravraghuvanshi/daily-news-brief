@@ -35,7 +35,7 @@ Reader = Annotated[Person, Depends(reader)]
 Owner = Annotated[Person, Depends(owner)]
 setup_pace = Pace(8, 3600)
 test_pace = Pace(30, 60)
-TABLES = ("stories", "votes", "saved", "sources", "incidents", "usage", "devices")
+TABLES = ("stories", "votes", "saved", "reads", "sources", "incidents", "usage", "devices")
 
 
 class Draft(BaseModel):
@@ -397,7 +397,7 @@ def export_data(who: Owner) -> Response:
             archive.writestr(f"{table}.json", json.dumps(rows, indent=1, ensure_ascii=False))
         for name in blobs().list("profile/"):
             archive.writestr(name, blobs().read(name) or b"")
-        for name in blobs().list("editions/"):
+        for name in [*blobs().list("editions/"), *blobs().list("reads/")]:
             if name.endswith(".json"):
                 archive.writestr(name, blobs().read(name) or b"")
     headers = {"Content-Disposition": 'attachment; filename="my-daily-news-brief.zip"'}
@@ -409,7 +409,7 @@ def delete_data(who: Owner, confirm: str = "") -> dict[str, bool]:
     """Delete everything: profile, votes, editions, audio and history."""
     if confirm != "delete everything":
         raise HTTPException(400, "Type the words to confirm.")
-    for prefix in ("editions/", "runs/", "profile/"):
+    for prefix in ("editions/", "reads/", "runs/", "profile/"):
         for name in blobs().list(prefix):
             if not name.startswith("runs/locks/"):
                 blobs().delete(name)
@@ -420,6 +420,7 @@ def delete_data(who: Owner, confirm: str = "") -> dict[str, bool]:
             r["story"] + ("" if r["vote"] in ("like", "dislike") else f"-{r['vote']}"),
         ),
         "saved": lambda r: ("saved", r["story"]),
+        "reads": lambda r: (r["part"], r["id"]),
         "devices": lambda r: ("device", r["id"]),
         "usage": lambda r: (r["at"][:10], r.get("key", "")),
     }

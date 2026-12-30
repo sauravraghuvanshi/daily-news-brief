@@ -44,6 +44,7 @@ search:
 give_up_at:
   talk: 0.70
   questions: 0.80
+  reads: 0.80              # a podcast of a weekly read
   extra_searches: 0.85
   re_recording: 0.90
   audio: 1.00

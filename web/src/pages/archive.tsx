@@ -6,7 +6,7 @@ import { useLoad } from '../lib/load.ts';
 import { go, Link, place } from '../lib/router.tsx';
 import { useStore } from '../lib/store.ts';
 import type { EditionRow, FoundStory, Page as PageOf } from '../types.ts';
-import { Loaded, Page } from '../ui/parts.tsx';
+import { Loaded, Page, Pages } from '../ui/parts.tsx';
 import { Prose } from '../ui/prose.tsx';
 import '../styles/pages.css';
 
@@ -155,28 +155,3 @@ const Stories = ({ stories }: { stories: FoundStory[] }) => (
     ))}
   </ul>
 );
-
-function Pages({ page, pages, address }: { page: number; pages: number; address: (page: number) => string }) {
-  if (pages < 2) return null;
-  return (
-    <nav className="pages" aria-label="Pages">
-      {page > 1 ? (
-        <Link className="button quiet" to={address(page - 1)}>
-          Previous page
-        </Link>
-      ) : (
-        <span />
-      )}
-      <span className="small">
-        Page {page} of {pages}
-      </span>
-      {page < pages ? (
-        <Link className="button quiet" to={address(page + 1)}>
-          Next page
-        </Link>
-      ) : (
-        <span />
-      )}
-    </nav>
-  );
-}

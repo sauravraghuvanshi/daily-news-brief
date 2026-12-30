@@ -2,6 +2,7 @@
 
 python scripts/test_sources.py              all sources
 python scripts/test_sources.py qwen kimi    only these
+python scripts/test_sources.py --reads      the sources of Weekly reads instead
 python scripts/test_sources.py --show 5     print the newest items too
 """
 
@@ -46,9 +47,13 @@ async def main() -> None:
     options = argparse.ArgumentParser()
     options.add_argument("ids", nargs="*")
     options.add_argument("--show", type=int, default=0)
+    options.add_argument("--reads", action="store_true")
     args = options.parse_args()
     listed = config("sources")
     sources = listed["sources"] + listed["check_sources"]
+    if args.reads:
+        groups = config("reads")["groups"]
+        sources = [{**s, "layer": "official"} for g in groups for s in g["sources"] if s["kind"] != "page"]
     if args.ids:
         sources = [s for s in sources if s["id"] in args.ids]
     now = datetime.now(UTC)

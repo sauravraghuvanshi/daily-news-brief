@@ -93,6 +93,22 @@ const screens: Screen[] = [
     path: '/archive?liked=1',
     world: () => ({ today: today({ votes: { [`${TODAY}-02`]: { vote: 'like', reason: '' } } }) }),
   },
+  {
+    name: 'weekly reads, with everything open',
+    path: '/reads',
+    act: async (page) => {
+      const card = page.getByRole('article', { name: 'The case for smaller models' });
+      await card.getByRole('button', { name: 'Key points' }).click();
+      await card.getByRole('button', { name: 'Transcript' }).click();
+      await card.getByRole('button', { name: /^Listen/ }).click();
+      await expect(page.locator('.dock')).toBeVisible();
+      await page
+        .getByRole('article', { name: 'What our worst launch taught us' })
+        .getByRole('button', { name: /^Make a podcast/ })
+        .click();
+    },
+  },
+  { name: 'reads the reader liked', path: '/reads?liked=1' },
   { name: 'saved links', path: '/saved' },
   {
     name: 'settings, with the link shown',
@@ -148,7 +164,8 @@ test('nothing is wider than a small phone, even with text at twice the size', as
     addEventListener('DOMContentLoaded', () => (document.documentElement.style.fontSize = '200%'));
   });
   await open('/');
-  for (const path of ['/', '/status', '/ask', '/archive', '/taste', '/saved', '/settings', '/voices', '/about']) {
+  const paths = ['/', '/status', '/ask', '/archive', '/reads', '/taste', '/saved', '/settings', '/voices', '/about'];
+  for (const path of paths) {
     await page.goto(path);
     await expect(page.locator('.loading')).toHaveCount(0);
     const over = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
@@ -159,13 +176,14 @@ test('nothing is wider than a small phone, even with text at twice the size', as
 test('what a finger touches is at least 44 pixels tall', async ({ page, open }, info) => {
   test.skip(info.project.name !== 'phone', 'Only phones are touched.');
   await open('/');
-  for (const path of ['/', '/status', '/ask', '/archive', '/more', '/taste', '/saved', '/settings', '/voices']) {
+  const paths = ['/', '/status', '/ask', '/archive', '/reads', '/more', '/taste', '/saved', '/settings', '/voices'];
+  for (const path of paths) {
     await page.goto(path);
     await expect(page.locator('.loading')).toHaveCount(0);
     const small = await page.evaluate(() =>
       [
         ...document.querySelectorAll<HTMLElement>(
-          'button, select, input, textarea, .nav a, .minute a, .sources a, .editions a, .more a, .button',
+          'button, select, input, textarea, .nav a, .minute a, .sources a, .editions a, .more a, .read-acts a, .older a, .button',
         ),
       ]
         .filter((element) => element.offsetParent && !element.closest('.tick, .days, p'))

@@ -1,0 +1,12 @@
+{
+  "type": "object",
+  "properties": {
+    "skip": {"type": "string"},
+    "by": {"type": "string"},
+    "summary": {"type": "string"},
+    "points": {"type": "array", "items": {"type": "string"}},
+    "why": {"type": "string"}
+  },
+  "required": ["skip", "by", "summary", "points", "why"],
+  "additionalProperties": false
+}

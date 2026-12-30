@@ -13,7 +13,7 @@ from starlette.middleware.gzip import GZipMiddleware
 from starlette.types import ASGIApp, Receive, Scope, Send
 
 from . import telemetry
-from .api import ask, edition, live, podcast, profile, status, voices, votes
+from .api import ask, edition, live, podcast, profile, reads, status, voices, votes
 from .jobs.scheduler import Scheduler
 from .settings import ROOT, settings
 from .store import blobs, tables
@@ -78,7 +78,7 @@ async def life(app: FastAPI) -> AsyncIterator[None]:
 
 
 app = FastAPI(title="Daily News Brief", lifespan=life, docs_url=None, redoc_url=None, openapi_url=None)
-for part in (edition, votes, profile, ask, live, status, voices, podcast):
+for part in (edition, votes, reads, profile, ask, live, status, voices, podcast):
     app.include_router(part.router)
 
 

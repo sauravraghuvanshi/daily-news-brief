@@ -22,9 +22,12 @@ per_million_characters:      # recorded voices
 per_transcribed_hour: 0.27   # turning audio back into text
 per_talk_minute: 0.05        # live voice, before the answers behind it
 
-# What one edition costs on average, measured. Talk mode and questions leave this much for each
-# edition still to come this month, so the brief is always paid for.
-an_edition: 1.10
+# What each of these costs on average, measured from 25 to 30 December 2026. Talk, questions and
+# podcasts of reads leave this much for every one still to come this month, so the brief is always
+# paid for.
+an_edition: 0.95
+a_weekly_review: 0.65
+weekly_reads: 0.40
 
 # What the app costs before it does anything, per month.
 fixed:

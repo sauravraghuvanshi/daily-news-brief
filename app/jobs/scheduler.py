@@ -20,8 +20,9 @@ from ..news.score import Taste
 from ..profile import DAYS, Profile, at, edition_days, load, zone
 from ..profile import sources as active_sources
 from ..security.fetch_guard import Fetcher
-from ..settings import ROOT
+from ..settings import ROOT, config
 from ..store import library
+from ..store import reads as shelf
 from ..store.blobs import Blobs, read_json, write_json
 from ..store.models import short_id
 from ..store.tables import Tables
@@ -86,6 +87,8 @@ class Scheduler:
         self._last: dict[str, float] = {}
         self._tasks: set[asyncio.Task[Any]] = set()
         self._plan = asyncio.Lock()  # one change to the list of runs at a time
+        self.reads: set[str] = set()  # reads whose podcasts are being made, or waiting for their turn
+        self._reading = asyncio.Lock()
 
     async def run(self) -> None:
         while True:
@@ -126,6 +129,12 @@ class Scheduler:
         its_day = DAYS[local.weekday()] == check["day"] and bool(edition_days(profile))
         if its_day and local >= at(profile, local.date(), check["at"]):
             await self._once(f"weekly-check-{local.date()}", "app.jobs.weekly")
+        plan = config("reads")
+        if DAYS[local.weekday()] == plan["day"] and edition_days(profile):
+            # The second time does nothing when the first one made a list.
+            for name in ("at", "again"):
+                if local >= at(profile, local.date(), plan[name]):
+                    await self._once(f"weekly-reads-{local.date()}-{name}", "app.jobs.reads")
         if local.hour >= 3:
             await self._daily(profile, local.date())
 
@@ -253,6 +262,27 @@ class Scheduler:
         self._start(self.tick(datetime.now(UTC)))
         return entry["id"]
 
+    # --- Weekly reads ------------------------------------------------------------------------
+
+    def start_reads(self, read_id: str = "") -> None:
+        """Make a podcast of one read or, without an ID, find a new list."""
+        if read_id:
+            self.reads.add(read_id)
+        self._start(self._reads_job(read_id))
+
+    async def _reads_job(self, read_id: str) -> None:
+        """One at a time, each in its own process, because the server is small."""
+        wanted = ["--podcast", read_id] if read_id else []
+        try:
+            async with self._reading:
+                process = await asyncio.create_subprocess_exec(
+                    sys.executable, "-m", "app.jobs.reads", *wanted, cwd=ROOT
+                )
+                log.info("JOB_STARTED reads %s pid=%d", read_id or "list", process.pid)
+                await process.wait()
+        finally:
+            self.reads.discard(read_id)
+
     # --- Small jobs --------------------------------------------------------------------------
 
     async def _once(self, name: str, module: str) -> None:
@@ -280,6 +310,7 @@ class Scheduler:
         now = datetime.now(UTC)
         await retirements.check(self.fetcher, self.blobs, now)
         await Collector(self.fetcher, self.blobs, self.tables).run(profile, now - timedelta(days=1), now)
+        await asyncio.to_thread(shelf.forget_old, self.blobs, self.tables, day)
         old = (day - timedelta(days=365)).isoformat()
         for table in ("stories", "usage"):
             for row in await asyncio.to_thread(self.tables.rows, table, "", "", old):

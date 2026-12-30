@@ -10,11 +10,12 @@ from __future__ import annotations
 from fastapi import APIRouter, HTTPException, Request
 from fastapi.responses import FileResponse, Response
 
-from ..audio.feed import EPISODES, feed
+from ..audio.feed import EPISODES, READS, feed
 from ..profile import load
 from ..security.keys import podcast_token_ok
 from ..settings import ROOT, settings
-from ..store import blobs, library
+from ..store import blobs, library, tables
+from ..store import reads as shelf
 from .ranges import send_file
 
 router = APIRouter(prefix="/podcast")
@@ -40,7 +41,8 @@ def podcast_feed(token: str) -> Response:
     ready = [e for e in library.index(blobs()) if e["seconds"]][:EPISODES]
     editions = [full for e in ready if (full := library.edition(blobs(), e["id"])) and full.get("audio")]
     base = f"{settings().base_url}/podcast/{token}"
-    text = feed(base, profile["reader"]["first_name"], editions, profile["reader"]["language"])
+    reads = shelf.podcasts(tables(), READS)
+    text = feed(base, profile["reader"]["first_name"], editions, profile["reader"]["language"], reads)
     return Response(
         text, media_type="application/rss+xml", headers={**HIDDEN, "Cache-Control": "private, max-age=300"}
     )
@@ -55,10 +57,17 @@ def cover(token: str) -> FileResponse:
 @router.api_route("/{token}/{name}", methods=["GET", "HEAD"])
 def episode_file(token: str, name: str, request: Request) -> Response:
     allow(token)
-    edition_id, _, ending = name.rpartition(".")
-    if ending not in FILES or library.edition(blobs(), edition_id) is None:
+    own, _, ending = name.rpartition(".")
+    if ending not in FILES:
+        raise HTTPException(404, "Not found")
+    if own.startswith("read-"):
+        read_id = own.removeprefix("read-")
+        folder = shelf.folder(read_id) if shelf.find(blobs(), tables(), read_id) else ""
+    else:
+        folder = f"editions/{own}" if library.edition(blobs(), own) else ""
+    if not folder:
         raise HTTPException(404, "Not found")
     file, kind = FILES[ending]
-    reply = send_file(blobs(), f"editions/{edition_id}/{file}", kind, request)
+    reply = send_file(blobs(), f"{folder}/{file}", kind, request)
     reply.headers.update(HIDDEN)
     return reply

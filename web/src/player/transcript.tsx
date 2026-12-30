@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
 import { counter } from '../lib/dates.ts';
-import type { Edition, EditionAudio } from '../types.ts';
+import type { EditionAudio, Episode } from '../types.ts';
 import { chaptersOf } from './chapters.ts';
 
 interface Props {
   id: string;
-  edition: Edition;
+  edition: Episode;
   audio: EditionAudio;
   /** The second that's playing, or -1 before the episode has started. */
   time: number;

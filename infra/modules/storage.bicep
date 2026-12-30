@@ -38,7 +38,8 @@ resource blobs 'Microsoft.Storage/storageAccounts/blobServices@2023-05-01' = {
 }
 
 resource containers 'Microsoft.Storage/storageAccounts/blobServices/containers@2023-05-01' = [
-  for container in ['editions', 'profile', 'runs']: {
+  // Nothing here deletes from "reads". The app does, and it spares what the reader likes.
+  for container in ['editions', 'profile', 'reads', 'runs']: {
     parent: blobs
     name: container
   }
@@ -50,7 +51,7 @@ resource tableService 'Microsoft.Storage/storageAccounts/tableServices@2023-05-0
 }
 
 resource tables 'Microsoft.Storage/storageAccounts/tableServices/tables@2023-05-01' = [
-  for table in ['stories', 'votes', 'saved', 'sources', 'incidents', 'usage', 'devices']: {
+  for table in ['stories', 'votes', 'saved', 'reads', 'sources', 'incidents', 'usage', 'devices']: {
     parent: tableService
     name: table
   }

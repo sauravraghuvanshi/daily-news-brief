@@ -87,6 +87,8 @@ jobs:
   write: { use: gpt-6.2-sol, backup: gpt-6.1-sol, effort: medium }
   script: { use: gpt-6.2-sol, backup: gpt-6.1-sol, effort: low }
   check: { use: decision, backup: gpt-6-luna }
+  # Choosing and summing up weekly reads. One long article each, so a smaller model does it well.
+  reads: { use: gpt-6.1-sol, backup: gpt-6.1-terra, effort: low }
   second_reader: { use: gpt-6.1-terra, backup: gpt-6-luna, effort: low }
   taste: { use: gpt-6.1-terra, backup: gpt-6.1-sol, effort: low }
   setup: { use: gpt-6.1-sol, backup: gpt-6.1-terra, effort: low }

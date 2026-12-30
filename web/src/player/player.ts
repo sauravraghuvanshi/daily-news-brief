@@ -8,12 +8,13 @@ import { recall, remember } from '../lib/local.ts';
 import { markOpened } from '../lib/opened.ts';
 import { outbox, send } from '../lib/outbox.ts';
 import { store } from '../lib/store.ts';
-import type { Edition, Story } from '../types.ts';
+import type { Edition, Episode, Story } from '../types.ts';
 import { chapterAt, chaptersOf } from './chapters.ts';
 
 export interface PlayerState {
-  edition: Edition | null;
-  /** The reader has pressed play on this edition. */
+  /** An edition, or the podcast of a weekly read. */
+  edition: Episode | null;
+  /** The reader has pressed play on it. */
   started: boolean;
   playing: boolean;
   /** Sound was asked for and hasn't arrived yet. */
@@ -62,6 +63,13 @@ const chaptersNow = () => {
   return edition?.audio ? chaptersOf(edition.audio) : [];
 };
 
+/** The edition in the player, unless a weekly read is there. */
+export function editionNow(): Edition | null {
+  const isEdition = (episode: Episode): episode is Edition => !episode.read;
+  const { edition } = player.get();
+  return edition && isEdition(edition) ? edition : null;
+}
+
 /** The story that's playing, or null during the opening and the close. */
 export function storyNow(state: PlayerState): Story | null {
   const id = state.edition?.audio ? chaptersOf(state.edition.audio)[state.chapter]?.story : undefined;
@@ -74,17 +82,18 @@ export const isCurrent = (state: PlayerState, story: string): boolean => state.s
 // --- Loading an edition --------------------------------------------------------------------------
 
 /** Where to start: the last place on this device if it hasn't been sent yet, else the saved one. */
-export function placeIn(edition: Edition, saved: number): number {
+export function placeIn(edition: Episode, saved: number): number {
   const waiting = outbox.get().find((p) => p.key === `position:${edition.id}`)?.body as { seconds: number } | undefined;
   const here = recall<Record<string, number>>('position', {})[edition.id] ?? 0;
-  const at = waiting?.seconds ?? (who.owner ? saved : here);
+  // Only an edition's place is kept on the server. A read's stays on this device.
+  const at = waiting?.seconds ?? (who.owner && !edition.read ? saved : here);
   const end = edition.audio?.seconds ?? 0;
   // Close to either end means start again from the top.
   return at < 3 || at > end - 5 ? 0 : at;
 }
 
 /** Puts an edition in the player without starting it. Never interrupts one that has started. */
-export function offer(edition: Edition, at: number): void {
+export function offer(edition: Episode, at: number): void {
   const now = player.get();
   if (now.edition?.id === edition.id) {
     if (now.edition !== edition) patch({ edition });
@@ -99,7 +108,7 @@ export function withdraw(id: string): void {
   if (now.edition?.id === id && !now.started) patch({ edition: null, time: 0, chapter: 0 });
 }
 
-function change(edition: Edition, at: number): void {
+function change(edition: Episode, at: number): void {
   const now = player.get();
   if (now.edition?.id === edition.id) return;
   if (now.playing) savePlace();
@@ -113,11 +122,11 @@ function change(edition: Edition, at: number): void {
 // --- Controls ------------------------------------------------------------------------------------
 
 /** Plays an edition from a second. Without a second, it carries on from where it is. */
-export function play(edition?: Edition, at?: number): void {
+export function play(edition?: Episode, at?: number): void {
   if (edition) change(edition, at ?? 0);
   const { edition: loaded, time, rate } = player.get();
   if (!audio || !loaded?.audio) return;
-  const source = `/api/editions/${loaded.id}/audio.mp3`;
+  const source = loaded.read?.sound ?? `/api/editions/${loaded.id}/audio.mp3`;
   const start = at ?? time;
   savedAt = start;
   if (!audio.src.endsWith(source) || audio.error) {
@@ -130,7 +139,7 @@ export function play(edition?: Edition, at?: number): void {
   }
   patch({ started: true, waiting: true, time: start, chapter: chapterAt(chaptersNow(), start), problem: '' });
   describe();
-  if (who.owner) markOpened(loaded.id);
+  if (who.owner && !loaded.read) markOpened(loaded.id);
   audio.play().catch((problem: unknown) => {
     if (problem instanceof DOMException && problem.name === 'NotAllowedError') {
       patch({ waiting: false, problem: 'Your browser stopped the sound. Press play again.' });
@@ -183,7 +192,7 @@ export function goToChapter(index: number): void {
   seek(target.start);
 }
 
-export function playStory(edition: Edition, story: string): void {
+export function playStory(edition: Episode, story: string): void {
   const index = edition.audio ? chaptersOf(edition.audio).findIndex((c) => c.story === story) : -1;
   const start = edition.audio ? chaptersOf(edition.audio)[index]?.start : undefined;
   if (start === undefined) return;
@@ -233,7 +242,7 @@ function savePlace(leaving = false): void {
   const seconds = Math.round(time * 10) / 10;
   const old = Object.entries(recall<Record<string, number>>('position', {})).filter(([id]) => id !== edition.id);
   remember('position', Object.fromEntries([...old.slice(-9), [edition.id, seconds]]));
-  if (!who.owner) return;
+  if (!who.owner || edition.read) return;
   const path = `/api/editions/${edition.id}/position`;
   send({ key: `position:${edition.id}`, method: 'POST', path, body: { seconds } }, leaving).catch(() => undefined);
 }
@@ -330,7 +339,8 @@ function handleKeys(): void {
 function describe(): void {
   if (!('mediaSession' in navigator)) return;
   const now = player.get();
-  const title = storyNow(now)?.headline ?? chaptersNow()[now.chapter]?.title ?? 'Daily News Brief';
+  const playing = now.edition?.read?.title ?? storyNow(now)?.headline;
+  const title = playing ?? chaptersNow()[now.chapter]?.title ?? 'Daily News Brief';
   const artwork = ['192', '512'].map((n) => ({ src: `/icons/icon-${n}.png`, sizes: `${n}x${n}`, type: 'image/png' }));
   navigator.mediaSession.metadata = new MediaMetadata({ title, artist: 'Daily News Brief', artwork });
 }

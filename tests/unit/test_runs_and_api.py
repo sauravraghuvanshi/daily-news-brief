@@ -263,10 +263,17 @@ def test_drill_the_spending_limit_stops_audio_but_not_text(profile, sources, des
 def test_talk_and_questions_leave_enough_for_the_editions_to_come(profile, ai, monkeypatch):
     monkeypatch.setattr("app.usage.Usage.today", lambda self: "2027-01-04")
     profile["limits"] |= {"usd_per_day": 100, "usd_per_month": 60}
-    # 23 more edition days in January at $1.10, and $15.64 of fixed costs.
-    assert ai.usage.left_this_month() == pytest.approx(60 - 15.64 - 23 * 1.10)
-    assert ai.usage.refusal("talk") == ""
-    ai.usage.add("talk", 20)
+    # In January, 19 more briefs, 4 Saturdays with a review and a list of reads, and $15.64 of fixed costs.
+    left = 60 - 15.64 - 19 * 0.95 - 4 * (0.65 + 0.40)
+    assert ai.usage.left_this_month() == pytest.approx(left)
+    assert ai.usage.refusal("talk") == ai.usage.refusal("reads") == ""
+    every_day = {**profile["schedule"], "edition_days": list(scheduler.DAYS)}
+    monkeypatch.setattr(ai.usage, "_schedule", every_day)
+    assert ai.usage.left_this_month() == pytest.approx(left - 8 * 0.95)  # weekend briefs come on top
+    monkeypatch.setattr(ai.usage, "_schedule", {**profile["schedule"], "edition_days": []})
+    assert ai.usage.left_this_month() == pytest.approx(60 - 15.64)  # paused, so nothing is coming
+    monkeypatch.setattr(ai.usage, "_schedule", profile["schedule"])
+    ai.usage.add("talk", 25)
     assert "until next month" in ai.usage.refusal("talk") and ai.usage.allows("audio")
     profile["limits"]["usd_per_month"] = 90
     assert ai.usage.refusal("questions") == ""

@@ -13,6 +13,7 @@ const TABS = [
 
 /** Phones reach these through More. */
 export const MORE = [
+  { to: '/reads', name: 'Weekly reads', about: 'Essays and letters by leaders in tech and banking, new every week' },
   { to: '/taste', name: 'My taste', about: "What we've learned from your votes, your topics and your sources" },
   { to: '/saved', name: 'Saved links', about: 'Stories you kept to share with a team' },
   {

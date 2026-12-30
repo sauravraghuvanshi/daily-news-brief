@@ -1,0 +1,23 @@
+{
+  "type": "object",
+  "properties": {
+    "links": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "title": {"type": "string"},
+          "url": {"type": "string"},
+          "publisher": {"type": "string"},
+          "by": {"type": "string"},
+          "published": {"type": "string"},
+          "what": {"type": "string"}
+        },
+        "required": ["title", "url", "publisher", "by", "published", "what"],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": ["links"],
+  "additionalProperties": false
+}

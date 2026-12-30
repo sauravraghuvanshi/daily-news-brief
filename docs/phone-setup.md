@@ -86,6 +86,8 @@ steering wheel. To start it without a tap, some phones have a routine for this: 
 3. Tap **Add podcast** at the bottom right, then **Add a podcast by RSS feed**, and accept the notice.
 4. Paste the link and tap **Add**. The show can take a few minutes to appear. Your link goes through Google's servers.
 
+Podcasts you make of [weekly reads](decisions/reads.md) show up in the same place, named "Read:".
+
 **Spotify and Audible** don't let a listener add a show by its link, so your private podcast can't go there.
 
 ## If something doesn't work

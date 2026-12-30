@@ -23,6 +23,7 @@ const screens: Record<string, ComponentType> = {
   '/status': lazy(() => import('./pages/status.tsx')),
   '/ask': lazy(() => import('./pages/ask.tsx')),
   '/archive': lazy(() => import('./pages/archive.tsx')),
+  '/reads': lazy(() => import('./pages/reads.tsx')),
   '/more': lazy(() => import('./pages/more.tsx')),
   '/taste': lazy(() => import('./pages/taste.tsx')),
   '/saved': lazy(() => import('./pages/saved.tsx')),

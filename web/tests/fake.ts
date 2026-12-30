@@ -67,6 +67,10 @@ export async function fake(target: Page | BrowserContext, change: Partial<World>
   let taste = made.taste();
   let settings = made.settings();
   let samples = made.samples();
+  let reads = made.reads();
+  const setRead = (id: string, how: Partial<(typeof reads)['reads'][number]>) => {
+    reads = { ...reads, reads: reads.reads.map((r) => (r.id === id ? { ...r, ...how } : r)) };
+  };
   const saved = made
     .today()
     .edition?.stories.slice(0, 2)
@@ -111,6 +115,35 @@ export async function fake(target: Page | BrowserContext, change: Partial<World>
       /^DELETE \/api\/saved\//,
       ({ path }) => {
         kept = kept.filter((k) => !path.endsWith(k.story));
+        return { json: { ok: true } };
+      },
+    ],
+    [
+      /^GET \/api\/reads(\?|$)/,
+      ({ path }) => {
+        const query = new URL(path, 'http://x').searchParams;
+        if (query.has('liked')) {
+          const liked = reads.reads.filter((r) => r.liked);
+          return { json: { ...reads, week: '', reads: liked, total: liked.length } };
+        }
+        const week = query.get('week') ?? reads.week;
+        return { json: { ...reads, week, reads: week === reads.week ? reads.reads : reads.reads.slice(0, 1) } };
+      },
+    ],
+    [/^(GET|HEAD) \/api\/reads\/[\w-]+\/audio\.mp3$/, (_, request) => sound(episode, request)],
+    [
+      /^(POST|DELETE) \/api\/reads\/[\w-]+\/like$/,
+      ({ method, path }) => {
+        setRead(path.split('/')[3] ?? '', { liked: method === 'POST' });
+        return { json: { ok: true } };
+      },
+    ],
+    [
+      /^POST \/api\/reads\/[\w-]+\/podcast$/,
+      ({ path }) => {
+        const id = path.split('/')[3] ?? '';
+        setRead(id, { podcast: { state: 'making', now: 'Writing the script' } });
+        setTimeout(() => setRead(id, { podcast: made.readPodcast() }), 300);
         return { json: { ok: true } };
       },
     ],
@@ -256,9 +289,7 @@ function list(query: URLSearchParams, world: World) {
     const items = made
       .edition()
       .stories.filter((s) =>
-        words
-          ? `${s.headline} ${s.summary}`.toLowerCase().includes(words)
-          : world.today.votes[s.id]?.vote === 'like',
+        words ? `${s.headline} ${s.summary}`.toLowerCase().includes(words) : world.today.votes[s.id]?.vote === 'like',
       )
       .map((s) => ({
         id: s.id.slice(0, 10),

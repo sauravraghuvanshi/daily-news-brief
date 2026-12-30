@@ -8,6 +8,8 @@ import type {
   Me,
   PastEdition,
   Profile,
+  Read,
+  Reads,
   Release,
   Settings,
   Status,
@@ -420,6 +422,105 @@ export const editions = Array.from({ length: 23 }, (_, i) => {
 });
 
 // --- Everything else -----------------------------------------------------------------------------
+
+export const LISTS = ['2027-01-02', '2026-12-26'];
+
+/** The podcast of a read: two parts, as long as the made-up sound. */
+export const readPodcast = (): NonNullable<Read['podcast']> => {
+  const half = SECONDS / 2;
+  const parts = [
+    { story: 'part-1', title: 'What a launch teaches', start: 0, end: half },
+    { story: 'part-2', title: 'What to take from it', start: half + 0.5, end: SECONDS },
+  ];
+  return {
+    state: 'ready',
+    seconds: SECONDS,
+    ready_at: '2027-01-05T10:00:00Z',
+    voices: 'American, Azure HD',
+    chapters: parts,
+    lines: [
+      { story: 'part-1', speaker: 'host', text: 'What did the launch teach her?', start: 0, end: 40 },
+      { story: 'part-1', speaker: 'guest', text: 'That the queue mattered more than the model.', start: 40, end: half },
+      { story: 'part-2', speaker: 'host', text: 'So what should a founder do first?', start: half + 0.5, end: SECONDS },
+    ],
+    bars,
+  };
+};
+
+const read = (
+  id: string,
+  group: string,
+  title: string,
+  by: string,
+  publisher: string,
+  change: Partial<Read> = {},
+): Read => ({
+  id,
+  group,
+  title,
+  by,
+  publisher,
+  url: `https://${publisher.toLowerCase().replace(/[^a-z0-9]+/g, '-')}.example/${id}`,
+  published: '2026-12-29',
+  minutes: 6,
+  summary:
+    'Rao argues that a launch fails in its queues long before it fails in its model. She walks through one bad week, when 400 customers arrived at once and every retry made the wait longer. Her answer is to slow the work down on purpose.',
+  points: [
+    'Each layer that retried on its own multiplied the load by three.',
+    'A second deployment in another region cost less than one lost customer.',
+    'The team now practises a full queue once a month.',
+  ],
+  why: 'Use her checklist before you open a feature to everyone at once.',
+  liked: false,
+  podcast: null,
+  ...change,
+});
+
+export const reads = (change: Partial<Reads> = {}): Reads => {
+  const listed = [
+    read(
+      '2027-01-02-00000001',
+      'leaders',
+      'What our worst launch taught us',
+      'Meera Rao, CTO of Example Cloud',
+      'Example Cloud',
+    ),
+    read('2027-01-02-00000002', 'leaders', 'The case for smaller models', 'Tom Ek, CEO of ExampleLab', 'ExampleLab', {
+      podcast: readPodcast(),
+      liked: true,
+    }),
+    read('2027-01-02-00000003', 'banks', 'Credit after the rate rises', '', 'Example Bank', { published: '2026-12' }),
+    read(
+      '2027-01-02-00000004',
+      'builders',
+      'How we cut a nine-hour job to one',
+      'Lena Fox and others',
+      'Example Films',
+      {
+        podcast: {
+          state: 'failed',
+          problem: "The script or the voices didn't come out right this time. Try again in a few minutes.",
+        },
+      },
+    ),
+  ];
+  return {
+    week: LISTS[0] ?? '',
+    weeks: LISTS,
+    day: 'Saturday',
+    groups: [
+      { id: 'leaders', name: 'People running tech and AI' },
+      { id: 'banks', name: 'Banks and markets' },
+      { id: 'builders', name: 'Engineering and startups' },
+    ],
+    reads: listed,
+    page: 1,
+    pages: 1,
+    total: listed.length,
+    finding: '',
+    ...change,
+  };
+};
 
 export const status = (): Status => ({
   text: "Yes. Example Git: Builds are not starting, since 7:20 am. We couldn't check Example Models.",

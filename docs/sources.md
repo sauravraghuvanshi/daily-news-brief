@@ -1,6 +1,7 @@
 # News sources, tested
 
-Tested on 24 December 2026. **134 of 134 sources opened from the running App Service** and gave articles the app could read.
+Tested on 24 December 2026, and the four newest on 30 December. **138 of 138 sources opened from the running App
+Service** and gave articles the app could read.
 
 - **Newest** is the newest item the app saw.
 - **A week** is how many items carried a date in the last seven days. A feed that shows only its latest items can count
@@ -100,10 +101,12 @@ To test them all from your computer, run `python scripts/test_sources.py`. To ch
 | [Data Center Dynamics](https://www.datacenterdynamics.com/en/rss/) | Feed | Opened | 24 Dec | 20 |
 | [Ars Technica](https://feeds.arstechnica.com/arstechnica/index) | Feed | Opened | 23 Dec | 20 |
 | [The Guardian](https://www.theguardian.com/technology/artificialintelligenceai/rss) | Feed | Opened | 24 Dec | 20 |
+| [The Information](https://www.theinformation.com/feed), its public feed only | Feed | Opened | 30 Dec | 20 |
 | [BBC News](https://feeds.bbci.co.uk/news/technology/rss.xml) | Feed | Opened | 23 Dec | 15 |
 | [CNBC](https://www.cnbc.com/id/19854910/device/rss/rss.html) | Feed | Opened | 24 Dec | 30 |
 | [BleepingComputer](https://www.bleepingcomputer.com/feed/) | Feed | Opened | 24 Dec | 15 |
 | [The Hacker News](https://feeds.feedburner.com/TheHackersNews) | Feed | Opened | 24 Dec | 50 |
+| [ET CISO](https://ciso.economictimes.indiatimes.com/rss/recentstories) | Feed | Opened | 30 Dec | 20 |
 
 ## Discussion
 
@@ -113,6 +116,7 @@ To test them all from your computer, run `python scripts/test_sources.py`. To ch
 | [Techmeme](https://www.techmeme.com/feed.xml) | Feed | Opened | 24 Dec | 15 |
 | [Hacker News](https://hn.algolia.com/api/v1/search_by_date) | API | Opened | 24 Dec | 29 |
 | [TLDR AI](https://tldr.tech/api/rss/ai) | Feed | Opened | 23 Dec | 4 |
+| [Generative AI](https://newsletter.genai.works/), split into its stories | Feed | Opened | 29 Dec | 6 |
 | [Hugging Face papers](https://huggingface.co/api/daily_papers) | API | Opened | 22 Dec | 9 |
 
 ## India
@@ -182,6 +186,7 @@ Some are read only for that part and never become stories.
 | [BusinessLine](https://www.thehindubusinessline.com/markets/stock-markets/feeder/default.rss) | Feed | Stories too | Opened | 24 Dec | 60 |
 | [BusinessLine](https://www.thehindubusinessline.com/portfolio/feeder/default.rss) | Feed | Markets part only | Opened | 24 Dec | 45 |
 | [NDTV Profit](https://feeds.feedburner.com/ndtvprofit-latest) | Feed | Stories too | Opened | 24 Dec | 20 |
+| [Vested](https://vestedfinance.com/blog/) | Page | Stories too | Opened | 24 Dec | 1 |
 
 ## Something different
 
@@ -205,6 +210,13 @@ The app never builds an edition from these. Sunday's check compares the week wit
 | [Import AI](https://jack-clark.net/feed/) | Feed | 7 Dec | 0 |
 | [Recode China AI](https://www.recodechinaai.com/feed) | Feed | 20 Dec | 1 |
 | [CTC Decoded](https://ctcdecoded.com/) | Page | 24 Dec | 21 |
+| [YourStory Daily Capsule](https://yourstory.com/category/daily-capsule) | Page | 25 Dec | 2 |
+
+## Weekly reads
+
+[Weekly reads](decisions/reads.md) have a list of their own in [config/reads.yaml](../config/reads.yaml): 75 blogs and pages
+by the people who run tech companies, AI labs and banks, by investors, and by engineering teams. On 30 December all 75
+opened from the running App Service. To test them, run `python scripts/test_sources.py --reads`.
 
 ## Tried and left out
 
@@ -215,6 +227,8 @@ The app never builds an edition from these. Sunday's check compares the week wit
 | Tencent Hunyuan's research page | It's empty until JavaScript fills it in, so the app reads the list behind it |
 | Investing.com, Benzinga, MarketScreener | They refuse cloud addresses. TradingView and Yahoo Finance carry the same ratings |
 | CNBC Pro | It's for subscribers only |
+| INDmoney | It gives cloud addresses a bot check. Economic Times, Mint, Moneycontrol and Vested carry the same news |
+| LinkedIn and X | They don't allow apps, and the app never reads social networks |
 | Blocks and Files, CNBC-TV18 | Their rules don't allow this use |
 | Old feeds from Economic Times, Moneycontrol, MarketWatch and TrendForce | They stopped months ago, so the app reads those sites' pages instead |
 | The Batch | It refuses cloud addresses. Zvi Mowshowitz's round-ups do the same job for Sunday's check |

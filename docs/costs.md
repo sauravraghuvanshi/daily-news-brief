@@ -1,18 +1,18 @@
 # What it costs
 
-All prices are in US dollars, from the Azure Retail Prices API on 23 December 2026. The AI lines are measured from real
-editions, not guessed.
+All prices are in US dollars, from the Azure Retail Prices API on 23 December 2026. The AI lines are the average of six
+editions from 25 to 30 December, not guesses.
 
 | | A month |
 |---|---|
 | The app and its parts, before it does anything | $15.64 |
-| AI for 26 editions and four weekly checks | about $29 |
-| **Total** | **about $45** |
+| AI for 22 briefs, and each week a review, a check and a list of reads | about $25 |
+| **Total** | **about $41** |
 | Private networking, only where a policy needs it | $23.40 |
-| **Total with private networking** | **about $68** |
+| **Total with private networking** | **about $64** |
 | Microsoft Defender for Cloud, only where your subscription has it switched on | $30.38 |
-| **Total with both** | **about $98** |
-| Talk mode and questions | what's left, up to your monthly limit |
+| **Total with both** | **about $95** |
+| Talk mode, questions and podcasts of reads | what's left, up to your monthly limit |
 
 ## The app and its parts
 
@@ -32,27 +32,37 @@ would be about 25 cents an edition, but it hasn't appeared on that bill.
 
 | Step | Model | One edition |
 |---|---|---|
-| Search the web, seven searches at most | gpt-6.1-sol, plus $0.007 a search | $0.35 |
-| Choose and write | gpt-6.2-sol | $0.32 |
-| Record 6 to 8 minutes | Azure HD voices, $22 per million characters | $0.18 |
+| Choose and write | gpt-6.2-sol | $0.29 |
+| Search the web, seven searches at most | gpt-6.1-sol, plus $0.007 a search | $0.25 |
+| Record 6 to 8 minutes | Azure HD voices, $22 per million characters | $0.16 |
 | Write the script | gpt-6.2-sol | $0.13 |
-| Listen back | gpt-transcribe, $0.27 an hour | $0.05 |
-| Second reader | gpt-6.1-terra | $0.04 |
+| Listen back | gpt-transcribe, $0.27 an hour | $0.03 |
+| Second reader | gpt-6.1-terra | $0.03 |
+| Markets and stocks to watch | gpt-6.1-terra, gpt-6-luna | $0.03 |
 | Sort about 700 items | gpt-6-luna | $0.02 |
-| Markets and stocks to watch | gpt-6.1-terra, gpt-6-luna | $0.02 |
 | Check about 150 claims and lines | Microsoft-Decision-1.1 | under $0.01 |
-| **Total** | | **about $1.10** |
+| **Total** | | **about $0.95** |
 
-A morning when recordings fail their check and are made again can cost about 20 cents more. The news test set, which runs
-when a prompt or model changes, costs about 20 cents a run.
+The weekly review is shorter, and costs about 65 cents. A morning when recordings fail their check and are made again can
+cost about 20 cents more. The news test set, which runs when a prompt or model changes, costs about 30 cents a run.
 
-## Talk mode and questions
+## Weekly reads
+
+| Step | Model | Cost |
+|---|---|---|
+| Look for letters, speeches and op-eds, three searches a week | gpt-6.1-sol | $0.22 |
+| Read about 16 pieces, and sum up a dozen | gpt-6.1-sol | $0.17 |
+| Choose from about 200 | gpt-6.1-sol | $0.05 |
+| **A week's list** | | **about $0.45** |
+| **A podcast of one read**, only when you ask for it | gpt-6.2-sol, Azure HD voices, gpt-transcribe | **about $0.12** |
+
+## Talk mode, questions and podcasts of reads
 
 Live voice costs 5 cents a minute, plus 2 to 5 cents for each question it looks up. Ten minutes on each of 22 mornings
 would be $11, plus the answers.
 
 The app keeps its own costs under your monthly limit, $75 unless you change it. It sets aside enough for the editions
-still to come, and talk mode and questions use only what's left: about $7 a month with private networking, and about $30
+still to come, and these extras use only what's left: about $10 a month with private networking, and about $34
 without. If you want more, raise the limit in **Settings**. The brief itself is never cut for this. Defender for Cloud comes
 on top, because the app can't turn it off.
 
@@ -61,9 +71,9 @@ on top, because the app can't turn it off.
 | Change | Saves about |
 |---|---|
 | Turn off private networking, if your policy allows public storage | $23 a month |
-| Turn off Defender for this app's storage account, if your organisation agrees | $10 a month |
+| Turn off Defender for this app's storage account, if your organisation agrees | $15 a month |
 | Search with gpt-6.1-terra. It missed more stories about China's labs in our test | $4 a month |
-| Fewer stories, or fewer days | $1 for each edition |
+| Fewer stories, or fewer days | 95 cents for each edition |
 
 ## Keep this true
 

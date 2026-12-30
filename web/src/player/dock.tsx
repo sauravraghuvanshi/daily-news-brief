@@ -17,8 +17,10 @@ export function Dock({ home }: { home: string }) {
   if (!edition || !audio || inView === edition.id) return null;
 
   const story = started ? storyNow(state) : null;
-  const page = edition.id === home ? '/' : `/archive/${edition.id}`;
-  const title = started ? (story?.headline ?? chaptersOf(audio)[state.chapter]?.title) : 'Listen to this brief';
+  const { read } = edition;
+  const page = read?.page ?? (edition.id === home ? '/' : `/archive/${edition.id}`);
+  const told = started ? (story?.headline ?? chaptersOf(audio)[state.chapter]?.title) : 'Listen to this brief';
+  const title = read?.title ?? told;
   const soFar = started || time ? `${counter(time)} of ${counter(audio.seconds)}` : duration(audio.seconds);
   const sounding = playing || waiting;
   return (
@@ -65,7 +67,12 @@ export function Dock({ home }: { home: string }) {
         >
           <Forward15 width="28" height="28" />
         </button>
-        <button type="button" className="round" aria-label="Next story" onClick={control.nextStory}>
+        <button
+          type="button"
+          className="round"
+          aria-label={read ? 'Next part' : 'Next story'}
+          onClick={control.nextStory}
+        >
           <Next />
         </button>
       </div>

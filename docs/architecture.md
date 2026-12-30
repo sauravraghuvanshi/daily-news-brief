@@ -2,7 +2,7 @@
 
 ```mermaid
 flowchart LR
-  sources["About 100 news sources<br/>11 status pages"] --> app
+  sources["About 140 news sources<br/>75 blogs for weekly reads<br/>11 status pages"] --> app
   subgraph group["One resource group in your subscription"]
     app["App Service<br/>pages, API, clock, runs"]
     storage["Storage<br/>editions, audio, votes"]
@@ -69,9 +69,24 @@ new law. One story always comes from outside your topics. If the Editor forgets 
 
 [Why these three, and how well they do](decisions/fact-checks.md).
 
+## Weekly reads
+
+A list of its own, apart from the brief. `app/jobs/reads.py` makes it early on Saturday, before the weekly review.
+
+1. **Look.** Read the blogs in `config/reads.yaml`, and search the web for letters, speeches and op-eds that no blog
+   carries. Keep the last 30 days, without anything an earlier list had.
+2. **Choose.** gpt-6.1-sol picks the best of each group: people running tech, banks and markets, engineering and
+   startups. Code takes four from each, and two at most from one publisher.
+3. **Read and check.** Open each piece in full and sum it up. The first two checks above apply. A piece that's too short,
+   for subscribers or fails twice makes way for the next one.
+
+A read you like is copied to its own row, which nothing deletes. A podcast of a read is made only when you press the
+button: the piece is opened again, turned into a conversation, checked line by line, recorded, and listened to, just like
+the brief. [Why it works this way](decisions/reads.md).
+
 ## When something goes wrong
 
-Each row has a test that breaks it on purpose, in `tests/unit/test_runs_and_api.py` or `test_markets.py`.
+Each row has a test that breaks it on purpose, in `tests/unit`: `test_runs_and_api.py`, `test_markets.py` or `test_reads.py`.
 
 | Problem | What the app does |
 |---|---|
@@ -86,7 +101,9 @@ Each row has a test that breaks it on purpose, in `tests/unit/test_runs_and_api.
 | The app restarts in the middle of a run | Carries on from the last finished step |
 | Two runs start together | The second one waits for the lock, then finds nothing to do |
 | A status page fails | Shows the last answer with its time, and says it couldn't check |
-| The daily spending limit is close | Gives things up in order: talk, questions, searches, recording again, audio |
+| A weekly read can't be opened, or fails its checks | The next best one takes its place |
+| A podcast of a read fails, or the app restarts while making it | The page says why, and it can be asked for again |
+| The daily spending limit is close | Gives things up in order: talk, questions and podcasts of reads, searches, recording again, audio |
 | The edition is late | Emails the owner after 15 minutes, and keeps trying for an hour |
 
 ## Where your data is
@@ -96,12 +113,14 @@ Everything is in one private storage account in your subscription.
 | What | Where | Kept for |
 |---|---|---|
 | Editions, with audio, script and transcript | Blobs, `editions/` | A year |
+| Weekly reads, and the podcasts made of them | Blobs, `reads/`, and a table | A year. Reads you like stay for good |
 | Your profile, and its earlier versions | Blobs, `profile/` | Until you delete them |
 | The steps of a run | Blobs, `runs/` | 14 days |
 | Stories, votes, saved links | Tables | A year for stories, always for votes and links |
 | Costs, source health, past outages | Tables | A year |
 
-Article text is deleted when a run ends. Questions and articles aren't written to logs or kept by Foundry, and talk mode
+Article text is deleted when a run ends. A read you like keeps our summary, its link and its podcast, but not the
+article, which belongs to its publisher. Questions and articles aren't written to logs or kept by Foundry, and talk mode
 stores no audio or transcript.
 
 ## The code
@@ -112,7 +131,7 @@ stores no audio or transcript.
 | `app/news` | Collecting, scoring, writing and checking |
 | `app/audio` | The script, the voices, mixing and the podcast feed |
 | `app/agents` | The Foundry client, the prompts and the shape of each answer |
-| `app/jobs` | The clock, runs, outage alerts and the weekly check |
+| `app/jobs` | The clock, runs, outage alerts, the weekly check and weekly reads |
 | `app/store` | Files and tables. On a computer they go in `.localdata` |
 | `app/security` | Sign-in, safe fetching and the two keys |
 | `web` | The pages, in React |

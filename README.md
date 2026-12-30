@@ -1,6 +1,6 @@
 # Daily News Brief
 
-A private morning news brief that ends. Each weekday it reads about 130 sources, picks up to ten
+A private morning news brief that ends. Each weekday it reads about 140 sources, picks up to ten
 stories, checks every claim against its source, and records a two-host podcast of 6 to 8 minutes.
 Then you're done for the day.
 
@@ -8,6 +8,7 @@ Then you're done for the day.
   <img src="docs/screenshots/today-phone.png" width="240" alt="Today's edition on a phone: the date, a sound wave split into numbered stories, and large play controls.">
   <img src="docs/screenshots/story-phone-dark.png" width="240" alt="A story in dark mode: headline, summary, why it matters, its sources, and buttons to like, dislike and save.">
   <img src="docs/screenshots/end-phone.png" width="240" alt="The end of the edition: one thing to remember, and the words You're done for today.">
+  <img src="docs/screenshots/reads-phone.png" width="240" alt="Weekly reads on a phone, with made-up names: an essay by a chief technology officer, what it argues, why to read it, and buttons to open it, like it or make a podcast.">
 </p>
 
 - **One edition a day**, ready before you leave home. No feed, no streaks, no unread counts.
@@ -15,6 +16,9 @@ Then you're done for the day.
 - **"Is anything down?"** answered every morning, and an alert when a service you follow breaks.
 - **The markets**, if you follow one: how India and the US closed, and what named analysts said about
   shares. It's always their view, with a link, and never advice.
+- **Weekly reads**, in a place of their own: every Saturday, a dozen essays, letters and speeches by the
+  people who run tech, banks and good engineering teams. A read you like stays for good, and one tap turns
+  any of them into a short podcast.
 - **It learns** from likes and dislikes. Every Sunday it tells you what it missed.
 - **It's yours.** Each copy serves one reader and runs in their own Azure subscription. All AI goes
   through Microsoft Foundry.
@@ -91,7 +95,7 @@ Next, [set up your phone](docs/phone-setup.md): the podcast, outage alerts and t
 
 ## What it costs
 
-About **$45 a month** for a daily edition, or **$68** where a policy makes you use private networking. If your
+About **$41 a month** for a daily edition, or **$64** where a policy makes you use private networking. If your
 subscription has Microsoft Defender for Cloud switched on, add about $30. `azd up` tells you if either applies. Talk
 mode costs about 5 cents a minute and uses only what's left of your monthly limit. The app stops itself at $3 a day, and Azure
 emails you at half, 80% and all of $75 a month. [Every line of the estimate](docs/costs.md).
@@ -106,6 +110,7 @@ emails you at half, 80% and all of $75 a month. [Every line of the estimate](doc
 | Which model does what, or a different AI region | [config/models.yaml](config/models.yaml) |
 | How stories are scored | [config/scoring.yaml](config/scoring.yaml) |
 | The shared list of sources | [config/sources.yaml](config/sources.yaml) |
+| Where weekly reads come from, and which day | [config/reads.yaml](config/reads.yaml) |
 | How the voices say a name | [config/pronunciation.yaml](config/pronunciation.yaml) |
 | The instructions each AI agent follows | [app/agents/prompts](app/agents/prompts) |
 
@@ -139,7 +144,7 @@ npm --prefix web ci
 | Run the tests, with no Azure needed | `pytest` and `npm --prefix web test` |
 | Run the app, with its data on your computer | `python scripts/local.py` |
 | Test the AI against the news test set | `python -m evals.run` |
-| Test every news source | `python scripts/test_sources.py` |
+| Test every news source | `python scripts/test_sources.py`, and with `--reads` for weekly reads |
 
 ## Read more
 

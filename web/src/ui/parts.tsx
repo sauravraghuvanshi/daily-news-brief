@@ -97,6 +97,32 @@ export function Loaded<T>({
   return <Loading>{wait}</Loading>;
 }
 
+/** The way through a list that takes several pages. */
+export function Pages({ page, pages, address }: { page: number; pages: number; address: (page: number) => string }) {
+  if (pages < 2) return null;
+  return (
+    <nav className="pages" aria-label="Pages">
+      {page > 1 ? (
+        <Link className="button quiet" to={address(page - 1)}>
+          Previous page
+        </Link>
+      ) : (
+        <span />
+      )}
+      <span className="small">
+        Page {page} of {pages}
+      </span>
+      {page < pages ? (
+        <Link className="button quiet" to={address(page + 1)}>
+          Next page
+        </Link>
+      ) : (
+        <span />
+      )}
+    </nav>
+  );
+}
+
 /** A link to another site. It opens in a new tab and tells the site nothing about this one. */
 export function Away({ href, children, className }: { href: string; children: ReactNode; className?: string }) {
   const address = safeUrl(href);

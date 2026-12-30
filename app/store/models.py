@@ -11,6 +11,14 @@ from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 _TRACKING = re.compile(r"^(utm_|fbclid|gclid|mc_|ref$|ref_|source$|cmp$|cmpid|smid|ncid|guce|rss)", re.I)
 
 
+def without_tracking(url: str) -> str:
+    """The same address without the marks that tell a site where a click came from."""
+    parts = urlsplit(url.strip())
+    marks = parse_qsl(parts.query, keep_blank_values=True)
+    kept = [(k, v) for k, v in marks if not _TRACKING.match(k)]
+    return urlunsplit(parts._replace(query=urlencode(kept))) if len(kept) < len(marks) else url.strip()
+
+
 def clean_url(url: str) -> str:
     """The same page should always have the same address, whoever linked to it."""
     parts = urlsplit(url.strip())

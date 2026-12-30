@@ -211,7 +211,7 @@ test('about says what was missed, what failed, what it cost and what happens to 
   await expect(page.getByText('US$17.37 so far this month.')).toBeVisible();
   await expect(page.getByRole('row', { name: /^Microsoft Defender for Cloud.* US\$6\.08$/ })).toBeVisible();
   await expect(page.getByRole('row', { name: 'Writing and checking 1 min 45 sec' })).toBeVisible();
-  await expect(page.getByRole('row', { name: 'Left for talk and questions this month US$7.20' })).toBeVisible();
+  await expect(page.getByRole('row', { name: 'Left for talk, questions and podcasts of reads this month US$7.20' })).toBeVisible();
   await expect(page.getByText('Example Motors plans a smaller battery')).toBeVisible();
   await expect(page.getByText('example-writer-2 stops on 20 February.')).toBeVisible();
   await expect(page.getByText('no audio, transcript or question is stored')).toBeVisible();
