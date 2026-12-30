@@ -66,7 +66,7 @@ tags say who does each job: **Code**, an AI model by name, or **You**.
 ### Cloud architecture
 
 One Python app on Azure App Service does everything: it serves the pages, keeps the clock and builds each brief. All AI
-goes through Microsoft Foundry. Every part signs in as itself, so there are no passwords or keys to lose.
+goes through Microsoft Foundry. Every part signs in to Azure as itself, with no password and no key.
 
 ![Animated diagram of the cloud architecture, in ten steps. The public web feeds an App Service that holds the pages, the API, a clock and the runs. The app calls Microsoft Foundry for eight models, seven agents and the voices. It keeps files and tables in Storage and two keys in Key Vault, over an optional private network. Application Insights watches it and sends alerts by email. You sign in through Microsoft Entra ID, and GitHub Actions releases through it too.](docs/diagrams/cloud.gif)
 

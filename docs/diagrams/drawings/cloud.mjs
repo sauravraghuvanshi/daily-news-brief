@@ -17,7 +17,7 @@ export default {
     box('you', [342, 188, 330, 108], { title: 'You', text: '<p>The app on your phone or laptop, its alerts, and any podcast app</p>' }),
     box('github', [700, 188, 276, 108], { title: 'GitHub Actions', text: '<p>Every push is tested, released and checked on the live app</p>' }),
     box('entra', [342, 332, 224, 58], { look: 'cell', picture: 'identity', title: 'Microsoft Entra ID<br><small>signs you in</small>' }),
-    box('trust', [700, 332, 276, 58], { look: 'cell', picture: 'identity', title: 'Microsoft Entra ID<br><small>a token that lasts minutes</small>' }),
+    box('trust', [700, 332, 276, 58], { look: 'cell', picture: 'identity', title: 'Microsoft Entra ID<br><small>gives it a short-lived token</small>' }),
 
     area([12, 424, 976, 682], 'Your own resource group', { picture: 'resource-group', from: 162 }),
     area([28, 458, 520, 468], 'Private network, optional', { picture: 'network', from: 146 }),
@@ -41,7 +41,7 @@ export default {
     }),
     box('agents', [660, 752, 298, 56], { look: 'cell', text: '<b>7 agents</b> with fixed instructions, such as Scout, Editor and Checker' }),
     box('voices', [660, 818, 298, 50], { look: 'cell', picture: 'speech', title: 'Azure HD and MAI voices' }),
-    words([660, 876, 298, 46], 'A content filter stops any web page that hides instructions for the AI.', 'soft guard'),
+    words([660, 876, 298, 46], 'A content filter blocks web pages that hide instructions for the AI.', 'soft guard'),
 
     box('insights', [28, 956, 300, 134], { picture: 'app-insights', title: 'Application Insights<br><small>and Log Analytics</small>', text: '<p>Each step’s time and cost, but never what you ask</p>' }),
     box('alerts', [390, 956, 262, 134], { picture: 'alerts', title: 'Alerts by email', text: '<p>The site is down, a brief is late, status checks stopped, or the day’s money is spent</p>' }),
