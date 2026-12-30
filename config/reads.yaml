@@ -168,7 +168,7 @@ groups:
       - { id: noahpinion, name: Noahpinion, who: "Noah Smith, economist", kind: feed, url: "https://www.noahpinion.blog/feed" }
       - { id: epoch, name: Epoch AI, kind: feed, url: "https://epoch.ai/atom.xml" }
       - { id: semianalysis, name: SemiAnalysis, kind: feed, url: "https://newsletter.semianalysis.com/feed" }
-      - { id: trendforce, name: TrendForce, kind: links, match: "^/presscenter/news/\\d{8}-.+", url: "https://www.trendforce.com/presscenter/news" }
+      - { id: trendforce, name: TrendForce, always: true, kind: links, match: "^/presscenter/news/\\d{8}-.+", url: "https://www.trendforce.com/presscenter/news" }
       - { id: deloitte, name: Deloitte, kind: links, match: "/technology-media-and-telecom-predictions/\\d{4}/.+", url: "https://www.deloitte.com/us/en/insights/industry/technology/technology-media-and-telecom-predictions.html" }
       - { id: semiengineering, name: Semiconductor Engineering, kind: feed, url: "https://semiengineering.com/feed/" }
       - { id: ieee-chips, name: IEEE Spectrum, kind: feed, url: "https://spectrum.ieee.org/feeds/topic/semiconductors.rss" }
