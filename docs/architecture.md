@@ -1,5 +1,7 @@
 # How it works
 
+Prefer pictures? [The README](../README.md#how-it-works) shows each part as a moving diagram.
+
 ```mermaid
 flowchart LR
   sources["About 140 news sources<br/>144 blogs for weekly reads<br/>11 status pages"] --> app

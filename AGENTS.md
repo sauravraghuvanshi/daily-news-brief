@@ -20,11 +20,12 @@ A private daily news brief: Python and FastAPI in `app`, React in `web`, Azure i
 
 | To change | Edit |
 |---|---|
-| Which model does what | `config/models.yaml`. Model names appear nowhere else |
+| Which model does what | `config/models.yaml`. Model names appear nowhere else, except in the diagrams |
 | What an agent is told, and the shape of its answer | `app/agents/prompts`, `app/agents/schemas` |
 | How a source is read | `app/news/sources`. Then run `python scripts/save_samples.py <id>` |
 | Where weekly reads come from | `config/reads.yaml`. Then run `python scripts/test_sources.py --reads` |
 | The steps of an edition | `app/jobs/run_edition.py`. Each step saves its result, and must be safe to run twice |
+| The moving diagrams in the README | `docs/diagrams/drawings`. Then run `node docs/diagrams/make.mjs <name>`. Do this when a step, a model or a weight changes |
 | Azure | `infra`. Never create anything outside the resource group |
 
 ## Before you push

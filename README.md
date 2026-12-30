@@ -53,6 +53,74 @@ AI voices read it.
 
 </details>
 
+## How it works
+
+Each picture walks through its steps, and everything stays on screen while it does. Tap one to see it larger. The
+tags say who does each job: **Code**, an AI model by name, or **You**.
+
+[Cloud architecture](#cloud-architecture) · [Choosing the stories](#choosing-the-days-stories) ·
+[Writing and checking](#writing-and-checking) · [The podcast](#the-podcast) · [The markets](#the-markets) ·
+[Is anything down?](#is-anything-down) · [Ask and Talk](#ask-and-talk) · [Learning](#learning-what-you-like) ·
+[Weekly reads](#weekly-reads)
+
+### Cloud architecture
+
+One Python app on Azure App Service does everything: it serves the pages, keeps the clock and builds each brief. All AI
+goes through Microsoft Foundry. Every part signs in as itself, so there are no passwords or keys to lose.
+
+![Animated diagram of the cloud architecture, in ten steps. The public web feeds an App Service that holds the pages, the API, a clock and the runs. The app calls Microsoft Foundry for eight models, seven agents and the voices. It keeps files and tables in Storage and two keys in Key Vault, over an optional private network. Application Insights watches it and sends alerts by email. You sign in through Microsoft Entra ID, and GitHub Actions releases through it too.](docs/diagrams/cloud.gif)
+
+### Choosing the day's stories
+
+About 975 new items a morning become ten stories at most. A small model sorts them, code scores them with a formula
+you can change, and a stronger model makes the final choice.
+
+![Animated diagram of how stories are chosen, in seven steps. About 140 sources in ten topics give 975 new items. gpt-6-luna sorts 617 of them, a web search adds six, and reports of one event are joined. Code scores each event: relevance 35 percent, importance 20, pickup 15, freshness 15 and taste 15. The best 42 go on a shortlist, and gpt-6.2-sol chooses 13. Code keeps the rules, such as three at most from one topic.](docs/diagrams/choose.gif)
+
+### Writing and checking
+
+Every story is written from its sources alone, then checked in three different ways. One that fails twice is left out.
+
+![Animated diagram of how a story is written and checked, in eight steps. The app reads the original page and an independent report, and gpt-6.2-sol writes from them. Then come three checks: code looks for every number, date, name and quote, Microsoft-Decision-1.1 scores how well the source supports each claim, and gpt-6.1-terra reads it as a second editor. A story that fails is written once more, then dropped. Of 78 stories on six mornings, 52 passed.](docs/diagrams/check.gif)
+
+### The podcast
+
+Two voices talk through the approved stories. Then the app listens to its own recording, and records a story again if
+a word or a number came out wrong.
+
+![Animated diagram of how the podcast is made, in eight steps. gpt-6.2-sol writes a conversation, and every line is checked. Azure HD voices record each story, gpt-transcribe writes down what it hears, and code compares the two. Code then joins the stories, evens out the loudness, and adds chapters and a transcript. The episode goes into a private feed for any podcast app.](docs/diagrams/podcast.gif)
+
+### The markets
+
+If you follow a market, the brief says how it closed and why, and what named analysts said about shares.
+
+![Animated diagram of the markets part, in seven steps, on two tracks. For the close, code finds reports, gpt-6-luna takes out the figures, and two checks make sure they're from the end of the day. For analysts' views, 14 articles are opened, gpt-6.1-terra takes out each view, and one without a name, or without a reason or target, is dropped. Up to six are shown and four are spoken.](docs/diagrams/markets.gif)
+
+### Is anything down?
+
+The app watches the status pages of 11 services, and alerts your phone only when something serious breaks.
+
+![Animated diagram of the outage watch, in seven steps. Every three minutes the app reads 11 status pages and puts them in one shape. A major problem is checked again after a minute. Quiet hours and a daily limit are respected. Then a signed web push goes to your phone, and another when it's fixed. Each morning, the brief opens with the answer.](docs/diagrams/outages.gif)
+
+### Ask and Talk
+
+Type a question, or talk to the brief. It answers from your own briefs first, then from one web search, and always with
+links.
+
+![Animated diagram of Ask and Talk, in nine steps. A typed question is matched with your own stories, and gpt-6.1-sol answers from them or from one web search. An answer without a link isn't given. For Talk, the app opens a line to gpt-live-1.2 with its own identity, and sound then runs straight between you and the model. The voice hands every request to the app, which plays, saves, votes or answers.](docs/diagrams/talk.gif)
+
+### Learning what you like
+
+Likes and dislikes change what you get. They never hide the news that matters to everyone.
+
+![Animated diagram of how it learns, in eight steps. A vote teaches the topic, the company, the kind of story and the source. Taste is likes plus one, divided by likes and dislikes plus two, and it's 15 percent of a story's score. The Editor is told in plain words. On Saturday an agent suggests up to three changes, and on Sunday the app checks what it missed.](docs/diagrams/learning.gif)
+
+### Weekly reads
+
+Every Saturday, the best of what leaders and good engineering teams wrote, on a page of its own.
+
+![Animated diagram of Weekly reads, in eight steps. The app looks through 144 blogs and pages and makes three web searches, about 600 pieces in all. gpt-6.1-sol chooses, and code gives each group its places: five for people in charge, eight for engineering, nine for outlooks and three for banks. gpt-6.1-terra sums each one up, and two checks follow. A liked read stays for good, and one tap makes a podcast of it.](docs/diagrams/reads.gif)
+
 ## Set up your own
 
 You need an Azure subscription where you are Owner, or Contributor plus Role Based Access Control
@@ -113,6 +181,7 @@ emails you at half, 80% and all of $75 a month. [Every line of the estimate](doc
 | Where weekly reads come from, and which day | [config/reads.yaml](config/reads.yaml) |
 | How the voices say a name | [config/pronunciation.yaml](config/pronunciation.yaml) |
 | The instructions each AI agent follows | [app/agents/prompts](app/agents/prompts) |
+| The moving diagrams on this page | [docs/diagrams](docs/diagrams) |
 
 Push the change to `main` and it goes live in about 15 minutes. If the live check fails, the last
 good version is put back.
@@ -148,7 +217,7 @@ npm --prefix web ci
 
 ## Read more
 
-- [How it works](docs/architecture.md), and [why it's built this way](docs/decisions)
+- [Every step in words](docs/architecture.md), and [why it's built this way](docs/decisions)
 - [What to do when it emails you](docs/runbook.md)
 - [Research and test results](docs/research.md), [regions](docs/regions.md), [sources](docs/sources.md)
 - [The full specification](docs/spec.md)

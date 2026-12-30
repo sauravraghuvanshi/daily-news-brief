@@ -29,7 +29,9 @@ PUBLIC_IDS = {
     "f58310d9-a9f6-439a-9e8d-f62e7b41a168",  # Role Based Access Control Administrator
     "04b07795-8ddb-461a-bbee-02f9e1bf7b46",  # the Azure CLI, as an app
 }
-SKIP = {".png", ".mp3", ".ico", ".woff2", ".jpg", ".webp"}
+SKIP = {".png", ".gif", ".mp3", ".ico", ".woff2", ".jpg", ".webp"}
+# Microsoft's own icons name their shapes with IDs, the same for everyone.
+ICONS = ROOT / "docs" / "diagrams" / "icons"
 
 
 def files() -> list[Path]:
@@ -42,7 +44,7 @@ def files() -> list[Path]:
 def test_nothing_private_is_in_the_repo():
     found = []
     for path in files():
-        if path.suffix in SKIP or path == Path(__file__):
+        if path.suffix in SKIP or path == Path(__file__) or path.parent == ICONS:
             continue
         text = path.read_text(encoding="utf-8")
         for what, pattern in PRIVATE.items():
@@ -50,6 +52,17 @@ def test_nothing_private_is_in_the_repo():
                 if match.lower() not in PUBLIC_IDS:
                     found.append(f"{path.relative_to(ROOT)}: {what}: {match}")
     assert found == []
+
+
+def test_every_picture_and_page_the_readme_points_to_is_there():
+    text = (ROOT / "README.md").read_text(encoding="utf-8")
+    links = re.findall(r"\]\(([^)\s]+)\)", text) + re.findall(r'(?:src|srcset|href)="([^"]+)"', text)
+    local = {link.split("?")[0].split("#")[0] for link in links if not re.match(r"https?:|#", link)}
+    assert len(local) > 20 and [name for name in sorted(local) if not (ROOT / name).exists()] == []
+    headings = {
+        re.sub(r"[^\w -]", "", h.lower()).replace(" ", "-") for h in re.findall(r"^#+ (.+)$", text, re.M)
+    }
+    assert {link[1:] for link in links if link.startswith("#")} <= headings
 
 
 def test_the_package_keeps_every_file_the_app_needs():

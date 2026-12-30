@@ -1,0 +1,47 @@
+import { box, words } from '../stage.mjs';
+
+export default {
+  title: 'How you ask, and how you talk',
+  sub: 'Type a question, or speak while you walk. Every fact comes from a page you can open.',
+  height: 1050,
+  style: `.head{font:650 20px/1.2 'Radio Canada'}.q{font:600 17px/1.4 Domine}`,
+  draw: [
+    words([24, 184, 300, 28], 'Ask', 'head'),
+    box('ask', [24, 220, 236, 146], { n: 1, title: 'You type', who: 'You', text: '<p class="q">“What does ExampleLab’s new model cost?”</p>' }),
+    box('own', [304, 220, 312, 146], { n: 2, title: 'Look in your briefs', who: 'Code', text: '<p>Up to five of your own stories that match, going back a year. The markets too, if it’s about shares.</p>' }),
+    box('answer', [660, 220, 316, 146], { n: 3, title: 'Answer', who: 'gpt-6.1-sol', text: '<p>The Answerer agent uses those first. If they don’t cover it, it searches the web once.</p>' }),
+    box('prove', [660, 410, 316, 126], { n: 4, title: 'No link, no fact', who: 'Code', text: '<p>If it can’t link to a source, it says so instead. Your question isn’t logged, and Foundry doesn’t keep it.</p>' }),
+    box('reply', [24, 410, 592, 126], { title: 'You read', text: '<p class="q">“Two dollars per million tokens, half the price of the last one. ExampleLab said so on Tuesday.”</p><p class="soft">120 words at most, with every source linked. This one is made up.</p>' }),
+
+    words([24, 572, 300, 28], 'Talk', 'head'),
+    box('say', [24, 608, 236, 178], { n: 5, title: 'You speak', who: 'You', text: '<p class="q">“Tell me more about story two.”</p><p class="soft">Ten minutes at a time. It ends after a minute of silence.</p>' }),
+    box('open', [304, 608, 312, 178], { n: 6, title: 'Open the line', who: 'Code', text: '<p>Your browser asks the app for a session. The app opens it with its own identity, so no key ever reaches your browser.</p>' }),
+    box('voice', [660, 608, 316, 178], { n: 7, title: 'The voice', who: 'gpt-live-1.2', text: '<p>Sound now runs straight between you and the model. Answers start in 1.0 to 1.4 seconds, tested from India.</p><p class="soft">It knows only today’s headlines.</p>' }),
+    box('want', [660, 866, 316, 156], { n: 8, title: 'What do you want?', who: 'gpt-6-luna', text: '<p>For anything else, the voice hands over to the app. A small model works out if it’s a question, or something to do: play, skip, save, like.</p>' }),
+    box('do', [304, 866, 312, 156], { n: 9, title: 'Do it, or find out', who: 'Code', text: '<p>A question goes to the same Answerer as above. Before it saves a like or a dislike, it asks you for a yes.</p>' }),
+    box('keep', [24, 866, 236, 156], { title: 'Nothing is kept', text: '<p>No sound and no transcript. Only how many minutes you talked, for the cost.</p>' }),
+  ].join(''),
+  arrows: {
+    a: { points: [[260, 293], [304, 293]] },
+    b: { points: [[616, 293], [660, 293]] },
+    c: { points: [[818, 366], [818, 410]] },
+    d: { points: [[660, 473], [616, 473]] },
+    e: { points: [[260, 680], [304, 680]] },
+    f: { points: [[616, 680], [660, 680]] },
+    g: { points: [[142, 786], [142, 826], [760, 826], [760, 786]], both: true, label: { at: [340, 802, 240], text: 'sound, straight to and fro', look: 'mid' } },
+    h: { points: [[880, 786], [880, 866]] },
+    i: { points: [[660, 944], [616, 944]] },
+    j: { points: [[560, 866], [560, 846], [820, 846], [820, 786]] },
+  },
+  steps: [
+    { say: 'You ask in your own words, in the app.', on: ['ask'], flow: ['a'] },
+    { say: 'It looks first at what your own briefs have already checked.', on: ['own'], flow: ['a'] },
+    { say: 'If that isn’t enough, the Answerer agent searches the web, once.', on: ['answer'], flow: ['b'] },
+    { say: 'A fact without a link isn’t an answer it can stand behind.', on: ['prove', 'reply'], flow: ['c', 'd'] },
+    { say: 'Or tap Talk, and speak. “This one” means the story that’s playing.', on: ['say'], flow: ['e'] },
+    { say: 'The app opens the line as itself. Your browser never holds a key.', on: ['open'], flow: ['e', 'f'] },
+    { say: 'From then on, your voice goes straight to the model, and its voice comes straight back.', on: ['voice', 'say'], flow: ['g'] },
+    { say: 'The voice never makes up a fact. It hands every request to the app.', on: ['want'], flow: ['h'] },
+    { say: 'The app does the work, and gives the voice the words to say.', on: ['do'], flow: ['i', 'j'] },
+  ],
+};
