@@ -59,7 +59,7 @@ test('a podcast is made only when asked for, and plays when it is ready', async 
   expect(world.calls.filter((call) => call.path.endsWith('/podcast'))).toHaveLength(0);
 
   await first.getByRole('button', { name: /^Make a podcast/ }).click();
-  await expect(first).toContainText('Writing the script. It takes a minute or two');
+  await expect(first).toContainText('Writing the script. It takes about four minutes');
   await expect(first.getByRole('button', { name: /^Making it/ })).toBeDisabled();
   expect(sent(world, 'POST', `/api/reads/${FIRST}/podcast`)).toHaveLength(1);
 

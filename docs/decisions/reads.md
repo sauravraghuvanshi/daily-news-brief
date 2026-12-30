@@ -24,14 +24,14 @@ sources ever enter the brief.
 **Liked means kept.** A list goes after a year. A read you like stays for good, with our summary, its link and its
 podcast. The article itself stays with its publisher, so a page that's taken down is gone.
 
-**Podcasts only when asked for.** Each costs about 12 cents and takes a minute or two. Making a dozen that nobody
+**Podcasts only when asked for.** Each costs about 12 cents and takes about four minutes. Making a dozen that nobody
 plays would cost more than finding them. The script is checked line by line against the piece, and a line that
 still fails is cut. Finished ones also appear in your podcast app, named "Read:".
 
 **Not possible.** Posts on LinkedIn and X. Those sites don't allow apps, and this app never reads social networks.
 
-**How good is it?** On 30 December the app looked at 225 pieces and listed 12, among them an interview with Amazon's
-CEO, two essays by Microsoft's CEO, speeches from the RBI and the Federal Reserve, and three accounts of how a real
-system was built. It took under five minutes.
+**How good is it?** On 30 December the live app looked at 219 pieces and listed 12, among them two essays by
+Microsoft's CEO, an interview with Anthropic's CEO, speeches from the RBI and the Federal Reserve, and three accounts
+of how a real system was built. It took a little over five minutes.
 
 **What would change it.** Too few liked reads. Change what each group looks for in `config/reads.yaml`.

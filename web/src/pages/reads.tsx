@@ -264,7 +264,7 @@ function Card({ read, path }: CardProps) {
       </div>
       {podcast?.state === 'making' && (
         <p className="told" role="status">
-          {podcast.now}. It takes a minute or two, and you can leave this page.
+          {podcast.now}. It takes about four minutes, and you can leave this page.
         </p>
       )}
       {(problem || failed) && (
