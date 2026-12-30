@@ -210,7 +210,6 @@ The app never builds an edition from these. Sunday's check compares the week wit
 | [Import AI](https://jack-clark.net/feed/) | Feed | 7 Dec | 0 |
 | [Recode China AI](https://www.recodechinaai.com/feed) | Feed | 20 Dec | 1 |
 | [CTC Decoded](https://ctcdecoded.com/) | Page | 24 Dec | 21 |
-| [YourStory Daily Capsule](https://yourstory.com/category/daily-capsule) | Page | 25 Dec | 2 |
 
 ## Weekly reads
 
@@ -227,6 +226,7 @@ them opened from the live app. To test them, run `python scripts/test_sources.py
 | Tencent Hunyuan's research page | It's empty until JavaScript fills it in, so the app reads the list behind it |
 | Investing.com, Benzinga, MarketScreener | They refuse cloud addresses. TradingView and Yahoo Finance carry the same ratings |
 | CNBC Pro | It's for subscribers only |
+| YourStory's newsletter pages | They give the live app a bot check. The brief reads YourStory's own feed, which has its stories |
 | Microsoft AI's news page, DBS | They give the live app a bot check. For Weekly reads, Mustafa Suleyman's own site and a web search stand in |
 | INDmoney | It gives cloud addresses a bot check. Economic Times, Mint, Moneycontrol and Vested carry the same news |
 | LinkedIn and X | They don't allow apps, and the app never reads social networks |

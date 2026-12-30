@@ -188,7 +188,6 @@ check_sources:
   - { id: import-ai, name: Import AI, kind: feed, layer: check, url: "https://jack-clark.net/feed/" }
   - { id: recode-china-ai, name: Recode China AI, kind: feed, layer: check, url: "https://www.recodechinaai.com/feed" }
   - { id: ctc-decoded, name: CTC Decoded, kind: links, match: "^/(?!about|privacy|terms|contact|tag|category|author)[a-z0-9-]+/.+|^/[a-z0-9-]{20,}/?$", layer: check, url: "https://ctcdecoded.com/" }
-  - { id: ys-daily-capsule, name: YourStory Daily Capsule, kind: links, match: "^/20\\d\\d/\\d\\d/.+", layer: check, url: "https://yourstory.com/category/daily-capsule" }
 
 # Where "Is anything down?" gets its answer, checked every three minutes.
 #
