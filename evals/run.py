@@ -1,7 +1,7 @@
 """The news test set: does the app pick well, catch mistakes, report analysts' views as they were
 given, ignore hidden instructions and learn?
 
-    python -m evals.run            everything. About 20 cents and two minutes
+    python -m evals.run            everything. About 30 cents and two minutes
     python -m evals.run claims     one part: events, claims, hidden, calls or votes
 
 It uses the app's own code and prompts against live models, and stops with an error if a pass mark
@@ -11,6 +11,7 @@ is missed. Run it after changing a prompt, a model or config/scoring.yaml.
 from __future__ import annotations
 
 import asyncio
+import copy
 import json
 import os
 import re
@@ -97,14 +98,19 @@ async def events(ai: Foundry) -> Scores:
 
     # The same news again, after four "Not for me" votes on the topic with the most optional stories.
     optional = Counter(e.topic for e in chosen if not e.always and e.topic != "different")
-    topic, before = optional.most_common(1)[0]
+    topic = optional.most_common(1)[0][0]
     vote = {"vote": "dislike", "reason": "not_for_me", "at": iso(until), "features": {"topic": topic}}
     colder = newsroom(ai, until - timedelta(hours=24), until, [vote] * 4)
-    after = sum(
-        e.topic == topic and not e.always for e in await colder.choose(colder.shortlist(grouped), most)
-    )
+
+    async def on_topic(editor: Newsroom) -> int:
+        """The Editor's choices vary a little from one reading to the next, so count over three."""
+        fresh = [copy.deepcopy(grouped) for _ in range(3)]
+        readings = await asyncio.gather(*(editor.choose(editor.shortlist(g), most) for g in fresh))
+        return sum(e.topic == topic and not e.always for reading in readings for e in reading)
+
+    before, after = await on_topic(room), await on_topic(colder)
     changed = after < before
-    print(f"\nStories on {topic}: {before} before four dislikes, {after} after.")
+    print(f"\nStories on {topic}, over three readings: {before} before four dislikes, {after} after.")
     return {
         "Right stories picked": (good - len(missed), good, missed),
         "Wrong stories left out": (bad - len(extra), bad, extra),

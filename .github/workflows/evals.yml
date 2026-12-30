@@ -1,4 +1,4 @@
-# Runs the news test set against live Foundry models. It costs about 20 cents a run, so it only
+# Runs the news test set against live Foundry models. It costs about 30 cents a run, so it only
 # starts when a prompt, a model or the scoring changes, or by hand.
 name: evals
 
