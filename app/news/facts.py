@@ -103,10 +103,11 @@ def _pieces(text: str) -> list[_Piece]:
         unit = ""
         if pieces and pieces[-1].amount is None and pieces[-1].text in UNITS:
             unit = UNITS[pieces.pop().text]
+            value, end, digits = _with_cents(value, unit, words, low, found, end, digits)
         elif end < len(low) and low[end] in UNITS:
             unit = UNITS[low[end]]
             end += 1
-            value, end, digits = _with_cents(value, low, end, digits)
+            value, end, digits = _with_cents(value, unit, words, low, found, end, digits)
             # "One dollar twenty" is $1.20, as long as nothing comes between the words.
             joined = end < len(low) and not text_between(text, found, end - 1).strip()
             if unit in ("usd", "eur", "gbp") and joined and low[end] in {**TENS, **ONES}:
@@ -122,13 +123,39 @@ def _pieces(text: str) -> list[_Piece]:
     return pieces
 
 
-def _with_cents(value: float, low: list[str], end: int, digits: int) -> tuple[float, int, int]:
-    """ "Three dollars and eighty cents" is one amount."""
+Found = list[tuple[str, int, int]]
+SMALL_CHANGE = {"usd": ("cent", "cents"), "eur": ("cent", "cents"), "inr": ("paisa", "paise")}
+
+
+def _after(low: list[str], found: Found, end: int) -> int:
+    """Where the next number would start if it belongs to the one that ends here: after a space or
+    an "and". A comma or a full stop comes between two separate amounts."""
     start = end + 1 if low[end : end + 1] == ["and"] else end
-    if start < len(low) and (low[start] in ONES or low[start] in TENS):
-        cents, stop, _, _ = _words(low, start)
-        if low[stop : stop + 1] in (["cents"], ["cent"]) and cents < 100:
+    near = start < len(low) and all(found[n + 1][1] - found[n][2] <= 1 for n in range(end - 1, start))
+    return start if near else len(low)
+
+
+def _with_cents(
+    value: float, unit: str, words: list[str], low: list[str], found: Found, end: int, digits: int
+) -> tuple[float, int, int]:
+    """ "Three dollars and eighty cents" is one amount, and so is "$3 and 80 cents"."""
+    start = _after(low, found, end)
+    if unit in SMALL_CHANGE and start < len(low):
+        cents, stop, _, _ = _number(words, low, found, start)
+        if cents is not None and cents < 100 and stop < len(low) and low[stop] in SMALL_CHANGE[unit]:
             return value + cents / 100, stop + 1, 3
+    return value, end, digits
+
+
+def _with_rest(
+    value: float, words: list[str], low: list[str], found: Found, end: int, digits: int
+) -> tuple[float, int, int]:
+    """ "218 crore 60 lakh" is one amount: so many crore, and then the rest in a smaller scale."""
+    scale, start = SCALES.get(low[end - 1], 0.0), _after(low, found, end)
+    if scale > 100 and start < len(low) and words[start][0].isdigit():
+        rest, stop, _, _ = _number(words, low, found, start)
+        if rest is not None and rest < scale and low[stop - 1] in SCALES:
+            return value + rest, stop, max(digits, len(f"{value + rest:.0f}".rstrip("0")))
     return value, end, digits
 
 
@@ -147,7 +174,13 @@ def _number(
         touching = end < len(words) and found[end][1] == found[at][2]
         if touching and low[end] in ("st", "nd", "rd", "th"):
             return value, end + 1, digits, False
+        if "." not in text and low[end : end + 1] == ["point"]:  # "2 point 7"
+            decimals, stop = _decimals(low, found, end)
+            if decimals:
+                value, end = float(f"{text}.{decimals}"), stop
+                digits = len(text.lstrip("0")) + len(decimals)
         value, end = _scaled(value, words, low, end, touching)
+        value, end, digits = _with_rest(value, words, low, found, end, digits)
         return value, end, digits, False
     if (
         word == "half"
@@ -162,6 +195,19 @@ def _number(
     if word in ONES or word in TENS or word in ORDINALS:
         return _words(low, at)
     return None, at, 0, False
+
+
+def _decimals(low: list[str], found: Found, end: int) -> tuple[str, int]:
+    """The digits after a spoken "point", and where they end. Empty when it was another word."""
+    start = _after(low, found, end + 1)
+    if start != end + 1 or start >= len(low):
+        return "", end
+    if low[start].isdigit():
+        return low[start], start + 1
+    decimals, stop = "", start
+    while stop < len(low) and ONES.get(low[stop], 10) < 10:
+        decimals, stop = decimals + str(ONES[low[stop]]), stop + 1
+    return decimals, stop
 
 
 def _scaled(value: float, words: list[str], low: list[str], end: int, touching: bool) -> tuple[float, int]:
@@ -249,6 +295,26 @@ def not_given(text: str, source: str) -> list[Amount]:
         and not any(amount.same_as(other) for other in firm)
         and (amount.unit or not any(amount.same_as(other) for other in loose))
     ]
+
+
+def as_heard(text: str) -> str:
+    """What else the same sounds could be. "300 and 40" may be 340, and "to 0.8" may be 2.8."""
+    text = re.sub(
+        r"\b(\d[\d,]*00) and (\d{1,2})\b", lambda m: str(int(m[1].replace(",", "")) + int(m[2])), text
+    )
+    return re.sub(r"\bto 0?\.(?=\d)", "2.", text)
+
+
+_SPELLED = "|".join([*ONES, *TENS, "hundred", "point"])
+_SPELLED_VERSION = re.compile(rf"\b[A-Za-z]\w*(?:-(?:{_SPELLED}))+\b", re.I)
+
+
+def without_versions(text: str) -> str:
+    """Take out names such as "GPT-6.2" and "K-two-point-seven", so their digits aren't amounts."""
+    text = _SPELLED_VERSION.sub(
+        lambda m: m[0] if m[0].split("-")[0].lower() in {**ONES, **TENS} else " ", text
+    )
+    return _VERSION.sub(lambda m: m[0] if _SCALED.match(m[0]) else " ", text)
 
 
 def spoken(text: str) -> list[str]:

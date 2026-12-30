@@ -50,6 +50,13 @@ def one(text: str):
         ("$11.99", "eleven dollars and ninety-nine cents"),
         ("22nd", "twenty-second"),
         ("21st", "twenty-first"),
+        ("$1.20", "$1 and 20 cents"),
+        ("₹5.50", "5 rupees 50 paise"),
+        ("₹218.6 crore", "218 crore 60 lakh rupees"),
+        ("₹218.6 crore", "two hundred eighteen crore and sixty lakh rupees"),
+        ("₹218.6 crore", "₹218 crore and 60 lakh"),
+        ("2.7", "2 point 7"),
+        ("2.75%", "2 point seven five percent"),
     ],
 )
 def test_same_amount_written_two_ways(a, b):
@@ -87,6 +94,14 @@ def test_small_words_are_soft_but_digits_and_units_are_not():
 
 def test_a_new_sentence_is_not_part_of_the_price():
     assert [a.value for a in amounts("It costs one dollar. Twenty people tried it.")] == [1, 20]
+
+
+def test_two_amounts_side_by_side_stay_two():
+    assert [a.value for a in amounts("It raised ₹5 crore, 60 lakh more than planned.")] == [5e7, 6e6]
+    assert [a.value for a in amounts("Between 60 lakh and 1 crore people use it.")] == [6e6, 1e7]
+    assert [a.value for a in amounts("It fell 1 point. 5 funds sold.")] == [1, 5]
+    assert [a.value for a in amounts("It costs $3 and 80 people paid.")] == [3, 80]
+    assert [a.value for a in amounts("It costs $300 and 40 people paid.")] == [300, 40]
 
 
 def test_dates_and_versions_are_not_read_as_amounts():

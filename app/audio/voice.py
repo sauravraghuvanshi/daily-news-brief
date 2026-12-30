@@ -50,7 +50,16 @@ def first_difference(script: str, heard: str) -> str:
 
 
 def compare(script: str, heard: str) -> tuple[float, list[str]]:
-    """The share of words that differ, and any number in the script that wasn't heard."""
+    """The share of words that differ, and any number in the script that wasn't heard.
+
+    A listener may write "340 crore" or "300 and 40 crore" for the same sound, so a number counts as
+    heard when either reading has it.
+    """
+    plain, other = _compare(script, heard), _compare(script, facts.as_heard(heard))
+    return min(plain[0], other[0]), [number for number in plain[1] if number in other[1]]
+
+
+def _compare(script: str, heard: str) -> tuple[float, list[str]]:
     skip = {word for name in config("pronunciation")["names"] for word in facts.spoken(name)}
     skip |= {word for sounds in config("pronunciation")["names"].values() for word in facts.spoken(sounds)}
     a = [w for w in facts.spoken(script) if w not in skip]
@@ -60,8 +69,9 @@ def compare(script: str, heard: str) -> tuple[float, list[str]]:
         before, row[0] = row[0], i
         for j, right in enumerate(b, 1):
             before, row[j] = row[j], min(row[j] + 1, row[j - 1] + 1, before + (left != right))
-    # Small words such as "one" are often misheard and never matter. Real amounts must be there.
-    firm = {f"{x.value:.6g}" for x in facts.amounts(script) if not x.soft}
+    # Small words such as "one" are often misheard and never matter. Real amounts must be there. The
+    # digits in a product's name aren't one, and a name can be misheard.
+    firm = {f"{x.value:.6g}" for x in facts.amounts(facts.without_versions(script)) if not x.soft}
     said = Counter(
         w for w in a if w.startswith("#") and w.lstrip("#").rstrip("abcdefghijklmnopqrstuvwxyz%") in firm
     )

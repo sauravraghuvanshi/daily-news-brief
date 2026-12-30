@@ -145,6 +145,28 @@ def test_a_recording_is_judged_by_its_words_and_numbers():
     assert missing and different > 0
 
 
+@pytest.mark.parametrize(
+    "asked, heard",
+    [
+        ("The vote was three hundred and thirty-one to zero.", "The vote was 300 and 31 to 0."),
+        ("It lost a hundred and two crore rupees.", "It lost 100 and 2 crore rupees."),
+        ("It costs US$1.20 per million tokens.", "It costs $1 and 20 cents per million tokens."),
+        ("Two hundred eighteen crore and sixty lakh rupees.", "218 crore 60 lakh rupees."),
+        ("Revenue grew two point eight percent.", "Revenue grew to 0.8%."),
+        # The digits in a name can be misheard without giving anyone a wrong figure.
+        ("It runs Kimi K-two-point-seven Code.", "It runs Kimi K2 points, even code."),
+    ],
+)
+def test_the_same_amount_heard_another_way_still_counts(asked, heard):
+    assert voice.compare(asked, heard)[1] == []
+
+
+def test_a_real_amount_is_still_missed_when_it_is_wrong():
+    assert voice.compare("Revenue grew two point eight percent.", "Revenue grew 3.8%.")[1]
+    assert voice.compare("It lost a hundred and two crore rupees.", "It lost 100 and 7 crore rupees.")[1]
+    assert voice.compare("It holds seventy-two parts.", "It holds 27 parts.")[1]
+
+
 def episode():
     parts = [
         mix.Part(
