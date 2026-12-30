@@ -178,6 +178,23 @@ def test_a_source_that_fails_costs_only_its_own_reads(profile, editor, world):
     assert [r["title"] for r in find(profile, editor, world)] == ["How we built it"]
 
 
+def test_only_ten_sites_are_asked_at_once(profile, editor, monkeypatch):
+    """Asking them all together starved the small server, and 21 good sites timed out."""
+    asking = most = 0
+
+    async def newest(*_):
+        nonlocal asking, most
+        asking += 1
+        most = max(most, asking)
+        await asyncio.sleep(0)
+        asking -= 1
+        return []
+
+    monkeypatch.setattr(job.Finder, "_newest", newest)
+    asyncio.run(job.Finder(profile, store.blobs(), store.tables(), fetcher({}), editor).collect())
+    assert most == 10
+
+
 def test_a_search_never_brings_a_social_post_or_a_copied_page(profile, editor, world):
     link = {"title": "A long talk with a chief executive", "publisher": "x", "by": "Meera Rao", "published": f"{DAY}", "what": "."}  # fmt: skip
     addresses = (

@@ -46,7 +46,6 @@ groups:
       - { id: russinovich, name: Azure blog, who: "Mark Russinovich, CTO of Microsoft Azure", kind: feed, url: "https://azure.microsoft.com/en-us/blog/author/mark-russinovich/feed/" }
       - { id: guthrie, name: Azure blog, who: "Scott Guthrie, executive vice president of Cloud + AI at Microsoft", kind: feed, url: "https://azure.microsoft.com/en-us/blog/author/scott-guthrie/feed/" }
       - { id: microsoft-issues, name: Microsoft On the Issues, kind: feed, url: "https://blogs.microsoft.com/on-the-issues/feed/" }
-      - { id: microsoft-ai-news, name: Microsoft AI, kind: links, match: "^/news/.+", url: "https://microsoft.ai/news/" }
       - { id: pichai, name: Google, who: "Sundar Pichai, CEO of Google and Alphabet", kind: feed, url: "https://blog.google/inside-google/message-ceo/rss/" }
       - { id: google-blog, name: Google, kind: feed, url: "https://blog.google/rss/" }
       - { id: jassy, name: Amazon, kind: links, match: "^/news/[\\w-]+/.+", url: "https://www.aboutamazon.com/news/tag/andy-jassy" }
@@ -69,7 +68,7 @@ groups:
     search:
       - >-
         chief executives, chairs, chief investment officers and chief economists of JPMorgan Chase, Bank
-        of America, BlackRock, Goldman Sachs, Citi, UBS, Vanguard and Berkshire Hathaway
+        of America, BlackRock, Goldman Sachs, Citi, UBS, DBS, Vanguard and Berkshire Hathaway
       - >-
         the chairman of State Bank of India, the chief executives and chief economists of SBI, HDFC Bank,
         ICICI Bank, Kotak Mahindra Bank and Axis Bank, heads of large Indian fund houses, and the governor
@@ -86,7 +85,6 @@ groups:
       - { id: goldman, name: Goldman Sachs, kind: links, match: "^/insights/articles/.+", url: "https://www.goldmansachs.com/insights" }
       - { id: citi, name: Citi, kind: links, match: "^/global/insights/.+", url: "https://www.citigroup.com/global/insights" }
       - { id: hsbc, name: HSBC, kind: links, match: "^/news-and-views/views/hsbc-views/.+", url: "https://www.hsbc.com/news-and-views/views" }
-      - { id: dbs, name: DBS, kind: links, match: "^/sites/gsmc-grp/media/features/.+", url: "https://www.dbs.com/newsroom/default.page" }
       - { id: marks, name: Oaktree Capital, who: "Howard Marks, co-chairman of Oaktree Capital", kind: links, match: "^/insights/memo/.+", url: "https://www.oaktreecapital.com/insights/memos" }
       - { id: bridgewater, name: Bridgewater Associates, kind: links, match: "^/research-and-insights/.+", url: "https://www.bridgewater.com/research-and-insights" }
       - { id: bis-speeches, name: Bank for International Settlements, kind: feed, url: "https://www.bis.org/doclist/cbspeeches.rss" }

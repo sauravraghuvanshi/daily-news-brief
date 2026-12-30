@@ -214,9 +214,9 @@ The app never builds an edition from these. Sunday's check compares the week wit
 
 ## Weekly reads
 
-[Weekly reads](decisions/reads.md) have a list of their own in [config/reads.yaml](../config/reads.yaml): 75 blogs and pages
-by the people who run tech companies, AI labs and banks, by investors, and by engineering teams. On 30 December all 75
-opened from the running App Service. To test them, run `python scripts/test_sources.py --reads`.
+[Weekly reads](decisions/reads.md) have a list of their own in [config/reads.yaml](../config/reads.yaml): 73 blogs and pages
+by the people who run tech companies, AI labs and banks, by investors, and by engineering teams. On 30 December all of
+them opened from the live app. To test them, run `python scripts/test_sources.py --reads`.
 
 ## Tried and left out
 
@@ -227,6 +227,7 @@ opened from the running App Service. To test them, run `python scripts/test_sour
 | Tencent Hunyuan's research page | It's empty until JavaScript fills it in, so the app reads the list behind it |
 | Investing.com, Benzinga, MarketScreener | They refuse cloud addresses. TradingView and Yahoo Finance carry the same ratings |
 | CNBC Pro | It's for subscribers only |
+| Microsoft AI's news page, DBS | They give the live app a bot check. For Weekly reads, Mustafa Suleyman's own site and a web search stand in |
 | INDmoney | It gives cloud addresses a bot check. Economic Times, Mint, Moneycontrol and Vested carry the same news |
 | LinkedIn and X | They don't allow apps, and the app never reads social networks |
 | Blocks and Files, CNBC-TV18 | Their rules don't allow this use |

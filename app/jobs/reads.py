@@ -23,7 +23,7 @@ from ..agents.client import Foundry, ModelFailed, documents
 from ..audio import mix, script, voice
 from ..news import clean, facts
 from ..news.check import ADVICE, NOT_REPORTED, REPORTED, Source, in_sources, sentences, supported
-from ..news.collect import is_social
+from ..news.collect import AT_ONCE, is_social
 from ..news.dates import MONTHS, iso, parse_stamp
 from ..news.sources import open_source, read, tidy
 from ..profile import Profile, load, zone
@@ -153,10 +153,16 @@ class Finder:
     async def collect(self) -> list[Piece]:
         """The newest pieces from every source, without the ones an earlier list had."""
         asked = [(g["id"], s) for g in self.rules["groups"] for s in g["sources"]]
-        found = await asyncio.gather(*(self._newest(group, s) for group, s in asked))
+        slots = asyncio.Semaphore(AT_ONCE)
+
+        async def ask(group: str, source: dict[str, Any]) -> list[Piece] | None:
+            async with slots:
+                return await self._newest(group, source)
+
+        found = await asyncio.gather(*(ask(group, s) for group, s in asked))
         # Most failures are a slow moment, and a leader may write only once a month. Try those again.
         again = [n for n, pieces in enumerate(found) if pieces is None]
-        found += await asyncio.gather(*(self._newest(*asked[n]) for n in again))
+        found += await asyncio.gather(*(ask(*asked[n]) for n in again))
         return self._fresh([p for pieces in found for p in pieces or []])
 
     def _fresh(self, pieces: list[Piece]) -> list[Piece]:

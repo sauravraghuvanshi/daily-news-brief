@@ -7,7 +7,7 @@
 **Pick.** A dozen each Saturday, on a page of their own. The brief is for news and has to end in ten minutes. A feed
 of every post never ends. A short list that's been read and checked respects both.
 
-**Where they come from.** 75 blogs and pages in [config/reads.yaml](../../config/reads.yaml), in three groups:
+**Where they come from.** 73 blogs and pages in [config/reads.yaml](../../config/reads.yaml), in three groups:
 people running tech and AI, banks and markets, and engineering and startups. Three web searches a week look for
 letters, speeches and op-eds that no blog carries, because most bank leaders don't write one. None of these
 sources ever enter the brief.

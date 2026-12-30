@@ -49,6 +49,9 @@ Done on 23 and 24 December 2026, from a live Azure subscription in India.
   had used tokens, which skip this rule. The app now names itself to itself and to nobody else, and the browser tests
   refuse such a request too.
 - A Basic B1 starved when it opened 106 sources at once, and good sites timed out. It now opens ten at a time.
+- Many sites share one internet address. The app's page reader kept connections open and filed them by address, so a request
+  for one site could travel on its neighbour's connection, and the host refused it with 403. In one week that cost 16
+  tries at two AI newsletters, and an article picked for Weekly reads. Every request now has its own connection.
 
 **azd and GitHub Actions**
 

@@ -242,6 +242,9 @@ class Fetcher:
                 "Accept-Language": "en",
                 **headers,
                 "Host": target.netloc.decode("ascii"),
+                # The client files open connections by address, and many sites share one. A host refuses
+                # a request that arrives on its neighbour's connection, so every request gets its own.
+                "Connection": "close",
             },
             extensions={"sni_hostname": host},
             timeout=httpx.Timeout(20, connect=10),

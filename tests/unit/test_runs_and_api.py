@@ -6,7 +6,6 @@ The drills follow the failure table in docs/architecture.md, one test for each r
 import asyncio
 import base64
 import json
-import time
 from datetime import UTC, date, datetime, timedelta
 from types import SimpleNamespace
 
@@ -828,11 +827,14 @@ def test_a_lock_that_another_run_holds_is_not_an_error(answer):
 def test_waiting_for_the_cut_off_does_not_count_as_work(profile, sources, desk_ai, monkeypatch):
     """The next start time comes from past runs. Counting the wait would move it earlier every day."""
 
+    clock = SimpleNamespace(now=0.0)  # not the real one, so a slow machine can't fail this
+
     async def a_long_wait(seconds):
         if seconds > 60:  # only the cut-off is that far away
-            time.sleep(0.6)
+            clock.now += seconds
 
     monkeypatch.setattr(asyncio, "sleep", a_long_wait)
+    monkeypatch.setattr(run_edition, "time", SimpleNamespace(monotonic=lambda: clock.now))
     run_it(profile, desk_ai)
     state = read_json(store.blobs(), "runs/2027-01-04/state.json")
-    assert state["steps"]["collect"] < 0.5
+    assert clock.now > 60 and state["steps"]["collect"] == 0

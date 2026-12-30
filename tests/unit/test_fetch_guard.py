@@ -1,7 +1,9 @@
 """The fetch guard: what must never be fetched, and how to be polite about the rest."""
 
 import asyncio
+import contextlib
 import json
+import re
 
 import httpx
 import pytest
@@ -70,6 +72,32 @@ def test_the_connection_goes_to_the_address_that_was_checked():
 
     asyncio.run(Fetcher(public, httpx.MockTransport(reply), pause=0).get("https://news.example/a"))
     assert seen == {"host": "93.184.216.34", "header": "news.example", "sni": "news.example"}
+
+
+def test_two_sites_at_one_address_never_share_a_connection():
+    """A host refuses a request for one site that arrives on another site's connection."""
+    connections = []
+
+    async def serve(reader, writer):
+        connections.append(names := [])
+        with contextlib.suppress(asyncio.IncompleteReadError, ConnectionError):
+            while True:
+                head = (await reader.readuntil(b"\r\n\r\n")).decode().lower()
+                names.append(re.search(r"host: ([\w.]+)", head)[1])
+                writer.write(b"HTTP/1.1 200 OK\r\ncontent-length: 2\r\n\r\nok")
+                await writer.drain()
+        writer.close()
+
+    async def ask_both():
+        async with await asyncio.start_server(serve, "127.0.0.1", 0) as server:
+            port = server.sockets[0].getsockname()[1]
+            guard = Fetcher()
+            for site in ("one.example", "two.example"):
+                await guard._send(f"http://{site}:{port}/", "127.0.0.1", {}, 1000)
+            await guard.close()
+
+    asyncio.run(ask_both())
+    assert connections == [["one.example"], ["two.example"]]
 
 
 def test_robots_rules_are_followed():
