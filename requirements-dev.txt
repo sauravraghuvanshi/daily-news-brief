@@ -75,7 +75,7 @@ cryptography==51.0.1
     #   pywebpush
 dateparser==1.5.1
     # via htmldate
-fastapi==0.168.3
+fastapi==0.170.4
     # via -r requirements.in
 feedparser==6.0.14
     # via -r requirements.in
@@ -143,7 +143,7 @@ mypy-extensions==1.2.0
     # via
     #   librt
     #   mypy
-numpy==2.5.5
+numpy==2.6.0
     # via
     #   -r requirements.in
     #   scipy
