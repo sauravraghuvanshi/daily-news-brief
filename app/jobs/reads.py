@@ -114,6 +114,11 @@ def short_title(title: str) -> str:
     return first if len(first.split()) >= 3 else title
 
 
+def same_title(title: str) -> str:
+    """One spelling for a title, to tell when two pieces are the same."""
+    return re.sub(r"\W+", "", short_title(title).lower())
+
+
 def month_in(text: str) -> str:
     """Some sites give only a month: "December 2026" becomes "2026-12"."""
     found = _MONTH_YEAR.search(text)
@@ -182,7 +187,11 @@ class Finder:
         self.rules = config("reads")
         self.now = datetime.now(UTC)
         self.since = self.now - timedelta(days=self.rules["days"])
-        self.seen = set(shelf.index(blobs)["seen"])
+        known = shelf.index(blobs)
+        self.seen = set(known["seen"])
+        # A site can move to new addresses. The titles of the lists that are as recent catch its old pieces.
+        recent = [w for w in known["weeks"] if w >= self.since.date().isoformat()]
+        self.told = {(r["publisher"], same_title(r["title"])) for w in recent for r in shelf.week(blobs, w)}
         self.have: list[shelf.Read] = []
         self.picked: list[Piece] = []  # best first, before any limit on one site
         self.short, self.missing = shelf.gaps([])
@@ -241,8 +250,10 @@ class Finder:
         titles: set[str] = set()
         for piece in pieces:
             when = latest(piece.published, self.now)
-            title = re.sub(r"\W+", "", piece.title.lower())
+            title = same_title(piece.title)
             if when is None or when < self.since or piece.key in self.seen or piece.key in kept:
+                continue
+            if (piece.publisher, title) in self.told:
                 continue
             if title not in titles:
                 kept[piece.key] = piece

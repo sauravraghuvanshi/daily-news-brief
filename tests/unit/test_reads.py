@@ -137,6 +137,17 @@ def test_a_read_that_was_listed_once_never_comes_back(profile, editor, world):
     assert [r["title"] for r in later] == ["Third thoughts"]
 
 
+def test_a_read_stays_away_when_its_site_moves_to_new_addresses(profile, editor, world):
+    """India's central bank got a new website on 1 January 2027, and every speech a new address."""
+    find(profile, editor, world)
+    moved = "How we built it - Keynote Address by Meera Rao"
+    world["https://lab.example/feed"] = feed("new.lab.example", moved, "What we built next")
+    for title in (moved, "What we built next"):
+        world[f"https://new.lab.example/{title.lower().replace(' ', '-')}?utm_source=rss"] = page(title)
+    later = find(profile, editor, world, DAY + timedelta(days=7))
+    assert [r["title"] for r in later if r["group"] == "builders"] == ["What we built next"]
+
+
 def test_an_old_piece_and_a_second_copy_are_left_out(profile, editor, world):
     world["https://rao.example/feed"] = feed("rao.example", "Launch week", days=60)
     world["https://lab.example/feed"] = feed("lab.example", "How we built it", "How we built it")

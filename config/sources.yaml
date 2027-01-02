@@ -169,7 +169,7 @@ sources:
   - { id: hindu-tech, name: The Hindu, owner: THG Publishing, kind: feed, layer: reporting, topic: india-startups, url: "https://www.thehindu.com/sci-tech/technology/feeder/default.rss", covers: [Sarvam AI, IndiaAI Mission] }
   - { id: bs-markets, name: Business Standard, kind: feed, layer: reporting, topic: markets, url: "https://www.business-standard.com/rss/markets-106.rss", covers: [Sensex, Nifty, SEBI, RBI] }
   - { id: indian-startup-news, name: IndianStartupNews, kind: feed, layer: reporting, topic: india-startups, url: "https://indianstartupnews.com/rss", covers: [funding, AI-first startups] }
-  - { id: rbi, name: Reserve Bank of India, kind: feed, layer: official, topic: markets, url: "https://www.rbi.org.in/pressreleases_rss.xml", covers: [RBI] }
+  - { id: rbi, name: Reserve Bank of India, kind: links, match: "^/press-releases/.+-\\d+$", layer: official, topic: markets, url: "https://www.rbi.org.in/press-releases", covers: [RBI] }
   - { id: sebi, name: SEBI, kind: feed, layer: official, topic: markets, url: "https://www.sebi.gov.in/sebirss.xml", covers: [SEBI] }
   - { id: prs, name: PRS Legislative Research, kind: links, match: "^/billtrack/.+", layer: official, topic: india-politics, url: "https://prsindia.org/billtrack", covers: [Parliament] }
 

@@ -1,24 +1,24 @@
 {
  "source": "rbi",
- "url": "https://www.rbi.org.in/pressreleases_rss.xml",
- "type": "text/xml",
- "read_at": "2026-12-23T18:57:01Z",
+ "url": "https://www.rbi.org.in/press-releases",
+ "type": "text/html;charset=UTF-8",
+ "read_at": "2027-01-02T15:49:45Z",
  "items": [
   [
-   "2026-12-23T15:40:00Z",
-   "Treasury Bills: Full Auction Result",
-   "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64246"
+   "2027-01-01T00:00:00Z",
+   "January 01, 2027, AUCTION OF STATE GOVERNMENT SECURITIES",
+   "https://www.rbi.org.in/press-releases/auction-state-government-securities-645808"
   ],
   [
-   "2026-12-23T13:55:00Z",
-   "91-Day, 182-Day and 364-Day T-Bill Auction Result: Cut-off",
-   "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64245"
+   "2027-01-01T00:00:00Z",
+   "January 01, 2027, Indicative Calendar of Market borrowings by State Governments/ Union Territories for the Quarter January – March 2027 January March 2027",
+   "https://www.rbi.org.in/press-releases/indicative-calendar-market-borrowings-state-governments-union-territories-quarter-january-march-2027-645794"
   ],
   [
-   "2026-12-23T12:00:00Z",
-   "Result of the Overnight Variable Rate Repo (VRR) auction held on December 23, 2026",
-   "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64244"
+   "2027-01-01T00:00:00Z",
+   "January 01, 2027, Rate of Interest on Floating Rate Savings Bond, 2020 ( Taxable ) , – FRSB 2020 ( T ) for the Period January 01, 2027 , – June 30, 2027",
+   "https://www.rbi.org.in/press-releases/rate-interest-floating-rate-savings-bond-2020-taxable-frsb-2020t-period-january-01-2027-june-30-2027-645781"
   ]
  ],
- "body": "<rss version=\"2.0\"><channel><title>PRESS RELEASES FROM RBI</title><link>http://www.rbi.org.in</link><item><title>Treasury Bills: Full Auction Result</title><description>(Amount in ₹ crore) Auction Results 91-Day* 182-Day 364-Day I. Notified Amount 8,000 8,000 7,000 II. Competitive Bids Received (i) Number 140 120 119 (ii) Amoun</description><link>https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64246</link><pubDate>Wed, 23 Dec 2026 15:40:00</pubDate></item><item><title>91-Day, 182-Day and 364-Day T-Bill Auction Result: Cut-off</title><description>T-Bill 91-Day* 182-Day 364-Day I. Total Face Value Notified ₹8,000 Crore ₹8,000 Crore ₹7,000 Crore II. Cut-off Price (₹) and Implicit Yield at Cut-Off Price 98.</description><link>https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64245</link><pubDate>Wed, 23 Dec 2026 13:55:00</pubDate></item><item><title>Result of the Overnight Variable Rate Repo (VRR) auction held on December 23, 2026</title><description>Tenor 1-day Notified Amount (in ₹ crore) 50,000 Total amount of bids received (in ₹ crore) 14,615 Amount allotted (in ₹ crore) 14,615 Cut off Rate (%) 6.01 Weig</description><link>https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64244</link><pubDate>Wed, 23 Dec 2026 12:00:00</pubDate></item></channel></rss>"
+ "body": "<meta charset=\"utf-8\"><html><body><app-root><main id=\"main-content\"><app-static-page><div><app-widget-host><app-press-release><section><app-press-release-results><div><div><div><ul><li><div><span><span> January 01, 2027 </span><a href=\"https://www.rbi.org.in/press-releases/auction-state-government-securities-645808\"><span>January 01, 2027, </span><span>AUCTION OF STATE GOVERNMENT SECURITIES</span></a></span><span><a href=\"https://media.rbi.org.in/press-releases/2027-01/pr-1844.pdf\"><span></span><span>PDF</span><span>(225KB)</span><span>Download PDF, 225 KB, AUCTION OF STATE GOVERNMENT SECURITIES, January 01, 2027, opens in a new tab</span></a></span></div></li><li><div><span><span> January 01, 2027 </span><a href=\"https://www.rbi.org.in/press-releases/indicative-calendar-market-borrowings-state-governments-union-territories-quarter-january-march-2027-645794\"><span>January 01, 2027, </span><span>Indicative Calendar of Market borrowings by State Governments/ Union Territories for the Quarter <span>January – March 2027</span><span>January <span></span> March 2027</span></span></a></span><span><a href=\"https://media.rbi.org.in/press-releases/2027-01/indicative-calendar-of-market-borrowings-by-state-governments.pdf\"><span></span><span>PDF</span><span>(360KB)</span><span>Download PDF, 360 KB, Indicative Calendar of Market borrowings by State Governments/ Union Territories for the Quarter January to March 2027, January 01, 2027, </span></a></span></div></li><li><div><span><span> January 01, 2027 </span><a href=\"https://www.rbi.org.in/press-releases/rate-interest-floating-rate-savings-bond-2020-taxable-frsb-2020t-period-january-01-2027-june-30-2027-645781\"><span>January 01, 2027, </span><span>Rate of Interest on Floating Rate Savings Bond, 2020 <span>(</span>Taxable<span>)</span><span>,</span> <span>–</span> FRSB 2020<span>(</span>T<span>)</span> for the Period January 01, 2027<span>,</span> <span>–</span> June 30, 2027</span></a></span><span><a href=\"https://media.rbi.org.in/press-releases/2027-01/press-release-for-frsb-int-rate.pdf\"><span></span><span>PDF</span><span>(206KB)</span><span>Download PDF, 206 KB, Rate of Interest on Floating Rate Savings Bond, 2020 (Taxable) – FRSB 2020(T) for the Period January 01, 2027 – June 30, 2027, January 01,</span></a></span></div></li></ul></div></div></div></app-press-release-results></section></app-press-release></app-widget-host></div></app-static-page></main></app-root> </body></html>"
 }

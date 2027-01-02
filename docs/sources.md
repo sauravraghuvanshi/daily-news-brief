@@ -149,7 +149,7 @@ To test them all from your computer, run `python scripts/test_sources.py`. To ch
 | [The Hindu](https://www.thehindu.com/sci-tech/technology/feeder/default.rss) | Feed | Opened | 24 Dec | 59 |
 | [Business Standard](https://www.business-standard.com/rss/markets-106.rss) | Feed | Opened | 24 Dec | 35 |
 | [IndianStartupNews](https://indianstartupnews.com/rss) | Feed | Opened | 24 Dec | 36 |
-| [Reserve Bank of India](https://www.rbi.org.in/pressreleases_rss.xml) | Feed | Opened | 24 Dec | 10 |
+| [Reserve Bank of India](https://www.rbi.org.in/press-releases) | Page | Opened | 2 Jan | 10 |
 | [SEBI](https://www.sebi.gov.in/sebirss.xml) | Feed | Opened | 23 Dec | 30 |
 | [PRS Legislative Research](https://prsindia.org/billtrack) | Page | Opened | 24 Dec | not counted |
 

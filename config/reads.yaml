@@ -252,7 +252,7 @@ groups:
       - { id: bridgewater, name: Bridgewater Associates, kind: links, match: "^/research-and-insights/.+", url: "https://www.bridgewater.com/research-and-insights" }
       - { id: bis-speeches, name: Bank for International Settlements, kind: feed, url: "https://www.bis.org/doclist/cbspeeches.rss" }
       - { id: fed-speeches, name: Federal Reserve, kind: feed, url: "https://www.federalreserve.gov/feeds/speeches.xml" }
-      - { id: rbi-speeches, name: Reserve Bank of India, kind: feed, url: "https://www.rbi.org.in/speeches_rss.xml" }
+      - { id: rbi-speeches, name: Reserve Bank of India, kind: links, match: "^/speech-and-media/speeches/.+", url: "https://www.rbi.org.in/speech-and-media/speeches" }
       - { id: kamath, name: "Nithin Kamath's blog", who: "Nithin Kamath, founder and CEO of Zerodha", kind: feed, url: "https://nithinkamath.me/index.xml" }
       - { id: zerodha-daily, name: The Daily Brief by Zerodha, kind: feed, url: "https://thedailybrief.zerodha.com/feed" }
       - { id: marcellus, name: Marcellus Investment Managers, kind: feed, url: "https://marcellus.in/blogs/feed/" }
