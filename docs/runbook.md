@@ -55,8 +55,19 @@ az webapp log tail -n <app> -g <resource group>
 
 **Look:** the first query, for `STATUS_CHECK_FAILED` or `SCHEDULER_FAILED`.
 
-**Fix:** restart the app. If it comes back, a status page has probably changed its format. The Status screen shows
-which service it couldn't check. Fix its reader in `app/news/sources/status.py`.
+| You see | Do |
+|---|---|
+| No lines at all since it stopped | The app itself is down. Open it in a browser. That starts it in about three minutes, and it finishes the edition it was making. Then read the note below |
+| Lines with one of those names | Restart the app. If it happens again, a status page has probably changed its format. The Status screen shows which service it couldn't check. Fix its reader in `app/news/sources/status.py` |
+
+**Will it start by itself next time?** When Azure replaces the machine, the app starts again only if **Always On** is on:
+
+```bash
+az webapp config show -n <app> -g <resource group> --query alwaysOn
+```
+
+`infra/modules/web.bicep` turns it on, but an organisation's policy can turn it off again later. If that's on purpose, ask
+for an exemption. If not, `azd provision --no-state` puts it back. A release doesn't, unless something in `infra` changed.
 
 ## The daily spending limit was reached
 
