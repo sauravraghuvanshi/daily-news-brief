@@ -96,7 +96,7 @@ async def ask(asked: Question, who: Owner) -> dict[str, Any]:
 def named_by_number(question: str) -> dict[str, Any] | None:
     """ "Story 3" means the third story in the latest edition."""
     asked = re.search(r"\bstory (?:number )?(\d{1,2})\b", question, re.I)
-    entries = library.index(blobs()) if asked else []
-    if not asked or not entries:
+    latest = library.newest(library.index(blobs())) if asked else None
+    if not asked or not latest:
         return None
-    return tables().get("stories", entries[0]["id"], f"{entries[0]['id']}-{int(asked[1]):02d}")
+    return tables().get("stories", latest["id"], f"{latest['id']}-{int(asked[1]):02d}")

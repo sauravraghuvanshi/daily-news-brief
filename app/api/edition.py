@@ -37,15 +37,13 @@ def marks(stories: list[dict[str, Any]]) -> dict[str, Any]:
     """The reader's votes on these stories, and which of them are saved."""
     ids = {s["id"] for s in stories}
     votes = {
-        v["story"]: v for v in tables().rows("votes", "vote") if v["story"] in ids and not v.get("undone")
+        v["story"]: v
+        for v in tables().rows("votes", "vote")
+        if v["story"] in ids and v["vote"] in ("like", "dislike") and not v.get("undone")
     }
     saved = {s["story"] for s in tables().rows("saved", "saved")}
     return {
-        "votes": {
-            k: {"vote": v["vote"], "reason": v.get("reason", "")}
-            for k, v in votes.items()
-            if v["vote"] in ("like", "dislike")
-        },
+        "votes": {k: {"vote": v["vote"], "reason": v.get("reason", "")} for k, v in votes.items()},
         "saved": sorted(ids & saved),
     }
 
@@ -58,11 +56,6 @@ def whole(edition: dict[str, Any], entries: list[dict[str, Any]]) -> dict[str, A
         "position": library.state(blobs())["position"].get(edition["id"], 0),
         "also": [e for e in entries if e["date"] == edition["date"] and e["id"] != edition["id"]],
     }
-
-
-def newest_day(entries: list[dict[str, Any]], today: date) -> str:
-    """The last day that has an edition. Today's screen shows it."""
-    return next((e["date"] for e in entries if e["date"] <= today.isoformat()), "")
 
 
 def catch_up(profile: Profile, today: date) -> dict[str, Any] | None:
@@ -107,9 +100,7 @@ def today(request: Request, who: Reader) -> dict[str, Any]:
     now = datetime.now(UTC)
     local = now.astimezone(zone(profile)).date()
     entries = library.index(blobs())
-    # A day can have two. The brief comes first, and its page points to the weekly review.
-    day = newest_day(entries, local)
-    latest = min((e for e in entries if e["date"] == day), key=lambda e: e["kind"], default=None)
+    latest = library.newest(entries, local)
     edition = library.edition(blobs(), latest["id"]) if latest else None
     desk = StatusDesk(request.app.state.clock.fetcher, tables(), profile)
     rows = desk.rows()
@@ -148,6 +139,7 @@ def today(request: Request, who: Reader) -> dict[str, Any]:
                 "Today's edition didn't finish. This is the last one.",
             )
         answer["building"] = building
+        break  # When two are missing, the brief is the one to wait for. The review is next.
     for run in ("active",):
         active = [
             a for a in read_json(blobs(), f"runs/{run}.json", []) if not a.get("over") and not a["scheduled"]
@@ -185,8 +177,8 @@ def editions(
         ]
     else:
         profile = load(blobs())
-        newest = newest_day(entries, datetime.now(zone(profile) if profile else UTC).date())
-        rows = [e for e in entries if not past or e["date"] < newest]
+        latest = library.newest(entries, datetime.now(zone(profile) if profile else UTC).date())
+        rows = [e for e in entries if not past or (latest and e["date"] < latest["date"])]
     return _page(rows, page)
 
 

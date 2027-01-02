@@ -94,7 +94,8 @@ def about(who: Reader) -> dict[str, Any]:
     usage = Usage(tables(), profile)
     built = build_info()
     entries = library.index(blobs())
-    last = read_json(blobs(), f"runs/{entries[0]['id']}/state.json") if entries else None
+    latest = library.newest(entries)
+    last = read_json(blobs(), f"runs/{latest['id']}/state.json") if latest else None
     health = {r["id"]: r for r in tables().rows("sources", "source")}
     active = active_sources(profile)
     failing = []

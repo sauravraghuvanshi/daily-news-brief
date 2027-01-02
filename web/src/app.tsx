@@ -37,6 +37,7 @@ export function App() {
   const from = useLoad<Me>('/api/me');
   const out = useStore(signedOut);
   const path = useStore(place, (p) => p.path);
+  const visit = useStore(place, (p) => p.visit);
   const newcomer = from.data?.set_up === false && from.data.owner && path !== '/setup';
   const me = useMemo(() => from.data && { ...from.data, timezone: from.data.timezone || nobody.timezone }, [from.data]);
 
@@ -70,7 +71,7 @@ export function App() {
         <Navigation path={path} />
         <div>
           <OfflineNote />
-          <Mishap key={path}>
+          <Mishap key={path} visit={visit}>
             <Suspense fallback={<Opening />}>
               {!me || newcomer ? <Opening /> : past ? <PastPage id={past} /> : Screen ? <Screen /> : <Nowhere />}
             </Suspense>
@@ -192,10 +193,14 @@ const Nowhere = () => (
 );
 
 /** If one screen breaks, the player and the way out still work. */
-class Mishap extends Component<{ children: ReactNode }, { broken: boolean }> {
-  override state = { broken: false };
+class Mishap extends Component<{ visit: number; children: ReactNode }, { broken: boolean; visit: number }> {
+  override state = { broken: false, visit: this.props.visit };
   static getDerivedStateFromError() {
     return { broken: true };
+  }
+  /** Every move is a fresh start, also between views that share an address. */
+  static getDerivedStateFromProps({ visit }: { visit: number }, state: { visit: number }) {
+    return visit === state.visit ? null : { broken: false, visit };
   }
   override render() {
     if (!this.state.broken) return this.props.children;

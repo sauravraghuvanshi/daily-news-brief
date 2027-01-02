@@ -34,6 +34,16 @@ def defender_cost() -> float:
     return float(config("prices")["defender"]) if settings().defender else 0.0
 
 
+def filed_under(row: dict[str, Any], profile: dict[str, Any]) -> str:
+    """The day a cost is filed under. It's the reader's own day, and "at" is in UTC."""
+    return (
+        datetime.fromisoformat(row["at"])
+        .astimezone(ZoneInfo(profile["reader"]["timezone"]))
+        .date()
+        .isoformat()
+    )
+
+
 class Usage:
     """Costs are kept per day in the reader's time zone, because the limit is per day."""
 

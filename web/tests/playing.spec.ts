@@ -110,6 +110,20 @@ test('the transcript follows the sound, and a line jumps to its place', async ({
   await expect(box.locator('[aria-current]')).toBeInViewport();
 });
 
+test('the transcript can be closed, and left open on the way out', async ({ page, open }) => {
+  await open();
+  const button = page.getByRole('button', { name: 'Transcript' });
+  const box = page.getByRole('region', { name: 'Transcript' });
+  await button.click();
+  await expect(box).toBeInViewport();
+  await button.click();
+  await expect(box).toHaveCount(0);
+  await expect(page.getByRole('article')).toHaveCount(8);
+  await button.click();
+  await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Weekly reads' }).click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Weekly reads');
+});
+
 test('sound carries on to other screens, with a small player at the bottom', async ({ page, open }) => {
   await open();
   await story(page, 6).scrollIntoViewIfNeeded();

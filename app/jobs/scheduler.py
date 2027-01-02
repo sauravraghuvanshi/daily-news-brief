@@ -27,7 +27,7 @@ from ..store.blobs import Blobs, read_json, write_json
 from ..store.models import short_id
 from ..store.tables import Tables
 from ..telemetry import log
-from ..usage import Usage
+from ..usage import Usage, filed_under
 from . import retirements
 from .alerts import send
 from .status_check import StatusDesk
@@ -77,7 +77,7 @@ def ready_message(edition: dict[str, Any]) -> dict[str, str]:
     return {
         "title": "Your brief is ready",
         "body": f"{count} stories{length}. {edition['stories'][0]['headline']}.",
-        "url": "/",
+        "url": "/" if edition["kind"] == "daily" else f"/archive/{edition['id']}",
         "tag": "brief",
     }
 
@@ -324,7 +324,7 @@ class Scheduler:
         old = library.oldest(day.isoformat())
         for row in await asyncio.to_thread(self.tables.rows, "usage", "", "", old):
             if row.get("key"):
-                await asyncio.to_thread(self.tables.delete, "usage", row["at"][:10], row["key"])
+                await asyncio.to_thread(self.tables.delete, "usage", filed_under(row, profile), row["key"])
         for row in await asyncio.to_thread(self.tables.rows, "incidents"):
             if row.get("ended") and row["ended"] < old and row.get("service"):
                 await asyncio.to_thread(self.tables.delete, "incidents", row["service"], row["id"])

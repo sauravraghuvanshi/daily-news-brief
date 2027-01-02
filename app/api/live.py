@@ -75,8 +75,8 @@ async def start(offer: Offer, who: Owner) -> dict[str, Any]:
         raise HTTPException(429, "You've used today's talk time. It starts again tomorrow.")
     if why := usage.refusal("talk"):
         raise HTTPException(429, why)
-    entries = library.index(blobs())
-    edition = library.edition(blobs(), offer.edition or (entries[0]["id"] if entries else ""))
+    latest = library.newest(library.index(blobs()))
+    edition = library.edition(blobs(), offer.edition or (latest["id"] if latest else ""))
     if edition is None:
         raise HTTPException(409, "There's no edition to talk about yet.")
     listed = "\n".join(f"{s['position']}. {s['headline']}" for s in edition["stories"])

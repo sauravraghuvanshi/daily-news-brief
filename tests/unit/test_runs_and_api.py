@@ -14,6 +14,7 @@ from fastapi.testclient import TestClient
 
 from app import store
 from app.agents.client import ModelFailed
+from app.api.ask import named_by_number
 from app.jobs import run_edition, scheduler, status_check, weekly
 from app.jobs.run_edition import Run
 from app.jobs.status_check import StatusDesk
@@ -601,6 +602,14 @@ def test_a_vote_can_be_undone_and_a_new_one_replaces_it(client, published):
     assert client.get("/api/editions/2027-01-04").json()["votes"] == {}
 
 
+def test_playing_a_liked_story_again_leaves_its_like_alone(client, published):
+    for vote in ("like", "replay", "skip"):
+        client.post("/api/votes", json={"story": "2027-01-04-01", "vote": vote}, headers=HEADERS)
+    like = {"2027-01-04-01": {"vote": "like", "reason": ""}}
+    assert client.get("/api/editions/2027-01-04").json()["votes"] == like
+    assert client.get("/api/editions?liked=true").json()["votes"] == like
+
+
 def test_a_liked_story_stays_for_good(client, published):
     def liked():
         return client.get("/api/editions?liked=true").json()
@@ -639,9 +648,27 @@ def test_on_a_day_with_two_editions_the_brief_comes_first_and_points_to_the_revi
     assert today() == (review, [])
     library.publish(store.blobs(), store.tables(), an_edition(brief))
     assert today() == (brief, [review])
+    # Ask means the same edition as the page, and the alert for the review opens the review.
+    assert named_by_number("What about story 2?")["edition"] == brief
+    assert scheduler.ready_message(an_edition(brief))["url"] == "/"
+    assert scheduler.ready_message(an_edition(review, kind="weekly"))["url"] == f"/archive/{review}"
     assert [e["id"] for e in client.get(f"/api/editions/{review}").json()["also"]] == [brief]
     assert [e["id"] for e in client.get("/api/editions?past=true").json()["items"]] == [before]
     assert client.get("/api/editions").json()["total"] == 3
+
+
+def test_when_two_are_missing_the_brief_is_the_one_to_wait_for(client, profile):
+    """Also when the review is due later, or a brief that failed couldn't be made again."""
+    day = scheduler.DAYS[datetime.now(UTC).weekday()]
+    profile["reader"]["timezone"] = "UTC"
+    profile["schedule"] |= {
+        "edition_days": [day],
+        "ready_by": "00:00",
+        "weekly_review": {"day": day, "ready_by": "23:59"},
+    }
+    save(store.blobs(), profile)
+    answer = client.get("/api/today").json()
+    assert answer["expects"] == "daily" and answer["state"] in ("late", "failed")
 
 
 @pytest.mark.parametrize(
@@ -729,11 +756,37 @@ def test_a_profile_can_go_out_and_come_back(client, profile):
     assert bad.status_code == 422 and "timezone" in bad.json()["message"]
 
 
+def test_a_cost_from_before_dawn_is_cleared_up_like_any_other(profile, monkeypatch):
+    """Ten past one in the morning in India is still the day before in London."""
+
+    class Nothing:
+        def __init__(self, *_):
+            pass
+
+        async def run(self, *_):
+            return None
+
+    async def nothing(*_):
+        return None
+
+    monkeypatch.setattr("app.news.collect.Collector", Nothing)
+    monkeypatch.setattr(scheduler.retirements, "check", nothing)
+    for day, at in (("2026-01-02", "2026-01-01T19:40:00+00:00"), ("2027-01-03", "2027-01-02T19:40:00+00:00")):
+        store.tables().put("usage", day, "k1", {"at": at, "usd": 0.1, "key": "k1"})
+    clock = scheduler.Scheduler(store.blobs(), store.tables())
+    asyncio.run(clock._housekeeping(profile, date(2027, 1, 4)))
+    assert [row["at"][:10] for row in store.tables().rows("usage")] == ["2027-01-02"]
+
+
 def test_everything_can_be_deleted(client, published):
+    store.tables().put(
+        "usage", "2027-01-03", "k1", {"at": "2027-01-02T19:40:00+00:00", "usd": 0.1, "key": "k1"}
+    )
     assert client.delete("/api/data", headers=HEADERS).status_code == 400
     assert client.get("/api/data").status_code == 200
     assert client.delete("/api/data?confirm=delete everything", headers=HEADERS).status_code == 200
     assert library.index(store.blobs()) == [] and store.tables().rows("stories") == []
+    assert store.tables().rows("usage") == []
     assert client.get("/api/today").json()["state"] == "setup"
 
 

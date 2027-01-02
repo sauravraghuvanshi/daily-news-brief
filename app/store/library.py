@@ -30,6 +30,12 @@ def index(blobs: Blobs) -> list[dict[str, Any]]:
     return read_json(blobs, INDEX, [])
 
 
+def newest(entries: list[dict[str, Any]], today: date | None = None) -> dict[str, Any] | None:
+    """The edition the app opens with. A day can have two, and its brief comes before its weekly review."""
+    past = [e for e in entries if today is None or e["date"] <= today.isoformat()]
+    return min((e for e in past if e["date"] == past[0]["date"]), key=lambda e: e["kind"], default=None)
+
+
 def edition(blobs: Blobs, edition_id: str) -> Edition | None:
     if not re.fullmatch(r"\d{4}-\d\d-\d\d(-weekly)?", edition_id):
         return None

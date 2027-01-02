@@ -110,6 +110,15 @@ test('an answer that fails can be tried again', async ({ page, open }) => {
   await expect(day(page)).toHaveText('Wednesday 6 January');
 });
 
+test('a view that will not open leaves the others alone', async ({ page, open }) => {
+  await page.route('**/assets/days-*.js', (route) => route.abort());
+  await open('/');
+  await view(page, 'Past days').click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText("This screen didn't open");
+  await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Daily brief' }).click();
+  await expect(day(page)).toHaveText('Wednesday 6 January');
+});
+
 test('someone signed out is told, and can sign in to the same screen', async ({ page, open }) => {
   await open('/archive', {
     answers: { 'GET /api/me': () => ({ status: 401, json: { message: 'Sign in to open your brief.' } }) },

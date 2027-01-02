@@ -20,8 +20,11 @@ export function Transcript({ id, edition, audio, time, onSeek }: Props) {
   const [following, setFollowing] = useState(true);
   const now = audio.lines.findLastIndex((line) => line.start <= time + 0.05);
 
-  // It opens under its button, which can be low on the screen.
-  useEffect(() => box.current?.scrollIntoView({ block: 'nearest', behavior: glide() }), []);
+  // It opens under its button, which can be low on the screen. The newest browsers answer with a promise,
+  // and React would take that for a clean-up, so nothing may be returned here.
+  useEffect(() => {
+    void box.current?.scrollIntoView({ block: 'nearest', behavior: glide() });
+  }, []);
   useEffect(() => {
     const line = box.current?.querySelector<HTMLElement>('[aria-current]');
     if (!following || !line || !box.current) return;

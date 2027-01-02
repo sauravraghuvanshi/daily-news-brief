@@ -28,7 +28,7 @@ from ..security.signin import Pace, Person, owner, reader
 from ..settings import config, settings
 from ..store import blobs, library, tables
 from ..store.models import short_id
-from ..usage import Usage
+from ..usage import Usage, filed_under
 
 router = APIRouter(prefix="/api")
 Reader = Annotated[Person, Depends(reader)]
@@ -410,6 +410,7 @@ def delete_data(who: Owner, confirm: str = "") -> dict[str, bool]:
     """Delete everything: profile, votes, editions, audio and history."""
     if confirm != "delete everything":
         raise HTTPException(400, "Type the words to confirm.")
+    profile = load(blobs()) or example()
     for prefix in ("editions/", "reads/", "runs/", "profile/"):
         for name in blobs().list(prefix):
             if not name.startswith("runs/locks/"):
@@ -423,7 +424,7 @@ def delete_data(who: Owner, confirm: str = "") -> dict[str, bool]:
         "saved": lambda r: ("saved", r["story"]),
         "reads": lambda r: (r["part"], r["id"]),
         "devices": lambda r: ("device", r["id"]),
-        "usage": lambda r: (r["at"][:10], r.get("key", "")),
+        "usage": lambda r: (filed_under(r, profile), r.get("key", "")),
     }
     for table, key in keys.items():
         for row in tables().rows(table):
