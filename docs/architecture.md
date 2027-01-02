@@ -110,6 +110,7 @@ Each row has a test that breaks it on purpose, in `tests/unit`: `test_runs_and_a
 | A podcast of a read fails, or the app restarts while making it | The page says why, and it can be asked for again |
 | The daily spending limit is close | Gives things up in order: talk, questions and podcasts of reads, searches, recording again, audio |
 | The edition is late | Emails the owner after 15 minutes, and keeps trying for an hour |
+| The app was away while recording | Finishes the podcast when it's back, if that's the same day |
 
 ## Where your data is
 

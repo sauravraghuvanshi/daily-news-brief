@@ -37,6 +37,10 @@ STATUS_EVERY = 180
 REPORTS_EVERY = 900
 LISTS_EVERY = 1800
 KEEP_TRYING = timedelta(minutes=60)  # after an edition is due
+# Azure can move the app in the middle of a recording. When it's back this soon after the edition was due,
+# the podcast is still worth having, and this is long enough to make it.
+SAME_DAY = timedelta(hours=12)
+ONCE_MORE = timedelta(minutes=30)
 LATE_AFTER = timedelta(minutes=15)
 
 
@@ -199,6 +203,11 @@ class Scheduler:
         if late and self._due(f"late-{entry['id']}", 900):
             log.warning("EDITION_LATE run=%s status=%s", entry["id"], state.get("status", "not started"))
         if not finished and now < (parse_stamp(entry["stop_at"]) or now):
+            return
+        only_sound = state.get("status") == "text" and not entry.get("once_more")
+        if only_sound and ready and now < ready + SAME_DAY:
+            entry |= {"once_more": True, "stop_at": iso(now + ONCE_MORE)}
+            log.info("RUN_ONCE_MORE run=%s", entry["id"])
             return
         if not finished:
             log.warning("RUN_GAVE_UP run=%s", entry["id"])

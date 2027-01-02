@@ -348,6 +348,33 @@ def test_the_clock_gives_up_an_hour_after_the_edition_was_due(profile, monkeypat
     assert read_json(store.blobs(), "runs/2027-01-04/state.json")["status"] == "failed"
 
 
+def test_a_podcast_cut_short_is_finished_when_the_app_is_back(profile, monkeypatch):
+    """On 1 January 2027 Azure stopped the app while it was recording, and it was away for four hours."""
+    clock, started = scheduler.Scheduler(store.blobs(), store.tables()), []
+
+    async def launch(entry):
+        started.append(entry["id"])
+
+    async def nothing(*_):
+        return None
+
+    monkeypatch.setattr(clock, "_launch", launch)
+    monkeypatch.setattr(clock, "_status", nothing)
+    monkeypatch.setattr(clock, "_daily", nothing)
+    ready = datetime(2027, 1, 4, 2, 0, tzinfo=UTC)
+
+    def at(moment):
+        clock._last.pop("launch", None)
+        asyncio.run(clock.tick(moment))
+        return len(started), (read_json(store.blobs(), "runs/2027-01-04/state.json") or {}).get("status")
+
+    at(ready - timedelta(minutes=10))
+    store.blobs().write("runs/2027-01-04/state.json", json.dumps({"status": "text", "steps": {}}).encode())
+    back = ready + timedelta(hours=4)
+    assert at(back) == (2, "text"), "the text is out, so it only records what's missing"
+    assert at(back + timedelta(minutes=31)) == (2, "failed"), "and it tries that only once"
+
+
 @pytest.mark.parametrize("wanted, sent", [(True, ["Your brief is ready"]), (False, [])])
 def test_the_brief_is_announced_once_at_its_time_and_only_if_asked(profile, monkeypatch, wanted, sent):
     clock, told = scheduler.Scheduler(store.blobs(), store.tables()), []
