@@ -1,4 +1,4 @@
-/** Past editions, ten to a page, the stories the reader liked, and a search through every story. */
+/** Past editions and weekly lists, ten to a page, the stories the reader liked, and a search through every story. */
 
 import { useState, type FormEvent } from 'react';
 import { duration, longDay } from '../lib/dates.ts';
@@ -8,6 +8,7 @@ import { useStore } from '../lib/store.ts';
 import type { EditionRow, FoundStory, Page as PageOf } from '../types.ts';
 import { Loaded, Page, Pages } from '../ui/parts.tsx';
 import { Prose } from '../ui/prose.tsx';
+import { Weeks } from './weeks.tsx';
 import '../styles/pages.css';
 
 export default function ArchivePage() {
@@ -16,20 +17,35 @@ export default function ArchivePage() {
   const words = query.get('q')?.trim() ?? '';
   const page = Number(query.get('page')) || 1;
   const liked = query.has('liked');
+  const reads = query.has('reads');
   return (
-    <Page title="Archive" lead="Every edition, its podcast and the stories you like stay here for a year.">
+    <Page
+      title="Archive"
+      lead="Every edition, its podcast, each week's reads and the stories you like stay here for a year."
+    >
       <SearchBox key={words} words={words} />
       {!words && (
         <nav className="views" aria-label="What to show">
-          <Link to="/archive" aria-current={liked ? undefined : 'page'}>
+          <Link to="/archive" aria-current={liked || reads ? undefined : 'page'}>
             Editions
           </Link>
+          <Link to="/archive?reads=1" aria-current={reads ? 'page' : undefined}>
+            Weekly reads
+          </Link>
           <Link to="/archive?liked=1" aria-current={liked ? 'page' : undefined}>
-            Stories you liked
+            Liked stories
           </Link>
         </nav>
       )}
-      {words ? <Found words={words} page={page} /> : liked ? <Liked page={page} /> : <Editions page={page} />}
+      {words ? (
+        <Found words={words} page={page} />
+      ) : liked ? (
+        <Liked page={page} />
+      ) : reads ? (
+        <Weeks page={page} address={(n) => `/archive?reads=1&page=${n}`} />
+      ) : (
+        <Editions page={page} />
+      )}
     </Page>
   );
 }

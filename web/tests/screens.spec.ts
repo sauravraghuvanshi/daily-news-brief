@@ -65,14 +65,26 @@ test('search finds stories and opens them where they are', async ({ page, open }
 test('the stories the reader liked have their own list in the archive', async ({ page, open }) => {
   const world = await open('/archive');
   await expect(page.getByText('stay here for a year')).toBeVisible();
-  await page.getByRole('link', { name: 'Stories you liked' }).click();
+  await page.getByRole('link', { name: 'Liked stories' }).click();
   await expect(page.getByText('Nothing yet. Tap Like under a story')).toBeVisible();
 
   world.today = { ...world.today, votes: { [`${TODAY}-02`]: { vote: 'like', reason: '' } } };
   await page.goto('/archive?liked=1');
-  await expect(page.getByRole('link', { name: 'Stories you liked' })).toHaveAttribute('aria-current', 'page');
+  await expect(page.getByRole('link', { name: 'Liked stories' })).toHaveAttribute('aria-current', 'page');
   await page.getByRole('link', { name: /^Example Cloud ends free outbound data/ }).click();
   await expect(page).toHaveURL(`/archive/${TODAY}#${TODAY}-02`);
+});
+
+test('the archive keeps every weekly list too', async ({ page, open }) => {
+  await open('/archive');
+  await page.getByRole('navigation', { name: 'What to show' }).getByRole('link', { name: 'Weekly reads' }).click();
+  await expect(page).toHaveURL('/archive?reads=1');
+  const lists = page.locator('.editions > li');
+  await expect(lists).toHaveCount(2);
+  await expect(lists.first()).toContainText('Saturday 2 January');
+  await expect(lists.first()).toContainText('5 reads, one podcast, 1 liked');
+  await lists.last().getByRole('link').click();
+  await expect(page).toHaveURL('/reads?week=2026-12-26');
 });
 
 test('a weekly review says what changed and what to watch', async ({ page, open }) => {

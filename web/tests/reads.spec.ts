@@ -1,7 +1,7 @@
 /** Weekly reads: a place apart from the brief, likes that last, and podcasts only when asked for. */
 
 import type { Page } from '@playwright/test';
-import { LISTS, me, reads, TODAY } from './fixtures.ts';
+import { LISTS, me, reads, TODAY, weeks } from './fixtures.ts';
 import { expect, sent, sound, test } from './helpers.ts';
 
 const FIRST = '2027-01-02-00000001';
@@ -19,7 +19,7 @@ test('shows the list in its groups, each read with its author, source and a way 
     'Engineering and startups',
     'Outlooks and predictions',
     'Banks and markets',
-    'Other lists',
+    'Other weeks',
   ]);
   await expect(page.getByText('Saturday 2 January. 5 reads.')).toBeVisible();
   await expect(page.getByRole('region', { name: 'Outlooks and predictions' })).toContainText(
@@ -55,7 +55,7 @@ test('a like is sent at once, and the read is then in its own list', async ({ pa
   );
   expect(sent(world, 'POST', `/api/reads/${FIRST}/like`)).toHaveLength(1);
 
-  await page.getByRole('link', { name: 'Reads you liked' }).click();
+  await page.getByRole('link', { name: 'Liked reads' }).click();
   await expect(page.getByRole('article')).toHaveCount(2);
   await expect(page.getByText('2 reads, kept for good')).toBeVisible();
   await card(page, 'What our worst launch taught us')
@@ -123,11 +123,45 @@ test('says why a podcast failed, and why one is refused', async ({ page, open })
   await expect(first.getByRole('alert')).toHaveText(refusal);
 });
 
-test('older lists are one tap away', async ({ page, open }) => {
+test("last week's list is at the top of the page, and says what it holds", async ({ page, open }) => {
   await open('/reads');
-  await page.getByRole('link', { name: 'Saturday 26 December 2026' }).click();
-  await expect(page).toHaveURL(new RegExp(`week=${LISTS[1]}$`));
+  const tab = (name: string) => page.getByRole('navigation', { name: 'What to show' }).getByRole('link', { name });
+  await expect(tab('This week')).toHaveAttribute('aria-current', 'page');
+  await expect(tab('Past weeks')).toBeInViewport();
+  await tab('Past weeks').click();
+  const lists = page.locator('.editions > li');
+  await expect(lists).toHaveCount(1); // the newest has its own tab
+  await expect(lists.first()).toContainText('Moving a busy service to Rust');
+  await expect(lists.first()).toContainText('12 reads, 3 podcasts');
+
+  await lists.first().getByRole('link').click();
+  await expect(page).toHaveURL(new RegExp(`/reads\\?week=${LISTS[1]}$`));
   await expect(page.getByText('Saturday 26 December 2026. One read.')).toBeVisible();
+  await expect(tab('Past weeks')).toHaveAttribute('aria-current', 'true');
+  await expect(tab('This week')).not.toHaveAttribute('aria-current');
+  await tab('This week').click();
+  await expect(page.getByText('Saturday 2 January. 5 reads.')).toBeVisible();
+});
+
+test('the end of a list points to the four weeks nearest to it, and to the rest', async ({ page, open }) => {
+  const many = ['2027-01-02', '2026-12-26', '2026-12-19', '2026-12-12', '2026-12-05', '2026-11-28'];
+  await open('/reads', { answers: { 'GET /api/reads': () => ({ json: reads({ weeks: many }) }) } });
+  const links = page.getByRole('navigation', { name: 'Other weeks' }).getByRole('link');
+  await expect(links).toHaveText([
+    'Saturday 26 December 2026',
+    'Saturday 19 December 2026',
+    'Saturday 12 December 2026',
+    'Saturday 5 December 2026',
+    'All past weeks',
+  ]);
+  await links.last().click();
+  await expect(page).toHaveURL(/\/reads\?past=1$/);
+});
+
+test('before there is a second list, past weeks says what will come', async ({ page, open }) => {
+  const one = { ...weeks(), items: weeks().items.slice(0, 1), total: 1 };
+  await open('/reads?past=1', { answers: { 'GET /api/reads/weeks': () => ({ json: one }) } });
+  await expect(page.getByText("Nothing here yet. Each week's list stays here for a year.")).toBeVisible();
 });
 
 test('before the first list, its owner can ask for one now', async ({ page, open }) => {

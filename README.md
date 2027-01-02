@@ -21,8 +21,8 @@ Then you're done for the day.
 - **The markets**, if you follow one: how India and the US closed, and what named analysts said about
   shares. It's always their view, with a link, and never advice.
 - **Weekly reads**, in a place of their own: every Saturday, about 25 essays, engineering stories,
-  outlooks and speeches by the people who run tech, banks and good engineering teams. A read you like
-  stays for good, and one tap turns any of them into a short podcast.
+  outlooks and speeches by the people who run tech, banks and good engineering teams. One tap turns any of
+  them into a short podcast. Past weeks stay for a year, and a read you like stays for good.
 - **It learns** from likes and dislikes. Every Sunday it tells you what it missed.
 - **It's yours.** Each copy serves one reader and runs in their own Azure subscription. All AI goes
   through Microsoft Foundry.

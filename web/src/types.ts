@@ -191,6 +191,16 @@ export interface Reads {
   finding: string;
 }
 
+/** A weekly list, as the archive shows it. */
+export interface ReadsWeek {
+  week: string;
+  /** The first title of each group. */
+  titles: string[];
+  reads: number;
+  podcasts: number;
+  liked: number;
+}
+
 export interface Marks {
   votes: Record<string, { vote: VoteValue; reason: Reason }>;
   saved: string[];

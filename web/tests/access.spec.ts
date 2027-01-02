@@ -93,6 +93,8 @@ const screens: Screen[] = [
     path: '/archive?liked=1',
     world: () => ({ today: today({ votes: { [`${TODAY}-02`]: { vote: 'like', reason: '' } } }) }),
   },
+  { name: 'archive, with weekly reads', path: '/archive?reads=1' },
+  { name: 'weekly reads, past weeks', path: '/reads?past=1' },
   {
     name: 'weekly reads, with everything open',
     path: '/reads',
@@ -164,7 +166,7 @@ test('nothing is wider than a small phone, even with text at twice the size', as
     addEventListener('DOMContentLoaded', () => (document.documentElement.style.fontSize = '200%'));
   });
   await open('/');
-  const paths = ['/', '/status', '/ask', '/archive', '/reads', '/taste', '/saved', '/settings', '/voices', '/about'];
+  const paths = ['/', '/status', '/ask', '/archive', '/reads', '/reads?past=1', '/taste', '/saved', '/settings', '/voices', '/about'];
   for (const path of paths) {
     await page.goto(path);
     await expect(page.locator('.loading')).toHaveCount(0);
@@ -176,7 +178,7 @@ test('nothing is wider than a small phone, even with text at twice the size', as
 test('what a finger touches is at least 44 pixels tall', async ({ page, open }, info) => {
   test.skip(info.project.name !== 'phone', 'Only phones are touched.');
   await open('/');
-  const paths = ['/', '/status', '/ask', '/archive', '/reads', '/more', '/taste', '/saved', '/settings', '/voices'];
+  const paths = ['/', '/status', '/ask', '/archive', '/reads', '/reads?past=1', '/more', '/taste', '/saved', '/settings', '/voices'];
   for (const path of paths) {
     await page.goto(path);
     await expect(page.locator('.loading')).toHaveCount(0);

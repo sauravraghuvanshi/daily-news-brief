@@ -6,10 +6,12 @@ import type {
   Edition,
   Line,
   Me,
+  Page as PageOf,
   PastEdition,
   Profile,
   Read,
   Reads,
+  ReadsWeek,
   Release,
   Settings,
   Status,
@@ -709,6 +711,34 @@ const feed = (id: string, name: string, topic: string, change: Partial<Taste['so
   failed_days: 0,
   problem: '',
   ...change,
+});
+
+/** The lists that are kept, each as the archive shows it. */
+export const weeks = (): PageOf<ReadsWeek> => ({
+  items: [
+    {
+      week: '2027-01-02',
+      titles: [
+        'What our worst launch taught us',
+        'How we cut a nine-hour job to one',
+        'Where memory prices may go in 2027',
+        'Credit after the rate rises',
+      ],
+      reads: 5,
+      podcasts: 1,
+      liked: 1,
+    },
+    {
+      week: '2026-12-26',
+      titles: ['A letter to our founders', 'Moving a busy service to Rust'],
+      reads: 12,
+      podcasts: 3,
+      liked: 0,
+    },
+  ],
+  page: 1,
+  pages: 1,
+  total: 2,
 });
 
 export const taste = (): Taste => ({

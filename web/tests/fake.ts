@@ -130,6 +130,7 @@ export async function fake(target: Page | BrowserContext, change: Partial<World>
         return { json: { ...reads, week, reads: week === reads.week ? reads.reads : reads.reads.slice(0, 1) } };
       },
     ],
+    [/^GET \/api\/reads\/weeks(\?|$)/, () => ({ json: made.weeks() })],
     [/^(GET|HEAD) \/api\/reads\/[\w-]+\/audio\.mp3$/, (_, request) => sound(episode, request)],
     [
       /^(POST|DELETE) \/api\/reads\/[\w-]+\/like$/,

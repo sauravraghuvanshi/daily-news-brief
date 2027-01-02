@@ -501,6 +501,29 @@ def test_a_liked_read_outlives_its_list(client, listed):
     assert client.get("/api/reads?liked=true").json()["total"] == 0
 
 
+def test_a_new_list_never_replaces_an_older_one(client, listed):
+    """Ten weeks on, the first list is still there, with its likes and podcasts."""
+    client.post(f"/api/reads/{listed[0]['id']}/like")
+    shelf.set_podcast(
+        store.tables(), listed[1]["id"], state="ready", ready_at="2026-12-30T08:00:00Z", seconds=9
+    )
+    for week in range(1, 11):
+        day = DAY + timedelta(days=7 * week)
+        newer = {**listed[2], "id": shelf.read_id(day, f"https://x.example/{week}"), "title": f"Week {week}"}
+        shelf.publish(store.blobs(), day, [newer])
+        shelf.forget_old(store.blobs(), store.tables(), day)
+
+    newest = client.get("/api/reads/weeks").json()
+    assert (newest["total"], newest["pages"], len(newest["items"])) == (11, 2, 10)
+    assert newest["items"][0]["titles"] == ["Week 10"]
+    assert client.get("/api/reads/weeks?page=2").json()["items"] == [
+        {"week": DAY.isoformat(), "titles": ["Launch week", "How we built it"], "reads": 3, "podcasts": 1, "liked": 1}
+    ]  # fmt: skip
+    assert [r["id"] for r in client.get(f"/api/reads?week={DAY}").json()["reads"]] == [
+        r["id"] for r in listed
+    ]
+
+
 def test_a_podcast_starts_only_when_the_owner_asks_and_only_once(client, listed, clock):
     wanted = listed[0]["id"]
     assert [r["podcast"] for r in client.get("/api/reads").json()["reads"]] == [None, None, None]

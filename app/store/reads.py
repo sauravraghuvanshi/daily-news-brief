@@ -116,8 +116,8 @@ def set_podcast(tables: Tables, wanted: str, **facts: Any) -> None:
     tables.put(TABLE, "podcast", wanted, row)
 
 
-def podcasts(tables: Tables, most: int) -> list[dict[str, Any]]:
-    """Finished podcasts, newest first."""
+def podcasts(tables: Tables, most: int | None = None) -> list[dict[str, Any]]:
+    """Finished podcasts, newest first. All of them, unless "most" says how many."""
     ready = [r for r in tables.rows(TABLE, "podcast") if r["state"] == "ready"]
     return sorted(ready, key=lambda r: r["ready_at"], reverse=True)[:most]
 

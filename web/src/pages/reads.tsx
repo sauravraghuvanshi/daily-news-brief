@@ -15,9 +15,12 @@ import type { Episode, Read, Reads } from '../types.ts';
 import { Down, Microphone, Outside, Pause, Play, ThumbUp } from '../ui/icons.tsx';
 import { Action, Bars, Loaded, Page, Pages, Reveal } from '../ui/parts.tsx';
 import { Prose } from '../ui/prose.tsx';
+import { Weeks } from './weeks.tsx';
 import '../styles/pages.css';
 
 const SOON = 4000;
+/** How many other weeks the end of a list points to. */
+const NEAR = 4;
 /** While something is being made, look again every few seconds. */
 const pace = (data: Reads | undefined) =>
   data?.finding || data?.reads.some((read) => read.podcast?.state === 'making') ? SOON : 0;
@@ -26,26 +29,35 @@ export default function ReadsPage() {
   const search = useStore(place, (p) => p.search);
   const query = new URLSearchParams(search);
   const liked = query.has('liked');
+  const past = query.has('past');
   const week = query.get('week') ?? '';
   const page = Number(query.get('page')) || 1;
   const path = liked ? `/api/reads?liked=true&page=${page}` : week ? `/api/reads?week=${week}` : '/api/reads';
   const from = useLoad<Reads>(path, pace);
+  const older = week !== '' && (!from.data || from.data.week !== from.data.weeks[0]);
   return (
     <Page
       title="Weekly reads"
       lead={`What leaders in tech and banking write themselves, how good systems get built, and where markets, AI and chips may go next. A new list every ${from.data?.day ?? 'Saturday'}.`}
     >
       <nav className="views" aria-label="What to show">
-        <Link to="/reads" aria-current={liked ? undefined : 'page'}>
-          The list
+        <Link to="/reads" aria-current={liked || past || older ? undefined : 'page'}>
+          This week
+        </Link>
+        <Link to="/reads?past=1" aria-current={past ? 'page' : older ? 'true' : undefined}>
+          Past weeks
         </Link>
         <Link to="/reads?liked=1" aria-current={liked ? 'page' : undefined}>
-          Reads you liked
+          Liked reads
         </Link>
       </nav>
-      <Loaded from={from} wait="Getting the reads">
-        {(found) => (liked ? <Liked found={found} path={path} /> : <List found={found} path={path} />)}
-      </Loaded>
+      {past ? (
+        <Weeks past page={page} address={(n) => `/reads?past=1&page=${n}`} />
+      ) : (
+        <Loaded from={from} wait="Getting the reads">
+          {(found) => (liked ? <Liked found={found} path={path} /> : <List found={found} path={path} />)}
+        </Loaded>
+      )}
     </Page>
   );
 }
@@ -63,7 +75,7 @@ function List({ found, path }: ListProps) {
   }, [found.week]);
 
   if (!found.reads.length) return <NothingYet found={found} path={path} />;
-  const older = found.weeks.filter((week) => week !== found.week);
+  const others = found.weeks.filter((week) => week !== found.week).slice(0, NEAR);
   const groups = found.groups.filter(({ id }) => found.reads.some((read) => read.group === id));
   const here = found.week === found.weeks[0] ? '/reads' : `/reads?week=${found.week}`;
   return (
@@ -93,15 +105,20 @@ function List({ found, path }: ListProps) {
             ))}
         </section>
       ))}
-      {older.length > 0 && (
+      {others.length > 0 && (
         <nav className="older" aria-labelledby="older">
-          <h2 id="older">Other lists</h2>
+          <h2 id="older">Other weeks</h2>
           <ul>
-            {older.map((week) => (
+            {others.map((week) => (
               <li key={week}>
                 <Link to={`/reads?week=${week}`}>{longDay(week)}</Link>
               </li>
             ))}
+            {found.weeks.length > NEAR + 1 && (
+              <li>
+                <Link to="/reads?past=1">All past weeks</Link>
+              </li>
+            )}
           </ul>
         </nav>
       )}
@@ -117,7 +134,7 @@ function Liked({ found, path }: ListProps) {
       <p className="small reads-when">
         {found.total === 1 ? 'One read' : `${found.total} reads`}, kept for good with any podcast you made.
       </p>
-      <section className="reads" aria-label="Reads you liked">
+      <section className="reads" aria-label="Liked reads">
         {found.reads.map((read) => (
           <Card key={read.id} read={read} path={path} />
         ))}

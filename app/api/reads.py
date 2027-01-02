@@ -89,6 +89,25 @@ def reads(
     }
 
 
+@router.get("/weeks")
+def weeks(who: Reader, page: int = 1) -> dict[str, Any]:
+    """Every list that's still kept, newest first, with the first title from each of its groups."""
+    kept = shelf.index(blobs())["weeks"]
+    pages = max(1, -(-len(kept) // PAGE))
+    page = min(max(1, page), pages)
+    liked = {r["id"] for r in shelf.liked(tables())}
+    made = {p["id"] for p in shelf.podcasts(tables())}
+    groups = [g["id"] for g in config("reads")["groups"]]
+    rows = []
+    for day in kept[(page - 1) * PAGE : page * PAGE]:
+        listed = shelf.week(blobs(), day)
+        first = {r["group"]: r["title"] for r in reversed(listed)}
+        ids = {r["id"] for r in listed}
+        rows.append({"week": day, "titles": [first[g] for g in groups if g in first], "reads": len(ids),
+                     "podcasts": len(ids & made), "liked": len(ids & liked)})  # fmt: skip
+    return {"items": rows, "page": page, "pages": pages, "total": len(kept)}
+
+
 @router.post("/find")
 async def find(request: Request, who: Owner) -> dict[str, bool]:
     """Make today's list now, instead of waiting for its day. The page offers it while there is none.
