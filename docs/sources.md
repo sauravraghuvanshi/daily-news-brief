@@ -6,7 +6,7 @@ Service** and gave articles the app could read.
 - **Newest** is the newest item the app saw.
 - **A week** is how many items carried a date in the last seven days. A feed that shows only its latest items can count
   low.
-- A page that opens but holds no articles counts as failed. **About this brief** lists every failure, and after three days
+- A page that opens but holds no articles counts as failed. **About this app** lists every failure, and after three days
   names another source that covers the same topic.
 
 To test them all from your computer, run `python scripts/test_sources.py`. To change the list, edit

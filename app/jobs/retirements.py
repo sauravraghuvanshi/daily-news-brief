@@ -1,6 +1,6 @@
 """Once a month, compare the models in config/models.yaml with Microsoft's retirement schedule.
 
-About this brief shows a notice 60 days before a model stops.
+About this app shows a notice 60 days before a model stops.
 """
 
 from __future__ import annotations

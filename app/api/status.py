@@ -1,4 +1,4 @@
-"""Status of the services the reader follows, the health check, and About this brief."""
+"""Status of the services the reader follows, the health check, and About this app."""
 
 from __future__ import annotations
 

@@ -13,7 +13,7 @@ import { player } from '../player/player.ts';
 import { Transcript } from '../player/transcript.tsx';
 import type { Episode, Read, Reads } from '../types.ts';
 import { Down, Microphone, Outside, Pause, Play, ThumbUp } from '../ui/icons.tsx';
-import { Action, Bars, Loaded, Page, Pages, Reveal } from '../ui/parts.tsx';
+import { Action, Bars, Loaded, Page, Pages, Reveal, Views } from '../ui/parts.tsx';
 import { Prose } from '../ui/prose.tsx';
 import { Weeks } from './weeks.tsx';
 import '../styles/pages.css';
@@ -40,19 +40,15 @@ export default function ReadsPage() {
       title="Weekly reads"
       lead={`What leaders in tech and banking write themselves, how good systems get built, and where markets, AI and chips may go next. A new list every ${from.data?.day ?? 'Saturday'}.`}
     >
-      <nav className="views" aria-label="What to show">
-        <Link to="/reads" aria-current={liked || past || older ? undefined : 'page'}>
-          This week
-        </Link>
-        <Link to="/reads?past=1" aria-current={past ? 'page' : older ? 'true' : undefined}>
-          Past weeks
-        </Link>
-        <Link to="/reads?liked=1" aria-current={liked ? 'page' : undefined}>
-          Liked reads
-        </Link>
-      </nav>
+      <Views
+        views={[
+          ['This week', '/reads', !liked && !past && !older && 'page'],
+          ['Past weeks', '/reads?past=1', past ? 'page' : older && 'true'],
+          ['Liked reads', '/reads?liked=1', liked && 'page'],
+        ]}
+      />
       {past ? (
-        <Weeks past page={page} address={(n) => `/reads?past=1&page=${n}`} />
+        <Weeks page={page} />
       ) : (
         <Loaded from={from} wait="Getting the reads">
           {(found) => (liked ? <Liked found={found} path={path} /> : <List found={found} path={path} />)}

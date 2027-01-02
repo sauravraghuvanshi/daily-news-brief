@@ -2,7 +2,7 @@
 
 import type { Page } from '@playwright/test';
 import { LISTS, me, reads, TODAY, weeks } from './fixtures.ts';
-import { expect, sent, sound, test } from './helpers.ts';
+import { expect, sent, sound, test, view } from './helpers.ts';
 
 const FIRST = '2027-01-02-00000001';
 const WITH_PODCAST = '2027-01-02-00000002';
@@ -93,7 +93,7 @@ test('the small player names the read, and leads back to it', async ({ page, ope
   expect(await page.evaluate(() => navigator.mediaSession.metadata?.title)).toBe('The case for smaller models');
 
   // The brief doesn't take over, and a read never counts as an edition that was opened.
-  await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Today' }).click();
+  await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Daily brief' }).click();
   await expect(page.locator('.player')).toBeVisible();
   expect((await sound(page)).paused).toBe(false);
   expect(world.calls.filter((call) => call.path.includes(`/api/editions/${WITH_PODCAST}`))).toHaveLength(0);
@@ -125,10 +125,9 @@ test('says why a podcast failed, and why one is refused', async ({ page, open })
 
 test("last week's list is at the top of the page, and says what it holds", async ({ page, open }) => {
   await open('/reads');
-  const tab = (name: string) => page.getByRole('navigation', { name: 'What to show' }).getByRole('link', { name });
-  await expect(tab('This week')).toHaveAttribute('aria-current', 'page');
-  await expect(tab('Past weeks')).toBeInViewport();
-  await tab('Past weeks').click();
+  await expect(view(page, 'This week')).toHaveAttribute('aria-current', 'page');
+  await expect(view(page, 'Past weeks')).toBeInViewport();
+  await view(page, 'Past weeks').click();
   const lists = page.locator('.editions > li');
   await expect(lists).toHaveCount(1); // the newest has its own tab
   await expect(lists.first()).toContainText('Moving a busy service to Rust');
@@ -137,9 +136,9 @@ test("last week's list is at the top of the page, and says what it holds", async
   await lists.first().getByRole('link').click();
   await expect(page).toHaveURL(new RegExp(`/reads\\?week=${LISTS[1]}$`));
   await expect(page.getByText('Saturday 26 December 2026. One read.')).toBeVisible();
-  await expect(tab('Past weeks')).toHaveAttribute('aria-current', 'true');
-  await expect(tab('This week')).not.toHaveAttribute('aria-current');
-  await tab('This week').click();
+  await expect(view(page, 'Past weeks')).toHaveAttribute('aria-current', 'true');
+  await expect(view(page, 'This week')).not.toHaveAttribute('aria-current');
+  await view(page, 'This week').click();
   await expect(page.getByText('Saturday 2 January. 5 reads.')).toBeVisible();
 });
 

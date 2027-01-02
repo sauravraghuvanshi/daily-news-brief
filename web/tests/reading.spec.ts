@@ -1,18 +1,21 @@
 import { gzipSync } from 'node:zlib';
-import { catchUp, edition, me, today, TODAY } from './fixtures.ts';
-import { expect, slider, story, test } from './helpers.ts';
+import { catchUp, edition, me, review, today, TODAY, weekly } from './fixtures.ts';
+import { day, expect, slider, story, test, view } from './helpers.ts';
 
-test('today opens in order: the date, the player, what is down, one minute, the stories and an end', async ({
+test('today opens in order: its name, the day, the player, what is down, one minute, the stories and an end', async ({
   page,
   open,
 }) => {
   await open();
-  await expect(page).toHaveTitle('Today - Daily News Brief');
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Wednesday 6 January');
+  await expect(page).toHaveTitle('Daily brief - Daily News Brief');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Daily brief');
+  await expect(page.getByText('checked against its sources. Every day by 7:30 am.')).toBeVisible();
+  await expect(view(page, 'Today')).toHaveAttribute('aria-current', 'page');
   await expect(page.getByText('Ready at 7:12 am. 8 stories, 5 min.')).toBeVisible();
   await expect(slider(page)).toBeVisible();
   const headings = await page.getByRole('heading', { level: 2 }).allTextContents();
-  expect(headings).toEqual([
+  expect(headings.map((heading) => heading.trim())).toEqual([
+    'Wednesday 6 January',
     'Is anything down?',
     'In one minute',
     'The stories',
@@ -28,6 +31,29 @@ test('today opens in order: the date, the player, what is down, one minute, the 
   await expect(page.getByText('Checked at 8:01 am.')).toBeVisible();
   await expect(page.getByText('Close on Tuesday, 5 January.')).toBeVisible();
   await expect(page.getByText("We left out 1 story we couldn't confirm.")).toBeVisible();
+});
+
+test('on a day with two editions, the brief comes first and points to the weekly review, and back', async ({
+  page,
+  open,
+}) => {
+  const other = { ...review, id: TODAY, kind: 'daily' as const, stories: 8, seconds: 307 };
+  await open('/', {
+    today: today({ also: [review] }),
+    answers: {
+      [`GET /api/editions/${review.id}`]: () => ({
+        json: { ...weekly(), edition: { ...weekly().edition, id: review.id, date: TODAY }, also: [other] },
+      }),
+    },
+  });
+  await expect(day(page)).toHaveText('Wednesday 6 January');
+  await expect(page.getByText("There's also the weekly review, 5 min.")).toBeVisible();
+  await page.getByRole('link', { name: 'the weekly review' }).click();
+  await expect(page).toHaveURL(`/archive/${review.id}`);
+  await expect(day(page)).toHaveText('Weekly review Wednesday 6 January');
+  await expect(view(page, 'Today')).toHaveAttribute('aria-current', 'true');
+  await page.getByRole('link', { name: "that day's brief" }).click();
+  await expect(page).toHaveURL('/');
 });
 
 test('the markets show each close and whose view each share is, and say it is not advice', async ({ page, open }) => {
@@ -181,9 +207,9 @@ test('moving to another screen puts the keyboard and the reader at its heading',
   await open();
   await page.keyboard.press('Tab');
   await expect(page.getByRole('link', { name: 'Skip to the page' })).toBeFocused();
-  await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Archive' }).click();
-  await expect(page.getByRole('heading', { level: 1, name: 'Archive' })).toBeFocused();
-  await expect(page).toHaveTitle('Archive - Daily News Brief');
+  await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Weekly reads' }).click();
+  await expect(page.getByRole('heading', { level: 1, name: 'Weekly reads' })).toBeFocused();
+  await expect(page).toHaveTitle('Weekly reads - Daily News Brief');
 });
 
 test('going back returns to the same place on the page', async ({ page, open }) => {
@@ -191,8 +217,8 @@ test('going back returns to the same place on the page', async ({ page, open }) 
   await open(`/#${TODAY}-02`);
   await story(page, 5).scrollIntoViewIfNeeded();
   const before = await page.evaluate(() => scrollY);
-  await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Archive' }).click();
-  await expect(page.getByRole('heading', { level: 1, name: 'Archive' })).toBeVisible();
+  await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Weekly reads' }).click();
+  await expect(page.getByRole('heading', { level: 1, name: 'Weekly reads' })).toBeVisible();
   await page.goBack();
   await expect.poll(() => page.evaluate(() => scrollY)).toBeCloseTo(before, -1);
 });

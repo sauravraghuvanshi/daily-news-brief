@@ -26,7 +26,7 @@ export default {
     box('send', [356, 638, 292, 154], { n: 5, title: 'Send it', who: 'Code', text: '<p>As a web push, signed with a key from Key Vault. Phones and browsers accept alerts from your app alone.</p>' }),
     words([24, 676, 290, 272], `<div class="phone"><h4>1:14</h4><div class="push"><b>OpenAI: Elevated errors and latency across several APIs</b>Since 1:12 PM. We’re investigating…</div><div class="push"><b>OpenAI: fixed</b>Elevated errors and latency across several APIs is over.</div></div>`),
     words([24, 960, 290, 70], 'A real outage, from 20 December 2026, replayed as a test. The alert took under three minutes.', 'soft'),
-    box('people', [686, 638, 290, 154], { n: 6, title: 'Listen to people too', who: 'Code', text: '<p>If two posts on Hacker News, or a busy one, say it’s down and its page doesn’t, the Status screen tells you. No alert.</p>' }),
+    box('people', [686, 638, 290, 154], { n: 6, title: 'Listen to people too', who: 'Code', text: '<p>If two posts on Hacker News, or a busy one, say it’s down and its page doesn’t, you’ll see that in Outages. No alert.</p>' }),
     box('day', [356, 844, 620, 172], {
       n: 7, title: 'Answer it every morning', who: 'Code',
       text: '<p>The first line of each brief, and the first thing you hear in the podcast:</p><p style="font:600 18px/1.4 Domine;margin-top:9px">“Nothing is down. All 11 services we checked are working.”</p><p class="soft">Or what’s broken, where, and since when.</p>',
@@ -44,7 +44,7 @@ export default {
   steps: [
     { say: 'Every three minutes, the app reads the official status page of each service.', on: ['all', 'read'], flow: ['a'] },
     { say: 'Eight formats become one, so every service can be compared.', on: ['same'], flow: ['b'] },
-    { say: 'A small problem stays on the Status screen. Only a serious one becomes an alert.', on: ['bad'], flow: ['c'] },
+    { say: 'A small problem stays in the app, under Outages. Only a serious one becomes an alert.', on: ['bad'], flow: ['c'] },
     { say: 'It respects your quiet hours, and it never floods your phone.', on: ['when'], flow: ['d'] },
     { say: 'Your phone gets one alert when the trouble starts, and one when it’s fixed.', on: ['send'], flow: ['e', 'f'] },
     { say: 'Status pages can be slow to admit a problem, so every 15 minutes it looks at what people report.', on: ['people'] },

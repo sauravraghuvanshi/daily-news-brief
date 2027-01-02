@@ -41,7 +41,7 @@ function took(seconds: number): string {
 export default function AboutPage() {
   const from = useLoad<About>('/api/about');
   return (
-    <Page title="About this brief" className="about">
+    <Page title="About this app" className="about">
       <Loaded from={from} wait="Getting the facts">
         {(about) => (
           <>

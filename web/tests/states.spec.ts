@@ -1,7 +1,7 @@
 /** The mornings that don't go to plan. An old edition must never pass for today's. */
 
 import { edition, me, today, TODAY } from './fixtures.ts';
-import { expect, sent, test } from './helpers.ts';
+import { day, expect, sent, test, view } from './helpers.ts';
 
 const yesterday = edition({ id: '2027-01-05' });
 const heading = 'The last edition Tuesday 5 January';
@@ -10,7 +10,7 @@ test('before it is due, yesterday is dated and today is promised', async ({ page
   const world = await open('/', {
     today: today({ state: 'waiting', edition: yesterday, expected: '2027-01-06T02:45:00Z' }),
   });
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText(heading);
+  await expect(day(page)).toHaveText(heading);
   await expect(page.getByText("Today's brief is due at 8:15 am.")).toBeVisible();
   await expect(page.getByText('Ready yesterday at 7:12 am.')).toBeVisible();
   await expect(page.getByRole('heading', { name: "That's the whole edition." })).toBeVisible();
@@ -18,7 +18,7 @@ test('before it is due, yesterday is dated and today is promised', async ({ page
   // The new one takes its place by itself.
   world.today = today();
   await page.clock.runFor(31_000);
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Wednesday 6 January');
+  await expect(day(page)).toHaveText('Wednesday 6 January');
 });
 
 test('a new edition does not move the page under someone who is reading', async ({ page, open }) => {
@@ -29,9 +29,9 @@ test('a new edition does not move the page under someone who is reading', async 
   world.today = today();
   await page.clock.runFor(31_000);
   await expect(page.getByText("Today's brief is ready.")).toBeInViewport();
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText(heading);
+  await expect(day(page)).toHaveText(heading);
   await page.getByRole('button', { name: 'Open it' }).click();
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Wednesday 6 January');
+  await expect(day(page)).toHaveText('Wednesday 6 January');
 });
 
 test('while it is being made, the step is said in plain words', async ({ page, open }) => {
@@ -43,14 +43,14 @@ test('while it is being made, the step is said in plain words', async ({ page, o
   await expect(
     page.getByText('It should be ready by 8:15 am. Below is the last one, from Tuesday 5 January.'),
   ).toBeVisible();
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText(heading);
+  await expect(day(page)).toHaveText(heading);
 });
 
 test('when it is late, the page says so', async ({ page, open }) => {
   await open('/', { today: today({ state: 'late', edition: yesterday, expected: '2027-01-06T02:00:00Z' }) });
   await expect(page.getByText("Today's brief is running late.")).toBeVisible();
   await expect(page.getByText('It was due at 7:30 am, and the app is still trying.')).toBeVisible();
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText(heading);
+  await expect(day(page)).toHaveText(heading);
 });
 
 test('when it failed, the owner can make it again', async ({ page, open }) => {
@@ -58,20 +58,37 @@ test('when it failed, the owner can make it again', async ({ page, open }) => {
     today: today({ state: 'failed', edition: yesterday, expected: '2027-01-06T00:30:00Z' }),
   });
   await expect(page.getByText("Today's brief didn't finish.")).toBeVisible();
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText(heading);
+  await expect(day(page)).toHaveText(heading);
   await page.getByRole('button', { name: "Make today's brief now" }).click();
   await expect.poll(() => sent(world, 'POST', '/api/build')).toEqual([{ kind: 'daily' }]);
+});
+
+test('the brief is never mixed up with a weekly review that is still to come', async ({ page, open }) => {
+  const expected = '2027-01-06T02:45:00Z';
+  const world = await open('/', { today: today({ state: 'waiting', expected, expects: 'weekly' }) });
+  await expect(page.getByText("This week's review is due at 8:15 am.")).toBeVisible();
+  await expect(page.getByText('Below is the last one')).toHaveCount(0);
+  world.today = today({ state: 'failed', expected, expects: 'weekly' });
+  await page.reload();
+  await page.getByRole('button', { name: "Make this week's review now" }).click();
+  await expect.poll(() => sent(world, 'POST', '/api/build')).toEqual([{ kind: 'weekly' }]);
+
+  // The owner can also ask for a day that was missed.
+  const building = { id: '2027-01-04', status: 'running' as const, now: 'Reading the sources', done: 1 };
+  world.today = today({ state: 'building', building, expects: 'daily' });
+  await page.reload();
+  await expect(page.getByText('Another edition is being made.')).toBeVisible();
 });
 
 test('on a day without a brief, the last one is still dated', async ({ page, open }) => {
   await open('/', { today: today({ edition: yesterday }) });
   await expect(page.getByText("There's no brief today.")).toBeVisible();
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText(heading);
+  await expect(day(page)).toHaveText(heading);
 });
 
 test('before the first brief, the page says when it comes', async ({ page, open }) => {
   await open('/', { today: today({ state: 'none', edition: null, expected: '2027-01-06T02:45:00Z' }) });
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('No brief yet');
+  await expect(page.getByRole('heading', { level: 2 })).toHaveText('No brief yet');
   await expect(page.getByText('The first one is due at 8:15 am.')).toBeVisible();
   await expect(page.getByRole('button', { name: "Make today's brief now" })).toBeVisible();
 });
@@ -90,7 +107,7 @@ test('an answer that fails can be tried again', async ({ page, open }) => {
   await expect(page.getByRole('alert')).toContainText(words);
   world.answers = {};
   await page.getByRole('button', { name: 'Try again' }).click();
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Wednesday 6 January');
+  await expect(day(page)).toHaveText('Wednesday 6 January');
 });
 
 test('someone signed out is told, and can sign in to the same screen', async ({ page, open }) => {
@@ -108,7 +125,7 @@ test('a redirect to the sign-in page counts as signed out too', async ({ page, o
   const world = await open();
   await expect(page.getByRole('article')).toHaveCount(8);
   world.answers['GET /api/editions'] = () => ({ status: 302, headers: { Location: 'https://login.example/' } });
-  await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Archive' }).click();
+  await view(page, 'Past days').click();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText("You've been signed out.");
 });
 
@@ -127,5 +144,5 @@ test('a reader of a brief with no profile is asked to come back', async ({ page,
 test('an address with nothing behind it leads back to today', async ({ page, open }) => {
   await open('/nothing-here');
   await page.getByRole('link', { name: "Go to today's brief" }).click();
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Wednesday 6 January');
+  await expect(day(page)).toHaveText('Wednesday 6 January');
 });

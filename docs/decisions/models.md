@@ -16,5 +16,5 @@
 deployed in the Data Zone instead. A deployment name can't include the word "Microsoft". The embedding and
 transcription models don't answer on the project's address, only on the resource's own.
 
-**What would change it.** A retirement date inside 60 days, which the app shows in About this brief, or
+**What would change it.** A retirement date inside 60 days, which the app shows in About this app, or
 a better result in the news test set.

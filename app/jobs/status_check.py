@@ -186,7 +186,7 @@ class StatusDesk:
                     continue
                 started = parse_stamp(incident["started"])
                 if first_look or (started and now - started > timedelta(hours=12)):
-                    # Already going when we first looked. It's on the Status screen, not an alert.
+                    # Already going when we first looked. It's in Outages, not an alert.
                     self._save(row["service"], incident, now, alerted=False)
                     continue
                 new.append((row, incident))

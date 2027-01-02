@@ -41,6 +41,17 @@ export function Page({ title, heading, lead, before, className = '', children }:
   );
 }
 
+/** The views of one section: what's new, what's past, and what the reader liked. */
+export const Views = ({ views }: { views: [name: string, to: string, current: 'page' | 'true' | false][] }) => (
+  <nav className="views" aria-label="What to show">
+    {views.map(([name, to, current]) => (
+      <Link key={name} to={to} aria-current={current || undefined}>
+        {name}
+      </Link>
+    ))}
+  </nav>
+);
+
 /** The way back to the screen above this one. */
 export const Back = ({ to, children }: { to: string; children: ReactNode }) => (
   <Link className="back" to={to}>

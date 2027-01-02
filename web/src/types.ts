@@ -13,6 +13,8 @@ export interface Me {
   set_up: boolean;
   timezone: string;
   learn_from_skips: boolean;
+  /** When the brief is ready, in words: "every day by 8:30 am". Missing in a copy saved by an older version. */
+  comes?: string;
 }
 
 export interface Source {
@@ -191,7 +193,7 @@ export interface Reads {
   finding: string;
 }
 
-/** A weekly list, as the archive shows it. */
+/** A weekly list, as Past weeks shows it. */
 export interface ReadsWeek {
   week: string;
   /** The first title of each group. */
@@ -201,10 +203,18 @@ export interface ReadsWeek {
   liked: number;
 }
 
+/** What the reader did with some stories. */
 export interface Marks {
   votes: Record<string, { vote: VoteValue; reason: Reason }>;
   saved: string[];
+}
+
+/** What comes with an edition. */
+export interface Around extends Marks {
+  /** Where the reader stopped listening. */
   position: number;
+  /** What else came out that day, such as the weekly review. Missing in a copy saved by an older version. */
+  also?: EditionRow[];
 }
 
 export interface Progress {
@@ -224,17 +234,19 @@ export interface CatchUp {
 
 export type TodayState = 'setup' | 'ready' | 'waiting' | 'building' | 'late' | 'failed' | 'none';
 
-export interface Today extends Marks {
+export interface Today extends Around {
   state: TodayState;
   edition: Edition | null;
   status: { text: string; checked: string; level: Level };
+  /** When the one that isn't here yet is due, and which one it is. */
   expected: string | null;
+  expects?: Edition['kind'] | '';
   building: Progress | null;
   notice: string;
   catch_up: CatchUp | null;
 }
 
-export interface PastEdition extends Marks {
+export interface PastEdition extends Around {
   state: 'ready';
   edition: Edition;
 }
@@ -246,6 +258,13 @@ export interface EditionRow {
   headlines: string[];
   stories: number;
   seconds: number;
+}
+
+/** A liked story, whole, because it outlives its edition. */
+export interface LikedStory extends Story {
+  edition: string;
+  /** False once its edition has gone. */
+  here: boolean;
 }
 
 export interface FoundStory {

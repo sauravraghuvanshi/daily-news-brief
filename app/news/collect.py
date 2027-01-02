@@ -1,7 +1,7 @@
 """Gather what every source published since the last edition.
 
 Each source is asked only for what changed. One that fails is skipped and tried again next time,
-and its health is kept so that About this brief can show it.
+and its health is kept so that About this app can show it.
 """
 
 from __future__ import annotations

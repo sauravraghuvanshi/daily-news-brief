@@ -1,52 +1,20 @@
-/** Past editions and weekly lists, ten to a page, the stories the reader liked, and a search through every story. */
+/** The past days that are kept, ten to a page, and a search through every story. */
 
 import { useState, type FormEvent } from 'react';
 import { duration, longDay } from '../lib/dates.ts';
 import { useLoad } from '../lib/load.ts';
-import { go, Link, place } from '../lib/router.tsx';
-import { useStore } from '../lib/store.ts';
+import { go, Link } from '../lib/router.tsx';
 import type { EditionRow, FoundStory, Page as PageOf } from '../types.ts';
-import { Loaded, Page, Pages } from '../ui/parts.tsx';
+import { Loaded, Pages } from '../ui/parts.tsx';
 import { Prose } from '../ui/prose.tsx';
-import { Weeks } from './weeks.tsx';
 import '../styles/pages.css';
 
-export default function ArchivePage() {
-  const search = useStore(place, (p) => p.search);
-  const query = new URLSearchParams(search);
-  const words = query.get('q')?.trim() ?? '';
-  const page = Number(query.get('page')) || 1;
-  const liked = query.has('liked');
-  const reads = query.has('reads');
+export default function Days({ words, page }: { words: string; page: number }) {
   return (
-    <Page
-      title="Archive"
-      lead="Every edition, its podcast, each week's reads and the stories you like stay here for a year."
-    >
+    <>
       <SearchBox key={words} words={words} />
-      {!words && (
-        <nav className="views" aria-label="What to show">
-          <Link to="/archive" aria-current={liked || reads ? undefined : 'page'}>
-            Editions
-          </Link>
-          <Link to="/archive?reads=1" aria-current={reads ? 'page' : undefined}>
-            Weekly reads
-          </Link>
-          <Link to="/archive?liked=1" aria-current={liked ? 'page' : undefined}>
-            Liked stories
-          </Link>
-        </nav>
-      )}
-      {words ? (
-        <Found words={words} page={page} />
-      ) : liked ? (
-        <Liked page={page} />
-      ) : reads ? (
-        <Weeks page={page} address={(n) => `/archive?reads=1&page=${n}`} />
-      ) : (
-        <Editions page={page} />
-      )}
-    </Page>
+      {words ? <Found words={words} page={page} /> : <Past page={page} />}
+    </>
   );
 }
 
@@ -54,7 +22,7 @@ function SearchBox({ words }: { words: string }) {
   const [text, setText] = useState(words);
   function search(event: FormEvent) {
     event.preventDefault();
-    go(text.trim() ? `/archive?q=${encodeURIComponent(text.trim())}` : '/archive');
+    go(text.trim() ? `/?q=${encodeURIComponent(text.trim())}` : '/?past=1');
   }
   return (
     <form className="ask-row search" role="search" onSubmit={search}>
@@ -73,10 +41,11 @@ function SearchBox({ words }: { words: string }) {
   );
 }
 
-function Editions({ page }: { page: number }) {
-  const from = useLoad<PageOf<EditionRow>>(`/api/editions?page=${page}`);
+/** Every day but the newest, which Today shows. */
+function Past({ page }: { page: number }) {
+  const from = useLoad<PageOf<EditionRow>>(`/api/editions?past=true&page=${page}`);
   return (
-    <Loaded from={from} wait="Getting past editions">
+    <Loaded from={from} wait="Getting the past days">
       {(found) =>
         found.items.length ? (
           <>
@@ -102,10 +71,10 @@ function Editions({ page }: { page: number }) {
                 </li>
               ))}
             </ul>
-            <Pages page={found.page} pages={found.pages} address={(n) => `/archive?page=${n}`} />
+            <Pages page={found.page} pages={found.pages} address={(n) => `/?past=1&page=${n}`} />
           </>
         ) : (
-          <p className="empty">There are no editions yet. Each one will be kept here.</p>
+          <p className="empty">Nothing here yet. Each day's brief stays here for a year.</p>
         )
       }
     </Loaded>
@@ -122,34 +91,16 @@ function Found({ words, page }: { words: string; page: number }) {
             {found.total === 0
               ? `No story mentions “${words}”.`
               : `${found.total === 1 ? 'One story' : `${found.total} stories`} for “${words}”.`}{' '}
-            <Link to="/archive">Show all editions</Link>
+            <Link to="/?past=1">Show all past days</Link>
           </p>
           <Stories stories={found.items} />
           <Pages
             page={found.page}
             pages={found.pages}
-            address={(n) => `/archive?q=${encodeURIComponent(words)}&page=${n}`}
+            address={(n) => `/?q=${encodeURIComponent(words)}&page=${n}`}
           />
         </>
       )}
-    </Loaded>
-  );
-}
-
-function Liked({ page }: { page: number }) {
-  const from = useLoad<PageOf<FoundStory>>(`/api/editions?liked=true&page=${page}`);
-  return (
-    <Loaded from={from} wait="Getting the stories you liked">
-      {(found) =>
-        found.items.length ? (
-          <>
-            <Stories stories={found.items} />
-            <Pages page={found.page} pages={found.pages} address={(n) => `/archive?liked=1&page=${n}`} />
-          </>
-        ) : (
-          <p className="empty">Nothing yet. Tap Like under a story, and you'll find it here.</p>
-        )
-      }
     </Loaded>
   );
 }

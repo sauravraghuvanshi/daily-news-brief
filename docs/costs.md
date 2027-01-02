@@ -77,5 +77,5 @@ on top, because the app can't turn it off.
 
 ## Keep this true
 
-The app shows this month's cost in **About this brief**, from `config/prices.yaml`. Azure's bill is always the truth. When
+The app shows this month's cost in **About this app**, from `config/prices.yaml`. Azure's bill is always the truth. When
 a price changes, update that file and its date.

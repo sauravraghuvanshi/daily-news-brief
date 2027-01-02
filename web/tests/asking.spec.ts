@@ -140,7 +140,7 @@ test('a like made by voice shows on the story', async ({ page, open }) => {
   await expect.poll(() => page.evaluate(() => window.talk.sent.length)).toBe(1);
 
   // Leaving the screen ends the talk.
-  await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Today' }).click();
+  await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Daily brief' }).click();
   await expect(story(page, 2).getByRole('button', { name: 'Liked, story 2', exact: true })).toBeVisible();
   await expect.poll(() => page.evaluate(() => window.talk.micOn())).toBe(false);
   await expect.poll(() => sent(world, 'POST', '/api/live/talk1/end')).toHaveLength(1);

@@ -188,7 +188,7 @@ class Run:
             return {"stories": [s for s in results if s], "dropped": room.dropped}
 
         written = await self.step("stories", f"Writing and checking {len(chosen['events'])} stories", write)
-        # About this brief shows what was left out, and why.
+        # About this app shows what was left out, and why.
         self.state["dropped"] = [*written["dropped"], *chosen["dropped"]][:20]
         corrections = await self.step(
             "corrections",
@@ -459,7 +459,7 @@ class Run:
 
 
 def in_words(problem: Exception) -> str:
-    """What About this brief says. The log has the details."""
+    """What About this app says. The log has the details."""
     if isinstance(problem, NothingToPublish):
         return "No story passed its checks, so there was nothing to publish."
     if isinstance(problem, ModelFailed):

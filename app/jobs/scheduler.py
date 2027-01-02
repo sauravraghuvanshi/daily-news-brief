@@ -312,7 +312,7 @@ class Scheduler:
         self._start(self._housekeeping(profile, day))
 
     async def _housekeeping(self, profile: Profile, day: date) -> None:
-        """Test the sources, check the models once a month, and drop rows older than a year.
+        """Test the sources, check the models once a month, and drop what's older than a year.
         On Saturdays, also look for a pattern in the votes."""
         from ..news.collect import Collector
 
@@ -320,13 +320,11 @@ class Scheduler:
         await retirements.check(self.fetcher, self.blobs, now)
         await Collector(self.fetcher, self.blobs, self.tables).run(profile, now - timedelta(days=1), now)
         await asyncio.to_thread(shelf.forget_old, self.blobs, self.tables, day)
-        old = (day - timedelta(days=365)).isoformat()
-        for table in ("stories", "usage"):
-            for row in await asyncio.to_thread(self.tables.rows, table, "", "", old):
-                part = row.get("edition") or row["at"][:10]
-                key = row.get("id") or row.get("key", "")
-                if key:
-                    await asyncio.to_thread(self.tables.delete, table, part, key)
+        await asyncio.to_thread(library.forget_old, self.tables, day)
+        old = library.oldest(day.isoformat())
+        for row in await asyncio.to_thread(self.tables.rows, "usage", "", "", old):
+            if row.get("key"):
+                await asyncio.to_thread(self.tables.delete, "usage", row["at"][:10], row["key"])
         for row in await asyncio.to_thread(self.tables.rows, "incidents"):
             if row.get("ended") and row["ended"] < old and row.get("service"):
                 await asyncio.to_thread(self.tables.delete, "incidents", row["service"], row["id"])

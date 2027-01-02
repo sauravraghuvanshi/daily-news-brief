@@ -1,7 +1,7 @@
 # Decisions
 
 One short record for each choice that matters: the options, the pick, the reason, and what would change
-it. They were made from 23 to 30 December 2026, from live tests in an Azure subscription in India.
+it. They were made from 23 December 2026 to 2 January 2027, from live tests in an Azure subscription in India.
 
 | Choice | Pick |
 |---|---|
@@ -19,6 +19,7 @@ it. They were made from 23 to 30 December 2026, from live tests in an Azure subs
 | [Pipeline](pipeline.md) | GitHub Actions with a short-lived token |
 | [News sources](news-sources.md) | About 140 feeds and pages, within each site's rules |
 | [Stocks to watch](markets.md) | What named analysts say, never advice |
+| [Sections and their names](sections.md) | Daily brief and Weekly reads, each with what's new, what's past and what you liked |
 | [Weekly reads](reads.md) | About 25 a week in a place of their own, and a podcast only when asked for |
 | [Spending limits](spending.md) | The app gives things up in order, and the brief goes last |
 
@@ -33,4 +34,6 @@ it. They were made from 23 to 30 December 2026, from live tests in an Azure subs
 - For a reader who follows a stock market, the brief also reports what named analysts say about shares. The spec had only
   the market close. See [Stocks to watch](markets.md).
 - Weekly reads are new. The spec had no reading list. See [Weekly reads](reads.md).
+- Some screens have clearer names, and Archive is now part of the daily brief. A story you like stays for good, where the
+  spec had only a vote. See [Sections and their names](sections.md).
 - `scripts/preflight.py --table` prints the region table, so there's no separate script for it.

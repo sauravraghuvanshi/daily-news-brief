@@ -20,7 +20,8 @@ from .store.blobs import Blobs, read_json, write_json
 
 NAME = "profile/profile.json"
 Profile = dict[str, Any]
-DAYS = ("mon", "tue", "wed", "thu", "fri", "sat", "sun")
+DAY_NAMES = {"mon": "Monday", "tue": "Tuesday", "wed": "Wednesday", "thu": "Thursday", "fri": "Friday", "sat": "Saturday", "sun": "Sunday"}  # fmt: skip
+DAYS = tuple(DAY_NAMES)
 
 
 class BadProfile(ValueError):
@@ -130,6 +131,21 @@ def describe(profile: Profile) -> str:
 
 def edition_days(profile: Profile) -> set[int]:
     return {DAYS.index(d) for d in profile["schedule"]["edition_days"]}
+
+
+def comes(profile: Profile) -> str:
+    """When the brief is ready, in words: "every day by 8:30 am". Nothing while it's paused."""
+    days = sorted(edition_days(profile))
+    if not days:
+        return ""
+    names = [DAY_NAMES[DAYS[d]] for d in days]
+    often = f"on {' and '.join(filter(None, (', '.join(names[:-1]), names[-1])))}"
+    if len(days) == 7:
+        often = "every day"
+    elif days == [0, 1, 2, 3, 4]:
+        often = "every weekday"
+    ready = clock(profile["schedule"]["ready_by"])
+    return f"{often} by {ready.hour % 12 or 12}:{ready:%M} {'am' if ready.hour < 12 else 'pm'}"
 
 
 def last_edition_day(profile: Profile, day: Any) -> Any:

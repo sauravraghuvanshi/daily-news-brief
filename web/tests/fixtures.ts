@@ -31,6 +31,7 @@ export const me = (change: Partial<Me> = {}): Me => ({
   set_up: true,
   timezone: 'Asia/Kolkata',
   learn_from_skips: true,
+  comes: 'every day by 7:30 am',
   ...change,
 });
 
@@ -361,7 +362,11 @@ export function edition(change: Partial<Edition> = {}): Edition {
   };
 }
 
-const marks = { votes: {}, saved: [], position: 0 };
+const marks = { votes: {}, saved: [], position: 0, also: [] };
+
+/** Votes that like some of today's stories, by number. */
+export const liked = (...numbers: number[]): Today['votes'] =>
+  Object.fromEntries(numbers.map((n) => [`${TODAY}-0${n}`, { vote: 'like', reason: '' }]));
 
 export const today = (change: Partial<Today> = {}): Today => ({
   state: 'ready',
@@ -372,6 +377,7 @@ export const today = (change: Partial<Today> = {}): Today => ({
     level: 'minor',
   },
   expected: null,
+  expects: '',
   building: null,
   notice: '',
   catch_up: null,
@@ -407,6 +413,16 @@ export function weekly(): PastEdition {
   return { state: 'ready', edition: full, ...marks };
 }
 
+/** A weekly review, as the other edition of a day. */
+export const review = {
+  id: '2027-01-06-weekly',
+  date: TODAY,
+  kind: 'weekly' as const,
+  headlines: [],
+  stories: 5,
+  seconds: 312,
+};
+
 export const editions = Array.from({ length: 23 }, (_, i) => {
   const day = new Date(Date.UTC(2027, 0, 6 - i)).toISOString().slice(0, 10);
   const kind = i % 6 === 4 ? ('weekly' as const) : ('daily' as const);
@@ -419,7 +435,6 @@ export const editions = Array.from({ length: 23 }, (_, i) => {
     headlines: written.slice(from, from + 3).map((s) => s.headline),
     stories: kind === 'weekly' ? 5 : 8,
     seconds: i === 3 ? 0 : 290 + i * 7,
-    story: '',
   };
 });
 
@@ -713,7 +728,7 @@ const feed = (id: string, name: string, topic: string, change: Partial<Taste['so
   ...change,
 });
 
-/** The lists that are kept, each as the archive shows it. */
+/** The lists that are kept, each as Past weeks shows it. */
 export const weeks = (): PageOf<ReadsWeek> => ({
   items: [
     {
@@ -881,7 +896,7 @@ export const about = (): About => ({
       {
         what: 'Example Bank opens its lending API to outside developers',
         reason: 'We saw it, but other stories scored higher.',
-        fix: 'Follow the company or topic in My taste, if you want more like it.',
+        fix: 'Follow the company or topic in Interests, if you want more like it.',
         url: 'https://example-times.example/example-bank-api',
       },
     ],

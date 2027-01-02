@@ -38,9 +38,9 @@ feed. The app reads it there. It never tries to get past a bot check.
 
 **When a place stays empty.** The job runs again at 10:00, and only fills the places that the first run left empty.
 
-**Past weeks stay.** Every list stays for a year with its podcasts, under **Past weeks** at the top of the page and in
-**Archive**. At first the only way to an older list was a link below the last read. Its reader never saw it, and thought
-that last week's list was lost.
+**Past weeks stay.** Every list stays for a year with its podcasts, under **Past weeks** at the top of the page. At first
+the only way to an older list was a link below the last read. Its reader never saw it, and thought that last week's list
+was lost. The daily brief now has the same shape: see [Sections and their names](sections.md).
 
 **Liked means kept.** A read you like stays for good, with our summary, its link and its podcast. The article itself stays
 with its publisher, so a page that's taken down is gone.

@@ -71,12 +71,12 @@ resource site 'Microsoft.Web/sites@2023-12-01' = {
       APPLICATIONINSIGHTS_CONNECTION_STRING: appInsights.properties.ConnectionString
       APP_BASE_URL: siteUrl
       AZURE_CLIENT_ID: appClientId
-      DEFENDER_FOR_CLOUD: defenderForCloud ? 'true' : 'false' // so About this brief shows its cost
+      DEFENDER_FOR_CLOUD: defenderForCloud ? 'true' : 'false' // so About this app shows its cost
       FOUNDRY_ENDPOINT: foundryEndpoint
       FOUNDRY_PROJECT_ENDPOINT: foundryProjectEndpoint
       KEY_VAULT_NAME: vaultName
       OWNER_OBJECT_ID: ownerObjectId
-      PRIVATE_NETWORK: empty(subnetId) ? 'false' : 'true' // so About this brief shows the right cost
+      PRIVATE_NETWORK: empty(subnetId) ? 'false' : 'true' // so About this app shows the right cost
       STORAGE_ACCOUNT_NAME: storageName
       OVERRIDE_USE_MI_FIC_ASSERTION_CLIENTID: signInClientId
       SCM_DO_BUILD_DURING_DEPLOYMENT: 'true'

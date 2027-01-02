@@ -305,8 +305,9 @@ h3 {
     margin-inline: auto;
   }
 
+  /* Longer names get more of the width, so all five fit a small phone. */
   .nav li {
-    flex: 1;
+    flex: 1 1 auto;
   }
 
   .nav li a {
@@ -315,6 +316,8 @@ h3 {
     align-content: center;
     gap: 0.125rem;
     height: min(3.75rem, 76px);
+    padding-inline: 0.125rem;
+    text-align: center;
     font-size: min(0.8125rem, 17px);
     line-height: 1.2;
     color: var(--soft);

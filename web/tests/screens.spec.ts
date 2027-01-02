@@ -1,9 +1,9 @@
-/** The quieter screens: status, archive, my taste, voices and about. */
+/** The quieter screens: outages, past days, liked stories, interests, voices and about. */
 
-import { samples, TODAY } from './fixtures.ts';
-import { expect, sent, story, test } from './helpers.ts';
+import { liked, samples, TODAY } from './fixtures.ts';
+import { day, expect, sent, story, test, view } from './helpers.ts';
 
-test('status lists every service, worst first, and never ticks one it could not check', async ({ page, open }) => {
+test('outages lists every service, worst first, and never ticks one it could not check', async ({ page, open }) => {
   const world = await open('/status');
   const rows = page.locator('.service');
   await expect(rows).toHaveCount(7);
@@ -29,72 +29,109 @@ test('status lists every service, worst first, and never ticks one it could not 
   await expect.poll(looks).toBeGreaterThan(before);
 });
 
-test('the archive shows ten editions to a page', async ({ page, open }) => {
-  await open('/archive');
+test('past days shows every day but today, ten to a page', async ({ page, open }) => {
+  await open('/');
+  await view(page, 'Past days').click();
   const list = page.locator('.editions > li');
   await expect(list).toHaveCount(10);
+  await expect(list.first()).toContainText('Tuesday 5 January');
+  await expect(view(page, 'Past days')).toHaveAttribute('aria-current', 'page');
   await expect(page.getByText('Page 1 of 3')).toBeVisible();
   await expect(page.getByRole('link', { name: 'Previous page' })).toHaveCount(0);
   await page.getByRole('link', { name: 'Next page' }).click();
   await expect(page.getByText('Page 2 of 3')).toBeVisible();
+  // A page that's already loaded starts at its first day too, not where the button was.
+  await page.getByRole('link', { name: 'Previous page' }).click();
+  await expect(page.getByText('Page 1 of 3')).toBeVisible();
+  await expect.poll(() => page.evaluate(() => scrollY)).toBe(0);
   await page.getByRole('link', { name: 'Next page' }).click();
-  await expect(list).toHaveCount(3);
+  await page.getByRole('link', { name: 'Next page' }).click();
+  await expect(page.getByText('Page 3 of 3')).toBeVisible();
+  await expect(list).toHaveCount(2);
   await expect(page.getByRole('link', { name: 'Next page' })).toHaveCount(0);
 });
 
-test('an edition from the archive is clearly dated, and plays', async ({ page, open }) => {
-  await open('/archive');
+test('a past day is clearly dated, and plays', async ({ page, open }) => {
+  await open('/?past=1');
   await page.getByRole('link', { name: /^Tuesday 5 January/ }).click();
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('From the archive Tuesday 5 January');
+  await expect(day(page)).toHaveText('Tuesday 5 January');
+  await expect(page).toHaveTitle('Tuesday 5 January - Daily News Brief');
+  await expect(view(page, 'Past days')).toHaveAttribute('aria-current', 'true');
+  await expect(view(page, 'Today')).not.toHaveAttribute('aria-current');
   await expect(page.getByText("You're done for today.")).toHaveCount(0);
   await expect(page.getByRole('slider', { name: 'Place in the episode' })).toBeVisible();
 });
 
 test('search finds stories and opens them where they are', async ({ page, open }) => {
-  await open('/archive');
+  await open('/?past=1');
   await page.getByRole('searchbox', { name: 'Search every story' }).fill('star map');
   await page.getByRole('button', { name: 'Search' }).click();
   await expect(page.getByText('One story for “star map”.')).toBeVisible();
   await page.getByRole('link', { name: /^A 400-year-old star map/ }).click();
   await expect(story(page, 8)).toBeInViewport();
 
-  await page.goto('/archive?q=zebra');
+  await page.goto('/?q=zebra');
   await expect(page.getByText('No story mentions “zebra”.')).toBeVisible();
+  await page.getByRole('link', { name: 'Show all past days' }).click();
+  await expect(page.locator('.editions > li')).toHaveCount(10);
 });
 
-test('the stories the reader liked have their own list in the archive', async ({ page, open }) => {
-  const world = await open('/archive');
-  await expect(page.getByText('stay here for a year')).toBeVisible();
-  await page.getByRole('link', { name: 'Liked stories' }).click();
-  await expect(page.getByText('Nothing yet. Tap Like under a story')).toBeVisible();
+test('a liked story is kept whole, in a list of its own', async ({ page, open }) => {
+  const world = await open('/?liked=1');
+  await expect(page.getByText('Nothing yet. Tap Like under a story, and it stays here for good.')).toBeVisible();
 
-  world.today = { ...world.today, votes: { [`${TODAY}-02`]: { vote: 'like', reason: '' } } };
-  await page.goto('/archive?liked=1');
-  await expect(page.getByRole('link', { name: 'Liked stories' })).toHaveAttribute('aria-current', 'page');
-  await page.getByRole('link', { name: /^Example Cloud ends free outbound data/ }).click();
+  world.today = { ...world.today, votes: liked(2, 3) };
+  await page.reload();
+  await expect(page.getByText('2 stories, kept for good.')).toBeVisible();
+  const first = page.getByRole('article', { name: /^Example Cloud ends free outbound data/ });
+  await expect(first).toContainText('Wednesday 6 January. Cloud services');
+  await expect(first).toContainText('Why it matters');
+  await expect(first.getByRole('list', { name: 'Sources' }).getByRole('link')).toHaveCount(2);
+
+  // Its day is one tap away, for as long as that's kept. The story stays either way.
+  const last = page.getByRole('article', { name: /^Example Git couldn't run builds/ });
+  await expect(last.getByRole('link', { name: /^That day/ })).toHaveCount(0);
+  await first.getByRole('button', { name: /^Liked, Example Cloud ends/ }).click();
+  await expect(first.getByRole('button', { name: /^Like, Example Cloud ends/ })).toBeVisible();
+  await expect.poll(() => sent(world, 'DELETE', `/api/votes/${TODAY}-02`)).toHaveLength(1);
+  await first.getByRole('link', { name: /^That day, Wednesday 6 January/ }).click();
   await expect(page).toHaveURL(`/archive/${TODAY}#${TODAY}-02`);
+  await expect(story(page, 2)).toBeInViewport();
 });
 
-test('the archive keeps every weekly list too', async ({ page, open }) => {
+test('a story liked a moment ago is in the list at once', async ({ page, open }) => {
+  await open('/?liked=1');
+  await expect(page.getByText('Nothing yet.')).toBeVisible();
+  await view(page, 'Today').click();
+  await story(page, 2).getByRole('button', { name: 'Like, story 2', exact: true }).click();
+  await expect(story(page, 2).getByRole('button', { name: 'Liked, story 2', exact: true })).toBeVisible();
+  await view(page, 'Liked stories').click();
+  await expect(page.getByText('One story, kept for good.')).toBeVisible({ timeout: 4000 });
+});
+
+test('old links to the archive still lead to what they showed', async ({ page, open }) => {
   await open('/archive');
-  await page.getByRole('navigation', { name: 'What to show' }).getByRole('link', { name: 'Weekly reads' }).click();
-  await expect(page).toHaveURL('/archive?reads=1');
-  const lists = page.locator('.editions > li');
-  await expect(lists).toHaveCount(2);
-  await expect(lists.first()).toContainText('Saturday 2 January');
-  await expect(lists.first()).toContainText('5 reads, one podcast, 1 liked');
-  await lists.last().getByRole('link').click();
-  await expect(page).toHaveURL('/reads?week=2026-12-26');
+  await expect(page).toHaveURL('/?past=1');
+  await expect(page.locator('.editions > li')).toHaveCount(10);
+  for (const [old, now] of [
+    ['/archive?page=2', '/?page=2&past=1'],
+    ['/archive?liked=1', '/?liked=1'],
+    ['/archive?q=star%20map', '/?q=star+map'],
+    ['/archive?reads=1', '/reads?past=1'],
+  ] as const) {
+    await page.goto(old);
+    await expect(page).toHaveURL(now);
+  }
 });
 
 test('a weekly review says what changed and what to watch', async ({ page, open }) => {
   await open('/archive/2027-01-02-weekly');
-  await expect(page.getByRole('heading', { level: 1 })).toContainText('Weekly review');
+  await expect(day(page)).toHaveText('Weekly review Saturday 2 January');
   await expect(story(page, 1)).toContainText('What changed Two more outlets have confirmed it');
   await expect(story(page, 1)).toContainText('What to watch The company says it will answer questions');
 });
 
-test('my taste says what was learned, and lets the reader pause or delete it', async ({ page, open }) => {
+test('interests says what was learned, and lets the reader pause or delete it', async ({ page, open }) => {
   const world = await open('/taste');
   const learned = page.getByRole('region', { name: "What we've learned" });
   await expect(learned.getByText('You like Cloud services (5 likes).')).toBeVisible();

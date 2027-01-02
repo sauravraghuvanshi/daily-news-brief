@@ -27,7 +27,7 @@ export default {
       text: '<div class="math">likes + 1<u>likes + dislikes + 2</u></div><p>Nothing changes until three votes are about the same thing. After 30 days, a vote counts for half.</p>',
     }),
     box('score', [684, 456, 292, 168], { n: 4, title: 'Add it to the score', who: 'Code', text: '<p>Taste is 15% of every story’s score. The rest is relevance, importance, how many outlets have it, and how fresh it is.</p>' }),
-    box('editor', [354, 456, 292, 168], { n: 5, title: 'Tell the Editor', who: 'gpt-6.2-sol', text: '<p>In the words you see in My taste, such as “You like agents (4 likes).” It takes one story more of that, and one fewer of what you dislike.</p>' }),
+    box('editor', [354, 456, 292, 168], { n: 5, title: 'Tell the Editor', who: 'gpt-6.2-sol', text: '<p>In the words you see in Interests, such as “You like agents (4 likes).” It takes one story more of that, and one fewer of what you dislike.</p>' }),
     box('next', [24, 456, 292, 168], {
       n: 6, title: 'The next brief changes',
       text: `<p class="soft">The same day’s news in a test, before and after four likes and four dislikes</p>${change('AI agents', 1, 2)}${change('Markets', 1, 0)}`,

@@ -117,7 +117,7 @@ test('sound carries on to other screens, with a small player at the bottom', asy
   await page.getByRole('button', { name: /^Story 2:/ }).click();
   await expect.poll(async () => (await sound(page)).time).toBeGreaterThan(58.2);
   await expect(page.locator('.dock')).toHaveCount(0);
-  await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Archive' }).click();
+  await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Outages' }).click();
   await expect(page.locator('.dock')).toContainText('2 Example Cloud ends free outbound data');
   const { time, paused } = await sound(page);
   expect(paused).toBe(false);

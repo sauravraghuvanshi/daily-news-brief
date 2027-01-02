@@ -3,7 +3,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import type { Page } from '@playwright/test';
 import type { World } from './fake.ts';
-import { catchUp, edition, me, today, TODAY } from './fixtures.ts';
+import { catchUp, edition, liked, me, today, TODAY } from './fixtures.ts';
 import { expect, story, test } from './helpers.ts';
 import { pretendToTalk, tell } from './talk-fake.ts';
 
@@ -52,7 +52,7 @@ const screens: Screen[] = [
     path: '/',
     world: () => ({ answers: { 'GET /api/me': () => ({ status: 401, json: { message: 'No' } }) } }),
   },
-  { name: 'status', path: '/status' },
+  { name: 'outages', path: '/status' },
   {
     name: 'ask, with an answer',
     path: '/ask?q=How%20much%20does%20it%20cost%3F',
@@ -75,11 +75,11 @@ const screens: Screen[] = [
       );
     },
   },
-  { name: 'archive', path: '/archive' },
-  { name: 'an edition from the archive', path: '/archive/2027-01-02-weekly' },
+  { name: 'past days', path: '/?past=1' },
+  { name: 'one past day', path: '/archive/2027-01-02-weekly' },
   { name: 'more', path: '/more' },
   {
-    name: 'my taste, with a topic and a source open',
+    name: 'interests, with a topic and a source open',
     path: '/taste',
     act: async (page) => {
       await page.getByRole('button', { name: /^AI models and labs 3 sources/ }).click();
@@ -89,11 +89,10 @@ const screens: Screen[] = [
     },
   },
   {
-    name: 'archive, with liked stories',
-    path: '/archive?liked=1',
-    world: () => ({ today: today({ votes: { [`${TODAY}-02`]: { vote: 'like', reason: '' } } }) }),
+    name: 'liked stories',
+    path: '/?liked=1',
+    world: () => ({ today: today({ votes: liked(2, 3) }) }),
   },
-  { name: 'archive, with weekly reads', path: '/archive?reads=1' },
   { name: 'weekly reads, past weeks', path: '/reads?past=1' },
   {
     name: 'weekly reads, with everything open',
@@ -165,8 +164,8 @@ test('nothing is wider than a small phone, even with text at twice the size', as
   await page.addInitScript(() => {
     addEventListener('DOMContentLoaded', () => (document.documentElement.style.fontSize = '200%'));
   });
-  await open('/');
-  const paths = ['/', '/status', '/ask', '/archive', '/reads', '/reads?past=1', '/taste', '/saved', '/settings', '/voices', '/about'];
+  await open('/', { today: today({ votes: liked(2, 3) }) });
+  const paths = ['/', '/?past=1', '/?liked=1', '/status', '/ask', '/reads', '/reads?past=1', '/taste', '/saved', '/settings', '/voices', '/about'];
   for (const path of paths) {
     await page.goto(path);
     await expect(page.locator('.loading')).toHaveCount(0);
@@ -177,15 +176,15 @@ test('nothing is wider than a small phone, even with text at twice the size', as
 
 test('what a finger touches is at least 44 pixels tall', async ({ page, open }, info) => {
   test.skip(info.project.name !== 'phone', 'Only phones are touched.');
-  await open('/');
-  const paths = ['/', '/status', '/ask', '/archive', '/reads', '/reads?past=1', '/more', '/taste', '/saved', '/settings', '/voices'];
+  await open('/', { today: today({ votes: liked(2, 3) }) });
+  const paths = ['/', '/?past=1', '/?liked=1', '/status', '/ask', '/reads', '/reads?past=1', '/more', '/taste', '/saved', '/settings', '/voices'];
   for (const path of paths) {
     await page.goto(path);
     await expect(page.locator('.loading')).toHaveCount(0);
     const small = await page.evaluate(() =>
       [
         ...document.querySelectorAll<HTMLElement>(
-          'button, select, input, textarea, .nav a, .minute a, .sources a, .editions a, .more a, .read-acts a, .older a, .button',
+          'button, select, input, textarea, .nav a, .views a, .minute a, .sources a, .editions a, .more a, .act, .older a, .button',
         ),
       ]
         .filter((element) => element.offsetParent && !element.closest('.tick, .days, p'))
@@ -194,4 +193,24 @@ test('what a finger touches is at least 44 pixels tall', async ({ page, open }, 
     );
     expect(small, path).toEqual([]);
   }
+});
+
+test('the names in the bottom bar fit a small phone, each on one line', async ({ page, open }, info) => {
+  test.skip(info.project.name !== 'phone', 'Laptops have a list at the side.');
+  await page.setViewportSize({ width: 320, height: 640 });
+  await open('/');
+  const links = page.getByRole('navigation', { name: 'Main' }).getByRole('link').filter({ visible: true });
+  await expect(links).toHaveText(['Daily brief', 'Weekly reads', 'Outages', 'Ask', 'More']);
+  const tight = await links.evaluateAll((all) =>
+    all
+      .map((link) => {
+        const words = document.createRange();
+        words.selectNodeContents(link.lastChild ?? link);
+        const [line, another] = words.getClientRects();
+        const box = link.getBoundingClientRect();
+        return !line || another || line.left < box.left || line.right > box.right ? link.textContent : '';
+      })
+      .filter(Boolean),
+  );
+  expect(tight).toEqual([]);
 });

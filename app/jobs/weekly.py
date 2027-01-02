@@ -224,7 +224,7 @@ class WeeklyCheck:
             )
         else:
             item.reason = "We saw it, but other stories scored higher."
-            item.fix = "Follow the company or topic in My taste, if you want more like it."
+            item.fix = "Follow the company or topic in Interests, if you want more like it."
 
     async def _on_our_sites(self, event: Event) -> Item | None:
         """A busy feed holds only a day or two, so ask a search that sees nothing but our sources."""

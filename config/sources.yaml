@@ -195,7 +195,7 @@ check_sources:
 # kind   which reader understands the format. See app/news/sources/status.py
 # urls   what the app reads
 # page   what a person sees when they tap the service
-# note   shown on the Status screen when the answer has a limit worth knowing
+# note   shown in Outages when the answer has a limit worth knowing
 # skip_parts  parts to ignore. Cloudflare lists every city, and some are always being moved
 # words  names people use for it, for "People are reporting problems"
 status_pages:

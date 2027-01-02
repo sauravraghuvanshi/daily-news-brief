@@ -71,6 +71,25 @@
   flex-basis: 100%;
 }
 
+/* The ways around one section. */
+.views {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 clamp(1rem, 4.5vw, 1.75rem); /* three fit on one line of a phone */
+  margin-top: 1.25rem;
+}
+
+.views a {
+  padding-block: 0.625rem;
+  border-bottom: 4px solid transparent;
+  text-decoration: none;
+}
+
+.views a[aria-current] {
+  border-color: var(--sun);
+  font-weight: 650;
+}
+
 .back {
   display: inline-flex;
   align-items: center;

@@ -3,7 +3,7 @@
 import { expect, test, type BrowserContext, type Page } from '@playwright/test';
 import { fake, type World } from './fake.ts';
 import { edition, NOW, today, TODAY } from './fixtures.ts';
-import { sent, sound, story } from './helpers.ts';
+import { day, sent, sound, story, view } from './helpers.ts';
 
 test.use({ serviceWorkers: 'allow' });
 test.slow(); // Each test starts with an empty browser that has to install the service worker first.
@@ -42,7 +42,7 @@ test('without a connection, reading and playing still work', async ({ page, cont
   const world = await openOnce(page, context);
   await disconnect(context, world, true);
   await page.reload();
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Wednesday 6 January');
+  await expect(day(page)).toHaveText('Wednesday 6 January');
   await expect(page.getByText(/^Offline\. Today's brief still works/)).toBeVisible();
   await expect(page.getByRole('article')).toHaveCount(8);
 
@@ -97,13 +97,13 @@ test('a copy saved yesterday is never taken for today, and gives way once there 
   const later = await context.newPage();
   await later.clock.install({ time: new Date('2027-01-07T02:35:00Z') });
   await later.goto('/');
-  await expect(later.getByRole('heading', { level: 1 })).toHaveText('The last edition Wednesday 6 January');
+  await expect(day(later)).toHaveText('The last edition Wednesday 6 January');
   await expect(later.getByText("Today's brief needs a connection.")).toBeVisible();
   await expect(later.getByText("There's no brief today.")).toHaveCount(0);
 
   world.today = today({ edition: edition({ id: '2027-01-07' }) });
   await disconnect(context, world, false);
-  await expect(later.getByRole('heading', { level: 1 })).toHaveText('Thursday 7 January');
+  await expect(day(later)).toHaveText('Thursday 7 January');
 });
 
 test('someone who loses access keeps no copy', async ({ page, context }) => {
@@ -117,7 +117,8 @@ test('someone who loses access keeps no copy', async ({ page, context }) => {
 
 test('nothing private is kept beyond the brief itself', async ({ page, context }) => {
   await openOnce(page, context);
-  await page.getByRole('link', { name: 'Archive' }).first().click();
+  await view(page, 'Past days').click();
+  await expect(page.locator('.editions > li')).toHaveCount(10);
   await page.goto('/settings');
   await expect(page.getByRole('heading', { name: 'When it arrives' })).toBeVisible();
   const kept = (await saved(page)).filter(

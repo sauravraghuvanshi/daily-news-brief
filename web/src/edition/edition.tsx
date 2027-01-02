@@ -1,15 +1,15 @@
-/** Everything in one edition, in reading order. Today and the archive both use it. */
+/** Everything in one edition, in reading order. Today and every past day both use it. */
 
 import { useEffect, useId, useState, type FormEvent, type ReactNode } from 'react';
-import { atTime, dayMonth, duration, weekday } from '../lib/dates.ts';
+import { atTime, dayMonth, duration, longDay } from '../lib/dates.ts';
 import { useLoad } from '../lib/load.ts';
 import { useMe } from '../lib/me.ts';
 import { markOpened } from '../lib/opened.ts';
 import { keepForLater } from '../lib/pwa.ts';
 import { go, jumpTo, Link, place } from '../lib/router.tsx';
 import { FullPlayer } from '../player/full.tsx';
-import type { Edition, Marks, Progress } from '../types.ts';
-import { Away, Bars, Page } from '../ui/parts.tsx';
+import type { Around, Edition, EditionRow, Progress } from '../types.ts';
+import { Away, Bars } from '../ui/parts.tsx';
 import { Prose } from '../ui/prose.tsx';
 import { Sunrise } from '../ui/sunrise.tsx';
 import { takeMarks } from './marks.ts';
@@ -19,24 +19,20 @@ import { useTopicNames } from './topics.ts';
 
 interface Props {
   edition: Edition;
-  marks: Marks;
-  /** True only when this is today's own edition. */
+  marks: Around;
+  /** True only when this came out today. */
   fresh: boolean;
-  /** The name of the screen in the browser tab. */
-  title: string;
   /** Shown above the date when this isn't today's edition. */
   label?: string;
   /** The newest look at the services. Without it, the edition's own is shown. */
   status?: { text: string; checked: string };
-  /** Goes above the date. */
-  before?: ReactNode;
   /** Goes under the player. */
   offer?: ReactNode;
   /** Called when the audio has finished recording. */
   onAudio?: () => void;
 }
 
-export function EditionView({ edition, marks, fresh, title, label, status, before, offer, onAudio }: Props) {
+export function EditionView({ edition, marks, fresh, label, status, offer, onAudio }: Props) {
   const me = useMe();
   const topic = useTopicNames();
   const { stories, audio } = edition;
@@ -65,17 +61,16 @@ export function EditionView({ edition, marks, fresh, title, label, status, befor
   }, [edition.id]);
 
   return (
-    <Page
-      title={title}
-      before={before}
-      heading={
-        <>
-          {kicker && <span className="kicker">{kicker}</span>} {weekday(edition.date)}{' '}
-          <span className="whole">{dayMonth(edition.date)}</span>
-        </>
-      }
-      lead={`${ready}. ${stories.length} stories${length}.`}
-    >
+    <>
+      <div className="day">
+        <h2>
+          {kicker && <span className="kicker">{kicker}</span>} {longDay(edition.date)}
+        </h2>
+        <p className="small">{`${ready}. ${stories.length} stories${length}.`}</p>
+        {marks.also?.map((other) => (
+          <Also key={other.id} other={other} fresh={fresh} />
+        ))}
+      </div>
       {audio ? (
         <FullPlayer edition={edition} audio={audio} position={marks.position} />
       ) : (
@@ -138,7 +133,20 @@ export function EditionView({ edition, marks, fresh, title, label, status, befor
       </section>
       {fresh && me.owner && <AskMissed />}
       <Footnotes edition={edition} />
-    </Page>
+    </>
+  );
+}
+
+/** The way to the other edition of a day that has two: the weekly review comes beside a brief. */
+function Also({ other, fresh }: { other: EditionRow; fresh: boolean }) {
+  const review = other.kind === 'weekly';
+  const length = other.seconds ? duration(other.seconds) : `${other.stories} stories`;
+  return (
+    <p className="small">
+      There's also{' '}
+      <Link to={fresh && !review ? '/' : `/archive/${other.id}`}>{review ? 'the weekly review' : "that day's brief"}</Link>
+      {`, ${length}.`}
+    </p>
   );
 }
 

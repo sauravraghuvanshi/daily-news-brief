@@ -37,8 +37,8 @@ export function go(to: string, replace = false): void {
   history[replace ? 'replaceState' : 'pushState'](null, '', next);
   place.set(read(old.visit + 1));
   if (here && next.hash) jumpTo(next.hash.slice(1), true);
-  // Tapping the screen you're already on goes back to its top.
-  else if (!next.hash && (!here || next.search === old.search)) scrollTo(0, 0);
+  // Tapping the screen you're already on goes back to its top. So does another view of it, from far down.
+  else if (!next.hash && (!here || next.search === old.search || scrollY > innerHeight / 2)) scrollTo(0, 0);
 }
 
 export function Link({ to, onClick, ...rest }: AnchorHTMLAttributes<HTMLAnchorElement> & { to: string }) {

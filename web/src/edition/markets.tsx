@@ -43,7 +43,7 @@ export function Markets({ edition }: { edition: Edition }) {
           </ul>
           {owner && (
             <p className="small">
-              To see your own shares first, add their names under Markets in <Link to="/taste">My taste</Link>.
+              To see your own shares first, add their names under Markets in <Link to="/taste">Interests</Link>.
             </p>
           )}
         </>

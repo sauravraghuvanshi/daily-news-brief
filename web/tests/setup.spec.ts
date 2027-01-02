@@ -1,6 +1,6 @@
 import type { Page } from '@playwright/test';
 import { draft, me, profile, TODAY } from './fixtures.ts';
-import { expect, sent, test } from './helpers.ts';
+import { day, expect, sent, test } from './helpers.ts';
 
 const newcomer = { me: me({ set_up: false }) };
 const next = (page: Page) => page.getByRole('button', { name: 'Next' }).click();
@@ -79,7 +79,7 @@ test('four questions become a plan, and the plan becomes the first brief', async
   world.answers[`GET /api/progress/${TODAY}`] = () => ({ json: { id: TODAY, status: 'done', now: '', done: 9 } });
   await page.clock.runFor(3500);
   await page.getByRole('button', { name: 'Open it' }).click();
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Wednesday 6 January');
+  await expect(day(page)).toHaveText('Wednesday 6 January');
 });
 
 test('Back keeps the answers, and so does closing the page', async ({ page, open }) => {

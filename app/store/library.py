@@ -56,10 +56,13 @@ def publish(blobs: Blobs, tables: Tables, full: Edition) -> None:
     write_json(blobs, INDEX, entries)
 
 
-def without_vectors(full: Edition) -> Edition:
+def without_vector(story: dict[str, Any]) -> dict[str, Any]:
     """Vectors help find similar stories. They'd only weigh down the page."""
-    hidden = ("vector", "companies")
-    return {**full, "stories": [{k: v for k, v in s.items() if k not in hidden} for s in full["stories"]]}
+    return {k: v for k, v in story.items() if k not in ("vector", "companies")}
+
+
+def without_vectors(full: Edition) -> Edition:
+    return {**full, "stories": [without_vector(s) for s in full["stories"]]}
 
 
 def oldest(day: str) -> str:
@@ -69,9 +72,16 @@ def oldest(day: str) -> str:
 
 def liked(tables: Tables) -> list[dict[str, Any]]:
     """The reader's likes, newest story first. A story's ID starts with its date."""
-    since = oldest(datetime.now(UTC).date().isoformat())
     votes = [v for v in tables.rows("votes", "vote") if v["vote"] == "like" and not v.get("undone")]
-    return sorted((v for v in votes if v["story"] >= since), key=lambda v: v["story"], reverse=True)
+    return sorted(votes, key=lambda v: v["story"], reverse=True)
+
+
+def forget_old(tables: Tables, today: date) -> None:
+    """Drop stories older than a year. One that the reader likes stays for good, without its edition."""
+    safe = {v["story"] for v in liked(tables)}
+    for story in tables.rows("stories", until=oldest(today.isoformat())):
+        if story["id"] not in safe:
+            tables.delete("stories", story["edition"], story["id"])
 
 
 def recent_stories(tables: Tables, day: date, days: int) -> list[dict[str, Any]]:
@@ -88,8 +98,7 @@ def correct(blobs: Blobs, tables: Tables, story: dict[str, Any], correction: dic
     tables.put("stories", story["edition"], story["id"], fixed)
     full = edition(blobs, story["edition"])
     if full:
-        clean = {k: v for k, v in fixed.items() if k not in ("vector", "companies")}
-        full["stories"] = [clean if s["id"] == story["id"] else s for s in full["stories"]]
+        full["stories"] = [without_vector(fixed) if s["id"] == story["id"] else s for s in full["stories"]]
         write_json(blobs, f"editions/{story['edition']}/edition.json", full)
 
 

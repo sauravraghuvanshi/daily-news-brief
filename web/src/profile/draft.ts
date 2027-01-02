@@ -23,7 +23,7 @@ export async function saveNow(change: Partial<Profile>): Promise<void> {
   edits.set((old) => old && { ...old, ...change });
 }
 
-/** The profile is one document. Settings and My taste edit the same copy and save all of it. */
+/** The profile is one document. Settings and Interests edit the same copy and save all of it. */
 export function useProfileDraft(): ProfileDraft {
   const from = useLoad<Profile>('/api/profile');
   const edited = useStore(edits);

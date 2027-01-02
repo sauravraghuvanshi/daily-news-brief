@@ -8,6 +8,24 @@
   color: var(--sun-text);
 }
 
+/* --- The day -------------------------------------------------------------------------------------- */
+
+.day {
+  margin-top: 1.5rem;
+}
+
+.day .kicker {
+  margin-bottom: 0.25rem;
+}
+
+.day .small {
+  margin-top: 0.25rem;
+}
+
+.day .small + .small {
+  margin-top: 0;
+}
+
 .horizon {
   height: 3px;
   margin-top: 9rem;
@@ -41,7 +59,13 @@
   gap: 0 1.375rem;
 }
 
-h1 + .making {
+.views + .notice,
+.views + .making {
+  margin-top: 1.5rem;
+}
+
+h1 + .making,
+h2 + .making {
   margin-top: 1.75rem;
 }
 
@@ -115,7 +139,8 @@ h1 + .making {
   margin-top: 0.25rem;
 }
 
-.down .small a {
+.down .small a,
+.day .small a {
   display: inline-block;
   padding-block: 0.625rem;
   color: var(--ink);
@@ -197,6 +222,23 @@ h1 + .making {
   font: 650 1.4375rem/1.2 var(--serif);
   letter-spacing: -0.012em;
   text-wrap: pretty;
+}
+
+/* A story away from its edition has no number beside it. */
+.story.by-itself > .story-topic {
+  grid-area: 2 / 1 / auto / -1;
+}
+
+.story.by-itself > h3 {
+  grid-area: 3 / 1 / auto / -1;
+}
+
+.page > .liked-stories {
+  margin-top: 0;
+}
+
+.liked-stories > .story:first-child {
+  padding-top: 1.25rem;
 }
 
 .story.current .story-number {
@@ -382,6 +424,21 @@ h1 + .making {
   font-size: 1rem;
   font-weight: 500;
   line-height: 1.2;
+}
+
+.by-itself .story-acts {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.by-itself .act {
+  flex: 1 1 5rem;
+  text-align: center;
+  text-decoration: none;
+}
+
+.by-itself .told {
+  flex-basis: 100%;
 }
 
 .act.listen svg {

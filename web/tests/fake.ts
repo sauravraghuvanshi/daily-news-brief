@@ -108,6 +108,14 @@ export async function fake(target: Page | BrowserContext, change: Partial<World>
     ],
     [/^POST \/api\/build$/, () => ({ json: { id: made.TODAY } })],
     [
+      /^POST \/api\/votes$/,
+      ({ body }) => {
+        const { story, vote, reason } = body as { story: string; vote: 'like' | 'dislike'; reason: '' };
+        world.today = { ...world.today, votes: { ...world.today.votes, [story]: { vote, reason } } };
+        return { json: { ok: true } };
+      },
+    ],
+    [
       /^GET \/api\/saved$/,
       () => ({ json: { items: kept, text: kept.map((k) => `${k.title}\n${k.url}`).join('\n\n') } }),
     ],
@@ -286,12 +294,19 @@ export async function fake(target: Page | BrowserContext, change: Partial<World>
 
 function list(query: URLSearchParams, world: World) {
   const words = query.get('q')?.toLowerCase();
-  if (words || query.has('liked')) {
+  if (query.has('liked')) {
+    const { votes, saved } = world.today;
+    // The last one is so old that its day has gone.
     const items = made
       .edition()
-      .stories.filter((s) =>
-        words ? `${s.headline} ${s.summary}`.toLowerCase().includes(words) : world.today.votes[s.id]?.vote === 'like',
-      )
+      .stories.filter((s) => votes[s.id]?.vote === 'like')
+      .map((s, i, all) => ({ ...s, edition: made.TODAY, here: i < all.length - 1 || i === 0 }));
+    return { items, votes, saved, page: 1, pages: 1, total: items.length };
+  }
+  if (words) {
+    const items = made
+      .edition()
+      .stories.filter((s) => `${s.headline} ${s.summary}`.toLowerCase().includes(words))
       .map((s) => ({
         id: s.id.slice(0, 10),
         story: s.id,
@@ -301,9 +316,10 @@ function list(query: URLSearchParams, world: World) {
       }));
     return { items, page: 1, pages: 1, total: items.length };
   }
+  const kept = made.editions.filter((e) => !query.has('past') || e.date < made.TODAY);
   const page = Number(query.get('page') ?? 1);
-  const pages = Math.ceil(made.editions.length / 10);
-  return { items: made.editions.slice((page - 1) * 10, page * 10), page, pages, total: made.editions.length };
+  const pages = Math.ceil(kept.length / 10);
+  return { items: kept.slice((page - 1) * 10, page * 10), page, pages, total: kept.length };
 }
 
 function tested(url: string) {

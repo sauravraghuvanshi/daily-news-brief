@@ -12,7 +12,7 @@ import './edition/edition.css';
 
 // Ask for the first screen's data before anything is drawn.
 void load('/api/me');
-if (location.pathname === '/') void load('/api/today');
+if (location.pathname === '/' && !location.search) void load('/api/today');
 
 startRouter();
 startOutbox();

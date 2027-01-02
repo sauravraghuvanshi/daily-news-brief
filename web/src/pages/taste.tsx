@@ -20,7 +20,7 @@ const refresh = () => load('/api/taste');
 export default function TastePage() {
   const from = useLoad<Taste>('/api/taste');
   return (
-    <Page title="My taste">
+    <Page title="Interests" lead="What your brief follows, where it reads, and what your votes have taught it.">
       <Loaded from={from} wait="Getting what we've learned">
         {(taste) => (
           <>

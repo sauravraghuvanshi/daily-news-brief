@@ -4,12 +4,13 @@ import { useEffect, useEffectEvent, useId, useRef, useState } from 'react';
 import { chaptersOf } from '../player/chapters.ts';
 import * as control from '../player/player.ts';
 import { isCurrent, player } from '../player/player.ts';
-import { dayMonth, duration } from '../lib/dates.ts';
+import { dayMonth, duration, longDay } from '../lib/dates.ts';
 import { useMe } from '../lib/me.ts';
+import { Link } from '../lib/router.tsx';
 import { say } from '../lib/say.ts';
 import { useStore } from '../lib/store.ts';
-import type { Certainty, Edition, Reason, Story as StoryData } from '../types.ts';
-import { Bookmark, Down, Pause, Play, Sureness, ThumbDown, ThumbUp } from '../ui/icons.tsx';
+import type { Certainty, Episode, Reason, Story as StoryData } from '../types.ts';
+import { Bookmark, DailyTab, Down, Pause, Play, Sureness, ThumbDown, ThumbUp } from '../ui/icons.tsx';
 import { Away, Reveal } from '../ui/parts.tsx';
 import { Prose } from '../ui/prose.tsx';
 import { OutageFacts, ReleaseTable } from './facts.tsx';
@@ -38,12 +39,14 @@ const REASONS: [Reason, string][] = [
 ];
 
 interface Props {
-  edition: Edition;
+  edition: Episode;
   story: StoryData;
   topic: string;
+  /** For a story away from its edition: the day it ran, and the way there while that's still kept. */
+  alone?: { day: string; to: string };
 }
 
-export function Story({ edition, story, topic }: Props) {
+export function Story({ edition, story, topic, alone }: Props) {
   const { owner } = useMe();
   const current = useStore(player, (p) => p.edition?.id === edition.id && isCurrent(p, story.id));
   const title = useId();
@@ -51,16 +54,22 @@ export function Story({ edition, story, topic }: Props) {
   const sources = [...story.sources].sort((a, b) => Number(b.role === 'original') - Number(a.role === 'original'));
 
   return (
-    <article id={story.id} className={`story ${current ? 'current' : ''}`} aria-labelledby={title}>
+    <article
+      id={story.id}
+      className={`story ${current ? 'current' : ''} ${alone ? 'by-itself' : ''}`}
+      aria-labelledby={title}
+    >
       <StoryRule edition={edition} story={story.id} current={current} />
-      <p className="story-number" aria-hidden="true">
-        {story.position}
-      </p>
+      {!alone && (
+        <p className="story-number" aria-hidden="true">
+          {story.position}
+        </p>
+      )}
       <h3 id={title} tabIndex={-1}>
-        <span className="unseen">Story {story.position}: </span>
+        {!alone && <span className="unseen">Story {story.position}: </span>}
         <Prose>{story.headline}</Prose>
       </h3>
-      <p className="story-topic">{topic}</p>
+      <p className="story-topic">{alone ? `${longDay(alone.day)}. ${topic}` : topic}</p>
       <div className="story-body">
         <p>
           <Prose>{story.summary}</Prose>
@@ -113,26 +122,34 @@ export function Story({ edition, story, topic }: Props) {
         ))}
       </ul>
       <div className="story-acts">
+        {alone?.to && (
+          <Link className="act" to={alone.to} aria-label={`That day, ${longDay(alone.day)}`}>
+            <DailyTab width="22" height="22" />
+            That day
+          </Link>
+        )}
         <Listen edition={edition} story={story} />
-        {owner && <Votes story={story} />}
+        {owner && <Votes story={story} alone={alone !== undefined} />}
       </div>
-      <Reveal
-        className="why"
-        label={
-          <>
-            Why am I seeing this?
-            <Down width="18" height="18" />
-          </>
-        }
-      >
-        <p>{story.reason}</p>
-      </Reveal>
+      {!alone && (
+        <Reveal
+          className="why"
+          label={
+            <>
+              Why am I seeing this?
+              <Down width="18" height="18" />
+            </>
+          }
+        >
+          <p>{story.reason}</p>
+        </Reveal>
+      )}
     </article>
   );
 }
 
 /** The line above a story. While the story plays, it fills like a progress bar. */
-function StoryRule({ edition, story, current }: { edition: Edition; story: string; current: boolean }) {
+function StoryRule({ edition, story, current }: { edition: Episode; story: string; current: boolean }) {
   const chapter = edition.audio && chaptersOf(edition.audio).find((c) => c.story === story);
   const part = useStore(player, (p) =>
     current && chapter ? Math.min(1, Math.max(0, (p.time - chapter.start) / (chapter.end - chapter.start))) : 0,
@@ -144,7 +161,7 @@ function StoryRule({ edition, story, current }: { edition: Edition; story: strin
   );
 }
 
-function Listen({ edition, story }: { edition: Edition; story: StoryData }) {
+function Listen({ edition, story }: { edition: Episode; story: StoryData }) {
   const state = useStore(player, (p) => {
     if (p.edition?.id !== edition.id || !isCurrent(p, story.id)) return 'off';
     return p.playing || p.waiting ? 'on' : 'paused';
@@ -170,14 +187,15 @@ function Listen({ edition, story }: { edition: Edition; story: StoryData }) {
   );
 }
 
-function Votes({ story }: { story: StoryData }) {
+function Votes({ story, alone }: { story: StoryData; alone: boolean }) {
   const mark = useStore(marks, (all) => markOf(all, story.id));
   const [asking, setAsking] = useState(false);
+  const name = alone ? story.headline : `story ${story.position}`;
 
   function vote(value: 'like' | 'dislike') {
     const off = mark.vote === value;
     setAsking(!off && value === 'dislike');
-    say(off ? 'Vote removed' : value === 'like' ? 'Liked' : 'Disliked. You can say why.');
+    say(off ? 'Vote removed' : value === 'like' ? 'Liked. It stays for good.' : 'Disliked. You can say why.');
     void (off ? undo(story.id) : cast(story.id, value));
   }
 
@@ -190,15 +208,17 @@ function Votes({ story }: { story: StoryData }) {
   const disliked = mark.vote === 'dislike';
   return (
     <>
-      <Act Icon={ThumbUp} on={liked} word={liked ? 'Liked' : 'Like'} story={story} onClick={() => vote('like')} />
-      <Act
-        Icon={ThumbDown}
-        on={disliked}
-        word={disliked ? 'Disliked' : 'Dislike'}
-        story={story}
-        onClick={() => vote('dislike')}
-      />
-      <Act Icon={Bookmark} on={mark.saved} word={mark.saved ? 'Saved' : 'Save'} story={story} onClick={save} />
+      <Act Icon={ThumbUp} on={liked} word={liked ? 'Liked' : 'Like'} name={name} onClick={() => vote('like')} />
+      {!alone && (
+        <Act
+          Icon={ThumbDown}
+          on={disliked}
+          word={disliked ? 'Disliked' : 'Dislike'}
+          name={name}
+          onClick={() => vote('dislike')}
+        />
+      )}
+      <Act Icon={Bookmark} on={mark.saved} word={mark.saved ? 'Saved' : 'Save'} name={name} onClick={save} />
       {asking && disliked && (
         <WhyNot
           onPick={(reason) => {
@@ -222,16 +242,17 @@ interface ActProps {
   Icon: typeof ThumbUp;
   on: boolean;
   word: string;
-  story: StoryData;
+  /** Which story, for someone who hears the button and doesn't see where it is. */
+  name: string;
   onClick: () => void;
 }
 
-const Act = ({ Icon, on, word, story, onClick }: ActProps) => (
+const Act = ({ Icon, on, word, name, onClick }: ActProps) => (
   <button
     type="button"
     className="act"
     aria-pressed={on}
-    aria-label={`${word}, story ${story.position}`}
+    aria-label={`${word}, ${name}`}
     onClick={onClick}
   >
     <Icon width="22" height="22" filled={on} />

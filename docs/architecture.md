@@ -56,7 +56,7 @@ score = 0.35 x relevance    how well it fits your topics and work
       + 0.15 x taste        from your votes
 ```
 
-After three votes on the same thing, the Editor is also told what they taught, in the same sentences **My taste** shows.
+After three votes on the same thing, the Editor is also told what they taught, in the same sentences **Interests** shows.
 It then takes one story more from a topic you like, and one fewer from a topic you want less of.
 
 Votes can't hide a major outage, a new flagship model, a change to prices, a security problem that affects AI apps, or a
@@ -122,7 +122,7 @@ Everything is in one private storage account in your subscription.
 | Weekly reads, and the podcasts made of them | Blobs, `reads/`, and a table | A year. Reads you like stay for good |
 | Your profile, and its earlier versions | Blobs, `profile/` | Until you delete them |
 | The steps of a run | Blobs, `runs/` | 14 days |
-| Stories, votes, saved links | Tables | A year for stories, always for votes and links |
+| Stories, votes, saved links | Tables | A year for stories, and for good when you like one. Always for votes and links |
 | Costs, source health, past outages | Tables | A year |
 
 Article text is deleted when a run ends. A read you like keeps our summary, its link and its podcast, but not the

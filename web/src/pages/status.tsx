@@ -31,7 +31,7 @@ function tidy(words: string): string {
 export default function StatusPage() {
   const from = useLoad<Status>('/api/status', 60_000);
   return (
-    <Page title="Status" heading="Is anything down?">
+    <Page title="Outages" heading="Is anything down?">
       <Loaded from={from} wait="Checking your services">
         {(status) => (
           <>

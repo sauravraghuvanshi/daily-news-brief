@@ -9,7 +9,7 @@ import { outbox } from './lib/outbox.ts';
 import { go, Link, place } from './lib/router.tsx';
 import { spokenMessage } from './lib/say.ts';
 import { useStore } from './lib/store.ts';
-import { TodayPage } from './pages/today.tsx';
+import { DailyPage } from './pages/daily.tsx';
 import { Dock } from './player/dock.tsx';
 import { attach, listener } from './player/player.ts';
 import type { Me, Today } from './types.ts';
@@ -19,10 +19,10 @@ import { Sunrise } from './ui/sunrise.tsx';
 
 const PastPage = lazy(() => import('./pages/past.tsx'));
 const screens: Record<string, ComponentType> = {
-  '/': TodayPage,
+  '/': DailyPage,
   '/status': lazy(() => import('./pages/status.tsx')),
   '/ask': lazy(() => import('./pages/ask.tsx')),
-  '/archive': lazy(() => import('./pages/archive.tsx')),
+  '/archive': Moved,
   '/reads': lazy(() => import('./pages/reads.tsx')),
   '/more': lazy(() => import('./pages/more.tsx')),
   '/taste': lazy(() => import('./pages/taste.tsx')),
@@ -81,6 +81,18 @@ export function App() {
       <Spoken />
     </MeContext>
   );
+}
+
+/** Archive was a section of its own until January 2027. Old links to it still lead to what they showed. */
+function Moved() {
+  useEffect(() => {
+    const { path, search } = place.get();
+    if (path !== '/archive') return;
+    const asked = new URLSearchParams(search);
+    if (!asked.has('q') && !asked.has('liked')) asked.set('past', '1');
+    go(asked.has('reads') ? '/reads?past=1' : `/?${asked}`, true);
+  }, []);
+  return <Opening />;
 }
 
 const Opening = () => (

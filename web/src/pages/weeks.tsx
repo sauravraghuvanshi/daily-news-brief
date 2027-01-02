@@ -1,4 +1,4 @@
-/** The weekly lists that are kept, newest first. Weekly reads and Archive both show them. */
+/** The weekly lists that are kept, newest first. */
 
 import { longDay } from '../lib/dates.ts';
 import { useLoad } from '../lib/load.ts';
@@ -7,19 +7,13 @@ import type { Page as PageOf, ReadsWeek } from '../types.ts';
 import { Loaded, Pages } from '../ui/parts.tsx';
 import { Prose } from '../ui/prose.tsx';
 
-interface WeeksProps {
-  page: number;
-  address: (page: number) => string;
-  /** Leave out the newest list, which has a tab of its own. */
-  past?: boolean;
-}
-
-export function Weeks({ page, address, past = false }: WeeksProps) {
+/** Every list but the newest, which has a tab of its own. */
+export function Weeks({ page }: { page: number }) {
   const from = useLoad<PageOf<ReadsWeek>>(`/api/reads/weeks?page=${page}`);
   return (
     <Loaded from={from} wait="Getting the lists">
       {(found) => {
-        const shown = past && found.page === 1 ? found.items.slice(1) : found.items;
+        const shown = found.page === 1 ? found.items.slice(1) : found.items;
         if (!shown.length)
           return <p className="empty">Nothing here yet. Each week's list stays here for a year.</p>;
         return (
@@ -41,7 +35,7 @@ export function Weeks({ page, address, past = false }: WeeksProps) {
                 </li>
               ))}
             </ul>
-            <Pages page={found.page} pages={found.pages} address={address} />
+            <Pages page={found.page} pages={found.pages} address={(n) => `/reads?past=1&page=${n}`} />
           </>
         );
       }}

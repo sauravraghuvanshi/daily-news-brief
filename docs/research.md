@@ -15,7 +15,7 @@ Done on 23 and 24 December 2026, from a live Azure subscription in India.
 **Open risks**
 
 - MAI-Voice-2.1 is a public preview. It's only the backup, so one failure can't silence the brief.
-- Azure's status page covers only widespread incidents. The Status screen can say "People are reporting problems", but
+- Azure's status page covers only widespread incidents. **Outages** can say "People are reporting problems", but
   it never sends an alert for that.
 - Talk mode's model retires on 22 June 2027. The app gives 60 days' notice.
 - Some sites refuse requests from cloud addresses. [Sources](sources.md) says which, and what covers for them.

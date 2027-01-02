@@ -36,6 +36,13 @@ export const sound = (page: Page) =>
     source: audio.src,
   }));
 
+/** The heading that says which day an edition is from. */
+export const day = (page: Page) => page.locator('.day').getByRole('heading');
+
+/** One of the ways around a section, such as Past days. */
+export const view = (page: Page, name: string) =>
+  page.getByRole('navigation', { name: 'What to show' }).getByRole('link', { name });
+
 export const slider = (page: Page) => page.getByRole('slider', { name: 'Place in the episode' });
 
 export const story = (page: Page, number: number) =>

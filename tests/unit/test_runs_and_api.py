@@ -18,6 +18,7 @@ from app.jobs import run_edition, scheduler, status_check, weekly
 from app.jobs.run_edition import Run
 from app.jobs.status_check import StatusDesk
 from app.news.dates import iso
+from app.profile import save
 from app.store import library
 from app.store.blobs import read_json
 from tests.conftest import FakeAI, an_edition, fetcher
@@ -600,16 +601,58 @@ def test_a_vote_can_be_undone_and_a_new_one_replaces_it(client, published):
     assert client.get("/api/editions/2027-01-04").json()["votes"] == {}
 
 
-def test_the_archive_lists_the_stories_the_reader_liked(client, published, monkeypatch):
-    monkeypatch.setattr(library, "oldest", lambda day: "2027-01-01")
+def test_a_liked_story_stays_for_good(client, published):
+    def liked():
+        return client.get("/api/editions?liked=true").json()
+
     for number, vote in ((1, "like"), (2, "dislike"), (3, "like")):
         client.post("/api/votes", json={"story": f"2027-01-04-0{number}", "vote": vote}, headers=HEADERS)
     client.delete("/api/votes/2027-01-04-03", headers=HEADERS)
-    gone = {"story": "2026-12-31-01", "vote": "like", "headline": "Its edition has been deleted"}
-    store.tables().put("votes", "vote", gone["story"], gone)
-    found = client.get("/api/editions?liked=true").json()
-    assert [(row["id"], row["story"]) for row in found["items"]] == [("2027-01-04", "2027-01-04-01")]
-    assert found["items"][0]["one_line"].startswith("ExampleLab released Example-1")
+    [story] = liked()["items"]
+    assert (story["id"], story["here"]) == ("2027-01-04-01", True)
+    assert story["summary"] and story["sources"] and "vector" not in story
+    assert liked()["votes"] == {"2027-01-04-01": {"vote": "like", "reason": ""}}
+
+    # A year later its edition has gone, and the whole story is still here.
+    library.publish(store.blobs(), store.tables(), an_edition("2028-01-10"))
+    library.forget_old(store.tables(), date(2028, 1, 10))
+    assert liked()["items"] == [{**story, "here": False}]
+    assert {s["edition"] for s in store.tables().rows("stories")} == {"2027-01-04", "2028-01-10"}
+
+    # Without its like, it goes the next night.
+    client.delete("/api/votes/2027-01-04-01", headers=HEADERS)
+    library.forget_old(store.tables(), date(2028, 1, 11))
+    assert liked()["total"] == 0
+    assert {s["edition"] for s in store.tables().rows("stories")} == {"2028-01-10"}
+
+
+def test_on_a_day_with_two_editions_the_brief_comes_first_and_points_to_the_review(client, profile):
+    day = datetime.now(UTC).date()
+    before, brief, review = f"{day - timedelta(days=1)}", f"{day}", f"{day}-weekly"
+
+    def today():
+        answer = client.get("/api/today").json()
+        return answer["edition"]["id"], [e["id"] for e in answer["also"]]
+
+    library.publish(store.blobs(), store.tables(), an_edition(before))
+    library.publish(store.blobs(), store.tables(), an_edition(review, kind="weekly"))
+    assert today() == (review, [])
+    library.publish(store.blobs(), store.tables(), an_edition(brief))
+    assert today() == (brief, [review])
+    assert [e["id"] for e in client.get(f"/api/editions/{review}").json()["also"]] == [brief]
+    assert [e["id"] for e in client.get("/api/editions?past=true").json()["items"]] == [before]
+    assert client.get("/api/editions").json()["total"] == 3
+
+
+@pytest.mark.parametrize(
+    "days, at, said",
+    [("mon tue wed thu fri sat sun", "08:30", "every day by 8:30 am"), ("mon tue wed thu fri", "12:05", "every weekday by 12:05 pm"),
+     ("sat", "00:15", "on Saturday by 12:15 am"), ("mon thu sat", "19:00", "on Monday, Thursday and Saturday by 7:00 pm"), ("", "07:30", "")],
+)  # fmt: skip
+def test_the_page_says_when_the_brief_comes(client, profile, days, at, said):
+    profile["schedule"] |= {"edition_days": days.split(), "ready_by": at}
+    save(store.blobs(), profile)
+    assert client.get("/api/me").json()["comes"] == said
 
 
 def test_a_site_can_have_several_topics(client, profile, monkeypatch):

@@ -2,7 +2,7 @@
 
 What each email from Azure means, where to look, and how to fix it.
 
-**Where to look.** Open **About this brief** in the app first: it shows the last run, the sources that failed, and this
+**Where to look.** Open **About this app** first: it shows the last run, the sources that failed, and this
 month's cost. For more, open the Application Insights resource, `appi-dnb-…`, in the Azure portal. Choose **Logs**, and
 paste a query from this page.
 
@@ -17,7 +17,7 @@ AppTraces
 ## An edition is late
 
 **It means** an edition wasn't finished 15 minutes after its set time. The app keeps trying for an hour. Until then,
-Today shows the last edition and says so.
+**Daily brief** shows the last edition and says so.
 
 **Look:** the query above shows how far the run got. Every line for it has `run=2027-01-04`, or whatever the date is.
 
@@ -28,7 +28,7 @@ Today shows the last edition and says so.
 | `Another run is working` again and again | A run is stuck. Restart the app: `az webapp restart -n <app> -g <resource group>` |
 | Nothing at all for today | The app wasn't running. See the next entry |
 
-Once the hour is over, **Today** says the edition didn't finish and offers to make it again. It takes about ten minutes.
+Once the hour is over, **Daily brief** says the edition didn't finish and offers to make it again. It takes about ten minutes.
 
 ## The health check is failing
 
@@ -58,7 +58,7 @@ az webapp log tail -n <app> -g <resource group>
 | You see | Do |
 |---|---|
 | No lines at all since it stopped | The app itself is down. Open it in a browser. That starts it in about three minutes, and it finishes the edition it was making. Then read the note below |
-| Lines with one of those names | Restart the app. If it happens again, a status page has probably changed its format. The Status screen shows which service it couldn't check. Fix its reader in `app/news/sources/status.py` |
+| Lines with one of those names | Restart the app. If it happens again, a status page has probably changed its format. **Outages** shows which service it couldn't check. Fix its reader in `app/news/sources/status.py` |
 
 **Will it start by itself next time?** When Azure replaces the machine, the app starts again only if **Always On** is on:
 

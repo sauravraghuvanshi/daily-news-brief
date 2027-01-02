@@ -21,7 +21,7 @@ from ..jobs.alerts import send
 from ..news.collect import is_social
 from ..news.dates import iso
 from ..news.sources import find_feed, read_feed, read_links
-from ..profile import BadProfile, Profile, check, clock, example, fill, load, save
+from ..profile import BadProfile, Profile, check, clock, comes, example, fill, load, save
 from ..security.fetch_guard import Blocked, Fetcher, FetchFailed
 from ..security.keys import alert_public_key, podcast_token
 from ..security.signin import Pace, Person, owner, reader
@@ -86,6 +86,7 @@ def me(who: Reader) -> dict[str, Any]:
         "set_up": profile is not None,
         "timezone": profile["reader"]["timezone"] if profile else "",
         "learn_from_skips": bool(profile and profile["learning"]["learn_from_skips"]),
+        "comes": comes(profile) if profile else "",
     }
 
 

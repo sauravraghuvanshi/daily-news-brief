@@ -12,18 +12,21 @@ interface Props {
   onSeek: (seconds: number) => void;
 }
 
+const glide = (): ScrollBehavior => (matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth');
+
 /** What was said, line by line. It follows the sound until the reader scrolls it themselves. */
 export function Transcript({ id, edition, audio, time, onSeek }: Props) {
   const box = useRef<HTMLDivElement>(null);
   const [following, setFollowing] = useState(true);
   const now = audio.lines.findLastIndex((line) => line.start <= time + 0.05);
 
+  // It opens under its button, which can be low on the screen.
+  useEffect(() => box.current?.scrollIntoView({ block: 'nearest', behavior: glide() }), []);
   useEffect(() => {
     const line = box.current?.querySelector<HTMLElement>('[aria-current]');
     if (!following || !line || !box.current) return;
     const middle = line.offsetTop - box.current.clientHeight / 2 + line.offsetHeight / 2;
-    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    box.current.scrollTo({ top: middle, behavior: calm ? 'auto' : 'smooth' });
+    box.current.scrollTo({ top: middle, behavior: glide() });
   }, [now, following]);
 
   const stop = () => setFollowing(false);

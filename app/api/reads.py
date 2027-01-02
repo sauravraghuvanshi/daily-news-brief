@@ -10,7 +10,7 @@ from fastapi import APIRouter, Depends, HTTPException, Request
 from fastapi.responses import Response
 
 from ..jobs.scheduler import Scheduler
-from ..profile import Profile, load, zone
+from ..profile import DAY_NAMES, Profile, load, zone
 from ..security.signin import Person, owner, reader
 from ..settings import config
 from ..store import blobs, tables
@@ -22,7 +22,6 @@ router = APIRouter(prefix="/api/reads")
 Reader = Annotated[Person, Depends(reader)]
 Owner = Annotated[Person, Depends(owner)]
 PAGE = 10
-DAYS = {"mon": "Monday", "tue": "Tuesday", "wed": "Wednesday", "thu": "Thursday", "fri": "Friday", "sat": "Saturday", "sun": "Sunday"}  # fmt: skip
 
 
 def _profile() -> Profile:
@@ -79,7 +78,7 @@ def reads(
     return {
         "week": "" if liked else day,
         "weeks": weeks,
-        "day": DAYS[rules["day"]],
+        "day": DAY_NAMES[rules["day"]],
         "groups": [{k: g.get(k, "") for k in ("id", "name", "short", "note")} for g in rules["groups"]],
         "reads": _shown(listed, {r["id"] for r in mine}, _clock(request)),
         "page": page,

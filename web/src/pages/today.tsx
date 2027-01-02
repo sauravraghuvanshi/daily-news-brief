@@ -1,4 +1,4 @@
-/** The first screen: today's edition, or an honest word about why it isn't here yet. */
+/** The first view of the daily brief: today's, or an honest word about why it isn't here yet. */
 
 import { useCallback, useEffect, useState, type ReactNode } from 'react';
 import { EditionView } from '../edition/edition.tsx';
@@ -10,7 +10,7 @@ import { useMe } from '../lib/me.ts';
 import { Link } from '../lib/router.tsx';
 import { useStore } from '../lib/store.ts';
 import type { CatchUp, Edition, Progress, Today } from '../types.ts';
-import { Action, Bars, Page, Problem } from '../ui/parts.tsx';
+import { Action, Bars, Problem } from '../ui/parts.tsx';
 import { Prose } from '../ui/prose.tsx';
 import { Sunrise } from '../ui/sunrise.tsx';
 
@@ -22,53 +22,40 @@ function pace(today: Today | undefined): number {
   return 300_000;
 }
 
-export function TodayPage() {
+export function TodayView() {
   const me = useMe();
   const from = useLoad<Today>('/api/today', pace);
   const [today, newer, open] = useSteady(from.data);
 
-  if (!today) {
-    if (from.problem) {
-      return (
-        <Page title="Today">
-          <Problem again={from.again}>{from.problem.message}</Problem>
-        </Page>
-      );
-    }
-    return <Opening />;
-  }
-
+  if (!today) return from.problem ? <Problem again={from.again}>{from.problem.message}</Problem> : <Opening />;
   const { edition } = today;
   if (!edition) return <NoEdition today={today} again={from.again} />;
 
   const fresh = edition.date === dayOf(new Date(), me.timezone);
   return (
-    <EditionView
-      key={edition.id}
-      edition={edition}
-      marks={today}
-      fresh={fresh}
-      title="Today"
-      label={fresh ? undefined : 'The last edition'}
-      status={today.status}
-      onAudio={from.again}
-      before={
-        <>
-          {newer && (
-            <p className="newer" role="status">
-              Today's brief is ready.{' '}
-              <button type="button" className="button" onClick={open}>
-                Open it
-              </button>
-            </p>
-          )}
-          {(!fresh || today.state !== 'ready') && !newer && (
-            <Why today={today} edition={edition} fresh={fresh} again={from.again} />
-          )}
-        </>
-      }
-      offer={today.catch_up && <SinceLastTime catchUp={today.catch_up} />}
-    />
+    <>
+      {newer && (
+        <p className="newer" role="status">
+          Today's brief is ready.{' '}
+          <button type="button" className="button" onClick={open}>
+            Open it
+          </button>
+        </p>
+      )}
+      {(!fresh || today.state !== 'ready') && !newer && (
+        <Why today={today} edition={edition} fresh={fresh} again={from.again} />
+      )}
+      <EditionView
+        key={edition.id}
+        edition={edition}
+        marks={today}
+        fresh={fresh}
+        label={fresh ? undefined : 'The last edition'}
+        status={today.status}
+        onAudio={from.again}
+        offer={today.catch_up && <SinceLastTime catchUp={today.catch_up} />}
+      />
+    </>
   );
 }
 
@@ -86,26 +73,25 @@ function useSteady(latest: Today | undefined): [Today | undefined, boolean, () =
 }
 
 /** The shape of the page while the first answer is on its way. */
-function Opening() {
-  return (
-    <main id="main" tabIndex={-1} className="page" aria-busy="true">
-      <h1 className="unseen">Today</h1>
-      <p className="loading" role="status">
-        <Bars />
-        Getting your brief
-      </p>
-      <div className="horizon" aria-hidden="true" />
-    </main>
-  );
-}
+const Opening = () => (
+  <div aria-busy="true">
+    <p className="loading" role="status">
+      <Bars />
+      Getting your brief
+    </p>
+    <div className="horizon" aria-hidden="true" />
+  </div>
+);
 
 /** Why the edition below isn't today's, and what happens next. */
 function Why({ today, edition, fresh, again }: { today: Today; edition: Edition; fresh: boolean; again: () => void }) {
   const { timezone, owner } = useMe();
   const saved = useStore(savedCopy);
   const due = today.expected ? clock(today.expected, timezone) : '';
-  // A day can have two: a daily brief and the weekly review.
-  const name = fresh ? 'Another edition' : "Today's brief";
+  // What isn't here yet: the weekly review, today's brief, or another day's that the owner asked for.
+  const review = today.expects === 'weekly';
+  const other = fresh && edition.kind === 'daily';
+  const name = review ? "This week's review" : other ? 'Another edition' : "Today's brief";
   const below = fresh ? '' : `Below is the last one, from ${longDay(edition.date)}.`;
 
   // A saved copy can't know what has happened since, so it says only what it is.
@@ -129,7 +115,7 @@ function Why({ today, edition, fresh, again }: { today: Today; edition: Edition;
   if (today.state === 'waiting') {
     return (
       <Notice heading={due ? `${name} is due at ${due}.` : `${name} isn't ready yet.`}>
-        <Prose>{below}</Prose> This page changes by itself when the new one arrives.
+        <Prose>{below}</Prose> This page changes by itself when it's ready.
       </Notice>
     );
   }
@@ -145,8 +131,8 @@ function Why({ today, edition, fresh, again }: { today: Today; edition: Edition;
     return (
       <Notice heading={`${name} didn't finish.`}>
         <Prose>{below}</Prose>{' '}
-        {owner ? "You can make today's again now. It takes about ten minutes." : "Its owner can make today's again."}
-        {owner && <BuildNow again={again} />}
+        {owner ? 'You can make it again now. It takes about ten minutes.' : 'Its owner can make it again.'}
+        {owner && <BuildNow kind={review ? 'weekly' : 'daily'} again={again} />}
       </Notice>
     );
   }
@@ -185,12 +171,12 @@ export function Making({ progress, heading, note }: { progress: Progress | null;
   );
 }
 
-function BuildNow({ again }: { again: () => void }) {
+function BuildNow({ kind = 'daily', again }: { kind?: Edition['kind']; again: () => void }) {
   const build = async () => {
-    await call('POST', '/api/build', { body: { kind: 'daily' } });
+    await call('POST', '/api/build', { body: { kind } });
     again();
   };
-  return <Action act={build}>Make today's brief now</Action>;
+  return <Action act={build}>{kind === 'weekly' ? "Make this week's review now" : "Make today's brief now"}</Action>;
 }
 
 function NoEdition({ today, again }: { today: Today; again: () => void }) {
@@ -198,17 +184,19 @@ function NoEdition({ today, again }: { today: Today; again: () => void }) {
   const due = today.expected ? clock(today.expected, timezone) : '';
   if (today.state === 'building') {
     return (
-      <Page title="Today" heading="Your first brief">
+      <section aria-labelledby="first">
+        <h2 id="first">Your first brief</h2>
         <Making
           progress={today.building}
           heading="It's being made now."
           note="It takes about ten minutes. You can leave and come back."
         />
-      </Page>
+      </section>
     );
   }
   return (
-    <Page title="Today" heading="No brief yet">
+    <section aria-labelledby="first">
+      <h2 id="first">No brief yet</h2>
       <div className="empty">
         <Sunrise lit={0} />
         <p>{firstOne(today.state, due)}</p>
@@ -222,7 +210,7 @@ function NoEdition({ today, again }: { today: Today; again: () => void }) {
           </>
         )}
       </div>
-    </Page>
+    </section>
   );
 }
 
